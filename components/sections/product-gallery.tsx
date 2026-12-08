@@ -117,7 +117,7 @@ export function ProductGallery({ images, alt, productId }: Props) {
                   fill
                   sizes="(max-width: 1024px) 100vw, 60vw"
                   priority={i === 0}
-                  className="object-contain p-12 transition-[filter] duration-500 ease-out group-hover:[filter:invert(0.92)_hue-rotate(180deg)_grayscale(0.25)_contrast(1.05)]"
+                  className="object-contain p-4 md:p-8 lg:p-12 transition-[filter] duration-500 ease-out group-hover:[filter:invert(0.92)_hue-rotate(180deg)_grayscale(0.25)_contrast(1.05)]"
                   style={
                     i === 0 && active === 0
                       ? ({ viewTransitionName: `product-${productId}` } as CSSProperties)

@@ -347,6 +347,11 @@
         "aria": "{name} gallery",
         "showView": "Show view {n}",
         "viewSuffix": "view {n}"
+      },
+      "video": {
+        "eyebrow": "On the line",
+        "heading": "See it running.",
+        "iframeTitle": "{name} — YouTube video"
       }
     },
     "applications": {

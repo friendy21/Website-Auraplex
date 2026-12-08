@@ -31,6 +31,9 @@ export type Machine = RawMachine & {
   monthlyPrice: number | null;
   /** Long-form specs. Empty until supplied. */
   specs: { label: string; value: string; unit?: string }[];
+  /** YouTube URL (watch, youtu.be, shorts or embed form). Null = no video
+   *  section rendered on the product detail page. Populate from MACHINE_VIDEOS. */
+  video: string | null;
 };
 
 const CATEGORY_SUMMARY: Record<Category, string> = {
@@ -174,9 +177,11 @@ const REAL_IMAGES: Record<string, string> = {
     '/products/real/vertical-wrap-around-labelling-machine.webp',
   'top-labelling-machine-v2': '/products/real/top-labelling-machine-v2.webp',
   'custom-top-labelling-machine-with-checking-system':
-    '/products/real/custom-top-labelling-machine-with-checking-system.webp',
+    '/products/real/custom-top-labelling-machine-with-checking-system-iso.webp',
   // Front & back = a dual-head two-sided labeller (the "LEGACY" render).
   'front-back-labelling-machine': '/products/real/front-back-labelling-machine.webp',
+  // NOTE: for slugs that also have REAL_GALLERY_EXTRA entries below, the
+  // cover above is slide 1 and the extras follow in listed order.
   // v2 is the same machine as the original Continuous Band Sealing — reuse its photo.
   'continuous-band-sealing-machine-v2': '/products/Continuous_Band_Sealing_Machine_6.png',
   // Representative real renders for the last three (closest archive match).
@@ -255,11 +260,38 @@ const COVER_FIX: Record<string, string> = {
   'two-side-labelling-machine-with-corner-press': '/products/Two_Side_Labelling_Machine_with_Corner_Press_2.webp',
 };
 
+/**
+ * Curated extra gallery slides for slugs whose REAL_IMAGES cover otherwise
+ * collapses the gallery to a single slide. Index 0 of REAL_IMAGES stays the
+ * cover; these are appended after it, in declared order.
+ */
+const REAL_GALLERY_EXTRA: Record<string, readonly string[]> = {
+  'custom-top-labelling-machine-with-checking-system': [
+    '/products/real/custom-top-labelling-machine-with-checking-system-front.webp',
+    '/products/real/custom-top-labelling-machine-with-checking-system.webp',
+    '/products/real/custom-top-labelling-machine-with-checking-system-print-apply.webp',
+  ],
+};
+
+/**
+ * Optional YouTube URL per machine. Accepts any of the standard YouTube forms —
+ * `https://www.youtube.com/watch?v=…`, `https://youtu.be/…`,
+ * `https://www.youtube.com/shorts/…` or an already-embedded
+ * `https://www.youtube.com/embed/…` URL — the ProductVideo component
+ * normalises them. Leave empty to hide the video section for that machine.
+ */
+const MACHINE_VIDEOS: Record<string, string> = {
+  // Example:
+  // 'custom-top-labelling-machine-with-checking-system':
+  //   'https://www.youtube.com/watch?v=REPLACE_WITH_VIDEO_ID',
+};
+
 export const MACHINES: Machine[] = MACHINES_RAW.map((m) => {
   const real = REAL_IMAGES[m.slug];
   const image = real ?? COVER_FIX[m.slug] ?? m.image;
+  const extras = REAL_GALLERY_EXTRA[m.slug] ?? [];
   const gallery = real
-    ? [real]
+    ? [real, ...extras]
     : m.gallery.filter((file) => !GALLERY_EXCLUDE[m.slug]?.includes(file));
   return {
     ...m,
@@ -270,6 +302,7 @@ export const MACHINES: Machine[] = MACHINES_RAW.map((m) => {
     speed: null,
     monthlyPrice: null,
     specs: MACHINE_DETAILS[m.slug]?.specs ?? [],
+    video: MACHINE_VIDEOS[m.slug] ?? null,
   };
 });
 

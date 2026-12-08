@@ -5,6 +5,7 @@ import { Button } from '@/components/primitives/button';
 import { QuoteForm } from '@/components/forms/quote-form';
 import { SpecSheetGate } from '@/components/forms/spec-sheet-gate';
 import { ProductGallery } from '@/components/sections/product-gallery';
+import { ProductVideo } from '@/components/sections/product-video';
 import { SpecTable } from '@/components/sections/spec-table';
 import { ProofRail } from '@/components/sections/proof-rail';
 import { MachineQuickSpec } from '@/components/sections/machine-quick-spec';
@@ -112,7 +113,7 @@ export default async function ProductPage({
         }}
       />
 
-      <section className="mx-auto max-w-[1600px] px-6 lg:px-12 pt-40 pb-24 grid grid-cols-12 gap-8 items-start">
+      <section className="mx-auto max-w-[1600px] px-6 lg:px-12 pt-24 md:pt-32 lg:pt-40 pb-16 md:pb-24 grid grid-cols-12 gap-8 items-start">
         {/* Image column is sticky on desktop so it stays anchored while the
             info column scrolls past it. lg:top accounts for the header. */}
         <div className="col-span-12 lg:col-span-7 lg:sticky lg:top-24 self-start">
@@ -229,6 +230,8 @@ export default async function ProductPage({
       </section>
 
       <ProofRail />
+
+      {p.video && <ProductVideo url={p.video} name={p.name} />}
 
       {p.specs.length > 0 ? (
         <section className="mx-auto max-w-[1600px] px-6 lg:px-12 py-24 border-t border-[color:var(--color-neutral-700)]">

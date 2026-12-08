@@ -347,6 +347,11 @@
         "aria": "Galeri {name}",
         "showView": "Tunjuk pandangan {n}",
         "viewSuffix": "pandangan {n}"
+      },
+      "video": {
+        "eyebrow": "Di barisan",
+        "heading": "Lihat ia beroperasi.",
+        "iframeTitle": "{name} — video YouTube"
       }
     },
     "applications": {

@@ -347,6 +347,11 @@
         "aria": "{name} 图库",
         "showView": "显示视图 {n}",
         "viewSuffix": "视图 {n}"
+      },
+      "video": {
+        "eyebrow": "产线实拍",
+        "heading": "看看它运行。",
+        "iframeTitle": "{name} — YouTube 视频"
       }
     },
     "applications": {
