@@ -3,9 +3,12 @@ import { Suspense } from 'react';
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, setRequestLocale, getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
-// next/font/google self-hosts the font binaries at build time, no runtime CDN hop.
-// https://nextjs.org/docs/app/api-reference/components/font
-import { Fraunces, Inter, JetBrains_Mono } from 'next/font/google';
+// Variable fonts are self-hosted from app/fonts/* so `next build` never needs
+// fonts.googleapis.com — the Nomad host that builds the image can reach the
+// npm registry but not Google. Files are OFL from the fontsource variable
+// mirrors (jsdelivr CDN, upstream Google Fonts).
+// https://nextjs.org/docs/app/api-reference/components/font#local-fonts
+import localFont from 'next/font/local';
 import { locales, type Locale } from '@/lib/i18n';
 import { buildMetadata, localizedMeta, organizationSchema, websiteSchema } from '@/lib/seo';
 import { Header } from '@/components/layout/header';
@@ -26,8 +29,9 @@ import '@/styles/globals.css';
 
 // Placeholder font stack until licensed PP Editorial New + Berkeley Mono are provided.
 // Fraunces (variable serif) approximates the editorial display feel; JetBrains Mono
-// approximates Berkeley Mono. Inter is the spec body face. Swap to next/font/local
-// when .woff2 files arrive.
+// approximates Berkeley Mono. Inter is the spec body face. Each .woff2 is the
+// wght-axis-only variable cut from fontsource — no italic / optical-size axes,
+// which keeps each file in the 36–48KB range.
 // FONT DIET (perf): the display face is the LCP-critical resource, so it is the
 // only one we preload.
 //   · Fraunces previously requested the SOFT/WONK/opsz axes. Those axes were
@@ -37,29 +41,43 @@ import '@/styles/globals.css';
 //   · Inter + JetBrains Mono are NOT preloaded: they are body/label faces that
 //     can swap in one RTT later against their fallback metrics, which is
 //     imperceptible at 10–16px. This removes ~125KB from the critical path.
-// `adjustFontFallback` (default true) generates the metric-override @font-face
-// that holds CLS at 0 across the swap — do not disable it.
-const fraunces = Fraunces({
-  subsets: ['latin'],
+// `adjustFontFallback` on next/font/local takes a named system font (not a
+// boolean) — it pins the metric-override @font-face to that system face so
+// CLS stays at 0 across the swap. 'Times New Roman' for serif, 'Arial' for
+// sans; the mono face is not layout-critical so it uses false.
+const fraunces = localFont({
+  src: '../fonts/fraunces-latin-wght-normal.woff2',
   variable: '--font-fraunces',
   display: 'swap',
   preload: true,
+  weight: '100 900',
+  style: 'normal',
+  fallback: ['Georgia', 'serif'],
+  adjustFontFallback: 'Times New Roman',
 });
 // Inter MUST stay preloaded: it is the body face for the whole document, so a
 // late swap reflows every text block at once. Measured: dropping its preload
 // produced a single 0.1505 layout shift on <main> (CLS 0 -> 0.15). The display
 // and body faces are the two that gate layout; the mono face is not.
-const inter = Inter({
-  subsets: ['latin'],
+const inter = localFont({
+  src: '../fonts/inter-latin-wght-normal.woff2',
   variable: '--font-inter',
   display: 'swap',
   preload: true,
+  weight: '100 900',
+  style: 'normal',
+  fallback: ['Arial', 'sans-serif'],
+  adjustFontFallback: 'Arial',
 });
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
+const jetbrainsMono = localFont({
+  src: '../fonts/jetbrains-mono-latin-wght-normal.woff2',
   variable: '--font-jetbrains-mono',
   display: 'swap',
   preload: false,
+  weight: '100 800',
+  style: 'normal',
+  fallback: ['Courier New', 'monospace'],
+  adjustFontFallback: false,
 });
 
 export function generateStaticParams() {
