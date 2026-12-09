@@ -48,10 +48,14 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Build image
+        # --network=host: the default docker bridge on this runner occasionally
+        # returns EAI_AGAIN for registry.npmjs.org mid-`npm ci`, killing a
+        # five-minute install. Sharing the host netns gives the build the
+        # Nomad host's own DNS resolver, which is stable.
         run: |
           IMAGE="auraplex.local/website:${GITHUB_SHA::12}"
           echo "IMAGE=$IMAGE" >> "$GITHUB_ENV"
-          docker build --pull -t "$IMAGE" -t auraplex.local/website:latest .
+          docker build --pull --network=host -t "$IMAGE" -t auraplex.local/website:latest .
 
       - name: Validate job
         run: nomad job validate -var "image=$IMAGE" deploy/website.nomad.hcl

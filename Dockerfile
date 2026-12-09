@@ -14,7 +14,14 @@
 FROM node:22-slim AS deps
 WORKDIR /app
 COPY package.json package-lock.json* .npmrc* ./
-RUN npm ci
+# Harden npm install against transient DNS / timeout blips on the runner:
+# five retries with an exponential backoff up to two minutes per request,
+# and skip audit/fund metadata calls that aren't needed for a build.
+RUN npm config set fetch-retries 5 \
+ && npm config set fetch-retry-mintimeout 20000 \
+ && npm config set fetch-retry-maxtimeout 120000 \
+ && npm config set fetch-timeout 600000 \
+ && npm ci --no-audit --no-fund
 
 FROM node:22-slim AS builder
 WORKDIR /app
