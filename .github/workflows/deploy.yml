@@ -1,13 +1,20 @@
-# Push to main → typecheck + lint on GitHub → build the image and roll it out
-# on the Nomad host.
+# Push to main → typecheck + lint on GitHub → build + push the image to GHCR
+# on a GitHub-hosted runner → self-hosted Nomad runner pulls it and rolls it
+# out.
 #
-# The deploy job runs on a self-hosted runner installed on the Nomad host
-# (labels: self-hosted, nomad). That host builds the image locally — there is
-# no registry, matching the `auraplex.local/...` tag in the job — and talks to
-# Nomad on loopback, so nothing on the DMZ is exposed to GitHub.
+# The build was moved off the self-hosted runner (was [self-hosted, nomad])
+# because that host's network has been flaky — EAI_AGAIN on registry.npmjs.org,
+# connect failures on fonts.googleapis.com, and NXDOMAIN on github.com — and
+# every one of those broke a build. Build + push now run on ubuntu-latest,
+# where the network is reliable. The self-hosted runner only does the steps
+# that *must* be on the Nomad host for loopback access: docker pull, nomad
+# validate, nomad run. If the self-hosted runner's DNS is still down when
+# deploy runs, the image is already in GHCR — you can ssh in and do the
+# `docker pull && nomad job run -var image=... deploy/website.nomad.hcl`
+# step by hand.
 #
 # This repo is public: never add `pull_request` triggers here, or fork PRs
-# could execute code on the Nomad host.
+# could push images under this repo's package namespace.
 name: Deploy website
 
 on:
@@ -21,8 +28,16 @@ concurrency:
   group: deploy-website
   cancel-in-progress: false
 
+# `packages: write` is needed so the GITHUB_TOKEN can push to GHCR under this
+# repo's package namespace. The built-in token is per-run, so no PAT needed.
 permissions:
   contents: read
+  packages: write
+
+# GHCR package names are lowercase. github.repository is "friendy21/Website-Auraplex",
+# so the package lives at ghcr.io/friendy21/website-auraplex.
+env:
+  IMAGE_BASE: ghcr.io/friendy21/website-auraplex
 
 jobs:
   check:
@@ -37,25 +52,58 @@ jobs:
       - run: npm run typecheck
       - run: npm run lint
 
-  deploy:
+  build:
     needs: check
+    runs-on: ubuntu-latest
+    outputs:
+      image: ${{ steps.meta.outputs.image }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: docker/setup-buildx-action@v3
+
+      - name: Log in to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Compute image tag
+        id: meta
+        run: |
+          TAG="${GITHUB_SHA::12}"
+          echo "image=${IMAGE_BASE}:${TAG}" >> "$GITHUB_OUTPUT"
+
+      - name: Build and push
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: |
+            ${{ steps.meta.outputs.image }}
+            ${{ env.IMAGE_BASE }}:latest
+          # GHA cache keeps the deps layer across runs so unchanged
+          # package-lock.json skips the full `npm ci` reinstall.
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  deploy:
+    needs: build
     runs-on: [self-hosted, nomad]
     environment: production
     env:
       NOMAD_ADDR: ${{ vars.NOMAD_ADDR || 'http://127.0.0.1:4646' }}
       NOMAD_TOKEN: ${{ secrets.NOMAD_TOKEN }}
+      IMAGE: ${{ needs.build.outputs.image }}
     steps:
       - uses: actions/checkout@v4
 
-      - name: Build image
-        # --network=host: the default docker bridge on this runner occasionally
-        # returns EAI_AGAIN for registry.npmjs.org mid-`npm ci`, killing a
-        # five-minute install. Sharing the host netns gives the build the
-        # Nomad host's own DNS resolver, which is stable.
-        run: |
-          IMAGE="auraplex.local/website:${GITHUB_SHA::12}"
-          echo "IMAGE=$IMAGE" >> "$GITHUB_ENV"
-          docker build --pull --network=host -t "$IMAGE" -t auraplex.local/website:latest .
+      - name: Log in to GHCR
+        run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+
+      - name: Pull image
+        run: docker pull "$IMAGE"
 
       - name: Validate job
         run: nomad job validate -var "image=$IMAGE" deploy/website.nomad.hcl
@@ -65,12 +113,12 @@ jobs:
       - name: Roll out
         run: nomad job run -var "image=$IMAGE" deploy/website.nomad.hcl
 
-      # Keep the five newest builds so a manual rollback stays a one-liner;
-      # `|| true` because the running image can't be removed.
+      # Keep the five newest pulled images; `|| true` because the running
+      # image can't be removed.
       - name: Prune old images
         if: always()
         run: |
-          docker image ls auraplex.local/website --format '{{.CreatedAt}}\t{{.Repository}}:{{.Tag}}' \
-            | grep -v -e ':latest$' -e ':v1$' | sort -r | tail -n +6 | cut -f2 \
+          docker image ls "${IMAGE_BASE}" --format '{{.CreatedAt}}\t{{.Repository}}:{{.Tag}}' \
+            | grep -v ':latest$' | sort -r | tail -n +6 | cut -f2 \
             | xargs -r docker image rm || true
           docker image prune -f
