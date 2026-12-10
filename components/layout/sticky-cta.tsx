@@ -44,8 +44,12 @@ export function StickyCta() {
     <div
       /* Stack above WhatsAppButton — WhatsApp sits at bottom-6/right-6,
          this pill sits at bottom-24/right-6 (≈72px gap above it).
-         On large screens we move further off the edge for breathing room. */
-      className="sticky-cta fixed bottom-24 right-6 z-40 lg:bottom-28 lg:right-10 pointer-events-none"
+         On large screens we move further off the edge for breathing room.
+         Hidden on narrow viewports (<md): every product/pricing page already
+         has an inline "Get a quote" CTA, and on a 375-wide viewport the
+         floating pill at bottom-24 landed on top of the hero description
+         text. Desktop users keep it because there's room to spare. */
+      className="sticky-cta hidden md:block fixed bottom-24 right-6 z-40 lg:bottom-28 lg:right-10 pointer-events-none"
     >
       <Link
         href="/contact"

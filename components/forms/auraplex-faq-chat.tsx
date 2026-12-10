@@ -16,13 +16,19 @@ import { useLocale, useTranslations } from 'next-intl';
  *   · Entrance animation is a one-shot CSS keyframe on the panel — no motion lib.
  *
  * Placement:
- *   Mount ONCE in app/[locale]/layout.tsx after <StickyCta />. The FAB sits at
- *   bottom-44 (lg:bottom-48) / right-6 — the THIRD tier of the bottom-right
- *   stack, above WhatsAppButton (bottom-6) and above StickyCta, which in this
- *   repo occupies bottom-24 right-6 / lg:bottom-28 lg:right-10. The original
- *   draft of this file placed the FAB at bottom-24 believing StickyCta sat
- *   lower; that put the cerulean FAB directly on top of the cerulean "Get a
- *   quote" pill. Keep this above StickyCta if either component moves.
+ *   Mount ONCE in app/[locale]/layout.tsx after <StickyCta />.
+ *   - Desktop (md+): the FAB sits at bottom-44 (lg:bottom-48) / right-6 — the
+ *     THIRD tier of the bottom-right stack, above WhatsAppButton (bottom-6) and
+ *     above StickyCta (bottom-24 / lg:bottom-28 lg:right-10). The original
+ *     draft of this file placed the FAB at bottom-24 believing StickyCta sat
+ *     lower; that put the cerulean FAB directly on top of the cerulean "Get a
+ *     quote" pill. Keep this above StickyCta if either component moves.
+ *   - Mobile (<md): StickyCta is hidden and the FAB stacks HORIZONTALLY with
+ *     WhatsApp at bottom-6, sitting at right-24 (≈72px to the left of WhatsApp
+ *     at right-6). Stacking vertically on a 375-wide viewport put the FAB in
+ *     the mid-viewport region where it reliably overlapped the product-page
+ *     heading. The open panel still docks at bottom-6 right-6 so it anchors to
+ *     the bottom edge instead of floating in the middle.
  *
  * Backend:
  *   POSTs to NEXT_PUBLIC_CHAT_API_URL + '/chat'. Auto-detects locale from
@@ -155,25 +161,28 @@ export function AuraplexFaqChat() {
 
   return (
     <>
-      {/* FAB — third tier of the bottom-right stack: above WhatsAppButton
-          (bottom-6) AND above StickyCta (bottom-24 / lg:bottom-28). */}
+      {/* FAB.
+          Mobile (<md): sits horizontally next to WhatsApp at bottom-6 right-24.
+          Desktop (md+): third tier of the bottom-right stack, above
+          WhatsAppButton (bottom-6) AND above StickyCta (bottom-24 / lg:bottom-28). */}
       {!open && (
         <button
           type="button"
           onClick={openPanel}
           aria-label={t('openAria')}
-          className="fixed bottom-44 right-6 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-[color:var(--color-signal)] text-[color:var(--color-ink)] shadow-2xl transition-transform hover:scale-105 hover:bg-[color:var(--color-signal-bright)] lg:bottom-48"
+          className="fixed bottom-6 right-24 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-[color:var(--color-signal)] text-[color:var(--color-ink)] shadow-2xl transition-transform hover:scale-105 hover:bg-[color:var(--color-signal-bright)] md:bottom-44 md:right-6 lg:bottom-48"
         >
           <MessageCircle className="h-6 w-6" />
         </button>
       )}
 
-      {/* Panel */}
+      {/* Panel — on mobile docks at bottom-6 so it grows upward from the FAB's
+          mobile position; on md+ it opens at the FAB's desktop position. */}
       {open && (
         <div
           role="dialog"
           aria-label={t('title')}
-          className="faq-chat-panel fixed bottom-44 right-6 z-40 flex h-[600px] max-h-[calc(100vh-220px)] w-[400px] max-w-[calc(100vw-48px)] flex-col overflow-hidden border border-[color:var(--color-neutral-700)] bg-[color:var(--color-neutral-800)] shadow-2xl lg:bottom-48"
+          className="faq-chat-panel fixed bottom-6 right-6 z-40 flex h-[600px] max-h-[calc(100vh-220px)] w-[400px] max-w-[calc(100vw-48px)] flex-col overflow-hidden border border-[color:var(--color-neutral-700)] bg-[color:var(--color-neutral-800)] shadow-2xl md:bottom-44 lg:bottom-48"
           style={
             {
               // subtle grid backdrop, echoing the machine-finder page
