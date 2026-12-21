@@ -96,22 +96,36 @@ jobs:
       NOMAD_ADDR: ${{ vars.NOMAD_ADDR || 'http://127.0.0.1:4646' }}
       NOMAD_TOKEN: ${{ secrets.NOMAD_TOKEN }}
       IMAGE: ${{ needs.build.outputs.image }}
+    # No `actions/checkout` here. codeload.github.com intermittently returns
+    # HTTP 400 to this runner when it tries to fetch the checkout action
+    # tarball — a step the workflow has no control over, that happens BEFORE
+    # any user script runs, and that broke every rollout. The Nomad job spec
+    # travels INSIDE the image instead (Dockerfile COPY to /opt/nomad/) and
+    # is extracted with docker cp below. The deploy job now touches GitHub
+    # only for the runner's own long-polling connection, nothing else.
     steps:
-      - uses: actions/checkout@v4
-
       - name: Log in to GHCR
         run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
 
       - name: Pull image
         run: docker pull "$IMAGE"
 
+      # Extract the Nomad job spec that the image was built with. Using a
+      # throwaway container rather than `docker run --rm cat` keeps this to
+      # one file read without starting the application process.
+      - name: Extract Nomad job spec from image
+        run: |
+          CID=$(docker create "$IMAGE")
+          docker cp "$CID:/opt/nomad/website.nomad.hcl" ./website.nomad.hcl
+          docker rm "$CID"
+
       - name: Validate job
-        run: nomad job validate -var "image=$IMAGE" deploy/website.nomad.hcl
+        run: nomad job validate -var "image=$IMAGE" ./website.nomad.hcl
 
       # `nomad job run` follows the deployment and exits non-zero if the new
       # allocation never passes its healthz check (auto_revert rolls it back).
       - name: Roll out
-        run: nomad job run -var "image=$IMAGE" deploy/website.nomad.hcl
+        run: nomad job run -var "image=$IMAGE" ./website.nomad.hcl
 
       # Keep the five newest pulled images; `|| true` because the running
       # image can't be removed.

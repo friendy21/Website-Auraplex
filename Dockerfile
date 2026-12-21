@@ -55,5 +55,12 @@ COPY --from=builder /app/.next/standalone ./
 COPY --from=builder /app/.next/static ./.next/static
 COPY --from=builder /app/public ./public
 
+# Ship the Nomad job spec INSIDE the image so the deploy runner never has to
+# fetch anything from GitHub — codeload.github.com has intermittently returned
+# HTTP 400 for actions/checkout on the self-hosted runner, blocking every
+# rollout. The deploy job extracts this file with `docker cp` after pulling
+# the image; see .github/workflows/deploy.yml.
+COPY --from=builder /app/deploy/website.nomad.hcl /opt/nomad/website.nomad.hcl
+
 EXPOSE 3000
 CMD ["node", "server.js"]
