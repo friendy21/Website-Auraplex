@@ -12,6 +12,15 @@ import { Button } from '@/components/primitives/button';
 import { buildMetadata, localizedMeta, ogLocale } from '@/lib/seo';
 import { MACHINES, getFeaturedMachines } from '@/lib/catalog';
 import { whatsappLink } from '@/lib/utils';
+import { youtubeId } from '@/lib/youtube';
+
+/**
+ * The "how we build our machine" clip rendered between the machine gallery
+ * and the stats band. Site-wide, not machine-specific (so it lives inline on
+ * the about page rather than in lib/catalog.ts's MACHINE_VIDEOS map). To
+ * change the clip, replace the URL — any standard YouTube form works.
+ */
+const BUILD_VIDEO_URL = 'https://youtu.be/x4tT150-Q6M';
 
 export async function generateMetadata({
   params,
@@ -44,6 +53,7 @@ export default async function AboutPage({
 
   const featured = getFeaturedMachines();
   const photographed = MACHINES.filter((m) => m.image !== null).length;
+  const buildVideoId = youtubeId(BUILD_VIDEO_URL);
 
   return (
     <>
@@ -117,6 +127,37 @@ export default async function AboutPage({
           alt: m.name,
         }))}
       />
+
+      {/* ────── BUILD VIDEO (static gallery → moving footage → stats) ──────
+          Rendered only when BUILD_VIDEO_URL parses to a YouTube id, so a
+          typo or empty value just hides the section instead of breaking the
+          page. aspect-video to match a 16:9 YouTube embed; loading="lazy"
+          so the iframe only fetches once scrolled near. */}
+      {buildVideoId && (
+        <section className="mx-auto max-w-[1600px] px-6 lg:px-12 py-24 border-t border-[color:var(--color-neutral-700)]">
+          <Reveal variant="up">
+            <div className="font-mono text-xs uppercase tracking-[0.3em] text-[color:var(--color-signal)] mb-6">
+              — {t('build.eyebrow')}
+            </div>
+            <h2 className="font-display text-3xl md:text-4xl tracking-[-0.02em] mb-8">
+              {t('build.heading')}
+            </h2>
+          </Reveal>
+          <Reveal variant="up" delay={120}>
+            <div className="relative aspect-video overflow-hidden border border-[color:var(--color-neutral-700)] bg-[color:var(--color-neutral-800)]">
+              <iframe
+                src={`https://www.youtube-nocookie.com/embed/${buildVideoId}`}
+                title={t('build.iframeTitle')}
+                allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allowFullScreen
+                loading="lazy"
+                className="absolute inset-0 h-full w-full"
+              />
+            </div>
+          </Reveal>
+        </section>
+      )}
 
       <section className="mx-auto max-w-[1600px] px-6 lg:px-12 py-24 border-y border-[color:var(--color-neutral-700)]">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
