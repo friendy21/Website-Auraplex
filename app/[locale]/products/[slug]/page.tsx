@@ -117,7 +117,7 @@ export default async function ProductPage({
             info column scrolls past it. lg:top accounts for the header. */}
         <div className="col-span-12 lg:col-span-7 lg:sticky lg:top-24 self-start">
           {p.image ? (
-            <ProductGallery images={p.gallery} alt={p.name} productId={p.id} video={p.video} />
+            <ProductGallery images={p.gallery} alt={p.name} productId={p.id} videos={p.videos} />
           ) : (
             <div
               className="relative aspect-[4/3] overflow-hidden border border-[color:var(--color-neutral-700)] flex flex-col items-center justify-center gap-5 text-center px-8"

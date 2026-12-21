@@ -347,7 +347,9 @@
         "aria": "{name} 图库",
         "showView": "显示视图 {n}",
         "showVideo": "显示演示视频",
+        "showVideoN": "显示演示视频 {n}",
         "playVideo": "播放演示视频",
+        "playVideoN": "播放演示视频 {n}",
         "viewSuffix": "视图 {n}"
       },
       "video": {

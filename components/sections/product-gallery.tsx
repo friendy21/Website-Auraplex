@@ -11,18 +11,20 @@ import { youtubeId, youtubeThumbnail } from '@/lib/youtube';
  * A slide in the carousel: either a still image or a YouTube video. The video
  * slide shows a thumbnail with a play button until the user clicks it, at
  * which point it swaps in an autoplaying iframe.
+ *   - `ordinal` on a video slide (1-based) numbers it among sibling videos
+ *     for the aria label when more than one video is present.
  */
 type Slide =
   | { kind: 'image'; src: string }
-  | { kind: 'video'; id: string };
+  | { kind: 'video'; id: string; ordinal: number };
 
 type Props = {
   /** Gallery images — index 0 is the cover. */
   images: string[];
   alt: string;
   productId: string;
-  /** Optional YouTube URL. When present and parseable, becomes slide 0. */
-  video?: string | null;
+  /** YouTube URLs, in order. Each becomes a video slide BEFORE the images. */
+  videos?: string[];
 };
 
 /**
@@ -45,22 +47,24 @@ type Props = {
  *     viewport horizontally, so the browser's own lazy-loading defers them
  *     (a stacked crossfade would have had to download every full-size shot).
  *
- * VIDEO (opt-in, slide 0): if a `video` URL is passed and it parses to a
- * YouTube id, a video slide is prepended BEFORE the image slides. It shows
- * the YouTube hqdefault thumbnail with a play affordance until the user
- * clicks it, at which point an autoplaying iframe takes over. Scrolling to
- * another slide resets the iframe back to the thumbnail (so we don't leave
- * a background video playing out of view). The slide count, the thumbnail
- * strip and the counter all include the video slide.
+ * VIDEOS (opt-in, prepended): if the `videos` prop is non-empty, each URL
+ * becomes a video slide BEFORE the image slides, in the order given. A
+ * machine with four demo videos shows four video slides, then its photos.
+ * Each video slide renders the YouTube hqdefault thumbnail with a cerulean
+ * play affordance; clicking swaps the thumbnail for an autoplaying
+ * youtube-nocookie iframe. Only ONE video can play at a time — scrolling to
+ * another slide (video or image) resets the playing slide back to its
+ * thumbnail so we don't leave audio playing out of view.
  *
  * VIEW-TRANSITION MORPH: the grid→detail morph uses
  * `viewTransitionName: product-${productId}` on the cover image. That morph
  * is a MATCH between two elements across a navigation; the destination has
- * to be the cover image at its final resting position. When a video is
- * present, the active slide on load is the video — the cover image sits
- * offscreen (one slide to the right), so morphing to it would animate the
- * card into an offscreen target. So the viewTransitionName is only applied
- * when there is NO video; products with a video forgo the morph.
+ * to be the cover image at its final resting position. When videos are
+ * present, the active slide on load is the first video — the cover image
+ * sits offscreen (one or more slides to the right), so morphing to it would
+ * animate the card into an offscreen target. So the viewTransitionName is
+ * only applied when there are NO videos; products with videos forgo the
+ * morph.
  *
  * Preserved exactly: the `role="listbox"` / `role="option"` strip with its
  * `aria-selected` and per-thumbnail `aria-label`s, the ArrowLeft/ArrowRight
@@ -71,36 +75,52 @@ type Props = {
  * CSS `scroll-behavior` on the track, and the global block in globals.css
  * already forces `scroll-behavior: auto !important`.
  */
-export function ProductGallery({ images, alt, productId, video }: Props) {
+export function ProductGallery({ images, alt, productId, videos = [] }: Props) {
   const t = useTranslations('products.detail');
   const [active, setActive] = useState(0);
-  const [videoPlaying, setVideoPlaying] = useState(false);
+
+  /**
+   * Which slide's video is currently playing, if any. Only one video can be
+   * mounted-as-iframe at a time — the others stay as thumbnail buttons.
+   */
+  const [playingSlideIndex, setPlayingSlideIndex] = useState<number | null>(null);
 
   const trackRef = useRef<HTMLDivElement>(null);
   const rafRef = useRef(0);
 
-  // Combined slide list: video first (if valid), then every image. We
-  // memoize so the array identity is stable across renders — otherwise
-  // useEffect watching `slides[active]` would retrigger every tick.
+  // Parse every URL to an id, drop anything that doesn't resolve, and build
+  // the final slide list: valid videos first (in order), then images.
   const slides = useMemo<Slide[]>(() => {
-    const videoIdValue = video ? youtubeId(video) : null;
+    const videoIds = videos
+      .map((url) => youtubeId(url))
+      .filter((id): id is string => id !== null);
+    const videoSlides: Slide[] = videoIds.map((id, i) => ({
+      kind: 'video',
+      id,
+      ordinal: i + 1,
+    }));
     const imageSlides: Slide[] = images.map((src) => ({ kind: 'image', src }));
-    return videoIdValue
-      ? [{ kind: 'video', id: videoIdValue }, ...imageSlides]
-      : imageSlides;
-  }, [video, images]);
+    return [...videoSlides, ...imageSlides];
+  }, [videos, images]);
 
   const count = slides.length;
   const hasThumbs = count > 1;
-  const hasVideo = slides[0]?.kind === 'video';
 
-  // When the user swipes/clicks away from the video slide, swap the iframe
-  // back to the thumbnail so the audio and any background costs stop.
+  // Count video slides so we know whether to render the numbered aria labels
+  // (which only make sense when a product has more than one video).
+  const videoCount = useMemo(
+    () => slides.reduce((n, s) => n + (s.kind === 'video' ? 1 : 0), 0),
+    [slides],
+  );
+  const hasVideo = videoCount > 0;
+
+  // When the user swipes/clicks away from the playing video slide, swap its
+  // iframe back to the thumbnail so the audio and any background costs stop.
   useEffect(() => {
-    if (slides[active]?.kind !== 'video' && videoPlaying) {
-      setVideoPlaying(false);
+    if (playingSlideIndex !== null && active !== playingSlideIndex) {
+      setPlayingSlideIndex(null);
     }
-  }, [active, slides, videoPlaying]);
+  }, [active, playingSlideIndex]);
 
   /**
    * Scroll position → active index. rAF-coalesced so a flick doesn't queue a
@@ -138,6 +158,21 @@ export function ProductGallery({ images, alt, productId, video }: Props) {
     [count],
   );
 
+  const playLabel = useCallback(
+    (ordinal: number) =>
+      videoCount > 1
+        ? t('gallery.playVideoN', { n: ordinal })
+        : t('gallery.playVideo'),
+    [t, videoCount],
+  );
+  const showLabel = useCallback(
+    (ordinal: number) =>
+      videoCount > 1
+        ? t('gallery.showVideoN', { n: ordinal })
+        : t('gallery.showVideo'),
+    [t, videoCount],
+  );
+
   return (
     <div>
       <TiltCard intensity={3}>
@@ -151,15 +186,13 @@ export function ProductGallery({ images, alt, productId, video }: Props) {
           <div ref={trackRef} onScroll={onScroll} className="pgal-track absolute inset-0 flex">
             {slides.map((slide, i) => {
               if (slide.kind === 'video') {
-                // Video slide: thumbnail with play overlay, or iframe once
-                // the user has clicked play. The iframe is only mounted
-                // after the click, so it costs nothing on first paint.
+                const isPlaying = playingSlideIndex === i;
                 return (
                   <div
-                    key={`video-${slide.id}`}
+                    key={`video-${i}-${slide.id}`}
                     className="pgal-slide pgal-slide--video relative h-full w-full shrink-0"
                   >
-                    {videoPlaying ? (
+                    {isPlaying ? (
                       <iframe
                         src={`https://www.youtube-nocookie.com/embed/${slide.id}?autoplay=1&rel=0&modestbranding=1&playsinline=1`}
                         title={t('video.iframeTitle', { name: alt })}
@@ -171,15 +204,15 @@ export function ProductGallery({ images, alt, productId, video }: Props) {
                     ) : (
                       <button
                         type="button"
-                        onClick={() => setVideoPlaying(true)}
-                        aria-label={t('gallery.playVideo')}
+                        onClick={() => setPlayingSlideIndex(i)}
+                        aria-label={playLabel(slide.ordinal)}
                         className="pgal-play group/play absolute inset-0 h-full w-full cursor-pointer"
                       >
                         <Image
                           src={youtubeThumbnail(slide.id)}
                           alt=""
                           fill
-                          priority
+                          priority={i === 0}
                           sizes="(max-width: 1024px) 100vw, 60vw"
                           className="object-cover"
                         />
@@ -205,9 +238,11 @@ export function ProductGallery({ images, alt, productId, video }: Props) {
                 );
               }
 
-              // Image slide. The viewTransition morph only applies when
-              // there is NO video — see the component-level comment.
-              const imageIndex = hasVideo ? i - 1 : i;
+              // Image slide. The viewTransition morph only applies when there
+              // are NO videos — see the component-level comment. imageIndex
+              // is 0 for the cover photograph regardless of how many videos
+              // precede it in the slide list.
+              const imageIndex = i - videoCount;
               const isCoverImage = imageIndex === 0;
               const shouldMorph = !hasVideo && isCoverImage && active === i;
               return (
@@ -269,11 +304,11 @@ export function ProductGallery({ images, alt, productId, video }: Props) {
           >
             {slides.map((slide, i) => {
               const isActive = i === active;
-              const key = slide.kind === 'video' ? `video-${slide.id}` : slide.src;
+              const key = slide.kind === 'video' ? `video-${i}-${slide.id}` : slide.src;
               const label =
                 slide.kind === 'video'
-                  ? t('gallery.showVideo')
-                  : t('gallery.showView', { n: (hasVideo ? i - 1 : i) + 1 });
+                  ? showLabel(slide.ordinal)
+                  : t('gallery.showView', { n: i - videoCount + 1 });
               return (
                 <button
                   key={key}

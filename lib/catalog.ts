@@ -31,9 +31,11 @@ export type Machine = RawMachine & {
   monthlyPrice: number | null;
   /** Long-form specs. Empty until supplied. */
   specs: { label: string; value: string; unit?: string }[];
-  /** YouTube URL (watch, youtu.be, shorts or embed form). Null = no video
-   *  section rendered on the product detail page. Populate from MACHINE_VIDEOS. */
-  video: string | null;
+  /** YouTube URLs — watch, youtu.be, shorts or embed form. Each URL becomes a
+   *  video slide at the START of the product-gallery carousel, in order, so
+   *  videos are shown before photos. Empty array = photos only. Populate from
+   *  MACHINE_VIDEOS, where a single URL or an array is both accepted. */
+  videos: string[];
 };
 
 const CATEGORY_SUMMARY: Record<Category, string> = {
@@ -274,19 +276,92 @@ const REAL_GALLERY_EXTRA: Record<string, readonly string[]> = {
 };
 
 /**
- * Optional YouTube URL per machine. Accepts any of the standard YouTube forms —
- * `https://www.youtube.com/watch?v=…`, `https://youtu.be/…`,
- * `https://www.youtube.com/shorts/…` or an already-embedded
- * `https://www.youtube.com/embed/…` URL — the ProductVideo component
- * normalises them. Leave empty to hide the video section for that machine.
+ * YouTube URL (or an ordered list of URLs) per machine. Accepts any of the
+ * standard YouTube forms — `https://www.youtube.com/watch?v=…`,
+ * `https://youtu.be/…`, `https://www.youtube.com/shorts/…` or an already-
+ * embedded `https://www.youtube.com/embed/…` URL — the `youtubeId()` helper
+ * in `lib/youtube.ts` normalises them.
+ *
+ * Each URL becomes its own video slide at the START of the product gallery,
+ * in the order listed here, so a machine with four videos shows four video
+ * slides before its photos. A single string behaves as a one-element array.
+ * Omit a slug to show photos only.
  */
-const MACHINE_VIDEOS: Record<string, string> = {
-  // Add a slug → YouTube URL line to show a video as slide 0 in the
-  // product-detail gallery (components/sections/product-gallery.tsx).
-  // Any standard YouTube URL form works: watch, youtu.be, shorts, embed.
-  // Example:
-  // 'custom-top-labelling-machine-with-checking-system':
-  //   'https://www.youtube.com/watch?v=REPLACE_WITH_VIDEO_ID',
+function normaliseVideos(entry: string | string[] | undefined): string[] {
+  if (entry == null) return [];
+  return Array.isArray(entry) ? entry : [entry];
+}
+
+const MACHINE_VIDEOS: Record<string, string | string[]> = {
+  'continuous-band-sealing-machine': 'https://youtu.be/i4vZUt494pE',
+  'customized-top-labelling-machine': [
+    'https://youtu.be/eWdoGP3RS2o',
+    'https://youtu.be/Nx6prup3wlU',
+    'https://youtu.be/i6aIkXWRmEY',
+    'https://youtu.be/4xqy99kqPtM',
+  ],
+  'flexy-applicator': [
+    'https://youtu.be/_8JYeH4IO_4',
+    'https://youtu.be/HchhooSToQk',
+  ],
+  'print-apply-top-labelling-machine': 'https://youtu.be/8Cehh7ofyxo',
+  'semi-auto-wrap-around-labelling-machine': [
+    'https://youtube.com/shorts/dMqoSAOJDh8',
+    'https://youtube.com/shorts/VtdDNqeIm0g',
+  ],
+  'ar220-3d-printer': 'https://youtu.be/vG8tnCMUhOk',
+  'body-neck-labelling-machine': 'https://youtu.be/HchhooSToQk',
+  'bottom-labelling-machine': [
+    'https://youtu.be/PXU1bcNzo8w',
+    'https://youtu.be/XzLN0K6QiqU',
+  ],
+  'custom-top-labelling-machine-with-checking-system':
+    'https://youtu.be/gJCWJMBeBao',
+  'customized-bottom-labelling-machine': 'https://youtu.be/XzLN0K6QiqU',
+  'egg-tray-labelling-machine': [
+    'https://youtube.com/shorts/L04Kt0C-9YY',
+    'https://youtube.com/shorts/8-j_mDqEiMo',
+    'https://youtu.be/Ajoa1grEQVc',
+  ],
+  'flat-labelling-machine': 'https://youtu.be/8Cehh7ofyxo',
+  // Catalog slug is `front-back-...`, not `front-and-back-...`.
+  'front-back-labelling-machine': 'https://youtu.be/TuRzZXXXFoY',
+  'one-side-wrap-around-side-labelling-machine': 'https://youtu.be/6mkj8wBDLGA',
+  // Catalog uses UK spelling `labeller`.
+  'print-apply-labeller': [
+    'https://youtu.be/ohFWF2a2Tgs',
+    'https://youtu.be/t7b2HRduU0Q',
+  ],
+  'semi-auto-round-bottle-labelling-machine':
+    'https://youtube.com/shorts/dMqoSAOJDh8',
+  'standard-top-labelling-machine': 'https://youtu.be/Nx6prup3wlU',
+  'three-side-labelling-machine': 'https://youtu.be/9iykMzcPV98',
+  'top-labelling-machine': 'https://youtu.be/kg2pScvzbEY',
+  // Catalog slug is `...corner-press-device`, not `...corner-press`.
+  'top-labelling-machine-with-corner-press-device': 'https://youtu.be/wm7H5Pb1pD4',
+  'top-labelling-machine-with-thermal-transfer-printer-auto-feeder': [
+    'https://youtu.be/kg2pScvzbEY',
+    'https://youtu.be/B9kJFzhdYJI',
+  ],
+  'top-labelling-machine-with-thermal-transfer-printer-auto-feeder-v2': [
+    'https://youtu.be/kg2pScvzbEY',
+    'https://youtu.be/B9kJFzhdYJI',
+  ],
+  'two-in-one-wrap-around-side-labelling-machine': [
+    'https://youtu.be/WoZUDI-xsl8',
+    'https://youtu.be/5h_GR46ucXM',
+  ],
+  'two-side-labelling-machine': [
+    'https://youtu.be/zh139YpWApQ',
+    'https://youtu.be/mpLEu7-W484',
+    'https://youtu.be/YsuxWY9NVfA',
+  ],
+  'two-side-labelling-machine-with-corner-press': [
+    'https://youtu.be/jLNbumUR1FQ',
+    'https://youtu.be/9Pq228iRtiM',
+  ],
+  // Catalog slug is `vertical-wrap-around-...`, not `vertical-wrap-around-side-...`.
+  'vertical-wrap-around-labelling-machine': 'https://youtu.be/WoZUDI-xsl8',
 };
 
 export const MACHINES: Machine[] = MACHINES_RAW.map((m) => {
@@ -305,7 +380,7 @@ export const MACHINES: Machine[] = MACHINES_RAW.map((m) => {
     speed: null,
     monthlyPrice: null,
     specs: MACHINE_DETAILS[m.slug]?.specs ?? [],
-    video: MACHINE_VIDEOS[m.slug] ?? null,
+    videos: normaliseVideos(MACHINE_VIDEOS[m.slug]),
   };
 });
 
