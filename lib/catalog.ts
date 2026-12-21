@@ -281,6 +281,9 @@ const REAL_GALLERY_EXTRA: Record<string, readonly string[]> = {
  * normalises them. Leave empty to hide the video section for that machine.
  */
 const MACHINE_VIDEOS: Record<string, string> = {
+  // Add a slug → YouTube URL line to show a video as slide 0 in the
+  // product-detail gallery (components/sections/product-gallery.tsx).
+  // Any standard YouTube URL form works: watch, youtu.be, shorts, embed.
   // Example:
   // 'custom-top-labelling-machine-with-checking-system':
   //   'https://www.youtube.com/watch?v=REPLACE_WITH_VIDEO_ID',

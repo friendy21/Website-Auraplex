@@ -346,6 +346,8 @@
       "gallery": {
         "aria": "Galeri {name}",
         "showView": "Tunjuk pandangan {n}",
+        "showVideo": "Tunjuk video demo",
+        "playVideo": "Main video demo",
         "viewSuffix": "pandangan {n}"
       },
       "video": {

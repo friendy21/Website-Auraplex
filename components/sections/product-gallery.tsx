@@ -1,16 +1,28 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import { CursorSpotlight } from '@/components/motion/cursor-spotlight';
 import { TiltCard } from '@/components/motion/tilt-card';
+import { youtubeId, youtubeThumbnail } from '@/lib/youtube';
+
+/**
+ * A slide in the carousel: either a still image or a YouTube video. The video
+ * slide shows a thumbnail with a play button until the user clicks it, at
+ * which point it swaps in an autoplaying iframe.
+ */
+type Slide =
+  | { kind: 'image'; src: string }
+  | { kind: 'video'; id: string };
 
 type Props = {
   /** Gallery images — index 0 is the cover. */
   images: string[];
   alt: string;
   productId: string;
+  /** Optional YouTube URL. When present and parseable, becomes slide 0. */
+  video?: string | null;
 };
 
 /**
@@ -33,34 +45,62 @@ type Props = {
  *     viewport horizontally, so the browser's own lazy-loading defers them
  *     (a stacked crossfade would have had to download every full-size shot).
  *
- * Two framer behaviours were deliberately dropped rather than kept alive:
- *   1. The dissolve between shots. It is now a horizontal slide — which is
- *      what scroll-snap gives for free, and what a swipe gesture implies.
- *   2. The gliding active-thumbnail ring (`layoutId`). That is a true FLIP
- *      between two different boxes; CSS can only express it by animating
- *      layout properties. The ring now springs open in place on the selected
- *      thumbnail. See the note in styles/motion/products.css.
+ * VIDEO (opt-in, slide 0): if a `video` URL is passed and it parses to a
+ * YouTube id, a video slide is prepended BEFORE the image slides. It shows
+ * the YouTube hqdefault thumbnail with a play affordance until the user
+ * clicks it, at which point an autoplaying iframe takes over. Scrolling to
+ * another slide resets the iframe back to the thumbnail (so we don't leave
+ * a background video playing out of view). The slide count, the thumbnail
+ * strip and the counter all include the video slide.
+ *
+ * VIEW-TRANSITION MORPH: the grid→detail morph uses
+ * `viewTransitionName: product-${productId}` on the cover image. That morph
+ * is a MATCH between two elements across a navigation; the destination has
+ * to be the cover image at its final resting position. When a video is
+ * present, the active slide on load is the video — the cover image sits
+ * offscreen (one slide to the right), so morphing to it would animate the
+ * card into an offscreen target. So the viewTransitionName is only applied
+ * when there is NO video; products with a video forgo the morph.
  *
  * Preserved exactly: the `role="listbox"` / `role="option"` strip with its
  * `aria-selected` and per-thumbnail `aria-label`s, the ArrowLeft/ArrowRight
  * handler and its wrap-around, the shot counter, the X-Ray chip, the
- * `priority` on the cover, and the `viewTransitionName` on the cover while it
- * is the active view (so the grid→detail morph still works and no two elements
- * ever claim the same name).
+ * `priority` on the cover.
  *
  * Reduced motion needs no JS branch any more: the smooth scroll comes from the
  * CSS `scroll-behavior` on the track, and the global block in globals.css
  * already forces `scroll-behavior: auto !important`.
  */
-export function ProductGallery({ images, alt, productId }: Props) {
+export function ProductGallery({ images, alt, productId, video }: Props) {
   const t = useTranslations('products.detail');
   const [active, setActive] = useState(0);
+  const [videoPlaying, setVideoPlaying] = useState(false);
 
   const trackRef = useRef<HTMLDivElement>(null);
   const rafRef = useRef(0);
 
-  const hasThumbs = images.length > 1;
-  const count = images.length;
+  // Combined slide list: video first (if valid), then every image. We
+  // memoize so the array identity is stable across renders — otherwise
+  // useEffect watching `slides[active]` would retrigger every tick.
+  const slides = useMemo<Slide[]>(() => {
+    const videoIdValue = video ? youtubeId(video) : null;
+    const imageSlides: Slide[] = images.map((src) => ({ kind: 'image', src }));
+    return videoIdValue
+      ? [{ kind: 'video', id: videoIdValue }, ...imageSlides]
+      : imageSlides;
+  }, [video, images]);
+
+  const count = slides.length;
+  const hasThumbs = count > 1;
+  const hasVideo = slides[0]?.kind === 'video';
+
+  // When the user swipes/clicks away from the video slide, swap the iframe
+  // back to the thumbnail so the audio and any background costs stop.
+  useEffect(() => {
+    if (slides[active]?.kind !== 'video' && videoPlaying) {
+      setVideoPlaying(false);
+    }
+  }, [active, slides, videoPlaying]);
 
   /**
    * Scroll position → active index. rAF-coalesced so a flick doesn't queue a
@@ -109,23 +149,85 @@ export function ProductGallery({ images, alt, productId }: Props) {
 
           {/* Snap track — one slide per view. */}
           <div ref={trackRef} onScroll={onScroll} className="pgal-track absolute inset-0 flex">
-            {images.map((src, i) => (
-              <div key={src} className="pgal-slide relative h-full w-full shrink-0">
-                <Image
-                  src={src}
-                  alt={i === 0 ? alt : `${alt} — ${t('gallery.viewSuffix', { n: i + 1 })}`}
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 60vw"
-                  priority={i === 0}
-                  className="object-contain p-4 md:p-8 lg:p-12 transition-[filter] duration-500 ease-out group-hover:[filter:invert(0.92)_hue-rotate(180deg)_grayscale(0.25)_contrast(1.05)]"
-                  style={
-                    i === 0 && active === 0
-                      ? ({ viewTransitionName: `product-${productId}` } as CSSProperties)
-                      : undefined
-                  }
-                />
-              </div>
-            ))}
+            {slides.map((slide, i) => {
+              if (slide.kind === 'video') {
+                // Video slide: thumbnail with play overlay, or iframe once
+                // the user has clicked play. The iframe is only mounted
+                // after the click, so it costs nothing on first paint.
+                return (
+                  <div
+                    key={`video-${slide.id}`}
+                    className="pgal-slide pgal-slide--video relative h-full w-full shrink-0"
+                  >
+                    {videoPlaying ? (
+                      <iframe
+                        src={`https://www.youtube-nocookie.com/embed/${slide.id}?autoplay=1&rel=0&modestbranding=1&playsinline=1`}
+                        title={t('video.iframeTitle', { name: alt })}
+                        allow="autoplay; accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerPolicy="strict-origin-when-cross-origin"
+                        allowFullScreen
+                        className="absolute inset-0 h-full w-full"
+                      />
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => setVideoPlaying(true)}
+                        aria-label={t('gallery.playVideo')}
+                        className="pgal-play group/play absolute inset-0 h-full w-full cursor-pointer"
+                      >
+                        <Image
+                          src={youtubeThumbnail(slide.id)}
+                          alt=""
+                          fill
+                          priority
+                          sizes="(max-width: 1024px) 100vw, 60vw"
+                          className="object-cover"
+                        />
+                        <span
+                          aria-hidden="true"
+                          className="absolute inset-0 bg-gradient-to-t from-[color:var(--color-ink)]/60 via-[color:var(--color-ink)]/20 to-transparent transition-opacity duration-300 group-hover/play:opacity-70"
+                        />
+                        <span
+                          aria-hidden="true"
+                          className="pgal-play__disc absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-[color:var(--color-signal)] text-[color:var(--color-ink)] shadow-2xl transition-transform duration-300 group-hover/play:scale-110 md:h-20 md:w-20"
+                        >
+                          <svg
+                            viewBox="0 0 24 24"
+                            fill="currentColor"
+                            className="ml-1 h-6 w-6 md:h-8 md:w-8"
+                          >
+                            <path d="M8 5v14l11-7z" />
+                          </svg>
+                        </span>
+                      </button>
+                    )}
+                  </div>
+                );
+              }
+
+              // Image slide. The viewTransition morph only applies when
+              // there is NO video — see the component-level comment.
+              const imageIndex = hasVideo ? i - 1 : i;
+              const isCoverImage = imageIndex === 0;
+              const shouldMorph = !hasVideo && isCoverImage && active === i;
+              return (
+                <div key={slide.src} className="pgal-slide relative h-full w-full shrink-0">
+                  <Image
+                    src={slide.src}
+                    alt={isCoverImage ? alt : `${alt} — ${t('gallery.viewSuffix', { n: imageIndex + 1 })}`}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 60vw"
+                    priority={isCoverImage}
+                    className="object-contain p-4 md:p-8 lg:p-12 transition-[filter] duration-500 ease-out group-hover:[filter:invert(0.92)_hue-rotate(180deg)_grayscale(0.25)_contrast(1.05)]"
+                    style={
+                      shouldMorph
+                        ? ({ viewTransitionName: `product-${productId}` } as CSSProperties)
+                        : undefined
+                    }
+                  />
+                </div>
+              );
+            })}
           </div>
 
           {/* X-RAY chip */}
@@ -139,7 +241,7 @@ export function ProductGallery({ images, alt, productId }: Props) {
           {/* Shot counter */}
           {hasThumbs && (
             <div className="absolute bottom-4 right-4 font-mono text-[9px] uppercase tracking-[0.3em] text-[color:var(--color-steel-soft)] bg-[color:var(--color-ink)]/70 backdrop-blur-sm px-2 py-1 z-10 pointer-events-none">
-              {active + 1} / {images.length}
+              {active + 1} / {count}
             </div>
           )}
         </div>
@@ -149,7 +251,7 @@ export function ProductGallery({ images, alt, productId }: Props) {
       {hasThumbs && (
         <div className="mt-3 space-y-3">
           <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-[color:var(--color-steel)]">
-            {t('galleryLabel', { count: images.length })}
+            {t('galleryLabel', { count })}
           </div>
           <div
             role="listbox"
@@ -165,30 +267,61 @@ export function ProductGallery({ images, alt, productId }: Props) {
               }
             }}
           >
-            {images.map((src, i) => {
+            {slides.map((slide, i) => {
               const isActive = i === active;
+              const key = slide.kind === 'video' ? `video-${slide.id}` : slide.src;
+              const label =
+                slide.kind === 'video'
+                  ? t('gallery.showVideo')
+                  : t('gallery.showView', { n: (hasVideo ? i - 1 : i) + 1 });
               return (
                 <button
-                  key={src}
+                  key={key}
                   type="button"
                   role="option"
                   aria-selected={isActive}
-                  aria-label={t('gallery.showView', { n: i + 1 })}
+                  aria-label={label}
                   onClick={() => goTo(i)}
                   /* `--i` drives the entrance stagger in products.css. Capped
                      at 10 to reproduce framer's Math.min(i * 0.05, 0.5). */
                   style={{ '--i': Math.min(i, 10) } as CSSProperties}
                   className="pgal-thumb relative aspect-square border border-[color:var(--color-neutral-700)] bg-[color:var(--color-neutral-800)] cursor-pointer overflow-hidden transition-colors duration-300 hover:border-[color:var(--color-signal)]/60 focus-visible:outline-2 focus-visible:outline-[color:var(--color-signal)] focus-visible:outline-offset-2"
                 >
-                  <Image
-                    src={src}
-                    alt=""
-                    fill
-                    sizes="(max-width: 768px) 25vw, 12vw"
-                    className={`object-contain p-2 transition-[transform,opacity] duration-300 ${
-                      isActive ? 'opacity-100' : 'opacity-60 hover:opacity-100 hover:scale-[1.05]'
-                    }`}
-                  />
+                  {slide.kind === 'video' ? (
+                    <>
+                      <Image
+                        src={youtubeThumbnail(slide.id)}
+                        alt=""
+                        fill
+                        sizes="(max-width: 768px) 25vw, 12vw"
+                        className={`object-cover transition-[transform,opacity] duration-300 ${
+                          isActive ? 'opacity-100' : 'opacity-60 hover:opacity-100 hover:scale-[1.05]'
+                        }`}
+                      />
+                      <span
+                        aria-hidden="true"
+                        className="absolute inset-0 bg-[color:var(--color-ink)]/40"
+                      />
+                      <span
+                        aria-hidden="true"
+                        className="absolute left-1/2 top-1/2 flex h-6 w-6 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-[color:var(--color-signal)] text-[color:var(--color-ink)]"
+                      >
+                        <svg viewBox="0 0 24 24" fill="currentColor" className="ml-0.5 h-3 w-3">
+                          <path d="M8 5v14l11-7z" />
+                        </svg>
+                      </span>
+                    </>
+                  ) : (
+                    <Image
+                      src={slide.src}
+                      alt=""
+                      fill
+                      sizes="(max-width: 768px) 25vw, 12vw"
+                      className={`object-contain p-2 transition-[transform,opacity] duration-300 ${
+                        isActive ? 'opacity-100' : 'opacity-60 hover:opacity-100 hover:scale-[1.05]'
+                      }`}
+                    />
+                  )}
                   <span
                     aria-hidden="true"
                     className="pgal-thumb__ring absolute inset-0 border-2 border-[color:var(--color-signal)] pointer-events-none"

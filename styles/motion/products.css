@@ -362,3 +362,44 @@
   opacity: 1;
   transform: scale(1);
 }
+
+/* ── Skeleton shimmer ─────────────────────────────────────────────────────
+ * The frame previously rendered as a flat dark neutral-800 box while the
+ * cover image was being fetched. That was indistinguishable from an "empty"
+ * state — fine for a priority LCP image that paints fast, less fine for the
+ * video slide whose YouTube thumbnail is a cross-origin request.
+ *
+ * This is a one-shot cerulean wash that sweeps across the frame on mount,
+ * then fades to zero. It sits in a ::before so it has no DOM cost; it is
+ * transform + opacity + background-position (all compositor work); and it is
+ * capped at 2.4s so it ends well before any realistic image has finished
+ * loading. On top of the real image it is invisible (opacity 0 by the time
+ * the image can paint); on top of the empty frame it reads as a scan rather
+ * than as a failed load.
+ * ────────────────────────────────────────────────────────────────────────── */
+@keyframes pgal-skeleton-sweep {
+  0%   { opacity: 0; transform: translateX(-100%); }
+  12%  { opacity: 0.22; }
+  60%  { opacity: 0.18; }
+  100% { opacity: 0; transform: translateX(100%); }
+}
+.pgal-frame::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    transparent 35%,
+    color-mix(in oklab, var(--color-signal) 70%, transparent) 50%,
+    transparent 65%,
+    transparent 100%
+  );
+  animation: pgal-skeleton-sweep 2.4s var(--ease-out, cubic-bezier(0.4, 0, 0.2, 1)) 0.15s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pgal-frame::before { animation: none !important; display: none; }
+}

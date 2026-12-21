@@ -1,4 +1,5 @@
 import { getTranslations } from 'next-intl/server';
+import { youtubeId } from '@/lib/youtube';
 
 type Props = {
   /** Raw YouTube URL — watch, youtu.be, shorts or embed form. */
@@ -8,31 +9,16 @@ type Props = {
 };
 
 /**
- * Pull a YouTube video id from any of the common URL forms. Returns null for
- * anything that doesn't parse — the section hides itself in that case rather
- * than render a broken iframe.
- */
-function youtubeId(url: string): string | null {
-  try {
-    const u = new URL(url);
-    const host = u.hostname.replace(/^www\./, '');
-    if (host === 'youtu.be') return u.pathname.slice(1).split('/')[0] || null;
-    if (host === 'youtube.com' || host === 'm.youtube.com' || host === 'youtube-nocookie.com') {
-      if (u.pathname === '/watch') return u.searchParams.get('v');
-      const m = u.pathname.match(/^\/(?:embed|shorts|v)\/([^/]+)/);
-      if (m) return m[1];
-    }
-    return null;
-  } catch {
-    return null;
-  }
-}
-
-/**
- * ProductVideo — optional YouTube section on /products/[slug]. Renders only
- * when the machine has a `video` URL in lib/catalog.ts MACHINE_VIDEOS and the
- * URL parses to a video id. Lazy-loaded iframe so the section costs nothing
- * on products with no video and nothing until scrolled into view otherwise.
+ * ProductVideo — optional standalone YouTube section on /products/[slug].
+ *
+ * NOTE: as of the "video in gallery" change, the product page renders the
+ * video INSIDE <ProductGallery> as slide 0 instead of calling this component.
+ * The file is kept for callers that want a dedicated section (e.g. a future
+ * /machines-in-action page) without the gallery wrapper.
+ *
+ * Renders only when the URL parses to a video id. Lazy-loaded iframe so the
+ * section costs nothing on products with no video and nothing until scrolled
+ * into view otherwise.
  */
 export async function ProductVideo({ url, name }: Props) {
   const id = youtubeId(url);

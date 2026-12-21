@@ -346,6 +346,8 @@
       "gallery": {
         "aria": "{name} gallery",
         "showView": "Show view {n}",
+        "showVideo": "Show demo video",
+        "playVideo": "Play demo video",
         "viewSuffix": "view {n}"
       },
       "video": {

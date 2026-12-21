@@ -16,6 +16,10 @@ const config: NextConfig = {
     formats: ['image/avif', 'image/webp'],
     remotePatterns: [
       { protocol: 'https', hostname: 'cdn.sanity.io' },
+      // YouTube video thumbnails for the product-gallery video slide. We only
+      // use hqdefault.jpg (always-present 4:3), fetched via i.ytimg.com (the
+      // canonical CDN host — youtube.com/vi/... issues a 301 to this).
+      { protocol: 'https', hostname: 'i.ytimg.com', pathname: '/vi/**' },
     ],
   },
   // One canonical host: the bare domain served a full duplicate of the site.
