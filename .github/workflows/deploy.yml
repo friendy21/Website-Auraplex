@@ -107,8 +107,25 @@ jobs:
       - name: Log in to GHCR
         run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
 
+      # The Nomad host's DNS has flaked out mid-pull on ghcr.io blob fetches
+      # ("dial tcp: lookup ghcr.io: i/o timeout"), aborting the whole pull.
+      # Partial pulls resume from where they stopped, so retries are cheap:
+      # five attempts with exponential backoff, logging what happened each
+      # time. The REAL fix is on the host (see /etc/resolv.conf); this just
+      # keeps a run going while that's sorted.
       - name: Pull image
-        run: docker pull "$IMAGE"
+        run: |
+          for attempt in 1 2 3 4 5; do
+            if docker pull "$IMAGE"; then
+              echo "Pull succeeded on attempt $attempt."
+              exit 0
+            fi
+            backoff=$((attempt * 15))
+            echo "Pull attempt $attempt failed; sleeping ${backoff}s before retry..."
+            sleep "$backoff"
+          done
+          echo "Pull failed after 5 attempts."
+          exit 1
 
       # Extract the Nomad job spec that the image was built with. Using a
       # throwaway container rather than `docker run --rm cat` keeps this to
