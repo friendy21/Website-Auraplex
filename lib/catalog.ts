@@ -112,6 +112,55 @@ const MACHINE_DETAILS: Record<
   'vertical-wrap-around-labelling-machine': {
     summary: 'A semi-automatic machine to apply a wrap-around label on round bottles.',
   },
+  // ── The 11 labellers below previously had no copy and all shared the
+  // generic CATEGORY_SUMMARY (11 identical meta descriptions per locale).
+  // Written 2026-12 from the descriptions of Auraplex's own demo videos on
+  // youtube.com/@auraplex5219 (the videos now embedded on each page) — no
+  // specs or claims beyond what those videos state.
+  'semi-auto-wrap-around-labelling-machine': {
+    summary:
+      'Semi-automatic labeller for bottles and jars: a full wrap-around label on round containers, or separate front and back labels on oval and asymmetrical bottles, with a custom jig to hold odd shapes.',
+  },
+  'two-side-labelling-machine': {
+    summary:
+      'Labels both sides of a product in one pass — used on hand sanitizer and personal-care bottles, and suited to bottles, jars, cans and boxes. Heads, speed and configuration are tailored to your line.',
+  },
+  'custom-top-labelling-machine-with-checking-system': {
+    summary:
+      'Custom top labelling machine with a checking system, built for irregular-shaped bottles. A self-equalizing jig keeps each bottle level so every label lands in the same place, and each labelled product is checked on the line.',
+  },
+  'two-in-one-wrap-around-side-labelling-machine': {
+    summary:
+      'One machine, two jobs: full wrap-around labels on round bottles and side labels on flat-sided containers, with orientation positioning so the label lands at the same point on every product.',
+  },
+  'print-apply-top-labelling-machine': {
+    summary:
+      'Prints variable data such as batch numbers, dates or barcodes onto each label and applies it to the top of the product in the same pass — for food, beverage, pharmaceutical, cosmetic and logistics lines.',
+  },
+  'one-side-wrap-around-side-labelling-machine': {
+    summary:
+      'One-side labelling machine that applies full wrap-around labels to small and large oval metal cans. A custom jig positions each can; swap the jig set for other sizes and odd shapes. Label alignment within 1 mm.',
+  },
+  'top-labelling-machine-with-thermal-transfer-printer-auto-feeder': {
+    summary:
+      'Top labelling machine with an automatic feeder that separates and feeds products one at a time, and a thermal transfer printer that prints batch numbers and dates onto each label before it is applied.',
+  },
+  'top-labelling-machine-with-thermal-transfer-printer-auto-feeder-v2': {
+    summary:
+      'Updated version of our top labeller with thermal transfer printer and auto feeder: products are fed, coded and top-labelled in one continuous pass. Ask us how it compares with the first version for your product.',
+  },
+  'print-apply-labeller': {
+    summary:
+      'Print and apply labeller built around a TSC printer, with a pneumatic or servo tamp pad that presses each freshly printed label onto plastic containers, clamshell trays and punnets for a smooth, bubble-free finish.',
+  },
+  'flat-labelling-machine': {
+    summary:
+      'For labelling flat surfaces — the tops of boxes, cartons, lids, pouches and trays — with the label wiped down flat and bubble-free as the product travels along the conveyor.',
+  },
+  'flexy-applicator': {
+    summary:
+      'The Flexy is an adaptable label applicator, set up for different product shapes and label positions rather than one fixed job. Send us a sample and we will configure and test it on your product.',
+  },
   'continuous-band-sealing-machine': {
     summary: 'Suitable to seal any light-weight plastic packaging on a continuous band.',
   },

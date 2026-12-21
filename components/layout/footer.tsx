@@ -124,7 +124,7 @@ export function Footer() {
           </h3>
           <ul className="space-y-3 text-sm">
             <li>
-              <FooterLink href="/products?category=labelling">
+              <FooterLink href="/products/labelling-machines">
                 {t('home.categories.labelling')}
               </FooterLink>
             </li>

@@ -24,8 +24,8 @@
     "heroScrollLabel": "Scroll",
     "heroVideoTitle": "Auraplex factory floor",
     "heroWhatsappMsg": "Hi Auraplex, I saw your site and want to talk.",
-    "heroH1": "Engineered in Malaysia. Built to outlast the line.",
-    "heroSub": "Self-adhesive labelling machines, packaging machinery and custom automation for ASEAN manufacturers. Designed, built, installed and serviced from our floor in Seri Kembangan.",
+    "heroH1": "Labelling machines, engineered in Malaysia.",
+    "heroSub": "Built to outlast the line. Automatic and semi-automatic labelling machines, packaging machinery and custom automation, designed, built, installed and serviced from our floor in Seri Kembangan, Selangor.",
     "heroCallout": "Labelling · Packaging · 3D printing · Custom automation",
     "ctaPrimary": "See the machines",
     "ctaSecondary": "Talk on WhatsApp",
@@ -144,7 +144,7 @@
       "eyebrow": "The floor, rotating",
       "h2": "Eight machines. One revolution.",
       "hint": "Hover to pause · click any machine to open it",
-      "cta": "Browse all 30"
+      "cta": "Browse all 28"
     },
     "manifesto": {
       "eyebrow": "Auraplex · Seri Kembangan",
@@ -186,8 +186,8 @@
         "outputValue": "line-integration ready"
       },
       "labelGraphic": "Auraplex · Made in Malaysia",
-      "counter": "of 30 machines",
-      "closerLine1": "30 machines.",
+      "counter": "of 28 machines",
+      "closerLine1": "28 machines.",
       "closerLine2": "One floor.",
       "closerCta": "See them all"
     },
@@ -203,7 +203,7 @@
           "author": "Auraplex SDN BHD"
         },
         {
-          "quote": "Labelling, packaging and automation — thirty machines.",
+          "quote": "Labelling, packaging and automation — twenty-eight machines.",
           "author": "The Auraplex catalogue"
         },
         {
@@ -242,7 +242,7 @@
     }
   },
   "products": {
-    "title": "Machines",
+    "title": "Labelling & packaging machines",
     "subtitle": "Engineered for ASEAN manufacturing realities.",
     "filters": {
       "category": "Category",
@@ -261,7 +261,7 @@
       "Wrap-Around",
       "Print & Apply",
       "Built in Selangor",
-      "30 Machines",
+      "28 Machines",
       "ASEAN-ready"
     ],
     "marqueeText": "PRECISION · ENGINEERED · IN SELANGOR",
@@ -560,7 +560,7 @@
     "coverageAria": "Auraplex machine coverage flows from Selangor across Malaysia, ASEAN and Asia-Pacific",
     "range": {
       "eyebrow": "The range, 2026",
-      "h2Line1": "Thirty machines,",
+      "h2Line1": "Twenty-eight machines,",
       "h2Line2": "three families.",
       "centerLabel": "machines",
       "labelling": "Labelling",
@@ -574,7 +574,7 @@
         "desc": "Every machine designed, built and tested on our Seri Kembangan floor."
       },
       {
-        "title": "Thirty machines",
+        "title": "Twenty-eight machines",
         "desc": "Labelling, packaging and automation — one catalogue, built for ASEAN lines."
       },
       {
@@ -588,7 +588,7 @@
     ],
     "h1Line1": "2026 on the floor.",
     "h1Line2": "A year in machines.",
-    "lede": "We build labelling, packaging and automation machines — thirty in the catalogue — designed, built and tested on our floor in Seri Kembangan, and shown across ASEAN at MIMF and Metaltech. Here's the year, in the order it happened.",
+    "lede": "We build labelling, packaging and automation machines — twenty-eight in the catalogue — designed, built and tested on our floor in Seri Kembangan, and shown across ASEAN at MIMF and Metaltech. Here's the year, in the order it happened.",
     "filedFromLabel": "Filed from",
     "filedFromValue": "Seri Kembangan, Selangor\nMalaysia",
     "industriesLabel": "Industries served — 2026",
@@ -1115,7 +1115,7 @@
           {
             "n": "02",
             "title": "AI matches the catalogue",
-            "body": "Our application engineer, trained on all 30 Auraplex machines, suggests the closest fit."
+            "body": "Our application engineer, trained on all 28 Auraplex machines, suggests the closest fit."
           },
           {
             "n": "03",
@@ -1154,5 +1154,71 @@
     "sources": "Sources",
     "errorGeneric": "Sorry, something went wrong. Please try again.",
     "errorConnection": "Connection error. Please check your internet and try again."
+  },
+  "labellingLanding": {
+    "eyebrow": "{count} labelling machines · Built in Seri Kembangan, Selangor",
+    "h1": "Labelling machines in Malaysia",
+    "intro": [
+      "Auraplex is a labelling machine manufacturer in Malaysia. Every machine is designed and built on our own floor in Seri Kembangan, Selangor. The range covers semi-automatic and fully automatic self-adhesive labellers: top and flat labelling machines for boxes, cartons and pouches; wrap-around and round bottle labelling machines; two-side, three-side and front-and-back labellers for square and oval containers; body-and-neck, bottom and egg tray labelling machines; and print-and-apply systems that print batch numbers and dates onto each label.",
+      "Most models handle round, oval, square and conical containers from 30 mm to 250 mm in diameter. If your product doesn’t suit a standard machine, we build a custom one — bring a sample to the factory and we’ll test it. Because every sticker labelling machine is made here, installation, operator training, spare parts and servicing come from the same local team, across Selangor, Kuala Lumpur, Penang, Johor, Sabah and Sarawak. Whether you call it a labelling machine, a labeling machine or a label applicator, tell us your product and output target and we’ll recommend the right model."
+    ],
+    "countLabel": "{n} machines",
+    "viewMachine": "View machine",
+    "groups": {
+      "top": {
+        "title": "Top & flat labelling machines",
+        "body": "Labels on the top surface of boxes, cartons, pouches, lids and trays — including models with a corner press, inline checking and thermal transfer printing."
+      },
+      "wrap": {
+        "title": "Wrap-around & round bottle labelling machines",
+        "body": "Full wrap-around labels on round bottles, jars and cans, plus body-and-neck labelling, in semi-automatic and automatic versions."
+      },
+      "side": {
+        "title": "Two-side, three-side & front-and-back labellers",
+        "body": "Separate labels on the front and back, or on two or three sides, of square, oval and flat-sided containers."
+      },
+      "printApply": {
+        "title": "Print & apply labelling machines",
+        "body": "Print batch numbers, dates or barcodes onto each label and apply it in the same pass."
+      },
+      "special": {
+        "title": "Bottom, egg tray & custom labellers",
+        "body": "Labelling the base of a product, PET egg trays, and applicators set up for a specific job."
+      }
+    },
+    "faq": {
+      "eyebrow": "Labelling machine FAQ",
+      "heading": "Questions buyers ask us",
+      "items": [
+        {
+          "q": "What types of labelling machines does Auraplex make?",
+          "a": "Top and flat labellers, wrap-around and round bottle labellers, two-side, three-side and front-and-back labellers, body-and-neck, bottom and egg tray labellers, and print-and-apply labelling machines — all designed and built in Seri Kembangan, Selangor."
+        },
+        {
+          "q": "Do you make both automatic and semi-automatic labelling machines?",
+          "a": "Yes. Semi-automatic labellers suit small batches and odd-shaped bottles; automatic conveyor labellers suit continuous production lines. Tell us your output target and we’ll recommend one."
+        },
+        {
+          "q": "What containers can your labelling machines handle?",
+          "a": "Round, oval, square, conical and custom shapes from 30 mm to 250 mm in diameter. Wrap-around, front-and-back, top and bottom labelling are all supported."
+        },
+        {
+          "q": "How long does it take to get a labelling machine?",
+          "a": "Standard machines ship in about 4 weeks from order confirmation. Custom builds are typically 8–12 weeks."
+        },
+        {
+          "q": "Do you install and service labelling machines across Malaysia?",
+          "a": "Yes. Every machine includes on-site installation, line integration and operator training across Peninsular Malaysia, Sabah and Sarawak, with a two-year parts-and-labour warranty and spare parts from our warehouse in Selangor."
+        }
+      ]
+    },
+    "cta": {
+      "heading": "Not sure which labelling machine fits?",
+      "body": "Send us a photo of your product and label, or bring a sample to our Seri Kembangan factory. We’ll recommend a model and show it running.",
+      "quote": "Get a quote",
+      "whatsapp": "WhatsApp",
+      "whatsappMsg": "Hi Auraplex, I’m looking for a labelling machine.",
+      "nap": "Auraplex SDN BHD · No 5, Jalan BS9/7B, Taman Bukit Serdang, Seksyen 9, 43300 Seri Kembangan, Selangor · 1700-82-6502 · 03-8940 7709"
+    }
   }
 }

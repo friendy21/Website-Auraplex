@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { VIDEO_META } from './video-meta';
+import { youtubeId, youtubeThumbnail } from './youtube';
 
 // Single source of truth for the production origin. Override per-environment
 // with NEXT_PUBLIC_SITE_URL; defaults to the verified live business domain.
@@ -6,7 +8,11 @@ import type { Metadata } from 'next';
 // entity URL, sitemap and robots entry — change it here (or via env) and the
 // whole site follows.
 export const SITE =
-  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, '') ?? 'https://auraplex.com.my';
+  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, '') ?? 'https://www.auraplex.info';
+
+/** Bare host of SITE (e.g. "www.auraplex.info") for visible copy — legal
+ *  pages, share images — so a domain move is a one-env-var change. */
+export const SITE_HOST = new URL(SITE).host;
 
 // ── Localized page metadata ──────────────────────────────────────────────
 // Per-page title/description in all three locales. Kept here (not in the big
@@ -18,18 +24,27 @@ type MetaLocale = 'en' | 'ms' | 'zh';
 type MetaText = { title: string; description: string };
 
 const PAGE_META: Record<string, Record<MetaLocale, MetaText>> = {
+  // Title ≤ 60 chars and description ≤ 155 chars so Google shows them whole.
+  // Home takes the "manufacturer" angle; the labelling landing page below
+  // takes the product-category angle, so the two don't compete for the same
+  // query.
   home: {
-    en: { title: 'Labelling Machine Manufacturer Malaysia | Auraplex Selangor', description: 'Auraplex Sdn Bhd (Auto Labeller Malaysia) builds automatic & semi-auto labelling machines, sticker label applicators, packaging and band sealing machines in Seri Kembangan, Selangor. Installation, spare parts and service across Malaysia — KL, Penang, Johor & beyond.' },
-    ms: { title: 'Pengeluar Mesin Pelabel Malaysia | Auraplex Selangor', description: 'Auraplex Sdn Bhd mengeluarkan mesin pelabel automatik & separa automatik, aplikator label pelekat, mesin pembungkusan dan pengedap di Seri Kembangan, Selangor. Pemasangan, alat ganti dan servis di seluruh Malaysia.' },
-    zh: { title: '马来西亚贴标机制造商 | Auraplex 雪兰莪', description: 'Auraplex Sdn Bhd 在雪兰莪史里肯邦安设计制造全自动/半自动贴标机、不干胶贴标机、包装机与封口机。提供全马安装、零件与售后服务 — 吉隆坡、槟城、柔佛等地。' },
+    en: { title: 'Labelling Machine Manufacturer Malaysia | Auraplex', description: 'Automatic & semi-auto labelling machines for bottles, boxes and pouches, built in Seri Kembangan, Selangor. Installation, parts and service Malaysia-wide.' },
+    ms: { title: 'Pengeluar Mesin Label & Pelabel Malaysia | Auraplex', description: 'Pengeluar mesin label automatik & separa auto untuk botol, kotak dan pek di Seri Kembangan, Selangor. Pemasangan, alat ganti dan servis seluruh Malaysia.' },
+    zh: { title: '马来西亚贴标机制造商 | Auraplex 雪兰莪', description: 'Auraplex 在雪兰莪史里肯邦安设计制造全自动与半自动贴标机,适用于瓶子、纸盒与袋装产品。全马提供安装、零件与售后服务。' },
   },
   products: {
-    en: { title: 'Labelling Machines & Packaging Machines Malaysia | Auraplex', description: 'Top, side, wrap-around, round bottle, front & back, bottom and print & apply labelling machines, plus band sealers and 3D printers — 30 machines built in Selangor, Malaysia. Get a quote.' },
-    ms: { title: 'Mesin Pelabel & Mesin Pembungkusan Malaysia | Auraplex', description: 'Mesin pelabel atas, sisi, balut keliling, botol bulat, depan & belakang, bawah serta cetak & lekat, pengedap jalur dan pencetak 3D — 30 mesin dibina di Selangor, Malaysia.' },
-    zh: { title: '马来西亚贴标机与包装机 | Auraplex', description: '平面、侧面、圆瓶缠绕、正反面、底部与打印贴标机,以及连续封口机与 3D 打印机 — 30 款机器,马来西亚雪兰莪制造。立即询价。' },
+    en: { title: 'Labelling & Packaging Machines Malaysia | Auraplex', description: 'Top, side, wrap-around, bottle, bottom and print & apply labelling machines, plus band sealers and 3D printers, built in Selangor, Malaysia. Get a quote.' },
+    ms: { title: 'Katalog Mesin Pelabel & Pembungkusan Malaysia | Auraplex', description: 'Mesin pelabel atas, sisi, balut keliling, botol bulat, bawah serta cetak & tampal, mesin pengedap jalur dan pencetak 3D. Dibina di Selangor, Malaysia.' },
+    zh: { title: '马来西亚贴标机与包装机产品目录 | Auraplex', description: '平面、侧面、圆瓶、环绕、底部与打印贴标机,以及连续封口机和 3D 打印机,全部在马来西亚雪兰莪制造。立即询价。' },
+  },
+  labelling: {
+    en: { title: 'Labelling Machines Malaysia – Auto & Semi-Auto | Auraplex', description: 'Labelling machines for bottles, boxes, egg trays and pouches: top, wrap-around, two-side, bottom, print & apply. Built in Selangor, serviced Malaysia-wide.' },
+    ms: { title: 'Mesin Pelabel Malaysia – Automatik & Separa Auto | Auraplex', description: 'Mesin label untuk botol, kotak, dulang telur dan pek: atas, balut keliling, dua sisi, bawah, cetak & tampal. Dibina di Selangor, servis seluruh Malaysia.' },
+    zh: { title: '马来西亚自动贴标机 | 圆瓶、平面、侧面贴标机 | Auraplex', description: '适用于瓶子、纸盒、蛋托与袋装产品的贴标机:平面、环绕、双面、底部与打印贴标机。雪兰莪制造,全马安装与维修服务。' },
   },
   about: {
-    en: { title: 'About Auraplex — Malaysian Labelling Machine Maker, Selangor', description: 'Engineered in Malaysia, built to outlast the line. Auraplex designs and builds labelling and packaging machines on its own factory floor in Seri Kembangan, Selangor, with local parts and engineers.' },
+    en: { title: 'About Auraplex — Malaysian Labelling Machine Maker, Selangor', description: 'Auraplex designs and builds labelling and packaging machines on its own factory floor in Seri Kembangan, Selangor, with local parts and engineers.' },
     ms: { title: 'Tentang Auraplex — Pembuat Mesin Pelabel Malaysia', description: 'Direka di Malaysia, dibina untuk bertahan. Auraplex mereka dan membina mesin pelabel dan pembungkusan di kilangnya sendiri di Seri Kembangan, Selangor.' },
     zh: { title: '关于 Auraplex — 马来西亚本土贴标机制造商', description: '马来西亚设计制造,经久耐用。Auraplex 在雪兰莪史里肯邦安自有工厂设计并制造贴标机与包装机,本地零件与工程师支持。' },
   },
@@ -39,8 +54,8 @@ const PAGE_META: Record<string, Record<MetaLocale, MetaText>> = {
     zh: { title: '联系 Auraplex — 马来西亚贴标机报价', description: '获取贴标机报价、预约工厂参观或申请维修服务。Auraplex 位于雪兰莪史里肯邦安,邻近吉隆坡、蒲种与布城。热线 1700-82-6502。' },
   },
   services: {
-    en: { title: 'Labelling Machine Service, Repair & Installation Malaysia | Auraplex', description: 'Installation, maintenance, repair, spare parts, operator training and custom automation for labelling and packaging machines — Auraplex engineers across Malaysia.' },
-    ms: { title: 'Servis, Pembaikan & Pemasangan Mesin Pelabel Malaysia | Auraplex', description: 'Pemasangan, penyelenggaraan, pembaikan, alat ganti, latihan operator dan automasi tersuai untuk mesin pelabel dan pembungkusan — jurutera Auraplex di seluruh Malaysia.' },
+    en: { title: 'Labelling Machine Repair & Service Malaysia | Auraplex', description: 'Installation, maintenance, repair, spare parts, operator training and custom automation for labelling and packaging machines — Auraplex engineers across Malaysia.' },
+    ms: { title: 'Servis & Pembaikan Mesin Pelabel Malaysia | Auraplex', description: 'Pemasangan, penyelenggaraan, pembaikan, alat ganti, latihan operator dan automasi tersuai untuk mesin pelabel dan pembungkusan — jurutera Auraplex di seluruh Malaysia.' },
     zh: { title: '马来西亚贴标机维修、安装与保养 | Auraplex', description: '贴标机与包装机的安装、保养、维修、零件、操作培训与定制自动化 — Auraplex 工程师服务全马。' },
   },
   machineFinder: {
@@ -64,9 +79,9 @@ const PAGE_META: Record<string, Record<MetaLocale, MetaText>> = {
     zh: { title: '实习 — Auraplex', description: 'Auraplex 史里肯邦安带薪实习 — 机械、电气、控制、软件、工业设计与服务。工厂车间实战 3–6 个月。' },
   },
   yearReview: {
-    en: { title: '2026 on the floor — Auraplex', description: 'A year in machines — the Auraplex 2026 year in review. The full catalogue of thirty labelling, packaging and automation machines, engineered in Selangor.' },
-    ms: { title: '2026 di lantai kilang — Auraplex', description: 'Setahun dalam mesin — tinjauan tahun 2026 Auraplex. Katalog penuh tiga puluh mesin pelabel, pembungkusan dan automasi, direka di Selangor.' },
-    zh: { title: '2026 车间纪实 — Auraplex', description: '机器里的一年 — Auraplex 2026 年度回顾。三十台贴标机、包装机与自动化设备的完整目录,雪兰莪制造。' },
+    en: { title: '2026 on the floor — Auraplex', description: 'A year in machines — the Auraplex 2026 year in review. The full catalogue of labelling, packaging and automation machines, engineered in Selangor.' },
+    ms: { title: '2026 di lantai kilang — Auraplex', description: 'Setahun dalam mesin — tinjauan tahun 2026 Auraplex. Katalog penuh mesin pelabel, pembungkusan dan automasi, direka di Selangor.' },
+    zh: { title: '2026 车间纪实 — Auraplex', description: '机器里的一年 — Auraplex 2026 年度回顾。贴标机、包装机与自动化设备的完整目录,雪兰莪制造。' },
   },
   privacy: {
     en: { title: 'Privacy Policy — Auraplex', description: 'How Auraplex SDN BHD collects, uses and protects your personal data under Malaysia’s Personal Data Protection Act 2010 (PDPA).' },
@@ -74,9 +89,9 @@ const PAGE_META: Record<string, Record<MetaLocale, MetaText>> = {
     zh: { title: '隐私政策 — Auraplex', description: 'Auraplex SDN BHD 如何依据马来西亚《2010 年个人资料保护法》(PDPA)收集、使用和保护您的个人资料。' },
   },
   terms: {
-    en: { title: 'Terms of Use — Auraplex', description: 'The terms governing your use of auraplex.com.my and the information it provides about Auraplex SDN BHD machines and services.' },
-    ms: { title: 'Terma Penggunaan — Auraplex', description: 'Terma yang mengawal penggunaan auraplex.com.my dan maklumat yang disediakannya tentang mesin dan perkhidmatan Auraplex SDN BHD.' },
-    zh: { title: '使用条款 — Auraplex', description: '规范您使用 auraplex.com.my 及其提供的 Auraplex SDN BHD 机器与服务信息的条款。' },
+    en: { title: 'Terms of Use — Auraplex', description: `The terms governing your use of ${SITE_HOST} and the information it provides about Auraplex SDN BHD machines and services.` },
+    ms: { title: 'Terma Penggunaan — Auraplex', description: `Terma yang mengawal penggunaan ${SITE_HOST} dan maklumat yang disediakannya tentang mesin dan perkhidmatan Auraplex SDN BHD.` },
+    zh: { title: '使用条款 — Auraplex', description: `规范您使用 ${SITE_HOST} 及其提供的 Auraplex SDN BHD 机器与服务信息的条款。` },
   },
 };
 
@@ -152,6 +167,25 @@ export function machineKeywords(name: string, locale: string): string[] {
     `${n} Selangor`,
     `${n} Kuala Lumpur`,
   ]);
+}
+
+/** Breadcrumb labels per locale — JSON-LD and the visible trail must read in
+ *  the page's language, not English on every locale. */
+const CRUMBS: Record<MetaLocale, { home: string; products: string; labelling: string }> = {
+  en: { home: 'Home', products: 'Products', labelling: 'Labelling Machines' },
+  ms: { home: 'Laman Utama', products: 'Produk', labelling: 'Mesin Pelabel' },
+  zh: { home: '首页', products: '产品', labelling: '贴标机' },
+};
+
+export function crumbLabels(locale: string) {
+  return CRUMBS[locale === 'ms' || locale === 'zh' ? locale : 'en'];
+}
+
+/** Product-page <title>, kept within ~60 chars so Google shows it whole. */
+export function productTitle(name: string, locale: string): string {
+  if (locale === 'zh') return `马来西亚${name} | Auraplex`;
+  const full = `${name} Malaysia | Auraplex`;
+  return full.length <= 60 ? full : `${name} | Auraplex`;
 }
 
 /** OG locale tag (en_MY / ms_MY / zh_MY) for a given app locale. */
@@ -238,14 +272,45 @@ export function buildMetadata(opts: {
     },
     robots: opts.noindex
       ? { index: false, follow: true, googleBot: { index: false, follow: true } }
-      : { index: true, follow: true, googleBot: { index: true, follow: true } },
+      : {
+          index: true,
+          follow: true,
+          // Allow large image previews and full snippets/video previews —
+          // machine photography and demo videos are the strongest SERP assets.
+          googleBot: {
+            index: true,
+            follow: true,
+            'max-image-preview': 'large',
+            'max-snippet': -1,
+            'max-video-preview': -1,
+          },
+        },
   };
 }
 
+const POSTAL_ADDRESS = {
+  '@type': 'PostalAddress',
+  streetAddress: 'No 5, Jalan BS9/7B, Taman Bukit Serdang, Seksyen 9',
+  postalCode: '43300',
+  addressLocality: 'Seri Kembangan',
+  addressRegion: 'Selangor',
+  addressCountry: 'MY',
+} as const;
+
+/**
+ * The business entity, emitted site-wide from the locale layout. Typed as
+ * LocalBusiness (an Organization subtype) so the same @id carries both the
+ * brand signals and the local-pack signals (address, hours, map). This
+ * replaces the separate LocalBusiness block that only /contact used to emit,
+ * which shared this @id but disagreed on areaServed.
+ *
+ * `geo` is deliberately absent: it must come from the Google Business Profile
+ * pin, not be guessed.
+ */
 export function organizationSchema() {
   return {
     '@context': 'https://schema.org',
-    '@type': 'Organization',
+    '@type': 'LocalBusiness',
     '@id': `${SITE}/#organization`,
     name: 'Auraplex SDN BHD',
     legalName: 'Auraplex Sdn Bhd',
@@ -293,21 +358,30 @@ export function organizationSchema() {
       'https://www.linkedin.com/company/auraplex/',
       'https://shopee.com.my/auraplex',
     ],
-    // Full street address as published on the live autolabellermalaysia.com
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: 'No 5, Jalan BS9/7B, Taman Bukit Serdang, Seksyen 9',
-      postalCode: '43300',
-      addressLocality: 'Seri Kembangan',
-      addressRegion: 'Selangor',
-      addressCountry: 'MY',
-    },
-    telephone: '+60389407709',
+    address: POSTAL_ADDRESS,
+    hasMap: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+      'Auraplex Sdn Bhd, No 5, Jalan BS9/7B, Taman Bukit Serdang, 43300 Seri Kembangan, Selangor',
+    )}`,
+    telephone: '+60-3-8940-7709',
+    openingHoursSpecification: [
+      {
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+        opens: '09:00',
+        closes: '18:00',
+      },
+      {
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: 'Saturday',
+        opens: '09:00',
+        closes: '15:00',
+      },
+    ],
     contactPoint: {
       '@type': 'ContactPoint',
       contactType: 'sales',
-      telephone: '1700-82-6502',
-      areaServed: 'ASEAN',
+      telephone: '+60-1700-82-6502',
+      areaServed: 'MY',
       availableLanguage: ['English', 'Malay', 'Chinese'],
     },
   };
@@ -343,7 +417,6 @@ export function productSchema(p: {
     '@id': `${url}#product`,
     url,
     sku: p.slug,
-    mpn: p.slug,
     name: p.name,
     description: p.description,
     category: p.category,
@@ -406,6 +479,34 @@ export function articleSchema(a: {
     },
     publisher: { '@id': `${SITE}/#organization` },
   };
+}
+
+/**
+ * VideoObject JSON-LD for each YouTube URL that has an entry in VIDEO_META.
+ * URLs that don't parse or have no metadata are skipped — a VideoObject
+ * without uploadDate is flagged invalid by Search Console, so emitting
+ * nothing beats emitting a broken item.
+ */
+export function videoObjectSchemas(urls: string[]) {
+  const ids = [...new Set(urls.map((u) => youtubeId(u)).filter((id): id is string => !!id))];
+  return ids
+    .filter((id) => VIDEO_META[id])
+    .map((id) => {
+      const v = VIDEO_META[id];
+      return {
+        '@context': 'https://schema.org',
+        '@type': 'VideoObject',
+        '@id': `https://www.youtube.com/watch?v=${id}`,
+        name: v.title,
+        description: v.description,
+        thumbnailUrl: youtubeThumbnail(id),
+        uploadDate: v.uploadDate,
+        duration: v.duration,
+        embedUrl: `https://www.youtube.com/embed/${id}`,
+        url: `https://www.youtube.com/watch?v=${id}`,
+        publisher: { '@id': `${SITE}/#organization` },
+      };
+    });
 }
 
 export function faqSchema(items: { q: string; a: string }[]) {

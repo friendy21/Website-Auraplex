@@ -3,7 +3,7 @@ import { ContactRouting } from '@/components/forms/contact-routing';
 import { Reveal } from '@/components/motion/reveal';
 import { KineticReveal } from '@/components/motion/kinetic-reveal';
 import { PageHud } from '@/components/layout/page-hud';
-import { buildMetadata, SITE, localizedMeta, ogLocale } from '@/lib/seo';
+import { buildMetadata, localizedMeta, ogLocale } from '@/lib/seo';
 import { whatsappLink } from '@/lib/utils';
 
 // Contact details mirror the live auraplex.com.my / autolabellermalaysia.com:
@@ -48,60 +48,11 @@ export default async function ContactPage({
   setRequestLocale(locale);
   const t = await getTranslations('pages.contact');
 
-  const localBusinessSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'LocalBusiness',
-    // Shared @id so this resolves to the same entity as the Organization
-    // schema emitted in the root layout (LocalBusiness is an Organization
-    // subtype — search engines merge them into one knowledge-panel entity).
-    '@id': `${SITE}/#organization`,
-    name: 'Auraplex SDN BHD',
-    description:
-      'Precision labelling and packaging machine manufacturer in Seri Kembangan, Selangor.',
-    url: SITE,
-    telephone: '+60389407709',
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress:
-        'No 5, Jalan BS9/7B, Taman Bukit Serdang, Seksyen 9',
-      postalCode: '43300',
-      addressLocality: 'Seri Kembangan',
-      addressRegion: 'Selangor',
-      addressCountry: 'MY',
-    },
-    areaServed: [
-      { '@type': 'Country', name: 'Malaysia' },
-      { '@type': 'Country', name: 'Singapore' },
-      { '@type': 'Country', name: 'Indonesia' },
-      { '@type': 'Country', name: 'Vietnam' },
-      { '@type': 'Country', name: 'Thailand' },
-      { '@type': 'Country', name: 'Philippines' },
-    ],
-    openingHoursSpecification: [
-      {
-        '@type': 'OpeningHoursSpecification',
-        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-        opens: '09:00',
-        closes: '18:00',
-      },
-      {
-        '@type': 'OpeningHoursSpecification',
-        dayOfWeek: 'Saturday',
-        opens: '09:00',
-        closes: '15:00',
-      },
-    ],
-  };
-
+  // The LocalBusiness entity (address, hours, map) is emitted site-wide by
+  // organizationSchema() in the locale layout — no per-page copy here.
   return (
     <>
       <PageHud sector="CONTACT" />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(localBusinessSchema),
-        }}
-      />
 
       <section className="mx-auto max-w-[1600px] px-6 lg:px-12 pt-40 pb-32 grid grid-cols-12 gap-x-0 gap-y-12 md:gap-x-12">
         <div className="col-span-12 md:col-span-5 min-w-0">

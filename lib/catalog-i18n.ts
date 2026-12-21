@@ -44,27 +44,35 @@ const MS: Record<string, MachineI18n> = {
   },
   'flexy-applicator': {
     name: 'Aplikator Flexy',
+    summary: 'Flexy ialah aplikator label yang mudah disesuaikan untuk pelbagai bentuk produk dan kedudukan label, bukan hanya satu tugas tetap. Hantar sampel dan kami akan menyediakan serta mengujinya pada produk anda.',
   },
   'semi-auto-wrap-around-labelling-machine': {
     name: 'Mesin Pelabelan Balut Keliling Separa Auto',
+    summary: 'Mesin pelabel separa automatik untuk botol dan balang: label balut keliling penuh pada bekas bulat, atau label depan dan belakang berasingan pada botol bujur dan tidak simetri, dengan jig tersuai untuk bentuk luar biasa.',
   },
   'two-side-labelling-machine': {
     name: 'Mesin Pelabelan Dua Sisi',
+    summary: 'Melabel kedua-dua sisi produk dalam satu laluan — digunakan untuk botol pembersih tangan dan penjagaan diri, dan sesuai untuk botol, balang, tin dan kotak. Kepala, kelajuan dan konfigurasi disesuaikan dengan barisan anda.',
   },
   'custom-top-labelling-machine-with-checking-system': {
     name: 'Mesin Pelabelan Atas Tersuai dengan Sistem Pemeriksaan',
+    summary: 'Mesin pelabel atas tersuai dengan sistem pemeriksaan untuk botol berbentuk tidak sekata. Jig penyamaan kendiri memastikan setiap botol rata supaya label ditampal di tempat yang sama, dan setiap produk berlabel diperiksa di barisan.',
   },
   'two-in-one-wrap-around-side-labelling-machine': {
     name: 'Mesin Pelabelan Sisi Balut Keliling Dua Dalam Satu',
+    summary: 'Satu mesin, dua tugas: label balut keliling penuh pada botol bulat dan label sisi pada bekas bersisi rata, dengan penentududukan orientasi supaya label ditampal pada titik yang sama pada setiap produk.',
   },
   'print-apply-top-labelling-machine': {
     name: 'Mesin Pelabelan Atas Cetak & Tampal',
+    summary: 'Mencetak maklumat berubah seperti nombor kelompok, tarikh atau kod bar pada setiap label dan menampalnya di bahagian atas produk dalam laluan yang sama — untuk barisan makanan, minuman, farmaseutikal, kosmetik dan logistik.',
   },
   'one-side-wrap-around-side-labelling-machine': {
     name: 'Mesin Pelabelan Sisi Balut Keliling Satu Sisi',
+    summary: 'Mesin pelabel satu sisi yang menampal label balut keliling penuh pada tin logam bujur kecil dan besar. Jig tersuai menentukan kedudukan setiap tin; tukar set jig untuk saiz dan bentuk lain. Penjajaran label dalam 1 mm.',
   },
   'top-labelling-machine-with-thermal-transfer-printer-auto-feeder': {
     name: 'Mesin Pelabelan Atas dengan Pencetak Pindah Terma & Penyuap Auto',
+    summary: 'Mesin pelabel atas dengan penyuap automatik yang memisahkan dan menyuap produk satu demi satu, serta pencetak pindah terma yang mencetak nombor kelompok dan tarikh pada setiap label sebelum ditampal.',
   },
   'bottom-labelling-machine': {
     name: 'Mesin Pelabelan Bawah',
@@ -72,9 +80,11 @@ const MS: Record<string, MachineI18n> = {
   },
   'print-apply-labeller': {
     name: 'Pelabel Cetak & Tampal',
+    summary: 'Pelabel cetak & tampal berasaskan pencetak TSC, dengan pad tekan pneumatik atau servo yang menekan setiap label yang baru dicetak pada bekas plastik, dulang clamshell dan punet untuk kemasan licin tanpa gelembung.',
   },
   'flat-labelling-machine': {
     name: 'Mesin Pelabelan Rata',
+    summary: 'Untuk melabel permukaan rata — bahagian atas kotak, karton, penutup, pek dan dulang — dengan label disapu rata tanpa gelembung semasa produk bergerak di sepanjang penghantar.',
   },
   'top-labelling-machine': {
     name: 'Mesin Pelabelan Atas',
@@ -82,6 +92,7 @@ const MS: Record<string, MachineI18n> = {
   },
   'top-labelling-machine-with-thermal-transfer-printer-auto-feeder-v2': {
     name: 'Mesin Pelabelan Atas dengan Pencetak Pindah Terma & Penyuap Auto V2',
+    summary: 'Versi terkini mesin pelabel atas kami dengan pencetak pindah terma dan penyuap auto: produk disuap, dikodkan dan dilabel di bahagian atas dalam satu laluan berterusan. Tanya kami perbezaannya dengan versi pertama.',
   },
   'customized-bottom-labelling-machine': {
     name: 'Mesin Pelabelan Bawah Tersuai',
@@ -174,27 +185,35 @@ const ZH: Record<string, MachineI18n> = {
   },
   'flexy-applicator': {
     name: 'Flexy 施贴器',
+    summary: 'Flexy 是一款灵活的贴标施贴器,可针对不同产品形状与贴标位置进行配置,而非只适用于单一用途。欢迎寄送样品,我们为您调试并实测。',
   },
   'semi-auto-wrap-around-labelling-machine': {
     name: '半自动环绕贴标机',
+    summary: '适用于瓶子与罐子的半自动贴标机:可在圆形容器上贴整圈环绕标签,或在椭圆及不对称瓶上分别贴正反面标签,并以定制夹具固定异形瓶。',
   },
   'two-side-labelling-machine': {
     name: '双面贴标机',
+    summary: '一次完成产品两侧贴标——已用于洗手液与个人护理瓶,也适用于瓶、罐、听与纸盒。贴标头、速度与配置均可按您的产线定制。',
   },
   'custom-top-labelling-machine-with-checking-system': {
     name: '带检测系统的定制顶部贴标机',
+    summary: '为异形瓶定制、带检测系统的顶部贴标机。自平衡夹具让每个瓶子保持水平,标签每次都贴在同一位置,每件已贴标产品都在产线上接受检测。',
   },
   'two-in-one-wrap-around-side-labelling-machine': {
     name: '二合一环绕侧面贴标机',
+    summary: '一机两用:在圆瓶上贴整圈环绕标签,在平面容器上贴侧面标签,并具备定位功能,让每件产品的标签都贴在同一位置。',
   },
   'print-apply-top-labelling-machine': {
     name: '打印贴标顶部贴标机',
+    summary: '在每张标签上打印批号、日期或条码等可变信息,并在同一流程中贴于产品顶部——适用于食品、饮料、制药、化妆品与物流产线。',
   },
   'one-side-wrap-around-side-labelling-machine': {
     name: '单面环绕侧面贴标机',
+    summary: '单面贴标机,可在大小椭圆形金属罐上贴整圈环绕标签。定制夹具为每个罐体定位,更换夹具即可适配其他尺寸与异形容器,标签对位误差在 1 毫米以内。',
   },
   'top-labelling-machine-with-thermal-transfer-printer-auto-feeder': {
     name: '带热转印打印机与自动送料器的顶部贴标机',
+    summary: '带自动送料器的顶部贴标机:逐件分离并输送产品,热转印打印机在贴标前将批号与日期打印在每张标签上。',
   },
   'bottom-labelling-machine': {
     name: '底部贴标机',
@@ -202,9 +221,11 @@ const ZH: Record<string, MachineI18n> = {
   },
   'print-apply-labeller': {
     name: '打印贴标机',
+    summary: '以 TSC 打印机为核心的打印贴标机,配备气动或伺服压贴头,将刚打印好的标签以均匀压力贴于塑料容器、翻盖盒与果蔬盒上,平整无气泡。',
   },
   'flat-labelling-machine': {
     name: '平面贴标机',
+    summary: '用于平面贴标——纸盒、纸箱、盖子、袋装产品与托盘的顶部,产品在输送带上移动时将标签抚平,平整无气泡。',
   },
   'top-labelling-machine': {
     name: '顶部贴标机',
@@ -212,6 +233,7 @@ const ZH: Record<string, MachineI18n> = {
   },
   'top-labelling-machine-with-thermal-transfer-printer-auto-feeder-v2': {
     name: '带热转印打印机与自动送料器的顶部贴标机 V2',
+    summary: '带热转印打印机与自动送料器的顶部贴标机升级版:产品自动送料、打码并在一个连续流程中完成顶部贴标。欢迎咨询它与第一代机型的差异。',
   },
   'customized-bottom-labelling-machine': {
     name: '定制底部贴标机',

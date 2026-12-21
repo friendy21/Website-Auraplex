@@ -1,5 +1,6 @@
 import { Link } from '@/lib/navigation';
 import Image from 'next/image';
+import { categoryHref } from '@/lib/category-href';
 import { useTranslations } from 'next-intl';
 
 type RelatedItem = { slug: string; name: string; image: string | null };
@@ -32,7 +33,7 @@ export function RelatedMachines({ family, familyKey, items }: Props) {
           </h2>
         </div>
         <Link
-          href={`/products?category=${familyKey}`}
+          href={categoryHref(familyKey)}
           className="shrink-0 font-mono text-[10px] uppercase tracking-[0.2em] text-[color:var(--color-steel)] hover:text-[color:var(--color-signal)] transition"
         >
           {t('viewAll')} →

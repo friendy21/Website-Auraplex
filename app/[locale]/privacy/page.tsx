@@ -2,7 +2,7 @@ import { PlainLink as Link } from '@/lib/navigation';
 import { setRequestLocale } from 'next-intl/server';
 import { Reveal } from '@/components/motion/reveal';
 import { Button } from '@/components/primitives/button';
-import { buildMetadata, localizedMeta, ogLocale } from '@/lib/seo';
+import { buildMetadata, localizedMeta, ogLocale, SITE_HOST } from '@/lib/seo';
 
 const LAST_UPDATED = '23 June 2026';
 
@@ -63,7 +63,7 @@ export default async function PrivacyPage({
       <Reveal variant="up" delay={150} className="space-y-10">
         <Section title="1. Who we are">
           <p>
-            This site, <strong>auraplex.com.my</strong>, is operated by{' '}
+            This site, <strong>{SITE_HOST}</strong>, is operated by{' '}
             <strong>Auraplex SDN BHD</strong> (&ldquo;Auraplex&rdquo;,
             &ldquo;we&rdquo;, &ldquo;us&rdquo;), a company registered in
             Malaysia, at No. 5, Jalan BS9/7B, Taman Bukit Serdang, Seksyen 9,

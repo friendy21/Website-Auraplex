@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import { Link } from '@/lib/navigation';
+import { categoryHref } from '@/lib/category-href';
 
 export type Family = {
   key: string;
@@ -59,7 +60,7 @@ export function WhatWeMake({ families, viewLabel, eyebrow, headingLine1, heading
             return (
               <Link
                 key={f.key}
-                href={`/products?category=${f.key}`}
+                href={categoryHref(f.key)}
                 data-cursor="caliper"
                 className="group relative flex flex-col overflow-hidden rounded-lg border border-[color:var(--color-neutral-700)] bg-[color:var(--color-neutral-800)] transition-transform duration-500 hover:-translate-y-1.5"
                 style={{ ['--accent' as string]: accent }}

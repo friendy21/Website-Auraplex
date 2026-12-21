@@ -42,6 +42,13 @@ const config: NextConfig = {
           { key: 'X-Content-Type-Options', value: 'nosniff' },
           { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
           { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+          // http://www.auraplex.info/... was served as a 200 duplicate. The
+          // HTTP→HTTPS redirect itself belongs at Cloudflare ("Always Use
+          // HTTPS") — doing it here would loop if the edge talks to the origin
+          // over http. HSTS makes browsers that have seen the https site go
+          // straight to https afterwards. No includeSubDomains/preload, so no
+          // other auraplex.info subdomain is affected.
+          { key: 'Strict-Transport-Security', value: 'max-age=31536000' },
         ],
       },
       // Photography and logos: a week fresh, then served stale while

@@ -18,6 +18,13 @@ export const routing = defineRouting({
   defaultLocale,
   localePrefix: 'always',
   localeDetection: true,
+  // next-intl's own `Link:` response header advertised hreflang with bare
+  // en/ms/zh codes, http:// URLs behind the proxy, and an x-default pointing
+  // at unprefixed paths that 307. That contradicted the <link rel=alternate>
+  // tags buildMetadata emits (en-MY/ms-MY/zh-MY, https, x-default /en), so
+  // search engines saw two conflicting hreflang sets. The HTML tags and the
+  // sitemap are the single source now.
+  alternateLinks: false,
 });
 
 export const { Link, redirect, usePathname, useRouter, getPathname } =

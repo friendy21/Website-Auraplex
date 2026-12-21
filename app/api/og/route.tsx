@@ -1,4 +1,5 @@
 import { ImageResponse } from 'next/og';
+import { SITE_HOST } from '@/lib/seo';
 
 // Next 16 cacheComponents disallows the `runtime = 'edge'` segment config.
 // next/og works in the default Node runtime; Vercel still serves it from the
@@ -45,7 +46,7 @@ export async function GET(req: Request) {
           <div style={{ fontSize: 28, color: PALETTE.neutral300, marginTop: 24, maxWidth: 900 }}>{subtitle}</div>
         </div>
         <div style={{ fontSize: 20, color: PALETTE.neutral400, letterSpacing: 2, textTransform: 'uppercase' }}>
-          Made in Malaysia · auraplex.com.my
+          {`Made in Malaysia · ${SITE_HOST}`}
         </div>
       </div>
     ),

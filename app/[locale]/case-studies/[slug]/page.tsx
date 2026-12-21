@@ -19,6 +19,10 @@ export async function generateMetadata({
     title: 'Field report coming soon — Auraplex',
     description: 'This case study is still in production.',
     path: `/${locale}/case-studies`,
+    // Any slug renders this placeholder with a 200, so every made-up URL was
+    // an indexable soft 404. Keep them out of the index until real case
+    // studies exist.
+    noindex: true,
   });
 }
 

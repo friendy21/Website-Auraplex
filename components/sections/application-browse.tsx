@@ -1,4 +1,5 @@
 import { Link } from '@/lib/navigation';
+import { categoryHref } from '@/lib/category-href';
 
 type AppItem = { title: string; body: string; category: string };
 type Props = {
@@ -31,7 +32,7 @@ export function ApplicationBrowse({ title, subtitle, items, cta }: Props) {
           {items.map((it, i) => (
             <Link
               key={it.category}
-              href={`/products?category=${it.category}`}
+              href={categoryHref(it.category)}
               data-cursor="caliper"
               className="group bg-[color:var(--color-ink)] p-8 lg:p-10 flex flex-col transition-colors hover:bg-[color:var(--color-neutral-800)]/50"
             >

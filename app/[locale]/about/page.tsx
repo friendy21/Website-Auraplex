@@ -13,14 +13,8 @@ import { buildMetadata, localizedMeta, ogLocale } from '@/lib/seo';
 import { MACHINES, getFeaturedMachines } from '@/lib/catalog';
 import { whatsappLink } from '@/lib/utils';
 import { youtubeId } from '@/lib/youtube';
-
-/**
- * The "how we build our machine" clip rendered between the machine gallery
- * and the stats band. Site-wide, not machine-specific (so it lives inline on
- * the about page rather than in lib/catalog.ts's MACHINE_VIDEOS map). To
- * change the clip, replace the URL — any standard YouTube form works.
- */
-const BUILD_VIDEO_URL = 'https://youtu.be/x4tT150-Q6M';
+import { ABOUT_BUILD_VIDEO_URL as BUILD_VIDEO_URL } from '@/lib/video-meta';
+import { videoObjectSchemas } from '@/lib/seo';
 
 export async function generateMetadata({
   params,
@@ -135,6 +129,12 @@ export default async function AboutPage({
           so the iframe only fetches once scrolled near. */}
       {buildVideoId && (
         <section className="mx-auto max-w-[1600px] px-6 lg:px-12 py-24 border-t border-[color:var(--color-neutral-700)]">
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify(videoObjectSchemas([BUILD_VIDEO_URL])),
+            }}
+          />
           <Reveal variant="up">
             <div className="font-mono text-xs uppercase tracking-[0.3em] text-[color:var(--color-signal)] mb-6">
               — {t('build.eyebrow')}

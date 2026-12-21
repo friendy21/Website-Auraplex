@@ -14,7 +14,10 @@ import {
   machineKeywords,
   ogLocale,
   productSchema,
+  productTitle,
   breadcrumbSchema,
+  crumbLabels,
+  videoObjectSchemas,
   SITE,
 } from '@/lib/seo';
 import { formatRM, whatsappLink } from '@/lib/utils';
@@ -45,9 +48,12 @@ export async function generateMetadata({
     ms: 'Dibina di Selangor oleh Auraplex — pemasangan, alat ganti dan servis di seluruh Malaysia. Dapatkan sebut harga.',
     zh: 'Auraplex 雪兰莪制造 — 全马安装、零件与售后服务。立即询价。',
   };
+  // Append the local-service suffix only when it still fits in the ~160
+  // chars Google displays; longer machine summaries stand on their own.
+  const withSuffix = `${p.summary} ${suffix[locale] ?? suffix.en}`;
   return buildMetadata({
-    title: `${p.name} Malaysia | Auraplex`,
-    description: `${p.summary} ${suffix[locale] ?? suffix.en}`,
+    title: productTitle(p.name, locale),
+    description: withSuffix.length <= 160 ? withSuffix : p.summary,
     path: `/${locale}/products/${slug}`,
     image: p.image ?? undefined,
     locale: ogLocale(locale),
@@ -81,6 +87,21 @@ export default async function ProductPage({
   // even for the ~12 machines without bespoke MACHINE_DETAILS copy.
   const tags = machineTags(p);
 
+  // Labelling machines sit under the /products/labelling-machines hub in the
+  // breadcrumb trail, so every labeller page links up to the page that targets
+  // "labelling machine Malaysia".
+  const crumbs = crumbLabels(locale);
+  const isLabelling = p.category === 'labelling';
+  const trail = [
+    { name: crumbs.home, url: `${SITE}/${locale}` },
+    { name: crumbs.products, url: `${SITE}/${locale}/products` },
+    ...(isLabelling
+      ? [{ name: crumbs.labelling, url: `${SITE}/${locale}/products/labelling-machines` }]
+      : []),
+    { name: p.name, url: `${SITE}/${locale}/products/${slug}` },
+  ];
+  const videoLd = videoObjectSchemas(p.videos);
+
   return (
     <>
       <script
@@ -101,16 +122,14 @@ export default async function ProductPage({
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(
-            breadcrumbSchema([
-              { name: 'Home', url: `${SITE}/${locale}` },
-              { name: 'Products', url: `${SITE}/${locale}/products` },
-              { name: p.name, url: `${SITE}/${locale}/products/${slug}` },
-            ]),
-          ),
-        }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema(trail)) }}
       />
+      {videoLd.length > 0 && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(videoLd) }}
+        />
+      )}
 
       <section className="mx-auto max-w-[1600px] px-6 lg:px-12 pt-24 md:pt-32 lg:pt-40 pb-16 md:pb-24 grid grid-cols-12 gap-8 items-start">
         {/* Image column is sticky on desktop so it stays anchored while the
@@ -141,6 +160,24 @@ export default async function ProductPage({
         </div>
 
         <div className="col-span-12 lg:col-span-5 lg:pl-4 flex flex-col">
+          <nav
+            aria-label="Breadcrumb"
+            className="font-mono text-[10px] uppercase tracking-[0.2em] text-[color:var(--color-steel)] mb-4"
+          >
+            <ol className="flex flex-wrap items-center gap-x-2 gap-y-1">
+              {trail.slice(0, -1).map((c) => (
+                <li key={c.url} className="flex items-center gap-2">
+                  <Link
+                    href={c.url.slice(SITE.length)}
+                    className="hover:text-[color:var(--color-signal)] transition-colors"
+                  >
+                    {c.name}
+                  </Link>
+                  <span aria-hidden="true">/</span>
+                </li>
+              ))}
+            </ol>
+          </nav>
           <div className="font-mono text-xs uppercase tracking-[0.3em] text-[color:var(--color-signal)] mb-4">
             — {localizedCategoryLabel(p.category, locale)}
             {p.speed != null && <> · {p.speed} {td('categoryEyebrowSpeedSuffix')}</>}
@@ -232,16 +269,16 @@ export default async function ProductPage({
 
       {p.specs.length > 0 ? (
         <section className="mx-auto max-w-[1600px] px-6 lg:px-12 py-24 border-t border-[color:var(--color-neutral-700)]">
-          <div className="font-mono text-xs uppercase tracking-[0.3em] text-[color:var(--color-signal)] mb-6">
+          <h2 className="font-mono text-xs uppercase tracking-[0.3em] text-[color:var(--color-signal)] mb-6">
             — {td('summaryHeading')}
-          </div>
+          </h2>
           <SpecTable specs={p.specs} />
         </section>
       ) : (
         <section className="mx-auto max-w-[1600px] px-6 lg:px-12 py-24 border-t border-[color:var(--color-neutral-700)]">
-          <div className="font-mono text-xs uppercase tracking-[0.3em] text-[color:var(--color-signal)] mb-6">
+          <h2 className="font-mono text-xs uppercase tracking-[0.3em] text-[color:var(--color-signal)] mb-6">
             — {td('summaryHeading')}
-          </div>
+          </h2>
           <p className="prose-editorial text-[color:var(--color-steel-soft)] max-w-2xl">
             {td('specsFallback')}
           </p>

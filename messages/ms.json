@@ -24,8 +24,8 @@
     "heroScrollLabel": "Skrol",
     "heroVideoTitle": "Lantai kilang Auraplex",
     "heroWhatsappMsg": "Hi Auraplex, saya lihat laman web anda dan ingin berbual.",
-    "heroH1": "Direka di Malaysia. Dibina untuk tahan lama.",
-    "heroSub": "Mesin pelabel pelekat sendiri, mesin pembungkusan dan automasi khusus untuk pengeluar ASEAN. Direka, dibina, dipasang dan diselenggara dari lantai kilang kami di Seri Kembangan.",
+    "heroH1": "Mesin pelabel, direka di Malaysia.",
+    "heroSub": "Dibina untuk tahan lama. Mesin label automatik dan separa automatik, mesin pembungkusan dan automasi khusus — direka, dibina, dipasang dan diselenggara dari lantai kilang kami di Seri Kembangan, Selangor.",
     "heroCallout": "Pelabel · Pembungkus · Cetakan 3D · Automasi khusus",
     "ctaPrimary": "Lihat mesin",
     "ctaSecondary": "Hubungi WhatsApp",
@@ -144,7 +144,7 @@
       "eyebrow": "Lantai kilang, berputar",
       "h2": "Lapan mesin. Satu pusingan.",
       "hint": "Tuding untuk jeda · klik mana-mana mesin untuk buka",
-      "cta": "Lihat semua 30"
+      "cta": "Lihat semua 28"
     },
     "manifesto": {
       "eyebrow": "Auraplex · Seri Kembangan",
@@ -186,8 +186,8 @@
         "outputValue": "sedia integrasi barisan"
       },
       "labelGraphic": "Auraplex · Buatan Malaysia",
-      "counter": "daripada 30 mesin",
-      "closerLine1": "30 mesin.",
+      "counter": "daripada 28 mesin",
+      "closerLine1": "28 mesin.",
       "closerLine2": "Satu lantai.",
       "closerCta": "Lihat semua"
     },
@@ -203,7 +203,7 @@
           "author": "Auraplex SDN BHD"
         },
         {
-          "quote": "Pelabelan, pembungkusan dan automasi — tiga puluh mesin.",
+          "quote": "Pelabelan, pembungkusan dan automasi — dua puluh lapan mesin.",
           "author": "Katalog Auraplex"
         },
         {
@@ -242,7 +242,7 @@
     }
   },
   "products": {
-    "title": "Mesin",
+    "title": "Mesin pelabel & pembungkusan",
     "subtitle": "Direka untuk realiti pengeluaran ASEAN.",
     "filters": {
       "category": "Kategori",
@@ -261,7 +261,7 @@
       "Balut Keliling",
       "Cetak & Tampal",
       "Dibina di Selangor",
-      "30 Mesin",
+      "28 Mesin",
       "Sedia ASEAN"
     ],
     "marqueeText": "PRESISI · DIREKA · DI SELANGOR",
@@ -560,7 +560,7 @@
     "coverageAria": "Liputan mesin Auraplex mengalir dari Selangor merentasi Malaysia, ASEAN dan Asia-Pasifik",
     "range": {
       "eyebrow": "Rangkaian, 2026",
-      "h2Line1": "Tiga puluh mesin,",
+      "h2Line1": "Dua puluh lapan mesin,",
       "h2Line2": "tiga keluarga.",
       "centerLabel": "mesin",
       "labelling": "Pelabelan",
@@ -574,7 +574,7 @@
         "desc": "Setiap mesin direka, dibina dan diuji di lantai Seri Kembangan kami."
       },
       {
-        "title": "Tiga puluh mesin",
+        "title": "Dua puluh lapan mesin",
         "desc": "Pelabelan, pembungkusan dan automasi — satu katalog, dibina untuk barisan ASEAN."
       },
       {
@@ -588,7 +588,7 @@
     ],
     "h1Line1": "2026 di lantai kilang.",
     "h1Line2": "Setahun dalam mesin.",
-    "lede": "Kami membina mesin pelabelan, pembungkusan dan automasi — tiga puluh dalam katalog — direka, dibina dan diuji di lantai kilang kami di Seri Kembangan, dan dipamerkan merentas ASEAN di MIMF dan Metaltech. Inilah tahunnya, mengikut urutan ia berlaku.",
+    "lede": "Kami membina mesin pelabelan, pembungkusan dan automasi — dua puluh lapan dalam katalog — direka, dibina dan diuji di lantai kilang kami di Seri Kembangan, dan dipamerkan merentas ASEAN di MIMF dan Metaltech. Inilah tahunnya, mengikut urutan ia berlaku.",
     "filedFromLabel": "Difailkan dari",
     "filedFromValue": "Seri Kembangan, Selangor\nMalaysia",
     "industriesLabel": "Industri disokong — 2026",
@@ -1115,7 +1115,7 @@
           {
             "n": "02",
             "title": "AI memadankan katalog",
-            "body": "Jurutera aplikasi kami, dilatih pada kesemua 30 mesin Auraplex, mencadangkan padanan terdekat."
+            "body": "Jurutera aplikasi kami, dilatih pada kesemua 28 mesin Auraplex, mencadangkan padanan terdekat."
           },
           {
             "n": "03",
@@ -1154,5 +1154,71 @@
     "sources": "Sumber",
     "errorGeneric": "Maaf, ada masalah. Sila cuba lagi.",
     "errorConnection": "Ralat sambungan. Sila semak internet anda dan cuba lagi."
+  },
+  "labellingLanding": {
+    "eyebrow": "{count} mesin pelabel · Dibina di Seri Kembangan, Selangor",
+    "h1": "Mesin pelabel di Malaysia",
+    "intro": [
+      "Auraplex ialah pengeluar mesin pelabel di Malaysia. Setiap mesin direka dan dibina di kilang kami sendiri di Seri Kembangan, Selangor. Rangkaian kami merangkumi mesin label pelekat separa automatik dan automatik sepenuhnya: mesin pelabel atas dan rata untuk kotak, karton dan pek; mesin pelabel balut keliling dan botol bulat; pelabel dua sisi, tiga sisi serta depan dan belakang untuk bekas segi empat dan bujur; mesin pelabel badan dan leher, bawah dan dulang telur; serta sistem cetak dan tampal yang mencetak nombor kelompok dan tarikh pada setiap label.",
+      "Kebanyakan model sesuai untuk bekas bulat, bujur, segi empat dan kon berdiameter 30 mm hingga 250 mm. Jika produk anda tidak sesuai dengan model standard, kami bina mesin tersuai — bawa sampel ke kilang kami untuk diuji. Oleh kerana setiap mesin label dibuat di sini, pemasangan, latihan operator, alat ganti dan servis datang daripada pasukan tempatan yang sama di Selangor, Kuala Lumpur, Pulau Pinang, Johor, Sabah dan Sarawak. Beritahu kami produk dan sasaran pengeluaran anda, dan kami akan cadangkan mesin yang sesuai."
+    ],
+    "countLabel": "{n} mesin",
+    "viewMachine": "Lihat mesin",
+    "groups": {
+      "top": {
+        "title": "Mesin pelabel atas & rata",
+        "body": "Label pada permukaan atas kotak, karton, pek, penutup dan dulang — termasuk model dengan tekan sudut, pemeriksaan dalam talian dan pencetakan pindah terma."
+      },
+      "wrap": {
+        "title": "Mesin pelabel balut keliling & botol bulat",
+        "body": "Label balut keliling penuh pada botol bulat, balang dan tin, serta pelabelan badan dan leher, dalam versi separa automatik dan automatik."
+      },
+      "side": {
+        "title": "Pelabel dua sisi, tiga sisi & depan-belakang",
+        "body": "Label berasingan di depan dan belakang, atau pada dua atau tiga sisi, bekas segi empat, bujur dan bersisi rata."
+      },
+      "printApply": {
+        "title": "Mesin pelabel cetak & tampal",
+        "body": "Cetak nombor kelompok, tarikh atau kod bar pada setiap label dan tampalnya dalam laluan yang sama."
+      },
+      "special": {
+        "title": "Pelabel bawah, dulang telur & tersuai",
+        "body": "Pelabelan bahagian bawah produk, dulang telur PET, dan aplikator yang disediakan untuk tugas tertentu."
+      }
+    },
+    "faq": {
+      "eyebrow": "Soalan lazim mesin pelabel",
+      "heading": "Soalan yang sering ditanya pembeli",
+      "items": [
+        {
+          "q": "Apakah jenis mesin pelabel yang dibuat oleh Auraplex?",
+          "a": "Pelabel atas dan rata, pelabel balut keliling dan botol bulat, pelabel dua sisi, tiga sisi serta depan dan belakang, pelabel badan dan leher, bawah dan dulang telur, serta mesin pelabel cetak dan tampal — semuanya direka dan dibina di Seri Kembangan, Selangor."
+        },
+        {
+          "q": "Adakah anda membuat mesin pelabel automatik dan separa automatik?",
+          "a": "Ya. Pelabel separa automatik sesuai untuk kelompok kecil dan botol berbentuk luar biasa; pelabel penghantar automatik sesuai untuk barisan pengeluaran berterusan. Beritahu kami sasaran pengeluaran anda dan kami akan cadangkan satu."
+        },
+        {
+          "q": "Bekas apakah yang boleh dilabel oleh mesin anda?",
+          "a": "Bentuk bulat, bujur, segi empat, kon dan tersuai berdiameter 30 mm hingga 250 mm. Pelabelan balut keliling, depan dan belakang, atas dan bawah semuanya disokong."
+        },
+        {
+          "q": "Berapa lama untuk mendapatkan mesin pelabel?",
+          "a": "Mesin standard dihantar dalam kira-kira 4 minggu dari pengesahan pesanan. Binaan tersuai biasanya 8–12 minggu."
+        },
+        {
+          "q": "Adakah anda memasang dan menyelenggara mesin pelabel di seluruh Malaysia?",
+          "a": "Ya. Setiap mesin termasuk pemasangan di tapak, integrasi barisan dan latihan operator di Semenanjung Malaysia, Sabah dan Sarawak, dengan waranti alat ganti dan buruh dua tahun serta alat ganti dari gudang kami di Selangor."
+        }
+      ]
+    },
+    "cta": {
+      "heading": "Tidak pasti mesin pelabel mana yang sesuai?",
+      "body": "Hantar foto produk dan label anda, atau bawa sampel ke kilang kami di Seri Kembangan. Kami akan cadangkan model dan tunjukkan ia beroperasi.",
+      "quote": "Dapatkan sebut harga",
+      "whatsapp": "WhatsApp",
+      "whatsappMsg": "Hai Auraplex, saya sedang mencari mesin pelabel.",
+      "nap": "Auraplex SDN BHD · No 5, Jalan BS9/7B, Taman Bukit Serdang, Seksyen 9, 43300 Seri Kembangan, Selangor · 1700-82-6502 · 03-8940 7709"
+    }
   }
 }
