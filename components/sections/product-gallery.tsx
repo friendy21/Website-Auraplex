@@ -82,11 +82,20 @@ export function ProductGallery({ images, alt, productId, videos = [] }: Props) {
   /**
    * Which slide's video is currently playing, if any. Only one video can be
    * mounted-as-iframe at a time — the others stay as thumbnail buttons.
+   *
+   * Reset happens in `applyActive` below, i.e. in the event handler that moves
+   * to a new slide, not in a useEffect. The react-hooks/set-state-in-effect
+   * rule rejects "setState inside useEffect watching state" because it costs
+   * an extra render; driving the reset from the user event skips that render.
    */
   const [playingSlideIndex, setPlayingSlideIndex] = useState<number | null>(null);
 
   const trackRef = useRef<HTMLDivElement>(null);
   const rafRef = useRef(0);
+  /** Mirror of `active` for use inside the rAF callback below, where we don't
+   *  want to depend on a stale closure of `active` to decide whether the slide
+   *  actually changed. Kept in sync by `applyActive`. */
+  const activeRef = useRef(0);
 
   // Parse every URL to an id, drop anything that doesn't resolve, and build
   // the final slide list: valid videos first (in order), then images.
@@ -114,13 +123,20 @@ export function ProductGallery({ images, alt, productId, videos = [] }: Props) {
   );
   const hasVideo = videoCount > 0;
 
-  // When the user swipes/clicks away from the playing video slide, swap its
-  // iframe back to the thumbnail so the audio and any background costs stop.
-  useEffect(() => {
-    if (playingSlideIndex !== null && active !== playingSlideIndex) {
-      setPlayingSlideIndex(null);
-    }
-  }, [active, playingSlideIndex]);
+  /**
+   * Move to a new slide index. Callers: `onScroll` (user swipe) and `goTo`
+   * (programmatic, e.g. thumbnail click or arrow key). Any slide change —
+   * video OR image — also resets playback, so a swipe away from a playing
+   * video swaps its iframe back to a thumbnail; the audio and the network
+   * cost stop with it. This runs inside a user event handler, not a
+   * useEffect, so it costs at most one render per slide change.
+   */
+  const applyActive = useCallback((next: number) => {
+    if (activeRef.current === next) return;
+    activeRef.current = next;
+    setActive(next);
+    setPlayingSlideIndex(null);
+  }, []);
 
   /**
    * Scroll position → active index. rAF-coalesced so a flick doesn't queue a
@@ -135,9 +151,9 @@ export function ProductGallery({ images, alt, productId, videos = [] }: Props) {
       if (!el || el.clientWidth === 0) return;
       const i = Math.round(el.scrollLeft / el.clientWidth);
       const next = Math.min(Math.max(i, 0), count - 1);
-      setActive((prev) => (prev === next ? prev : next));
+      applyActive(next);
     });
-  }, [count]);
+  }, [count, applyActive]);
 
   useEffect(
     () => () => {
@@ -151,11 +167,11 @@ export function ProductGallery({ images, alt, productId, videos = [] }: Props) {
   const goTo = useCallback(
     (index: number) => {
       const next = ((index % count) + count) % count;
-      setActive(next);
+      applyActive(next);
       const el = trackRef.current;
       if (el) el.scrollTo({ left: next * el.clientWidth });
     },
-    [count],
+    [count, applyActive],
   );
 
   const playLabel = useCallback(
