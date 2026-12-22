@@ -1,14 +1,12 @@
 import Image from 'next/image';
 import { Link } from '@/lib/navigation';
-import { useLocale, useTranslations } from 'next-intl';
-import { getMachine } from '@/lib/catalog';
+import { getTranslations } from 'next-intl/server';
+import { getMachines } from '@/lib/content/machines';
+import { getBusinessDetails } from '@/lib/content/settings';
 import { localizeMachine } from '@/lib/catalog-i18n';
 import type { CSSProperties, ReactNode } from 'react';
 
 
-// Real Auraplex social profiles, extracted from the live
-// autolabellermalaysia.com footer HTML (canonical forms, tracking
-// params stripped). Do not add networks that aren't verified there.
 // Keyword-named internal links to the highest-demand machines — gives every
 // page a crawlable path (and descriptive anchor text) to the money pages.
 const POPULAR_SLUGS = [
@@ -22,15 +20,6 @@ const POPULAR_SLUGS = [
   'continuous-band-sealing-machine',
 ] as const;
 
-const SOCIALS = [
-  { name: 'Facebook', href: 'https://www.facebook.com/p/Auraplex-100068561114645' },
-  { name: 'Instagram', href: 'https://www.instagram.com/auraplex_/' },
-  { name: 'YouTube', href: 'https://www.youtube.com/@auraplex5219' },
-  { name: 'TikTok', href: 'https://www.tiktok.com/@auraplex_' },
-  { name: 'LinkedIn', href: 'https://www.linkedin.com/company/auraplex/' },
-  { name: 'Shopee', href: 'https://shopee.com.my/auraplex' },
-] as const;
-
 /**
  * Global footer — animated reveals + cerulean underline on every link.
  *
@@ -41,15 +30,17 @@ const SOCIALS = [
  * next to the "Made in Malaysia" mark.
  *
  * Server Component: this renders on every route, and nothing here needs
- * state, effects or handlers. next-intl's useTranslations is server-safe.
+ * state, effects or handlers. Phones, email and social links come from the
+ * content admin's Business details (lib/content/settings.ts).
  */
-export function Footer() {
-  const t = useTranslations();
-  const locale = useLocale();
+export async function Footer({ locale }: { locale: string }) {
+  const t = await getTranslations({ locale });
+  const [machines, business] = await Promise.all([getMachines(), getBusinessDetails()]);
   const popular = POPULAR_SLUGS.flatMap((slug) => {
-    const m = getMachine(slug);
+    const m = machines.find((x) => x.slug === slug);
     return m ? [localizeMachine(m, locale)] : [];
   });
+  const phones = [business.salesHotline, business.phone].filter(Boolean).join(' · ');
 
   return (
     <footer className="relative mt-32 pb-8 overflow-hidden">
@@ -86,12 +77,8 @@ export function Footer() {
           </p>
           <div className="mt-8 font-mono text-xs uppercase tracking-wider text-[color:var(--color-steel)] space-y-1">
             <div>{t('footer.address')}</div>
-            <div className="text-[color:var(--color-steel-soft)]">
-              sales.auraplex@gmail.com
-            </div>
-            <div className="text-[color:var(--color-steel-soft)]">
-              1700-82-6502 · 603-8940-7709
-            </div>
+            <div className="text-[color:var(--color-steel-soft)]">{business.email}</div>
+            <div className="text-[color:var(--color-steel-soft)]">{phones}</div>
           </div>
 
           {/* Social row — mono text links matching the design system */}
@@ -100,16 +87,16 @@ export function Footer() {
               {t('footer.follow')}
             </div>
             <div className="flex flex-wrap gap-x-5 gap-y-2">
-              {SOCIALS.map((s) => (
+              {business.social.map((s) => (
                 <a
-                  key={s.name}
-                  href={s.href}
+                  key={s.platform}
+                  href={s.url}
                   target="_blank"
                   rel="noreferrer"
                   className="group font-mono text-xs uppercase tracking-[0.15em] text-[color:var(--color-steel-soft)] hover:text-[color:var(--color-paper)] transition-colors duration-300"
                 >
                   <span className="relative">
-                    {s.name}
+                    {s.platform}
                     <span className="absolute -bottom-0.5 left-0 right-0 h-px bg-[color:var(--color-signal)] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-500 ease-[cubic-bezier(0.65,0,0.35,1)]" />
                   </span>
                 </a>

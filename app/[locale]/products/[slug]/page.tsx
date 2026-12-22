@@ -21,18 +21,18 @@ import {
   SITE,
 } from '@/lib/seo';
 import { formatRM, whatsappLink } from '@/lib/utils';
-import {
-  MACHINES,
-  getMachine,
-  getMachinesByCategory,
-  machineTags,
-} from '@/lib/catalog';
+import { machineTags } from '@/lib/catalog';
+import { getMachine, getMachines, getMachinesByCategory } from '@/lib/content/machines';
 import { localizeMachine, localizedCategoryLabel } from '@/lib/catalog-i18n';
 import { hasMachineModel } from '@/lib/models';
 
+// Machines added in the content admin after a build render on first visit.
 export async function generateStaticParams() {
-  return MACHINES.map((m) => ({ slug: m.slug }));
+  return (await getMachines()).map((m) => ({ slug: m.slug }));
 }
+
+type SeoLocale = 'en' | 'ms' | 'zh';
+const seoLocale = (l: string): SeoLocale => (l === 'ms' || l === 'zh' ? l : 'en');
 
 export async function generateMetadata({
   params,
@@ -40,9 +40,12 @@ export async function generateMetadata({
   params: Promise<{ locale: string; slug: string }>;
 }) {
   const { locale, slug } = await params;
-  const raw = getMachine(slug);
+  const raw = await getMachine(slug);
   if (!raw) return {};
   const p = localizeMachine(raw, locale);
+  // Optional overrides typed in the admin's "Google (SEO)" tab.
+  const seoTitle = raw.seo?.title?.[seoLocale(locale)];
+  const seoDescription = raw.seo?.description?.[seoLocale(locale)];
   const suffix: Record<string, string> = {
     en: 'Built in Selangor by Auraplex — installation, spare parts and service across Malaysia. Get a quote.',
     ms: 'Dibina di Selangor oleh Auraplex — pemasangan, alat ganti dan servis di seluruh Malaysia. Dapatkan sebut harga.',
@@ -52,8 +55,8 @@ export async function generateMetadata({
   // chars Google displays; longer machine summaries stand on their own.
   const withSuffix = `${p.summary} ${suffix[locale] ?? suffix.en}`;
   return buildMetadata({
-    title: productTitle(p.name, locale),
-    description: withSuffix.length <= 160 ? withSuffix : p.summary,
+    title: seoTitle || productTitle(p.name, locale),
+    description: seoDescription || (withSuffix.length <= 160 ? withSuffix : p.summary),
     path: `/${locale}/products/${slug}`,
     image: p.image ?? undefined,
     locale: ogLocale(locale),
@@ -70,12 +73,12 @@ export default async function ProductPage({
   setRequestLocale(locale);
   const td = await getTranslations('products.detail');
 
-  const raw = getMachine(slug);
+  const raw = await getMachine(slug);
   if (!raw) notFound();
   const p = localizeMachine(raw, locale);
 
   // Siblings in the same family — photographed first — for the compare rail.
-  const related = getMachinesByCategory(p.category)
+  const related = (await getMachinesByCategory(p.category))
     .filter((m) => m.slug !== p.slug)
     .sort((a, b) => Number(Boolean(b.image)) - Number(Boolean(a.image)))
     .slice(0, 4)
@@ -100,7 +103,7 @@ export default async function ProductPage({
       : []),
     { name: p.name, url: `${SITE}/${locale}/products/${slug}` },
   ];
-  const videoLd = videoObjectSchemas(p.videos);
+  const videoLd = videoObjectSchemas(p.videos, p.videoMeta);
 
   return (
     <>

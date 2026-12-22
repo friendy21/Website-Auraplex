@@ -5,13 +5,15 @@ import { KineticReveal } from '@/components/motion/kinetic-reveal';
 import { PageHud } from '@/components/layout/page-hud';
 import { buildMetadata, localizedMeta, ogLocale } from '@/lib/seo';
 import { whatsappLink } from '@/lib/utils';
+import {
+  formatOpeningHours,
+  getBusinessDetails,
+  oneLineAddress,
+  telHref,
+} from '@/lib/content/settings';
 
-// Contact details mirror the live auraplex.com.my / autolabellermalaysia.com:
-//   Sales hotline: 1700-82-6502
-//   Office line:   603-8940-7709
-//   Email:         sales.auraplex@gmail.com
-//   Address:       No 5, Jalan BS9/7B, Taman Bukit Serdang, Seksyen 9,
-//                  43300 Seri Kembangan, Selangor
+// Phones, email, address and opening hours come from the content admin's
+// Business details (lib/content/settings.ts).
 //   WhatsApp persons (listed on the live site footer):
 //     Mr. Kan  012-667 5762 · Mr. Khor 016-201 0251 · Mr. Chan 010-392 5767
 
@@ -20,9 +22,6 @@ const PEOPLE = [
   { name: 'Mr. Khor', phone: '016-201 0251', wa: '60162010251' },
   { name: 'Mr. Chan', phone: '010-392 5767', wa: '60103925767' },
 ] as const;
-
-const STREET_ADDRESS =
-  'No 5, Jalan BS9/7B, Taman Bukit Serdang, Seksyen 9, 43300 Seri Kembangan, Selangor';
 
 export async function generateMetadata({
   params,
@@ -47,6 +46,7 @@ export default async function ContactPage({
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations('pages.contact');
+  const business = await getBusinessDetails();
 
   // The LocalBusiness entity (address, hours, map) is emitted site-wide by
   // organizationSchema() in the locale layout — no per-page copy here.
@@ -73,20 +73,22 @@ export default async function ContactPage({
           </Reveal>
 
           <div className="mt-12 space-y-8 font-mono text-sm">
-            <Contact
-              label={t('labels.sales')}
-              value="1700-82-6502"
-              href="tel:1700826502"
-            />
+            {business.salesHotline && (
+              <Contact
+                label={t('labels.sales')}
+                value={business.salesHotline}
+                href={telHref(business.salesHotline)}
+              />
+            )}
             <Contact
               label={t('labels.office')}
-              value="603-8940-7709"
-              href="tel:+60389407709"
+              value={business.phone}
+              href={telHref(business.phone)}
             />
             <Contact
               label={t('labels.email')}
-              value="sales.auraplex@gmail.com"
-              href="mailto:sales.auraplex@gmail.com"
+              value={business.email}
+              href={`mailto:${business.email}`}
             />
             <Contact
               label={t('labels.whatsappLabel')}
@@ -96,14 +98,15 @@ export default async function ContactPage({
           </div>
 
           <div className="mt-12 font-mono text-xs uppercase tracking-widest text-[color:var(--color-steel)] space-y-1">
-            <div>{t('hours.weekdays')}</div>
-            <div>{t('hours.saturday')}</div>
+            {formatOpeningHours(business, locale).map((line) => (
+              <div key={line}>{line}</div>
+            ))}
           </div>
 
           <div className="mt-8 font-mono text-xs text-[color:var(--color-steel-soft)] leading-relaxed max-w-sm">
             Auraplex SDN BHD
             <br />
-            {STREET_ADDRESS}
+            {oneLineAddress(business)}
           </div>
 
           <div className="mt-12 pt-8 border-t border-[color:var(--color-neutral-700)] font-mono text-[10px] uppercase tracking-[0.3em] text-[color:var(--color-steel)] leading-relaxed">

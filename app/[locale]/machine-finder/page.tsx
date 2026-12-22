@@ -2,6 +2,8 @@ import { setRequestLocale, getTranslations } from 'next-intl/server';
 import { MachineFinderChat } from '@/components/forms/machine-finder-chat';
 import { Reveal } from '@/components/motion/reveal';
 import { buildMetadata, localizedMeta, ogLocale } from '@/lib/seo';
+import { getMachines } from '@/lib/content/machines';
+import { localizeMachines } from '@/lib/catalog-i18n';
 
 export async function generateMetadata({
   params,
@@ -26,6 +28,10 @@ export default async function MachineFinderPage({
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations('pages.machineFinder');
+  const finderMachines = localizeMachines(await getMachines(), locale).map((m) => ({
+    slug: m.slug,
+    name: m.name,
+  }));
   const steps = t.raw('how.steps') as { n: string; title: string; body: string }[];
 
   return (
@@ -62,7 +68,7 @@ export default async function MachineFinderPage({
       </Reveal>
 
       <div className="mt-10">
-        <MachineFinderChat />
+        <MachineFinderChat machines={finderMachines} />
       </div>
 
       {/* Indicative-guidance disclaimer — surfaced in-context per the audit. */}

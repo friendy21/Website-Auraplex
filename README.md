@@ -1,6 +1,6 @@
 # Auraplex — v2.0
 
-Industrial-editorial website for Auraplex SDN BHD. Next.js 16, React 19, Tailwind v4, Motion 12, GSAP + Lenis, React Three Fiber, Sanity CMS, trilingual (EN/BM/ZH).
+Industrial-editorial website for Auraplex SDN BHD. Next.js 16, React 19, Tailwind v4, Motion 12, GSAP + Lenis, React Three Fiber, trilingual (EN/BM/ZH). Content is edited in a separate admin (Payload CMS, repo `friendy21/auraplex-cms`).
 
 ## Quickstart
 
@@ -13,8 +13,9 @@ pnpm dev
 Visit http://localhost:3000 — the proxy redirects to `/en`.
 
 > The app runs without any keys: forms, the Machine Finder and the
-> spec-sheet gate degrade gracefully when Resend / Vercel KV / Anthropic /
-> Sanity aren't configured (see "Runtime data" below).
+> spec-sheet gate degrade gracefully when Resend / Vercel KV / Anthropic
+> aren't configured, and without `CMS_URL` the built-in content is used
+> (see "Runtime data" below).
 
 ## Structure
 
@@ -22,19 +23,30 @@ Visit http://localhost:3000 — the proxy redirects to `/en`.
 app/[locale]/        — App Router pages (en, ms, zh)
 actions/             — React Server Actions (forms, AI machine finder)
 components/          — primitives, sections, motion, three, forms, layout, providers
-lib/                 — catalog, hooks (perf tier), models, sanity, seo, kv, news, animations, utils, i18n
+lib/                 — catalog, content (CMS reads), hooks (perf tier), models, seo, kv, news, guides, animations, utils, i18n
 messages/            — i18n JSON (en/ms/zh — kept key-for-key in sync)
-sanity/              — Studio schemas (optional CMS)
 styles/              — globals.css with @theme tokens + view transitions
 public/              — brand/, products/, clients/, exhibitions/, floor/  (models/ optional)
 ```
 
 ## Runtime data
 
-The machine catalogue is the committed source of truth in **`lib/catalog.ts`**
-(generated into `lib/catalog.generated.ts` by `pnpm catalog`). Sanity is an
-**optional** enhancement — when `NEXT_PUBLIC_SANITY_PROJECT_ID` is unset the
-site reads the local catalogue and the CMS-backed features no-op cleanly.
+Machines, news, guides and business details (phones, address, hours, social
+links) are edited in the **content admin** — a separate Payload CMS app
+(`friendy21/auraplex-cms`, `https://admin.auraplex.info/admin`). Pages read it
+through **`lib/content/*`**, never directly:
+
+- Each getter is `'use cache'` + `cacheTag('cms', …)` + `cacheLife('hours')`.
+  On publish the admin calls `POST /api/revalidate` (bearer `REVALIDATE_SECRET`),
+  so changes show within seconds without a rebuild.
+- `CMS_URL` unset (builds, local dev) → the built-in content in
+  `lib/catalog.ts`, `lib/news.ts`, `lib/guides.ts`, `lib/content/business.ts`.
+  Admin unreachable → the last content it returned, retried every few minutes.
+- Photos uploaded in the admin are served from this site at `/media/<file>`
+  (`app/media/[...path]/route.ts`).
+- `npm run seed:cms` copies the built-in content into the admin (safe to re-run).
+- Interface text (`messages/*.json`), testimonials, client logos and the
+  WhatsApp number are still edited in code.
 
 ## Stack notes
 
@@ -45,7 +57,7 @@ site reads the local catalogue and the CMS-backed features no-op cleanly.
 - **GSAP + Lenis** — Lenis smooth scroll (`lenis-provider`) and pinned/scrubbed scroll sequences (`scroll-narrative`, `zoom-transition`, `horizontal-scroll`). Disabled under reduced motion.
 - **Performance tiers** — `lib/hooks.ts` exposes `getPerfTier()` / `usePerfTier()` (`full | lite | minimal`) from reduced-motion + pointer + CPU/memory/Save-Data hints. Heavy effects (hero particle constellation, configurator post-processing) downgrade or switch off on phones / low-power devices.
 - **R3F** — the product configurator at `/products/[slug]/configurator`. It loads `public/models/<slug>.glb` when present and otherwise shows a graceful "3D preview coming soon" placeholder (the CTA is hidden until a model exists). Lazy-loaded, mobile-gated, wrapped in an error boundary.
-- **Sanity** — optional CMS for products / case studies / settings. Studio at `/studio`.
+- **Content admin** — Payload CMS in its own repo and Nomad job; see "Runtime data".
 - **Resend** — quote / contact / internship / spec-sheet confirmations + internal notifications.
 - **Vercel KV** — lead storage and ticker counters.
 - **Anthropic Claude** — Machine Finder, streamed via the Vercel AI SDK; parses a recommendation and links to the matching product.
@@ -80,11 +92,11 @@ reverted automatically. Runner prerequisites: Docker, the `nomad` CLI, and
 optionally `NOMAD_ADDR` (repo variable, default `http://127.0.0.1:4646`) and
 `NOMAD_TOKEN` (repo secret, if ACLs are on).
 
-**Secrets** (Resend, Sanity, Anthropic) live in the Nomad variable
+**Secrets** (Resend, Anthropic, `REVALIDATE_SECRET`) live in the Nomad variable
 `nomad/jobs/website` and are injected as env vars by the job's template:
 
 ```bash
-nomad var put nomad/jobs/website RESEND_API_KEY=re_...
+nomad var put nomad/jobs/website RESEND_API_KEY=re_... REVALIDATE_SECRET=...
 ```
 
 **Manual:**
@@ -95,9 +107,15 @@ nomad job run deploy/website.nomad.hcl
 ```
 
 `next.config.ts` sets `output: 'standalone'`, so the image runs `node server.js`
-with a self-contained `node_modules` subset. The build runs `npm run catalog`
+with a self-contained `node_modules` subset. The image is built on Node.js 26
+LTS (Alpine). The runtime stage runs `apk upgrade`, drops npm/npx and runs as the
+unprivileged `node` user; at release, `npm audit` and a Trivy scan of the
+image both reported 0 known vulnerabilities. Re-check with
+`docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy image <image>`. The build runs `npm run catalog`
 (prebuild) and `pagefind` (postbuild), and tolerates missing keys; configure
-Sanity + Resend + Anthropic to enable the corresponding features.
+Resend + Anthropic to enable the corresponding features. Pages are prerendered
+from the built-in content; the job's `refresh-content` poststart task then
+expires the `cms` cache tag so the running site reads the content admin.
 
 `NEXT_PUBLIC_*` values are inlined at build time — set them when building the
 image, not only in the Nomad job. Lead persistence (`lib/kv.ts`) is a no-op

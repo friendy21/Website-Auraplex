@@ -8,6 +8,10 @@
  * carry inline links into the catalogue, an Article (not NewsArticle) schema,
  * and a related-machines block.
  *
+ * Guides are edited in the content admin (friendy21/auraplex-cms) and read
+ * through lib/content/guides.ts; this file is the built-in fallback and the
+ * source `npm run seed:cms` copied into the admin.
+ *
  * Editorial rules:
  *  - The text is Auraplex's own, tidied for grammar. Do not add specs, numbers
  *    or claims that the source didn't make.
@@ -17,6 +21,8 @@
  *    locale-less ('/products/…'); the page prefixes the active locale.
  *  - metaTitle ≤ 60 chars (brand included), metaDescription ≤ 155.
  */
+
+import type { RichText } from './content/rich-text';
 
 export type GuideLocale = 'en' | 'ms' | 'zh';
 
@@ -37,6 +43,8 @@ export type GuideText = {
   summary: string;
   imageAlt: string;
   body: GuideBlock[];
+  /** Formatted body from the content admin; when present it replaces `body`. */
+  rich?: RichText;
 };
 
 export type Guide = {
@@ -52,6 +60,8 @@ export type Guide = {
   /** Catalogue slugs for the related-machines block. */
   machines: string[];
   text: Record<GuideLocale, GuideText>;
+  /** ISO time of the last edit in the admin (sitemap lastmod). */
+  updatedAt?: string;
 };
 
 const HUB = '/products/labelling-machines';

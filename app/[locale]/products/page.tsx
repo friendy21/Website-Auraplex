@@ -7,12 +7,8 @@ import { ApplicationBrowse } from '@/components/sections/application-browse';
 import { MachineAccordion } from '@/components/sections/machine-accordion';
 import { PageHud } from '@/components/layout/page-hud';
 import { buildMetadata, breadcrumbSchema, SITE, localizedMeta, ogLocale } from '@/lib/seo';
-import {
-  MACHINES,
-  categoryCounts,
-  getFeaturedMachines,
-  type Category,
-} from '@/lib/catalog';
+import type { Category } from '@/lib/catalog';
+import { getCategoryCounts, getFeaturedMachines, getMachines } from '@/lib/content/machines';
 import { localizeMachine, localizeMachines, localizedCategoryLabel } from '@/lib/catalog-i18n';
 
 export async function generateMetadata({
@@ -41,19 +37,20 @@ export default async function ProductsPage({
   setRequestLocale(locale);
   const t = await getTranslations('products');
 
-  const counts = categoryCounts();
+  const counts = await getCategoryCounts();
+  const featured = await getFeaturedMachines();
 
   // Localize the display fields (name/summary/specs) for the active locale;
   // slugs/URLs are untouched. All render surfaces below use these.
-  const localizedAll = localizeMachines(MACHINES, locale);
+  const localizedAll = localizeMachines(await getMachines(), locale);
 
   // Hero machine for the floating visual — first featured machine with a cover.
-  const heroRaw = getFeaturedMachines()[0] ?? null;
+  const heroRaw = featured[0] ?? null;
   const heroMachine = heroRaw ? localizeMachine(heroRaw, locale) : null;
 
   // Featured machines for the cinematic expanding-panel accordion (re-homed
   // here from the homepage during the "one signature" edit).
-  const showcase = localizeMachines(getFeaturedMachines(), locale).map((m) => ({
+  const showcase = localizeMachines(featured, locale).map((m) => ({
     slug: m.slug,
     name: m.name,
     image: m.image as string,

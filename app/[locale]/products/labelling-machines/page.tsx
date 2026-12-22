@@ -12,9 +12,11 @@ import {
   ogLocale,
   SITE,
 } from '@/lib/seo';
-import { getMachinesByCategory, type Machine } from '@/lib/catalog';
+import type { Machine } from '@/lib/catalog';
+import { getMachinesByCategory } from '@/lib/content/machines';
+import { getGuides } from '@/lib/content/guides';
 import { localizeMachines } from '@/lib/catalog-i18n';
-import { GUIDES, GUIDE_UI, guideLocale, localizeGuide } from '@/lib/guides';
+import { GUIDE_UI, guideLocale, localizeGuide } from '@/lib/guides';
 import { whatsappLink } from '@/lib/utils';
 
 /**
@@ -122,13 +124,13 @@ export default async function LabellingMachinesPage({
   setRequestLocale(locale);
   const t = await getTranslations('labellingLanding');
 
-  const machines = localizeMachines(getMachinesByCategory('labelling'), locale);
+  const machines = localizeMachines(await getMachinesByCategory('labelling'), locale);
   const groups = groupMachines(machines);
   const faq = t.raw('faq.items') as { q: string; a: string }[];
   const intro = t.raw('intro') as string[];
   const crumbs = crumbLabels(locale);
   const guideUi = GUIDE_UI[guideLocale(locale)];
-  const guides = GUIDES.map((g) => localizeGuide(g, locale));
+  const guides = (await getGuides()).map((g) => localizeGuide(g, locale));
 
   const itemList = {
     '@context': 'https://schema.org',

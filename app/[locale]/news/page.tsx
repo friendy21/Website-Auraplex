@@ -4,7 +4,7 @@ import { setRequestLocale, getTranslations } from 'next-intl/server';
 import { Reveal } from '@/components/motion/reveal';
 import { Button } from '@/components/primitives/button';
 import { buildMetadata, localizedMeta, ogLocale } from '@/lib/seo';
-import { getNewsByDate } from '@/lib/news';
+import { getNewsByDate } from '@/lib/content/news';
 import { localizeNewsPosts, localizedNewsCategory } from '@/lib/news-i18n';
 
 export async function generateMetadata({
@@ -93,7 +93,7 @@ export default async function NewsPage({
               Sorted newest first. */}
       <section className="mx-auto max-w-[1600px] px-6 lg:px-12 py-24">
         <ul className="divide-y divide-[color:var(--color-neutral-700)]">
-          {localizeNewsPosts(getNewsByDate(), locale).map((post, i) => (
+          {localizeNewsPosts(await getNewsByDate(), locale).map((post, i) => (
             <Reveal key={post.slug} variant="up" delay={i * 60}>
               <li>
                 <Link

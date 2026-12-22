@@ -5,11 +5,12 @@ import { setRequestLocale, getTranslations } from 'next-intl/server';
 import { Reveal } from '@/components/motion/reveal';
 import { Button } from '@/components/primitives/button';
 import { buildMetadata, articleSchema, ogLocale } from '@/lib/seo';
-import { NEWS, getNewsPost } from '@/lib/news';
+import { getNewsByDate, getNewsPost } from '@/lib/content/news';
+import { RichText } from '@/components/content/rich-text';
 import { localizeNewsPost, localizedNewsCategory } from '@/lib/news-i18n';
 
 export async function generateStaticParams() {
-  return NEWS.map((n) => ({ slug: n.slug }));
+  return (await getNewsByDate()).map((n) => ({ slug: n.slug }));
 }
 
 export async function generateMetadata({
@@ -18,7 +19,7 @@ export async function generateMetadata({
   params: Promise<{ locale: string; slug: string }>;
 }) {
   const { locale, slug } = await params;
-  const raw = getNewsPost(slug);
+  const raw = await getNewsPost(slug);
   if (!raw) {
     return buildMetadata({
       title: 'News — Auraplex',
@@ -43,7 +44,7 @@ export default async function NewsArticlePage({
   const { locale, slug } = await params;
   setRequestLocale(locale);
   const t = await getTranslations('pages.news.article');
-  const raw = getNewsPost(slug);
+  const raw = await getNewsPost(slug);
   if (!raw) notFound();
   const post = localizeNewsPost(raw, locale);
 
@@ -116,9 +117,11 @@ export default async function NewsArticlePage({
 
         <Reveal variant="up" delay={300}>
           <div className="space-y-8 prose-editorial text-[color:var(--color-steel-soft)]">
-            {post.body.map((para, i) => (
-              <p key={i}>{para}</p>
-            ))}
+            {post.rich ? (
+              <RichText doc={post.rich} locale={locale} />
+            ) : (
+              post.body.map((para, i) => <p key={i}>{para}</p>)
+            )}
           </div>
         </Reveal>
 

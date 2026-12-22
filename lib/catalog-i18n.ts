@@ -338,6 +338,18 @@ export function localizedCategoryLabel(category: Category, locale: string): stri
  * other name-parsing logic keep working regardless of the active locale.
  */
 export function localizeMachine(m: Machine, locale: string): Machine {
+  // Records from the content admin carry their own translations; an empty
+  // Malay/Chinese field shows the English text, as the admin promises editors.
+  if (m.i18n) {
+    const t = locale === 'ms' || locale === 'zh' ? m.i18n[locale] : undefined;
+    return {
+      ...m,
+      nameEn: m.nameEn ?? m.name,
+      name: t?.name || m.name,
+      summary: t?.summary || m.summary,
+      specs: t?.specs?.length ? t.specs : m.specs,
+    };
+  }
   const overlay = OVERLAYS[locale]?.[m.slug];
   const localizedSummary =
     overlay?.summary ?? CATEGORY_SUMMARY_I18N[locale]?.[m.category] ?? m.summary;

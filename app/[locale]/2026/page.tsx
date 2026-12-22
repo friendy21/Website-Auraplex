@@ -3,12 +3,13 @@ import { Link } from '@/lib/navigation';
 import { setRequestLocale, getTranslations } from 'next-intl/server';
 import { Reveal } from '@/components/motion/reveal';
 import { buildMetadata, localizedMeta, ogLocale } from '@/lib/seo';
+import type { Machine } from '@/lib/catalog';
 import {
-  MACHINES,
+  getCategoryCounts,
   getFeaturedMachines,
+  getMachines,
   getMachinesWithCover,
-  categoryCounts,
-} from '@/lib/catalog';
+} from '@/lib/content/machines';
 import { localizeMachines, localizedCategoryLabel } from '@/lib/catalog-i18n';
 import { whatsappLink } from '@/lib/utils';
 import { AnimatedNumber } from '@/components/motion/animated-number';
@@ -65,19 +66,20 @@ export default async function YearInReviewPage({
     role: string;
     focus: string;
   }[];
+  const MACHINES = await getMachines();
   const showcase = localizeMachines(
     SHOWCASE_SLUGS.map((s) => MACHINES.find((m) => m.slug === s)).filter(
-      Boolean,
-    ) as typeof MACHINES,
+      (m): m is Machine => Boolean(m),
+    ),
     locale,
   );
 
-  const featured = localizeMachines(getFeaturedMachines(), locale);
-  const photographed = localizeMachines(getMachinesWithCover(), locale);
+  const featured = localizeMachines(await getFeaturedMachines(), locale);
+  const photographed = localizeMachines(await getMachinesWithCover(), locale);
   const catalogue = localizeMachines(MACHINES, locale);
   const hero = featured[0];
   const supporting = featured.slice(1, 4);
-  const counts = categoryCounts();
+  const counts = await getCategoryCounts();
 
   // Honest, verifiable stats — catalogue size, families, the real
   // photographed count, real exhibitions/recognition, served states,

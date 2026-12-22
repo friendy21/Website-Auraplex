@@ -11,7 +11,16 @@
 # setting them in the Nomad env{} block CANNOT change an already-built image.
 # They are therefore build args here, defaulted to the production values — see
 # the builder stage below.
-FROM node:22-slim AS deps
+#
+# Security: every stage uses the current Node.js LTS on Alpine (far fewer OS
+# packages, and so far fewer CVEs, than Debian), and the runtime image drops
+# npm/npx — the site runs as `node server.js`, and npm's bundled
+# dependencies were the bulk of scanner findings. Scan with:
+#   docker run --rm -v /var/run/docker.sock:/var/run/docker.sock \
+#     aquasec/trivy image --severity HIGH,CRITICAL <image>
+ARG NODE_IMAGE=node:26-alpine
+
+FROM ${NODE_IMAGE} AS deps
 WORKDIR /app
 COPY package.json package-lock.json* .npmrc* ./
 # Harden npm install against transient DNS / timeout blips on the runner:
@@ -23,7 +32,7 @@ RUN npm config set fetch-retries 5 \
  && npm config set fetch-timeout 600000 \
  && npm ci --no-audit --no-fund
 
-FROM node:22-slim AS builder
+FROM ${NODE_IMAGE} AS builder
 WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
@@ -44,16 +53,24 @@ ENV NEXT_PUBLIC_PLAUSIBLE_DOMAIN=$NEXT_PUBLIC_PLAUSIBLE_DOMAIN
 # postbuild (pagefind), exactly as it does locally.
 RUN npm run build
 
-FROM node:22-slim AS runner
+FROM ${NODE_IMAGE} AS runner
 WORKDIR /app
 ENV NODE_ENV=production
 ENV PORT=3000
 ENV HOSTNAME=0.0.0.0
 
-# The standalone build brings its own node_modules subset.
-COPY --from=builder /app/.next/standalone ./
-COPY --from=builder /app/.next/static ./.next/static
-COPY --from=builder /app/public ./public
+# Latest Alpine security fixes; remove the package managers the site never uses.
+RUN apk upgrade --no-cache \
+ && rm -rf /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack \
+           /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack \
+           /opt/yarn-* /usr/local/bin/yarn /usr/local/bin/yarnpkg
+
+# The standalone build brings its own node_modules subset. Owned by the
+# unprivileged `node` user, which needs write access to .next/ for the page
+# and image caches.
+COPY --from=builder --chown=node:node /app/.next/standalone ./
+COPY --from=builder --chown=node:node /app/.next/static ./.next/static
+COPY --from=builder --chown=node:node /app/public ./public
 
 # Ship the Nomad job spec INSIDE the image so the deploy runner never has to
 # fetch anything from GitHub — codeload.github.com has intermittently returned
@@ -62,5 +79,6 @@ COPY --from=builder /app/public ./public
 # the image; see .github/workflows/deploy.yml.
 COPY --from=builder /app/deploy/website.nomad.hcl /opt/nomad/website.nomad.hcl
 
+USER node
 EXPOSE 3000
 CMD ["node", "server.js"]

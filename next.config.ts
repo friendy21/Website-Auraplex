@@ -14,8 +14,9 @@ const config: NextConfig = {
   cacheComponents: true,
   images: {
     formats: ['image/avif', 'image/webp'],
+    // Photos uploaded in the content admin are served from this site at
+    // /media/<file> (app/media/[...path]/route.ts), so they need no entry here.
     remotePatterns: [
-      { protocol: 'https', hostname: 'cdn.sanity.io' },
       // YouTube video thumbnails for the product-gallery video slide. We only
       // use hqdefault.jpg (always-present 4:3), fetched via i.ytimg.com (the
       // canonical CDN host — youtube.com/vi/... issues a 301 to this).

@@ -8,8 +8,6 @@ import {
   machineFinderRecommend,
   recordMachineFinderLead,
 } from '@/actions/machine-finder';
-import { getMachine } from '@/lib/catalog';
-import { localizeMachine } from '@/lib/catalog-i18n';
 import { Button } from '@/components/primitives/button';
 
 type Msg = { role: 'user' | 'assistant'; content: string };
@@ -36,7 +34,10 @@ type Recommendation = {
  * request instead of tokens-as-they-arrive; feels identical for < 10s
  * responses which is where warm requests land.
  */
-export function MachineFinderChat() {
+/** Machines the recommender may point to, already in the page language. */
+export type FinderMachine = { slug: string; name: string };
+
+export function MachineFinderChat({ machines }: { machines: FinderMachine[] }) {
   const t = useTranslations('forms');
   const locale = useLocale() as 'en' | 'ms' | 'zh';
   const starters = t.raw('machineFinderStarters') as string[];
@@ -103,8 +104,8 @@ export function MachineFinderChat() {
       setMessages([...history, { role: 'assistant', content: replyText }]);
 
       if (result.recommendation) {
-        const rawMachine = getMachine(result.recommendation.recommendedSlug);
-        const machine = rawMachine ? localizeMachine(rawMachine, locale) : null;
+        const machine =
+          machines.find((m) => m.slug === result.recommendation?.recommendedSlug) ?? null;
 
         if (machine) {
           setRecommendation({

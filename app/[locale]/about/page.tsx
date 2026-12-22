@@ -10,7 +10,7 @@ import { TestimonialMarquee } from '@/components/sections/testimonial-marquee';
 import { PageHud } from '@/components/layout/page-hud';
 import { Button } from '@/components/primitives/button';
 import { buildMetadata, localizedMeta, ogLocale } from '@/lib/seo';
-import { MACHINES, getFeaturedMachines } from '@/lib/catalog';
+import { getFeaturedMachines, getMachines } from '@/lib/content/machines';
 import { whatsappLink } from '@/lib/utils';
 import { youtubeId } from '@/lib/youtube';
 import { ABOUT_BUILD_VIDEO_URL as BUILD_VIDEO_URL } from '@/lib/video-meta';
@@ -45,7 +45,8 @@ export default async function AboutPage({
     focus: string;
   }[];
 
-  const featured = getFeaturedMachines();
+  const MACHINES = await getMachines();
+  const featured = await getFeaturedMachines();
   const photographed = MACHINES.filter((m) => m.image !== null).length;
   const buildVideoId = youtubeId(BUILD_VIDEO_URL);
 

@@ -12,7 +12,8 @@ import {
   ogLocale,
   SITE,
 } from '@/lib/seo';
-import { GUIDES, GUIDE_UI, guideLocale, localizeGuide } from '@/lib/guides';
+import { GUIDE_UI, guideLocale, localizeGuide } from '@/lib/guides';
+import { getGuides } from '@/lib/content/guides';
 
 /** /[locale]/guides — index of the labelling-machine how-to articles. */
 
@@ -40,7 +41,7 @@ export default async function GuidesPage({
   setRequestLocale(locale);
   const ui = GUIDE_UI[guideLocale(locale)];
   const crumbs = crumbLabels(locale);
-  const guides = GUIDES.map((g) => localizeGuide(g, locale));
+  const guides = (await getGuides()).map((g) => localizeGuide(g, locale));
 
   const itemList = {
     '@context': 'https://schema.org',

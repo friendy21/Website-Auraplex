@@ -4,7 +4,7 @@ import { routing } from './lib/navigation-base';
 export default createMiddleware(routing);
 
 export const config = {
-  // Exclude `studio` (Sanity Studio lives at /studio, outside the [locale]
-  // tree) so next-intl doesn't redirect it to /en/studio → 404.
-  matcher: ['/((?!api|_next|_vercel|studio|.*\\..*).*)'],
+  // Exclude `media` (photos from the content admin, app/media/[...path],
+  // outside the [locale] tree) so next-intl doesn't redirect it to /en/media.
+  matcher: ['/((?!api|_next|_vercel|media/|.*\\..*).*)'],
 };

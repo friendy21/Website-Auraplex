@@ -1,13 +1,13 @@
 import { notFound } from 'next/navigation';
 import { setRequestLocale, getTranslations } from 'next-intl/server';
 import { buildMetadata } from '@/lib/seo';
-import { getMachine, MACHINES } from '@/lib/catalog';
+import { getMachine, getMachines } from '@/lib/content/machines';
 import { localizeMachine } from '@/lib/catalog-i18n';
 import { hasMachineModel } from '@/lib/models';
 import { ClientConfigurator } from '@/components/three/client-configurator';
 
 export async function generateStaticParams() {
-  return MACHINES.map((m) => ({ slug: m.slug }));
+  return (await getMachines()).map((m) => ({ slug: m.slug }));
 }
 
 export async function generateMetadata({
@@ -16,7 +16,7 @@ export async function generateMetadata({
   params: Promise<{ locale: string; slug: string }>;
 }) {
   const { locale, slug } = await params;
-  const raw = getMachine(slug);
+  const raw = await getMachine(slug);
   const p = raw ? localizeMachine(raw, locale) : null;
   const t = await getTranslations({ locale, namespace: 'configurator' });
   return buildMetadata({
@@ -37,7 +37,7 @@ export default async function ConfiguratorPage({
   const { locale, slug } = await params;
   setRequestLocale(locale);
 
-  const raw = getMachine(slug);
+  const raw = await getMachine(slug);
   if (!raw) notFound();
   const p = localizeMachine(raw, locale);
 

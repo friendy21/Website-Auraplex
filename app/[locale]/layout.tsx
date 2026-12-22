@@ -13,6 +13,7 @@ import { locales, type Locale } from '@/lib/i18n';
 import { buildMetadata, localizedMeta, organizationSchema, websiteSchema } from '@/lib/seo';
 import { Header } from '@/components/layout/header';
 import { Footer } from '@/components/layout/footer';
+import { getBusinessDetails } from '@/lib/content/settings';
 import { WhatsAppButton } from '@/components/layout/whatsapp-button';
 import { AuraplexFaqChat } from '@/components/forms/auraplex-faq-chat';
 // CustomCursor is wired as a VISUAL OVERLAY only — native cursor stays
@@ -123,6 +124,7 @@ export default async function LocaleLayout({
   setRequestLocale(locale);
   const messages = await getMessages();
   const tc = await getTranslations('common');
+  const business = await getBusinessDetails();
 
   return (
     <html
@@ -133,7 +135,7 @@ export default async function LocaleLayout({
       <head>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema()) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema(business)) }}
         />
         <script
           type="application/ld+json"
@@ -165,7 +167,7 @@ export default async function LocaleLayout({
               </Suspense>
               <main id="main">{children}</main>
               <Suspense fallback={null}>
-                <Footer />
+                <Footer locale={locale} />
               </Suspense>
               <Suspense fallback={null}>
                 <WhatsAppButton />

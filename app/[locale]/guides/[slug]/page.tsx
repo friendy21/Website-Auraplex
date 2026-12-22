@@ -15,16 +15,12 @@ import {
   seoKeywords,
   SITE,
 } from '@/lib/seo';
-import { getMachine, type Machine } from '@/lib/catalog';
+import type { Machine } from '@/lib/catalog';
+import { getMachine } from '@/lib/content/machines';
+import { getGuide, getGuides } from '@/lib/content/guides';
+import { RichText } from '@/components/content/rich-text';
 import { localizeMachine } from '@/lib/catalog-i18n';
-import {
-  GUIDES,
-  GUIDE_UI,
-  getGuide,
-  guideLocale,
-  localizeGuide,
-  type GuideBlock,
-} from '@/lib/guides';
+import { GUIDE_UI, guideLocale, localizeGuide, type GuideBlock } from '@/lib/guides';
 
 /**
  * /[locale]/guides/[slug] — one evergreen labelling-machine article, ported
@@ -32,7 +28,7 @@ import {
  */
 
 export async function generateStaticParams() {
-  return GUIDES.map((g) => ({ slug: g.slug }));
+  return (await getGuides()).map((g) => ({ slug: g.slug }));
 }
 
 export async function generateMetadata({
@@ -41,7 +37,7 @@ export async function generateMetadata({
   params: Promise<{ locale: string; slug: string }>;
 }) {
   const { locale, slug } = await params;
-  const raw = getGuide(slug);
+  const raw = await getGuide(slug);
   if (!raw) {
     return buildMetadata({
       title: 'Guides — Auraplex',
@@ -110,17 +106,16 @@ export default async function GuidePage({
 }) {
   const { locale, slug } = await params;
   setRequestLocale(locale);
-  const raw = getGuide(slug);
+  const raw = await getGuide(slug);
   if (!raw) notFound();
   const g = localizeGuide(raw, locale);
   const ui = GUIDE_UI[guideLocale(locale)];
   const crumbs = crumbLabels(locale);
 
-  const machines = g.machines
-    .map((s) => getMachine(s))
+  const machines = (await Promise.all(g.machines.map((s) => getMachine(s))))
     .filter((m): m is Machine => Boolean(m))
     .map((m) => localizeMachine(m, locale));
-  const others = GUIDES.filter((o) => o.slug !== slug).map((o) => localizeGuide(o, locale));
+  const others = (await getGuides()).filter((o) => o.slug !== slug).map((o) => localizeGuide(o, locale));
 
   const formattedDate = new Date(g.date).toLocaleDateString(`${locale}-MY`, {
     year: 'numeric',
@@ -217,9 +212,11 @@ export default async function GuidePage({
         </div>
 
         <div className="space-y-6 prose-editorial text-lg text-[color:var(--color-steel-soft)]">
-          {g.body.map((block, i) => (
-            <Block key={i} block={block} locale={locale} />
-          ))}
+          {g.rich ? (
+            <RichText doc={g.rich} locale={locale} />
+          ) : (
+            g.body.map((block, i) => <Block key={i} block={block} locale={locale} />)
+          )}
         </div>
 
         {g.gallery && g.gallery.length > 0 && (

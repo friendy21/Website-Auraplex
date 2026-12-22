@@ -1,11 +1,10 @@
 /**
- * Static news posts.
+ * Built-in news posts.
  *
- * Why static and not Sanity? The real autolabellermalaysia.com has a
- * News & Events nav item but appears to publish thinly. A handful of
- * anchor posts shipped as code is a better baseline than an empty
- * Sanity collection — easier to keep accurate, no editing overhead.
- * Migrate to Sanity once the cadence justifies a CMS.
+ * Posts are edited in the content admin (friendy21/auraplex-cms); the site
+ * reads them through lib/content/news.ts. This list is the fallback used when
+ * the admin isn't configured (builds, local dev) or can't be reached, and the
+ * source `npm run seed:cms` copied into the admin.
  *
  * Editorial guidelines:
  *  - Posts are the REAL events published on auraplex.com.my (MIMF /
@@ -16,6 +15,8 @@
  *  - Body is plain markdown-ish strings — the detail page renders them
  *    as paragraphs without parsing markdown syntax (keep it simple).
  */
+
+import type { RichText } from './content/rich-text';
 
 export type NewsPost = {
   slug: string;
@@ -43,6 +44,15 @@ export type NewsPost = {
   ctaLabel?: string;
   /** Body — array of paragraph strings, rendered in order. */
   body: string[];
+  /** Formatted body from the content admin; when present it replaces `body`. */
+  rich?: RichText;
+  /** Present on posts from the content admin: their own Malay/Chinese text.
+   *  localizeNewsPost prefers it over the overlays in lib/news-i18n.ts. */
+  i18n?: Partial<
+    Record<'ms' | 'zh', { title?: string; summary?: string; imageAlt?: string; ctaLabel?: string; rich?: RichText }>
+  >;
+  /** ISO time of the last edit in the admin (sitemap lastmod). */
+  updatedAt?: string;
 };
 
 export const NEWS: NewsPost[] = [

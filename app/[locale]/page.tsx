@@ -1,11 +1,7 @@
 import { setRequestLocale, getTranslations } from 'next-intl/server';
 import { buildMetadata, localizedMeta, ogLocale } from '@/lib/seo';
-import {
-  categoryCounts,
-  getMachinesByCategory,
-  getMachinesWithCover,
-  type Category,
-} from '@/lib/catalog';
+import type { Category } from '@/lib/catalog';
+import { getCategoryCounts, getMachines, getMachinesWithCover } from '@/lib/content/machines';
 import { localizeMachines, localizedCategoryLabel } from '@/lib/catalog-i18n';
 import { HeroCinematic } from '@/components/sections/hero-cinematic';
 import { LiveDataTicker } from '@/components/sections/live-data-ticker';
@@ -39,12 +35,13 @@ export default async function Home({
   setRequestLocale(locale);
   const t = await getTranslations('home');
 
-  const counts = categoryCounts();
+  const counts = await getCategoryCounts();
+  const allMachines = await getMachines();
   const repImage = (cat: Category) =>
-    getMachinesByCategory(cat).find((m) => m.image)?.image ?? null;
+    allMachines.find((m) => m.category === cat && m.image)?.image ?? null;
 
   // Real machines (with cover art) for the Hyperscroll flythrough.
-  const flythrough = localizeMachines(getMachinesWithCover(), locale).map((m) => ({
+  const flythrough = localizeMachines(await getMachinesWithCover(), locale).map((m) => ({
     image: m.image as string,
     slug: m.slug,
     name: m.name,

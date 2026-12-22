@@ -246,6 +246,19 @@ export function localizedNewsCategory(category: NewsPost['category'], locale: st
 
 /** Return a news post with its display fields translated for `locale`. */
 export function localizeNewsPost(post: NewsPost, locale: string): NewsPost {
+  // Posts from the content admin carry their own translations (English
+  // fallback for empty fields, as the admin promises editors).
+  if (post.i18n) {
+    const t = locale === 'ms' || locale === 'zh' ? post.i18n[locale] : undefined;
+    return {
+      ...post,
+      title: t?.title || post.title,
+      summary: t?.summary || post.summary,
+      imageAlt: t?.imageAlt || post.imageAlt,
+      ctaLabel: t?.ctaLabel || post.ctaLabel,
+      rich: t?.rich ?? post.rich,
+    };
+  }
   const overlay = OVERLAYS[locale]?.[post.slug];
   if (!overlay) return post;
   return {

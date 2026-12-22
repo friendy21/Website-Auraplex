@@ -36,7 +36,22 @@ export type Machine = RawMachine & {
    *  videos are shown before photos. Empty array = photos only. Populate from
    *  MACHINE_VIDEOS, where a single URL or an array is both accepted. */
   videos: string[];
+  /** Present when the record came from the content admin (lib/content/machines.ts):
+   *  that machine's own Malay/Chinese text. localizeMachine prefers it over the
+   *  built-in overlays in lib/catalog-i18n.ts. */
+  i18n?: Partial<Record<'ms' | 'zh', { name?: string; summary?: string; specs?: MachineSpec[] }>>;
+  /** Search title/description overrides per locale, set in the admin. */
+  seo?: {
+    title?: Partial<Record<'en' | 'ms' | 'zh', string>>;
+    description?: Partial<Record<'en' | 'ms' | 'zh', string>>;
+  };
+  /** YouTube details from the admin, keyed by video id; else lib/video-meta.ts. */
+  videoMeta?: Record<string, { title: string; description: string; uploadDate: string; duration: string }>;
+  /** ISO time of the last edit in the admin (sitemap lastmod). */
+  updatedAt?: string;
 };
+
+export type MachineSpec = { label: string; value: string; unit?: string };
 
 const CATEGORY_SUMMARY: Record<Category, string> = {
   labelling:

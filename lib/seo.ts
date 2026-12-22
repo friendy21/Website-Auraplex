@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
-import { VIDEO_META } from './video-meta';
+import { VIDEO_META, type VideoMeta } from './video-meta';
 import { youtubeId, youtubeThumbnail } from './youtube';
+import { BUILT_IN_BUSINESS, intlPhone, oneLineAddress, type BusinessDetails } from './content/business';
 
 // Single source of truth for the production origin. Override per-environment
 // with NEXT_PUBLIC_SITE_URL; defaults to the verified live business domain.
@@ -293,15 +294,6 @@ export function buildMetadata(opts: {
   };
 }
 
-const POSTAL_ADDRESS = {
-  '@type': 'PostalAddress',
-  streetAddress: 'No 5, Jalan BS9/7B, Taman Bukit Serdang, Seksyen 9',
-  postalCode: '43300',
-  addressLocality: 'Seri Kembangan',
-  addressRegion: 'Selangor',
-  addressCountry: 'MY',
-} as const;
-
 /**
  * The business entity, emitted site-wide from the locale layout. Typed as
  * LocalBusiness (an Organization subtype) so the same @id carries both the
@@ -309,10 +301,12 @@ const POSTAL_ADDRESS = {
  * replaces the separate LocalBusiness block that only /contact used to emit,
  * which shared this @id but disagreed on areaServed.
  *
- * `geo` is deliberately absent: it must come from the Google Business Profile
- * pin, not be guessed.
+ * Address, phones, email, hours and social profiles come from the content
+ * admin's Business details (pass getBusinessDetails()). `geo` is emitted only
+ * once a Google Business Profile pin has been entered there — never guessed.
  */
-export function organizationSchema() {
+export function organizationSchema(b: BusinessDetails = BUILT_IN_BUSINESS) {
+  const a = b.address;
   return {
     '@context': 'https://schema.org',
     '@type': 'LocalBusiness',
@@ -324,7 +318,7 @@ export function organizationSchema() {
       'Malaysian manufacturer of automatic and semi-automatic labelling machines, sticker label applicators, packaging and band sealing machines, based in Seri Kembangan, Selangor.',
     slogan: 'Your factory automation solution. Engineered in Selangor.',
     url: SITE,
-    email: 'sales.auraplex@gmail.com',
+    email: b.email,
     logo: `${SITE}/brand/auraplex-logo.png`,
     image: `${SITE}/brand/auraplex-logo.png`,
     areaServed: [
@@ -353,42 +347,39 @@ export function organizationSchema() {
       propertyID: 'SSM',
       value: '202101018075',
     },
-    // Real profiles verified against the live autolabellermalaysia.com
-    // footer (canonical URLs, tracking params stripped).
-    sameAs: [
-      'https://www.facebook.com/p/Auraplex-100068561114645',
-      'https://www.instagram.com/auraplex_/',
-      'https://www.youtube.com/@auraplex5219',
-      'https://www.tiktok.com/@auraplex_',
-      'https://www.linkedin.com/company/auraplex/',
-      'https://shopee.com.my/auraplex',
-    ],
-    address: POSTAL_ADDRESS,
-    hasMap: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-      'Auraplex Sdn Bhd, No 5, Jalan BS9/7B, Taman Bukit Serdang, 43300 Seri Kembangan, Selangor',
-    )}`,
-    telephone: '+60-3-8940-7709',
-    openingHoursSpecification: [
-      {
-        '@type': 'OpeningHoursSpecification',
-        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-        opens: '09:00',
-        closes: '18:00',
-      },
-      {
-        '@type': 'OpeningHoursSpecification',
-        dayOfWeek: 'Saturday',
-        opens: '09:00',
-        closes: '15:00',
-      },
-    ],
-    contactPoint: {
-      '@type': 'ContactPoint',
-      contactType: 'sales',
-      telephone: '+60-1700-82-6502',
-      areaServed: 'MY',
-      availableLanguage: ['English', 'Malay', 'Chinese'],
+    sameAs: b.social.map((x) => x.url),
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: a.street,
+      postalCode: a.postalCode,
+      addressLocality: a.city,
+      addressRegion: a.state,
+      addressCountry: 'MY',
     },
+    ...(a.latitude !== undefined && a.longitude !== undefined
+      ? { geo: { '@type': 'GeoCoordinates', latitude: a.latitude, longitude: a.longitude } }
+      : {}),
+    hasMap: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+      `Auraplex Sdn Bhd, ${oneLineAddress(b)}`,
+    )}`,
+    telephone: intlPhone(b.phone),
+    openingHoursSpecification: b.openingHours.map((h) => ({
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: h.days.length === 1 ? h.days[0] : h.days,
+      opens: h.opens,
+      closes: h.closes,
+    })),
+    ...(b.salesHotline
+      ? {
+          contactPoint: {
+            '@type': 'ContactPoint',
+            contactType: 'sales',
+            telephone: intlPhone(b.salesHotline),
+            areaServed: 'MY',
+            availableLanguage: ['English', 'Malay', 'Chinese'],
+          },
+        }
+      : {}),
   };
 }
 
@@ -497,12 +488,16 @@ export function articleSchema(a: {
  * without uploadDate is flagged invalid by Search Console, so emitting
  * nothing beats emitting a broken item.
  */
-export function videoObjectSchemas(urls: string[]) {
+/**
+ * @param meta  video details from the content admin (Machine.videoMeta); ids
+ *              missing there fall back to the snapshot in lib/video-meta.ts.
+ */
+export function videoObjectSchemas(urls: string[], meta: Record<string, VideoMeta> = {}) {
   const ids = [...new Set(urls.map((u) => youtubeId(u)).filter((id): id is string => !!id))];
   return ids
-    .filter((id) => VIDEO_META[id])
+    .filter((id) => meta[id] ?? VIDEO_META[id])
     .map((id) => {
-      const v = VIDEO_META[id];
+      const v = meta[id] ?? VIDEO_META[id];
       return {
         '@context': 'https://schema.org',
         '@type': 'VideoObject',
