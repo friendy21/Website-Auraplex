@@ -1,8 +1,9 @@
 'use client';
 
 import Image from 'next/image';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { youtubePoster } from '@/lib/youtube';
+import { usePauseWhenHidden, youtubeEmbedSrc } from './youtube-player';
 
 /**
  * Click-to-play YouTube embed (a "facade"): the page loads only a poster
@@ -26,12 +27,16 @@ export function YouTubeFacade({
   playLabel: string;
 }) {
   const [playing, setPlaying] = useState(false);
+  const frameRef = useRef<HTMLIFrameElement>(null);
+  // Switching browser tab or app pauses the video instead of letting it play on unseen.
+  usePauseWhenHidden(frameRef, playing);
 
   return (
     <div className="relative aspect-video overflow-hidden border border-[color:var(--color-neutral-700)] bg-[color:var(--color-neutral-800)]">
       {playing ? (
         <iframe
-          src={`https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0&modestbranding=1&playsinline=1`}
+          ref={frameRef}
+          src={youtubeEmbedSrc(videoId)}
           title={iframeTitle}
           allow="autoplay; accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
           referrerPolicy="strict-origin-when-cross-origin"

@@ -6,6 +6,7 @@ import { useTranslations } from 'next-intl';
 import { CursorSpotlight } from '@/components/motion/cursor-spotlight';
 import { TiltCard } from '@/components/motion/tilt-card';
 import { youtubeId, youtubePoster } from '@/lib/youtube';
+import { usePauseWhenHidden, youtubeEmbedSrc } from './youtube-player';
 
 /**
  * A slide in the carousel: either a still image or a YouTube video. The video
@@ -54,7 +55,8 @@ type Props = {
  * play affordance; clicking swaps the thumbnail for an autoplaying
  * youtube-nocookie iframe. Only ONE video can play at a time — scrolling to
  * another slide (video or image) resets the playing slide back to its
- * thumbnail so we don't leave audio playing out of view.
+ * thumbnail so we don't leave audio playing out of view, and leaving the
+ * browser tab pauses it (components/sections/youtube-player.ts).
  *
  * VIEW-TRANSITION MORPH: the grid→detail morph uses
  * `viewTransitionName: product-${productId}` on the cover image. That morph
@@ -92,6 +94,11 @@ export function ProductGallery({ images, alt, productId, videos = [] }: Props) {
   const [playingSlideIndex, setPlayingSlideIndex] = useState<number | null>(null);
 
   const trackRef = useRef<HTMLDivElement>(null);
+  /** The one video iframe that exists while a video plays. */
+  const playerRef = useRef<HTMLIFrameElement>(null);
+  // Leaving the browser tab (or app) pauses the playing video.
+  usePauseWhenHidden(playerRef, playingSlideIndex !== null);
+
   const rafRef = useRef(0);
   /** Mirror of `active` for use inside the rAF callback below, where we don't
    *  want to depend on a stale closure of `active` to decide whether the slide
@@ -211,7 +218,8 @@ export function ProductGallery({ images, alt, productId, videos = [] }: Props) {
                   >
                     {isPlaying ? (
                       <iframe
-                        src={`https://www.youtube-nocookie.com/embed/${slide.id}?autoplay=1&rel=0&modestbranding=1&playsinline=1`}
+                        ref={playerRef}
+                        src={youtubeEmbedSrc(slide.id)}
                         title={t('video.iframeTitle', { name: alt })}
                         allow="autoplay; accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                         referrerPolicy="strict-origin-when-cross-origin"

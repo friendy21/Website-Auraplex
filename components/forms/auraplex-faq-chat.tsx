@@ -5,6 +5,7 @@ import { Send, Sparkles, X } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import { PlainLink as Link } from '@/lib/navigation';
 import { WhatsAppCta } from '@/components/forms/whatsapp-cta';
+import { ChatText } from '@/components/forms/chat-text';
 
 /**
  * Auraplex FAQ Chat — floating support widget.
@@ -330,8 +331,8 @@ function MessageBubble({ msg }: { msg: Msg }) {
               : 'border-[color:var(--color-neutral-700)] bg-[color:var(--color-neutral-800)]'
         }`}
       >
-        <div className="whitespace-pre-wrap text-sm leading-relaxed text-[color:var(--color-paper)]">
-          {msg.content}
+        <div className="text-sm leading-relaxed text-[color:var(--color-paper)]">
+          {isUser ? <span className="whitespace-pre-wrap">{msg.content}</span> : <ChatText text={msg.content} />}
         </div>
         {!isUser && (
           <div className="mt-3 space-y-3 border-t border-[color:var(--color-neutral-700)] pt-3">

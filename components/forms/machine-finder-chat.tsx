@@ -10,8 +10,14 @@ import {
 } from '@/actions/machine-finder';
 import { Button } from '@/components/primitives/button';
 import { WhatsAppCta } from '@/components/forms/whatsapp-cta';
+import { ChatText } from '@/components/forms/chat-text';
 
-type Msg = { role: 'user' | 'assistant'; content: string };
+type Msg = {
+  role: 'user' | 'assistant';
+  content: string;
+  /** A failure notice shown as an assistant bubble: never sent back to the AI, and offers a retry. */
+  error?: boolean;
+};
 type Confidence = 'high' | 'medium' | 'low';
 type Recommendation = {
   slug: string;
@@ -64,31 +70,41 @@ export function MachineFinderChat({ machines }: { machines: FinderMachine[] }) {
     scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
   }, [messages, recommendation, pending]);
 
-  async function send(override?: string) {
+  function send(override?: string) {
     const text = (override ?? input).trim();
     if (!text || pending) return;
+    setInput('');
+    void run([...messages, { role: 'user', content: text }]);
+  }
 
-    const userMsg: Msg = { role: 'user', content: text };
-    const history = [...messages, userMsg];
+  /** Re-send the last question after a failure, without retyping it. */
+  function retry() {
+    if (pending) return;
+    const last = messages[messages.length - 1];
+    if (!last?.error) return;
+    void run(messages.slice(0, -1));
+  }
+
+  /** Ask the AI about `history` (which ends with the visitor's latest message). */
+  async function run(history: Msg[]) {
+    const fail = (key: 'machineFinderError' | 'machineFinderRateLimited') =>
+      setMessages([...history, { role: 'assistant', content: t(key), error: true }]);
+
     // Add an empty assistant bubble immediately so the ThinkingDots render
     // in place of the incoming reply (matches the old streaming UX).
     setMessages([...history, { role: 'assistant', content: '' }]);
-    setInput('');
     setPending(true);
 
     try {
       const result = await machineFinderRecommend(
-        // Only user/assistant turns go to the backend, and the seeded welcome
-        // isn't a real turn — trim it.
-        history.filter((_, i) => i > 0 || history[0].role === 'user'),
+        // Only real turns go to the backend: not the seeded welcome, and not
+        // our own error notices.
+        history.filter((m, i) => !m.error && (i > 0 || m.role === 'user')),
         locale,
       );
 
       if (!result.ok) {
-        setMessages([
-          ...history,
-          { role: 'assistant', content: t('machineFinderError') },
-        ]);
+        fail(result.reason === 'rate_limited' ? 'machineFinderRateLimited' : 'machineFinderError');
         return;
       }
 
@@ -96,11 +112,11 @@ export function MachineFinderChat({ machines }: { machines: FinderMachine[] }) {
       // a short intro line so the transcript reads naturally. Backend prompt
       // is tuned to include a preamble but qwen occasionally jumps straight
       // to JSON — this is the client-side safety net.
-      const replyText =
-        result.reply.trim() ||
-        (result.recommendation
-          ? t('machineFinderRecommendationIntro')
-          : t('machineFinderError'));
+      const replyText = result.reply.trim() || (result.recommendation ? t('machineFinderRecommendationIntro') : '');
+      if (!replyText) {
+        fail('machineFinderError');
+        return;
+      }
 
       setMessages([...history, { role: 'assistant', content: replyText }]);
 
@@ -119,17 +135,14 @@ export function MachineFinderChat({ machines }: { machines: FinderMachine[] }) {
             recommendedSlug: machine.slug,
             locale,
             transcript: [
-              ...history,
+              ...history.filter((m) => !m.error),
               { role: 'assistant', content: replyText },
             ],
           });
         }
       }
     } catch {
-      setMessages([
-        ...history,
-        { role: 'assistant', content: t('machineFinderError') },
-      ]);
+      fail('machineFinderError');
     } finally {
       setPending(false);
       inputRef.current?.focus();
@@ -163,6 +176,8 @@ export function MachineFinderChat({ machines }: { machines: FinderMachine[] }) {
             isLast={i === messages.length - 1}
             pending={pending && i === messages.length - 1}
             animateIn={i >= seedCount}
+            error={m.error}
+            onRetry={m.error && i === messages.length - 1 ? retry : undefined}
             // What the visitor last asked, so the WhatsApp message has context.
             question={messages.slice(0, i).reverse().find((x) => x.role === 'user')?.content}
           />
@@ -255,6 +270,8 @@ function MessageBubble({
   pending,
   animateIn,
   question,
+  error,
+  onRetry,
 }: {
   role: 'user' | 'assistant';
   content: string;
@@ -262,7 +279,10 @@ function MessageBubble({
   pending: boolean;
   animateIn: boolean;
   question?: string;
+  error?: boolean;
+  onRetry?: () => void;
 }) {
+  const t = useTranslations('forms');
   const isUser = role === 'user';
   const empty = content === '';
 
@@ -285,9 +305,18 @@ function MessageBubble({
         {empty && isLast && pending ? (
           <ThinkingDots />
         ) : (
-          <div className="whitespace-pre-wrap prose-editorial text-sm leading-relaxed">
-            {content}
+          <div className="prose-editorial text-sm leading-relaxed">
+            {isUser ? <span className="whitespace-pre-wrap">{content}</span> : <ChatText text={content} />}
           </div>
+        )}
+        {error && onRetry && (
+          <button
+            type="button"
+            onClick={onRetry}
+            className="mt-3 inline-flex items-center border border-[color:var(--color-signal)] px-3.5 py-2 font-mono text-[10px] uppercase tracking-[0.12em] text-[color:var(--color-signal-bright)] transition-colors hover:bg-[color:var(--color-signal)] hover:text-[color:var(--color-ink)]"
+          >
+            {t('machineFinderRetry')}
+          </button>
         )}
         {/* Every assistant reply offers a person on WhatsApp. */}
         {!isUser && !empty && (

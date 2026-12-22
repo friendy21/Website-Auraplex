@@ -70,6 +70,10 @@ the floating **AI assistant** (`components/forms/auraplex-faq-chat.tsx`) and the
   service's ingestion at one of these URLs and re-run it after content changes.
 - The Machine Finder sends the catalogue as currently published (`getMachines()`),
   not the built-in copy.
+- If a Machine Finder request fails, the site retries once, shows the visitor a
+  "Try again" button (a rate limit gets its own message), and logs the cause in the
+  website's server log as `[machine-finder] attempt N: HTTP … / error`. Failure
+  notices are never sent back to the AI as if it had said them.
 
 ## Stack notes
 

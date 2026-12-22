@@ -35,7 +35,12 @@ export type MachineFinderResult =
         reasons: string[];
       } | null;
     }
-  | { ok: false; error: string };
+  | {
+      ok: false;
+      error: string;
+      /** rate_limited: the visitor asked too much too fast; unavailable: anything else. */
+      reason: 'rate_limited' | 'unavailable';
+    };
 
 /**
  * Build the trimmed catalog payload sent to the backend. The backend cares
@@ -69,51 +74,68 @@ export async function machineFinderRecommend(
   locale: 'en' | 'ms' | 'zh' = 'en',
 ): Promise<MachineFinderResult> {
   if (history.length === 0) {
-    return { ok: false, error: 'History cannot be empty' };
+    return { ok: false, error: 'History cannot be empty', reason: 'unavailable' };
   }
 
-  try {
-    const res = await fetch(`${CHAT_API_URL}/recommend`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        history,
-        catalog: buildCatalogPayload(await getMachines()),
-        locale,
-      }),
-      // Recommender: ~15-30s cold, 3-10s warm. Guard against proxy trims.
-      signal: AbortSignal.timeout(90_000),
-    });
+  const body = JSON.stringify({
+    history,
+    catalog: buildCatalogPayload(await getMachines()),
+    locale,
+  });
 
-    if (res.status === 429) {
-      const j = (await res.json().catch(() => ({}))) as { detail?: string };
-      return { ok: false, error: j.detail ?? 'Rate limit exceeded' };
+  // The recommender is a language model: now and then a request fails for no
+  // lasting reason (a malformed answer, a restart). One quick retry fixes most
+  // of those; a timeout or a rate limit is not retried.
+  let lastError = 'Unknown error';
+  for (const attempt of [1, 2]) {
+    try {
+      const res = await fetch(`${CHAT_API_URL}/recommend`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body,
+        // Recommender: ~15-30s cold, 3-10s warm. Guard against proxy trims.
+        signal: AbortSignal.timeout(90_000),
+      });
+
+      if (res.status === 429) {
+        const j = (await res.json().catch(() => ({}))) as { detail?: string };
+        return { ok: false, error: j.detail ?? 'Rate limit exceeded', reason: 'rate_limited' };
+      }
+
+      if (!res.ok) {
+        const detail = (await res.text().catch(() => '')).slice(0, 300);
+        lastError = `Backend error (${res.status})`;
+        // Shown in the Nomad logs, so a failure can be traced to its cause.
+        console.error(`[machine-finder] attempt ${attempt}: HTTP ${res.status} ${detail}`);
+        if (res.status >= 500 && attempt === 1) continue;
+        return { ok: false, error: lastError, reason: 'unavailable' };
+      }
+
+      const data = (await res.json()) as {
+        reply: string;
+        recommendation:
+          | {
+              recommendedSlug: string;
+              confidence?: 'high' | 'medium' | 'low';
+              reasons: string[];
+            }
+          | null;
+      };
+
+      return {
+        ok: true,
+        reply: data.reply ?? '',
+        recommendation: data.recommendation ?? null,
+      };
+    } catch (err) {
+      lastError = err instanceof Error ? err.message : 'Unknown error';
+      console.error(`[machine-finder] attempt ${attempt}: ${lastError}`);
+      const timedOut = err instanceof Error && (err.name === 'TimeoutError' || err.name === 'AbortError');
+      if (!timedOut && attempt === 1) continue;
+      break;
     }
-
-    if (!res.ok) {
-      return { ok: false, error: `Backend error (${res.status})` };
-    }
-
-    const data = (await res.json()) as {
-      reply: string;
-      recommendation:
-        | {
-            recommendedSlug: string;
-            confidence?: 'high' | 'medium' | 'low';
-            reasons: string[];
-          }
-        | null;
-    };
-
-    return {
-      ok: true,
-      reply: data.reply ?? '',
-      recommendation: data.recommendation ?? null,
-    };
-  } catch (err) {
-    const message = err instanceof Error ? err.message : 'Unknown error';
-    return { ok: false, error: message };
   }
+  return { ok: false, error: lastError, reason: 'unavailable' };
 }
 
 /**

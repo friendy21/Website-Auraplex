@@ -491,7 +491,9 @@
       "Balang kosmetik bulat, label atas, larian pendek dengan kerap menukar produk.",
       "Mengimpal beg pada barisan berterusan — mesin pembungkusan apa yang sesuai?",
       "Kami mahu membuat prototaip lekapan secara dalaman dengan pencetakan 3D."
-    ]
+    ],
+    "machineFinderRateLimited": "Anda menghantar terlalu banyak soalan dalam masa singkat. Sila tunggu seminit dan cuba lagi, atau WhatsApp pasukan kami.",
+    "machineFinderRetry": "Cuba lagi"
   },
   "footer": {
     "rights": "© 2026 Auraplex SDN BHD. Hak cipta terpelihara.",

@@ -491,7 +491,9 @@
       "圆形化妆品罐，顶部贴标，小批量且频繁换型。",
       "在连续产线上封口袋装——哪种包装机合适？",
       "我们想用 3D 打印在内部制作夹具原型。"
-    ]
+    ],
+    "machineFinderRateLimited": "您在短时间内发送了过多问题。请稍等一分钟后重试，或通过 WhatsApp 联系我们的团队。",
+    "machineFinderRetry": "重试"
   },
   "footer": {
     "rights": "© 2026 Auraplex SDN BHD. 版权所有。",
