@@ -42,7 +42,7 @@ export function ValuePropGrid() {
               backgroundSize: '48px 48px',
             }}
           >
-            <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-[color:var(--color-signal)] mb-8">
+            <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-[color:var(--color-signal)] mb-8">
               — {one.num}
             </div>
             <h3 className="font-display text-[clamp(2.5rem,8vw,7rem)] tracking-[-0.03em] leading-[0.92] max-w-5xl">
@@ -60,7 +60,7 @@ export function ValuePropGrid() {
         <div className="grid grid-cols-12 gap-6 items-center">
           <Reveal variant="up" className="col-span-12 md:col-span-5 order-2 md:order-1">
             <div className="border border-[color:var(--color-neutral-700)] bg-[color:var(--color-neutral-800)]/40 p-8 md:p-10">
-              <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-[color:var(--color-steel)] mb-4">
+              <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-[color:var(--color-steel)] mb-4">
                 {cap('label')}
               </div>
               <ul className="space-y-3 font-display text-2xl md:text-3xl tracking-[-0.01em] leading-tight">
@@ -73,7 +73,7 @@ export function ValuePropGrid() {
               </ul>
 
               <div className="mt-10 pt-8 border-t border-[color:var(--color-neutral-700)]">
-                <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-[color:var(--color-steel)] mb-3">
+                <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-[color:var(--color-steel)] mb-3">
                   {cap('leadTimeLabel')}
                 </div>
                 <div className="font-display text-5xl text-[color:var(--color-paper)]">
@@ -88,7 +88,7 @@ export function ValuePropGrid() {
             delay={120}
             className="col-span-12 md:col-span-6 md:col-start-7 order-1 md:order-2"
           >
-            <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-[color:var(--color-signal)] mb-6 md:text-right">
+            <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-[color:var(--color-signal)] mb-6 md:text-right">
               — {two.num}
             </div>
             <h3 className="font-display text-[clamp(2rem,5vw,4rem)] tracking-[-0.02em] leading-[1] md:text-right">
@@ -105,7 +105,7 @@ export function ValuePropGrid() {
       {three && (
         <div className="relative grid grid-cols-12 gap-6 min-h-[420px]">
           <Reveal variant="up" className="col-span-12 md:col-span-6 z-10">
-            <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-[color:var(--color-signal)] mb-6">
+            <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-[color:var(--color-signal)] mb-6">
               — {three.num}
             </div>
             <h3 className="font-display text-[clamp(2rem,5vw,4rem)] tracking-[-0.02em] leading-[1]">

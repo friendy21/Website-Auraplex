@@ -66,7 +66,7 @@ export function InternshipForm({ locale }: { locale: string }) {
 
       {/* Field picker — same pill style as ContactForm's intent picker */}
       <fieldset className="pb-4">
-        <legend className="font-mono text-[10px] uppercase tracking-[0.3em] text-[color:var(--color-steel)] mb-3">
+        <legend className="font-mono text-[11px] uppercase tracking-[0.3em] text-[color:var(--color-steel)] mb-3">
           {t('fieldLabel')}
         </legend>
         <input type="hidden" name="field" value={field} />
@@ -79,7 +79,7 @@ export function InternshipForm({ locale }: { locale: string }) {
                 key={key}
                 onClick={() => setField(key)}
                 aria-pressed={active}
-                className={`px-3 py-2 font-mono text-[11px] uppercase tracking-[0.15em] border transition-colors ${
+                className={`px-3 py-2 pointer-coarse:py-3 font-mono text-[11px] uppercase tracking-[0.15em] border transition-colors ${
                   active
                     ? 'border-[color:var(--color-signal)] text-[color:var(--color-signal)] bg-[color:var(--color-signal)]/10'
                     : 'border-[color:var(--color-neutral-700)] text-[color:var(--color-steel)] hover:border-[color:var(--color-signal)] hover:text-[color:var(--color-signal)]'

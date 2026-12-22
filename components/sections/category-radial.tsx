@@ -82,7 +82,7 @@ export function CategoryRadial({ total, centerLabel, segments }: Props) {
           <div className="font-display text-5xl tracking-[-0.03em] leading-none">
             {total}
           </div>
-          <div className="font-mono text-[9px] uppercase tracking-[0.3em] text-[color:var(--color-neutral-600)] mt-1">
+          <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-[color:var(--color-neutral-600)] mt-1">
             {centerLabel}
           </div>
         </div>
@@ -98,7 +98,7 @@ export function CategoryRadial({ total, centerLabel, segments }: Props) {
             </span>
             <span className="font-display text-2xl tracking-[-0.02em]">
               {s.value}
-              <span className="font-mono text-[10px] text-[color:var(--color-neutral-600)] ml-1">
+              <span className="font-mono text-[11px] text-[color:var(--color-neutral-600)] ml-1">
                 {Math.round((s.value / safeTotal) * 100)}%
               </span>
             </span>

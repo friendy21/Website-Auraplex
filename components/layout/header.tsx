@@ -23,13 +23,19 @@ type NavKey =
 // Internship sits as a top-level nav item — matches the real
 // autolabellermalaysia.com convention and signals "we hire" to every
 // visitor on every page rather than burying it inside /careers.
-const NAV: { key: NavKey; href: string }[] = [
+//
+// `wide` links only show from 1560px up. The header content is capped at
+// 1504px, and with all seven links the English bar needs ~1460px and the Malay
+// bar ~1590px (it can never fit), so on a 1280–1536px laptop the logo, menu and
+// buttons ran into each other and, in Malay, pushed "Get a quote" off-screen.
+// Both links are still in the footer and the phone menu.
+const NAV: { key: NavKey; href: string; wide?: boolean }[] = [
   { key: 'products', href: '/products' },
   { key: 'services', href: '/services' },
   { key: 'machineFinder', href: '/machine-finder' },
   { key: 'caseStudies', href: '/case-studies' },
-  { key: 'yearReview', href: '/2026' },
-  { key: 'internship', href: '/internship' },
+  { key: 'yearReview', href: '/2026', wide: true },
+  { key: 'internship', href: '/internship', wide: true },
   { key: 'about', href: '/about' },
 ];
 
@@ -192,14 +198,16 @@ export function Header() {
           </Link>
 
           {/* Desktop nav */}
-          <nav className="ap-hdr-nav hidden xl:flex items-center gap-5 font-mono text-sm uppercase">
-            {NAV.map(({ key, href }) => (
-              <NavLink key={key} href={href} label={t(key)} />
+          <nav className="ap-hdr-nav hidden xl:flex items-center gap-4 font-mono text-xs uppercase">
+            {NAV.map(({ key, href, wide }) => (
+              <NavLink key={key} href={href} label={t(key)} wide={wide} />
             ))}
           </nav>
 
           <div className="hidden xl:flex items-center gap-4 shrink-0">
-            <SoundToggle />
+            <span className="hidden min-[1560px]:inline-flex">
+              <SoundToggle />
+            </span>
             <SearchDialog />
             <LanguageSwitcher />
             <Button asChild size="sm">
@@ -230,7 +238,7 @@ export function Header() {
       <button
         ref={toggleRef}
         type="button"
-        className="ap-hdr-toggle xl:hidden fixed top-5 right-5 h-10 w-10 z-[70] flex items-center justify-center text-[color:var(--color-paper)] focus-visible:outline-2 focus-visible:outline-[color:var(--color-signal)] focus-visible:outline-offset-2"
+        className="ap-hdr-toggle xl:hidden fixed top-4 right-4 h-12 w-12 z-[70] flex items-center justify-center text-[color:var(--color-paper)] focus-visible:outline-2 focus-visible:outline-[color:var(--color-signal)] focus-visible:outline-offset-2"
         onClick={() => (open ? closeMenu() : setOpen(true))}
         aria-label={tCommon('menuToggle')}
         aria-expanded={open}
@@ -307,11 +315,11 @@ export function Header() {
  * pushed the neighbouring links sideways. Colour + the scaleX sweep (composited,
  * layout-free) carry the hover state instead. See styles/motion/header.css.
  */
-function NavLink({ href, label }: { href: string; label: string }) {
+function NavLink({ href, label, wide }: { href: string; label: string; wide?: boolean }) {
   return (
     <Link
       href={href}
-      className="ap-hdr-link relative whitespace-nowrap py-2 tracking-[0.12em] text-[color:var(--color-paper)]"
+      className={`ap-hdr-link relative whitespace-nowrap py-2 tracking-[0.12em] text-[color:var(--color-paper)]${wide ? ' hidden min-[1560px]:inline' : ''}`}
     >
       {label}
       <span className="ap-hdr-sweep bottom-0" aria-hidden />

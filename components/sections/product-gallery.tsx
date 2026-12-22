@@ -302,7 +302,7 @@ export function ProductGallery({ images, alt, productId, videos = [] }: Props) {
 
           {/* X-RAY chip */}
           <div
-            className="absolute top-4 right-4 font-mono text-[9px] uppercase tracking-[0.3em] text-[color:var(--color-signal)] border border-[color:var(--color-signal)]/40 px-2 py-1 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none z-10"
+            className="absolute top-4 right-4 font-mono text-[11px] uppercase tracking-[0.3em] text-[color:var(--color-signal)] border border-[color:var(--color-signal)]/40 px-2 py-1 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none z-10"
             aria-hidden="true"
           >
             ◉ X-Ray
@@ -310,7 +310,7 @@ export function ProductGallery({ images, alt, productId, videos = [] }: Props) {
 
           {/* Shot counter */}
           {hasThumbs && (
-            <div className="absolute bottom-4 right-4 font-mono text-[9px] uppercase tracking-[0.3em] text-[color:var(--color-steel-soft)] bg-[color:var(--color-ink)]/70 backdrop-blur-sm px-2 py-1 z-10 pointer-events-none">
+            <div className="absolute bottom-4 right-4 font-mono text-[11px] uppercase tracking-[0.3em] text-[color:var(--color-steel-soft)] bg-[color:var(--color-ink)]/70 backdrop-blur-sm px-2 py-1 z-10 pointer-events-none">
               {active + 1} / {count}
             </div>
           )}
@@ -320,7 +320,7 @@ export function ProductGallery({ images, alt, productId, videos = [] }: Props) {
       {/* Thumbnail strip */}
       {hasThumbs && (
         <div className="mt-3 space-y-3">
-          <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-[color:var(--color-steel)]">
+          <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-[color:var(--color-steel)]">
             {t('galleryLabel', { count })}
           </div>
           <div

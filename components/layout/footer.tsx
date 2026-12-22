@@ -43,7 +43,8 @@ export async function Footer({ locale }: { locale: string }) {
   const phones = [business.salesHotline, business.phone].filter(Boolean).join(' · ');
 
   return (
-    <footer className="relative mt-32 pb-8 overflow-hidden">
+    // pb-24 on phones keeps the last line clear of the floating AI + WhatsApp buttons.
+    <footer className="relative mt-32 pb-24 sm:pb-8 overflow-hidden">
       {/* Signal gradient hairline at top */}
       <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[color:var(--color-signal)]/50 to-transparent" />
 
@@ -83,17 +84,17 @@ export async function Footer({ locale }: { locale: string }) {
 
           {/* Social row — mono text links matching the design system */}
           <div className="mt-8">
-            <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-[color:var(--color-signal)] mb-3">
+            <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-[color:var(--color-signal)] mb-3">
               {t('footer.follow')}
             </div>
-            <div className="flex flex-wrap gap-x-5 gap-y-2">
+            <div className="flex flex-wrap gap-x-5 gap-y-2 pointer-coarse:gap-y-0">
               {business.social.map((s) => (
                 <a
                   key={s.platform}
                   href={s.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="group font-mono text-xs uppercase tracking-[0.15em] text-[color:var(--color-steel-soft)] hover:text-[color:var(--color-paper)] transition-colors duration-300"
+                  className="group inline-flex min-h-6 items-center pointer-coarse:min-h-11 font-mono text-xs uppercase tracking-[0.15em] text-[color:var(--color-steel-soft)] hover:text-[color:var(--color-paper)] transition-colors duration-300"
                 >
                   <span className="relative">
                     {s.platform}
@@ -106,10 +107,10 @@ export async function Footer({ locale }: { locale: string }) {
         </FooterCol>
 
         <FooterCol index={1}>
-          <h2 className="font-mono text-[10px] uppercase tracking-[0.3em] text-[color:var(--color-signal)] mb-5">
+          <h2 className="font-mono text-[11px] uppercase tracking-[0.3em] text-[color:var(--color-signal)] mb-5">
             {t('nav.products')}
           </h2>
-          <ul className="space-y-3 text-sm">
+          <ul className="space-y-3 pointer-coarse:space-y-0 text-sm">
             <li>
               <FooterLink href="/products/labelling-machines">
                 {t('home.categories.labelling')}
@@ -132,10 +133,10 @@ export async function Footer({ locale }: { locale: string }) {
         </FooterCol>
 
         <FooterCol index={2}>
-          <h2 className="font-mono text-[10px] uppercase tracking-[0.3em] text-[color:var(--color-signal)] mb-5">
+          <h2 className="font-mono text-[11px] uppercase tracking-[0.3em] text-[color:var(--color-signal)] mb-5">
             {t('nav.company')}
           </h2>
-          <ul className="space-y-3 text-sm">
+          <ul className="space-y-3 pointer-coarse:space-y-0 text-sm">
             <li>
               <FooterLink href="/about">{t('nav.about')}</FooterLink>
             </li>
@@ -164,7 +165,7 @@ export async function Footer({ locale }: { locale: string }) {
       {/* Plain-language summary of what we make and where we serve — the
           visible copy search engines weigh for "labelling machine <place>". */}
       <section className="mx-auto max-w-[1600px] px-6 lg:px-12 pb-10 text-xs text-[color:var(--color-steel)] space-y-3">
-        <h2 className="font-mono text-[10px] uppercase tracking-[0.3em] text-[color:var(--color-signal)]">
+        <h2 className="font-mono text-[11px] uppercase tracking-[0.3em] text-[color:var(--color-signal)]">
           {t('footer.seoTitle')}
         </h2>
         <p className="max-w-4xl leading-relaxed">{t('footer.seoBody')}</p>
@@ -176,7 +177,7 @@ export async function Footer({ locale }: { locale: string }) {
             <Link
               key={m.slug}
               href={`/products/${m.slug}`}
-              className="inline-block py-1 hover:text-[color:var(--color-paper)] transition-colors"
+              className="inline-block py-1 pointer-coarse:py-3 hover:text-[color:var(--color-paper)] transition-colors"
             >
               {m.name}
             </Link>
@@ -185,19 +186,19 @@ export async function Footer({ locale }: { locale: string }) {
       </section>
 
       {/* Bottom rights band */}
-      <div className="footer-band-in mx-auto max-w-[1600px] px-6 lg:px-12 flex justify-between flex-wrap gap-4 font-mono text-[10px] uppercase tracking-[0.3em] text-[color:var(--color-steel)] pt-6 border-t border-[color:var(--color-neutral-800)]">
+      <div className="footer-band-in mx-auto max-w-[1600px] px-6 lg:px-12 flex justify-between flex-wrap gap-4 font-mono text-[11px] uppercase tracking-[0.3em] text-[color:var(--color-steel)] pt-6 border-t border-[color:var(--color-neutral-800)]">
         <span className="flex items-center gap-6 flex-wrap">
           <span>{t('footer.rights')}</span>
           <span className="flex items-center gap-4">
             <Link
               href="/privacy"
-              className="hover:text-[color:var(--color-paper)] transition"
+              className="inline-flex min-h-6 items-center pointer-coarse:min-h-11 hover:text-[color:var(--color-paper)] transition"
             >
               {t('footer.privacy')}
             </Link>
             <Link
               href="/terms"
-              className="hover:text-[color:var(--color-paper)] transition"
+              className="inline-flex min-h-6 items-center pointer-coarse:min-h-11 hover:text-[color:var(--color-paper)] transition"
             >
               {t('footer.terms')}
             </Link>
@@ -250,7 +251,7 @@ function FooterLink({
   return (
     <Link
       href={href}
-      className="group inline-flex items-center gap-2 text-[color:var(--color-steel-soft)] hover:text-[color:var(--color-paper)] transition-colors duration-300"
+      className="group inline-flex min-h-6 items-center gap-2 pointer-coarse:min-h-11 text-[color:var(--color-steel-soft)] hover:text-[color:var(--color-paper)] transition-colors duration-300"
     >
       <span className="relative">
         {children}

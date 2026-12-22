@@ -24,7 +24,7 @@ export default function Error({ error, reset }: { error: Error & { digest?: stri
         {t('body')}
       </p>
       {error.digest && (
-        <div className="mt-4 font-mono text-[10px] uppercase tracking-widest text-[color:var(--color-steel)]">
+        <div className="mt-4 font-mono text-[11px] uppercase tracking-widest text-[color:var(--color-steel)]">
           {t('refLabel')} {error.digest}
         </div>
       )}

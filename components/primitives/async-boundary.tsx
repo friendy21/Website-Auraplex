@@ -117,7 +117,7 @@ export function AsyncBoundary<T>({
               <button
                 type="button"
                 onClick={onRetry}
-                className="font-mono text-[10px] uppercase tracking-[0.2em] rounded-full border border-[color:var(--color-neutral-700)] px-5 py-2.5 text-[color:var(--color-paper)] hover:border-[color:var(--color-signal)] hover:text-[color:var(--color-signal)] transition"
+                className="font-mono text-[11px] uppercase tracking-[0.2em] rounded-full border border-[color:var(--color-neutral-700)] px-5 py-2.5 text-[color:var(--color-paper)] hover:border-[color:var(--color-signal)] hover:text-[color:var(--color-signal)] transition"
               >
                 {labels?.retry ?? 'Try again'} ↻
               </button>

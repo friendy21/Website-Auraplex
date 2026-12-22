@@ -242,7 +242,7 @@ export function AuraplexFaqChat() {
                 <div className="font-mono text-[11px] uppercase tracking-[0.25em] text-[color:var(--color-paper)]">
                   {t('title')}
                 </div>
-                <div className="mt-0.5 font-mono text-[9px] uppercase tracking-[0.2em] text-[color:var(--color-steel)]">
+                <div className="mt-0.5 font-mono text-[11px] uppercase tracking-[0.2em] text-[color:var(--color-steel)]">
                   {t('subtitle')}
                 </div>
               </div>
@@ -285,7 +285,7 @@ export function AuraplexFaqChat() {
             )}
             {busy && (
               <div className="max-w-[85%]">
-                <div className="mb-1.5 font-mono text-[9px] uppercase tracking-[0.25em] text-[color:var(--color-steel)]">
+                <div className="mb-1.5 font-mono text-[11px] uppercase tracking-[0.25em] text-[color:var(--color-steel)]">
                   {t('assistantLabel')}
                 </div>
                 <div className="inline-block border border-[color:var(--color-neutral-700)] bg-[color:var(--color-neutral-800)] p-3">
@@ -333,7 +333,7 @@ export function AuraplexFaqChat() {
               onClick={() => void send()}
               disabled={busy || !input.trim()}
               aria-label={t('send')}
-              className="flex h-9 w-9 shrink-0 items-center justify-center border border-[color:var(--color-signal)] bg-[color:var(--color-signal)]/10 text-[color:var(--color-signal)] transition-colors hover:bg-[color:var(--color-signal)] hover:text-[color:var(--color-ink)] disabled:cursor-not-allowed disabled:opacity-30"
+              className="flex h-9 w-9 pointer-coarse:h-11 pointer-coarse:w-11 shrink-0 items-center justify-center border border-[color:var(--color-signal)] bg-[color:var(--color-signal)]/10 text-[color:var(--color-signal)] transition-colors hover:bg-[color:var(--color-signal)] hover:text-[color:var(--color-ink)] disabled:cursor-not-allowed disabled:opacity-30"
             >
               <Send className="h-3.5 w-3.5" />
             </button>
@@ -356,7 +356,7 @@ function Suggestions({
   if (questions.length === 0) return null;
   return (
     <div>
-      <div className="mb-2 font-mono text-[9px] uppercase tracking-[0.25em] text-[color:var(--color-steel)]">
+      <div className="mb-2 font-mono text-[11px] uppercase tracking-[0.25em] text-[color:var(--color-steel)]">
         {label}
       </div>
       <div className="flex flex-wrap gap-2">
@@ -382,7 +382,7 @@ function MessageBubble({ msg, onRetry }: { msg: Msg; onRetry?: () => void }) {
 
   return (
     <div className={isUser ? 'text-right' : ''}>
-      <div className="mb-1.5 font-mono text-[9px] uppercase tracking-[0.25em] text-[color:var(--color-steel)]">
+      <div className="mb-1.5 font-mono text-[11px] uppercase tracking-[0.25em] text-[color:var(--color-steel)]">
         {isUser ? t('userLabel') : t('assistantLabel')}
       </div>
       <div
@@ -401,7 +401,7 @@ function MessageBubble({ msg, onRetry }: { msg: Msg; onRetry?: () => void }) {
           <div className="mt-3 space-y-3 border-t border-[color:var(--color-neutral-700)] pt-3">
             {msg.related && msg.related.length > 0 && (
               <div>
-                <div className="mb-1.5 font-mono text-[9px] uppercase tracking-[0.2em] text-[color:var(--color-steel)]">
+                <div className="mb-1.5 font-mono text-[11px] uppercase tracking-[0.2em] text-[color:var(--color-steel)]">
                   {t('related')}
                 </div>
                 <ul className="space-y-2">
@@ -428,7 +428,7 @@ function MessageBubble({ msg, onRetry }: { msg: Msg; onRetry?: () => void }) {
               <button
                 type="button"
                 onClick={onRetry}
-                className="mr-2 inline-flex items-center border border-[color:var(--color-signal)] px-3.5 py-2 font-mono text-[10px] uppercase tracking-[0.12em] text-[color:var(--color-signal-bright)] transition-colors hover:bg-[color:var(--color-signal)] hover:text-[color:var(--color-ink)]"
+                className="mr-2 inline-flex items-center border border-[color:var(--color-signal)] px-3.5 py-2 pointer-coarse:py-3 font-mono text-[11px] uppercase tracking-[0.12em] text-[color:var(--color-signal-bright)] transition-colors hover:bg-[color:var(--color-signal)] hover:text-[color:var(--color-ink)]"
               >
                 {t('retry')}
               </button>

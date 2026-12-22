@@ -80,7 +80,7 @@ function StepCard({
         />
 
         <div className="relative max-w-3xl">
-          <div className="mb-4 font-mono text-[10px] uppercase tracking-[0.3em] text-[color:var(--color-signal-bright)]">
+          <div className="mb-4 font-mono text-[11px] uppercase tracking-[0.3em] text-[color:var(--color-signal-bright)]">
             {t('step')} {step.num}
           </div>
           <h3 className="mb-5 font-display text-[clamp(1.9rem,4.5vw,3.5rem)] tracking-[-0.02em] leading-[1.02]">

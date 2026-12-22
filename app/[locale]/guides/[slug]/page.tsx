@@ -158,17 +158,17 @@ export default async function GuidePage({
       <article className="mx-auto max-w-3xl px-6 lg:px-12 pt-32 md:pt-40 pb-16">
         <nav
           aria-label="Breadcrumb"
-          className="font-mono text-[10px] uppercase tracking-[0.2em] text-[color:var(--color-steel)] mb-6"
+          className="font-mono text-[11px] uppercase tracking-[0.2em] text-[color:var(--color-steel)] mb-6"
         >
           <ol className="flex flex-wrap items-center gap-2">
             <li className="flex items-center gap-2">
-              <Link href={`/${locale}`} className="hover:text-[color:var(--color-signal)] transition-colors">
+              <Link href={`/${locale}`} className="inline-flex min-h-6 items-center pointer-coarse:min-h-11 hover:text-[color:var(--color-signal)] transition-colors">
                 {crumbs.home}
               </Link>
               <span aria-hidden="true">/</span>
             </li>
             <li className="flex items-center gap-2">
-              <Link href={`/${locale}/guides`} className="hover:text-[color:var(--color-signal)] transition-colors">
+              <Link href={`/${locale}/guides`} className="inline-flex min-h-6 items-center pointer-coarse:min-h-11 hover:text-[color:var(--color-signal)] transition-colors">
                 {ui.crumb}
               </Link>
               <span aria-hidden="true">/</span>
@@ -276,7 +276,7 @@ export default async function GuidePage({
                   </div>
                   <div className="flex flex-1 flex-col p-6">
                     <h3 className="font-display text-xl tracking-[-0.01em] leading-tight">{m.name}</h3>
-                    <span className="mt-auto pt-5 font-mono text-[10px] uppercase tracking-[0.2em] text-[color:var(--color-signal)]">
+                    <span className="mt-auto pt-5 font-mono text-[11px] uppercase tracking-[0.2em] text-[color:var(--color-signal)]">
                       {ui.viewMachine} →
                     </span>
                   </div>
@@ -310,7 +310,7 @@ export default async function GuidePage({
         <div className="mt-10">
           <Link
             href={`/${locale}/guides`}
-            className="font-mono text-xs uppercase tracking-[0.3em] text-[color:var(--color-signal)] hover:text-[color:var(--color-paper)] transition-colors inline-flex items-center gap-2"
+            className="font-mono text-xs uppercase tracking-[0.3em] text-[color:var(--color-signal)] hover:text-[color:var(--color-paper)] transition-colors inline-flex min-h-11 items-center gap-2"
           >
             ← {ui.back}
           </Link>

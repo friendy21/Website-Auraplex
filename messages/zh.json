@@ -274,12 +274,10 @@
     "sortLabel": "排序",
     "sort": {
       "featured": "精选",
-      "photographed": "已拍摄",
       "az": "A — Z"
     },
     "showing": "显示 {n}",
     "ofTotal": " / 共 {total}",
-    "photographedSummary": "已拍摄 {photo} · 待拍摄 {pending}",
     "featuredBadge": "★ 精选",
     "shotsLabel": "{n} 张照片",
     "photographyPending": "照片待拍摄",

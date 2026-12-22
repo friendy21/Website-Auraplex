@@ -44,7 +44,7 @@ export function WhatWeMake({ families, viewLabel, eyebrow, headingLine1, heading
   return (
     <section className="border-y border-[color:var(--color-neutral-700)] bg-[color:var(--color-ink)] py-24 lg:py-32">
       <div className="mx-auto max-w-[1600px] px-6 lg:px-12">
-        <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-[color:var(--color-signal)] mb-5 flex items-center gap-3">
+        <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-[color:var(--color-signal)] mb-5 flex items-center gap-3">
           <span className="h-px w-12 bg-[color:var(--color-signal)]" />
           {eyebrow}
         </div>
@@ -74,7 +74,7 @@ export function WhatWeMake({ families, viewLabel, eyebrow, headingLine1, heading
 
                 <div className="flex h-full flex-col p-7">
                   {/* Tag */}
-                  <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.22em] text-[color:var(--color-neutral-400)]">
+                  <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.22em] text-[color:var(--color-neutral-400)]">
                     <span
                       className="font-bold px-1.5 py-0.5 rounded"
                       // Lifted toward white + a lighter tint: the raw accents on a 14% tint

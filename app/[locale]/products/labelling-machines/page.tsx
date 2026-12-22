@@ -175,17 +175,17 @@ export default async function LabellingMachinesPage({
       <section className="mx-auto max-w-[1600px] px-6 lg:px-12 pt-32 md:pt-40 pb-16">
         <nav
           aria-label="Breadcrumb"
-          className="font-mono text-[10px] uppercase tracking-[0.2em] text-[color:var(--color-steel)] mb-6"
+          className="font-mono text-[11px] uppercase tracking-[0.2em] text-[color:var(--color-steel)] mb-6"
         >
           <ol className="flex flex-wrap items-center gap-2">
             <li className="flex items-center gap-2">
-              <Link href={`/${locale}`} className="hover:text-[color:var(--color-signal)] transition-colors">
+              <Link href={`/${locale}`} className="inline-flex min-h-6 items-center pointer-coarse:min-h-11 hover:text-[color:var(--color-signal)] transition-colors">
                 {crumbs.home}
               </Link>
               <span aria-hidden="true">/</span>
             </li>
             <li className="flex items-center gap-2">
-              <Link href={`/${locale}/products`} className="hover:text-[color:var(--color-signal)] transition-colors">
+              <Link href={`/${locale}/products`} className="inline-flex min-h-6 items-center pointer-coarse:min-h-11 hover:text-[color:var(--color-signal)] transition-colors">
                 {crumbs.products}
               </Link>
               <span aria-hidden="true">/</span>
@@ -234,7 +234,7 @@ export default async function LabellingMachinesPage({
                 {t(`groups.${g.key}.body`)}
               </p>
             </div>
-            <div className="col-span-12 md:col-span-5 md:text-right font-mono text-[10px] uppercase tracking-[0.3em] text-[color:var(--color-steel)] self-end">
+            <div className="col-span-12 md:col-span-5 md:text-right font-mono text-[11px] uppercase tracking-[0.3em] text-[color:var(--color-steel)] self-end">
               {t('countLabel', { n: g.items.length })}
             </div>
           </div>
@@ -261,7 +261,7 @@ export default async function LabellingMachinesPage({
                     <p className="mt-3 text-sm leading-relaxed text-[color:var(--color-steel-soft)] line-clamp-3">
                       {m.summary}
                     </p>
-                    <span className="mt-auto pt-5 font-mono text-[10px] uppercase tracking-[0.2em] text-[color:var(--color-signal)]">
+                    <span className="mt-auto pt-5 font-mono text-[11px] uppercase tracking-[0.2em] text-[color:var(--color-signal)]">
                       {t('viewMachine')} →
                     </span>
                   </div>
@@ -280,7 +280,7 @@ export default async function LabellingMachinesPage({
         <div className="grid grid-cols-12 gap-6">
           <div className="col-span-12 md:col-span-4">
             <h2 className="font-display text-3xl md:text-4xl tracking-[-0.02em] leading-[1.05]">
-              <Link href={`/${locale}/guides`} className="hover:text-[color:var(--color-signal)] transition-colors">
+              <Link href={`/${locale}/guides`} className="inline-flex min-h-6 items-center pointer-coarse:min-h-11 hover:text-[color:var(--color-signal)] transition-colors">
                 {guideUi.indexTitle}
               </Link>
             </h2>
@@ -319,7 +319,7 @@ export default async function LabellingMachinesPage({
           <div className="col-span-12 md:col-span-8 divide-y divide-[color:var(--color-neutral-700)] border-y border-[color:var(--color-neutral-700)]">
             {faq.map((item) => (
               <details key={item.q} className="group py-5">
-                <summary className="flex cursor-pointer list-none items-start justify-between gap-6 text-lg">
+                <summary className="flex cursor-pointer list-none items-start justify-between gap-6 pointer-coarse:min-h-11 text-lg">
                   <h3 className="font-display tracking-[-0.01em]">{item.q}</h3>
                   <span
                     aria-hidden="true"

@@ -29,7 +29,7 @@ export function ProofRail({ className = '' }: Props) {
           {ITEMS.map((it, i) => {
             const inner = (
               <>
-                <div className="font-mono text-[10px] uppercase tracking-[0.25em] text-[color:var(--color-steel)] mb-2">
+                <div className="font-mono text-[11px] uppercase tracking-[0.25em] text-[color:var(--color-steel)] mb-2">
                   {it.k}
                 </div>
                 <div className="font-display text-base md:text-lg tracking-tight text-[color:var(--color-paper)] leading-snug">
@@ -48,7 +48,7 @@ export function ProofRail({ className = '' }: Props) {
                     className="block group hover:text-[color:var(--color-signal)] transition-colors"
                   >
                     {inner}
-                    <span className="mt-2 inline-block font-mono text-[9px] uppercase tracking-[0.2em] text-[color:var(--color-signal)] opacity-0 group-hover:opacity-100 transition-opacity">
+                    <span className="mt-2 inline-block font-mono text-[11px] uppercase tracking-[0.2em] text-[color:var(--color-signal)] opacity-0 group-hover:opacity-100 transition-opacity">
                       {t('view')} →
                     </span>
                   </Link>

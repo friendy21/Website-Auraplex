@@ -50,7 +50,7 @@ export function CloserSection() {
         {/* Eyebrow */}
         <div className="flex items-center gap-4 mb-10">
           <div className="c-eyebrow-line h-px w-16 bg-[color:var(--color-signal)] origin-left" />
-          <span className="c-eyebrow-text font-mono text-[10px] uppercase tracking-[0.3em] text-[color:var(--color-signal)]">
+          <span className="c-eyebrow-text font-mono text-[11px] uppercase tracking-[0.3em] text-[color:var(--color-signal)]">
             {t('eyebrow')}
           </span>
         </div>
@@ -104,7 +104,7 @@ export function CloserSection() {
           registered custom property (see closer.css) — the span is empty on
           purpose, and the whole HUD is aria-hidden decoration. */}
       <div
-        className="c-hud pointer-events-none absolute inset-6 z-20 hidden font-mono text-[10px] uppercase tracking-[0.3em] text-[color:var(--color-steel)] lg:block"
+        className="c-hud pointer-events-none absolute inset-6 z-20 hidden font-mono text-[11px] uppercase tracking-[0.3em] text-[color:var(--color-steel)] lg:block"
         aria-hidden="true"
       >
         <div className="absolute top-0 right-0 text-right leading-relaxed">

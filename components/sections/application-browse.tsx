@@ -20,7 +20,7 @@ export function ApplicationBrowse({ title, subtitle, items, cta }: Props) {
   return (
     <section className="border-y border-[color:var(--color-neutral-700)] bg-[color:var(--color-ink)] py-20 lg:py-24">
       <div className="mx-auto max-w-[1600px] px-6 lg:px-12">
-        <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-[color:var(--color-signal)] mb-4 flex items-center gap-3">
+        <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-[color:var(--color-signal)] mb-4 flex items-center gap-3">
           <span className="h-px w-12 bg-[color:var(--color-signal)]" />
           {title}
         </div>
@@ -36,14 +36,14 @@ export function ApplicationBrowse({ title, subtitle, items, cta }: Props) {
               data-cursor="caliper"
               className="group bg-[color:var(--color-ink)] p-8 lg:p-10 flex flex-col transition-colors hover:bg-[color:var(--color-neutral-800)]/50"
             >
-              <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-[color:var(--color-neutral-400)] mb-5">
+              <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-[color:var(--color-neutral-400)] mb-5">
                 0{i + 1}
               </div>
               <h3 className="font-display text-2xl tracking-[-0.01em] mb-3">{it.title}</h3>
               <p className="text-sm text-[color:var(--color-steel-soft)] leading-relaxed flex-1">
                 {it.body}
               </p>
-              <span className="mt-6 font-mono text-[10px] uppercase tracking-[0.2em] text-[color:var(--color-steel)] group-hover:text-[color:var(--color-signal)] group-hover:translate-x-1 transition-all duration-300">
+              <span className="mt-6 font-mono text-[11px] uppercase tracking-[0.2em] text-[color:var(--color-steel)] group-hover:text-[color:var(--color-signal)] group-hover:translate-x-1 transition-all duration-300">
                 {cta} →
               </span>
             </Link>

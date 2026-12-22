@@ -74,7 +74,7 @@ export function SearchDialog() {
       <DialogTrigger asChild>
         <button
           aria-label={t('search')}
-          className="flex items-center gap-2 text-[color:var(--color-steel)] hover:text-[color:var(--color-paper)] transition"
+          className="flex h-10 w-10 items-center justify-center gap-2 text-[color:var(--color-steel)] hover:text-[color:var(--color-paper)] transition 2xl:w-auto 2xl:px-2"
         >
           <Search className="h-4 w-4" />
           <span className="hidden 2xl:inline font-mono text-xs uppercase tracking-wider">{t('search')}</span>

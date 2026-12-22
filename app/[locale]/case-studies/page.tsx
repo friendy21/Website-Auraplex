@@ -97,7 +97,7 @@ export default async function CaseStudiesPage({
       <section className="mx-auto max-w-[1600px] px-6 lg:px-12 py-32">
         <div className="grid grid-cols-12 gap-8 lg:gap-6 items-center">
           <Reveal variant="up" className="col-span-12 lg:col-span-6">
-            <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-[color:var(--color-signal)] mb-6">
+            <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-[color:var(--color-signal)] mb-6">
               — {t('recognition.eyebrow')}
             </div>
             <h2 className="font-display text-[clamp(2.5rem,6vw,5.5rem)] tracking-[-0.03em] leading-[0.92]">
@@ -108,7 +108,7 @@ export default async function CaseStudiesPage({
             <p className="mt-8 prose-editorial text-[color:var(--color-steel-soft)] max-w-xl">
               {t('recognition.body')}
             </p>
-            <div className="mt-6 font-mono text-[10px] uppercase tracking-[0.3em] text-[color:var(--color-steel)]">
+            <div className="mt-6 font-mono text-[11px] uppercase tracking-[0.3em] text-[color:var(--color-steel)]">
               {t('recognition.date')}
             </div>
           </Reveal>
@@ -129,7 +129,7 @@ export default async function CaseStudiesPage({
       <section className="mx-auto max-w-[1600px] px-6 lg:px-12 py-16 border-y border-[color:var(--color-neutral-700)]">
         <div className="grid grid-cols-12 gap-6 items-end">
           <Reveal variant="up" className="col-span-12 md:col-span-4">
-            <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-[color:var(--color-steel)] mb-3">
+            <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-[color:var(--color-steel)] mb-3">
               {t('divider.issueLabel')}
             </div>
             <div className="font-display text-3xl tracking-[-0.01em]">
@@ -137,7 +137,7 @@ export default async function CaseStudiesPage({
             </div>
           </Reveal>
           <Reveal variant="up" delay={80} className="col-span-12 md:col-span-4">
-            <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-[color:var(--color-steel)] mb-3">
+            <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-[color:var(--color-steel)] mb-3">
               {t('divider.subjectLabel')}
             </div>
             <div className="font-display text-3xl tracking-[-0.01em]">
@@ -149,7 +149,7 @@ export default async function CaseStudiesPage({
             delay={160}
             className="col-span-12 md:col-span-4"
           >
-            <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-[color:var(--color-steel)] mb-3">
+            <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-[color:var(--color-steel)] mb-3">
               {t('divider.filedLabel')}
             </div>
             <div className="font-display text-3xl tracking-[-0.01em]">
@@ -181,7 +181,7 @@ export default async function CaseStudiesPage({
                     sizes="(max-width: 1024px) 100vw, 33vw"
                     className="object-cover transition-transform duration-700 group-hover:scale-105"
                   />
-                  <div className="absolute bottom-3 left-3 font-mono text-[9px] uppercase tracking-[0.25em] text-[color:var(--color-paper)] bg-[color:var(--color-ink)]/70 backdrop-blur-sm px-2 py-1">
+                  <div className="absolute bottom-3 left-3 font-mono text-[11px] uppercase tracking-[0.25em] text-[color:var(--color-paper)] bg-[color:var(--color-ink)]/70 backdrop-blur-sm px-2 py-1">
                     {m.date}
                   </div>
                 </div>

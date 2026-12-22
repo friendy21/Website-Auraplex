@@ -34,7 +34,7 @@ export function RelatedMachines({ family, familyKey, items }: Props) {
         </div>
         <Link
           href={categoryHref(familyKey)}
-          className="shrink-0 font-mono text-[10px] uppercase tracking-[0.2em] text-[color:var(--color-steel)] hover:text-[color:var(--color-signal)] transition"
+          className="inline-flex min-h-11 shrink-0 items-center font-mono text-[11px] uppercase tracking-[0.2em] text-[color:var(--color-steel)] hover:text-[color:var(--color-signal)] transition"
         >
           {t('viewAll')} →
         </Link>
@@ -65,13 +65,13 @@ export function RelatedMachines({ family, familyKey, items }: Props) {
                   className="object-contain p-6 transition-transform duration-500 group-hover:scale-[1.05]"
                 />
               ) : (
-                <div className="absolute inset-0 grid place-items-center font-mono text-[9px] uppercase tracking-[0.2em] text-[color:var(--color-neutral-400)]">
+                <div className="absolute inset-0 grid place-items-center font-mono text-[11px] uppercase tracking-[0.2em] text-[color:var(--color-neutral-400)]">
                   {t('pending')}
                 </div>
               )}
             </div>
             <div className="border-t border-[color:var(--color-neutral-700)] p-4">
-              <h3 className="font-display text-sm leading-tight line-clamp-2">{m.name}</h3>
+              <h3 className="font-display text-sm leading-tight">{m.name}</h3>
             </div>
           </Link>
         ))}

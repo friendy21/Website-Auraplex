@@ -203,7 +203,7 @@ export function MachineFinderChat({ machines }: { machines: FinderMachine[] }) {
 
         {messages.length === 1 && !pending && starters.length > 0 && (
           <div className="pt-2">
-            <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-[color:var(--color-steel)] mb-3">
+            <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-[color:var(--color-steel)] mb-3">
               {t('machineFinderStarterLabel')}
             </div>
             <div className="flex flex-col gap-2">
@@ -224,7 +224,7 @@ export function MachineFinderChat({ machines }: { machines: FinderMachine[] }) {
 
         {recommendation && !pending && (
           <div className="chat-rec border border-[color:var(--color-signal)]/40 bg-[color:var(--color-signal)]/5 p-5">
-            <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-[color:var(--color-signal)] mb-2">
+            <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-[color:var(--color-signal)] mb-2">
               {t('machineFinderRecommendation')}
             </div>
             <div className="flex items-center justify-between gap-4 flex-wrap">
@@ -272,6 +272,7 @@ export function MachineFinderChat({ machines }: { machines: FinderMachine[] }) {
           onClick={() => send()}
           disabled={pending || !input.trim()}
           size="sm"
+          className="pointer-coarse:h-11 pointer-coarse:min-w-11"
           aria-label={t('send')}
         >
           <Send className="h-4 w-4" />
@@ -331,7 +332,7 @@ function MessageBubble({
           <button
             type="button"
             onClick={onRetry}
-            className="mt-3 inline-flex items-center border border-[color:var(--color-signal)] px-3.5 py-2 font-mono text-[10px] uppercase tracking-[0.12em] text-[color:var(--color-signal-bright)] transition-colors hover:bg-[color:var(--color-signal)] hover:text-[color:var(--color-ink)]"
+            className="mt-3 inline-flex items-center border border-[color:var(--color-signal)] px-3.5 py-2 pointer-coarse:py-3 font-mono text-[11px] uppercase tracking-[0.12em] text-[color:var(--color-signal-bright)] transition-colors hover:bg-[color:var(--color-signal)] hover:text-[color:var(--color-ink)]"
           >
             {t('machineFinderRetry')}
           </button>
@@ -350,7 +351,7 @@ function MessageBubble({
 function RoleLabel({ isUser }: { isUser: boolean }) {
   const t = useTranslations('forms');
   return (
-    <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-[color:var(--color-steel)] mb-2 flex items-center gap-2 justify-start">
+    <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-[color:var(--color-steel)] mb-2 flex items-center gap-2 justify-start">
       {isUser ? (
         <span className="ml-auto flex items-center gap-2">
           — {t('machineFinderUserLabel')}

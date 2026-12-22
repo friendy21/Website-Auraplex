@@ -174,7 +174,7 @@ export function MachineCarousel() {
       {/* Section heading */}
       <div className="mx-auto max-w-[1600px] px-6 lg:px-12 mb-4">
         <Reveal variant="up">
-          <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-[color:var(--color-signal)] mb-4 flex items-center gap-3">
+          <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-[color:var(--color-signal)] mb-4 flex items-center gap-3">
             <span className="h-px w-12 bg-[color:var(--color-signal)]" />
             {t('eyebrow')}
           </div>
@@ -241,10 +241,10 @@ export function MachineCarousel() {
                     name wraps to two lines so every panel reads the
                     same complete label as the catalogue. */}
                 <div className="px-3 py-2 flex items-start justify-between gap-2 pointer-events-none">
-                  <span className="font-mono text-[9px] uppercase tracking-[0.12em] leading-snug text-[color:var(--color-steel-soft)] line-clamp-2">
+                  <span className="font-mono text-[11px] uppercase tracking-[0.12em] leading-snug text-[color:var(--color-steel-soft)] line-clamp-2">
                     {m.name}
                   </span>
-                  <span className="font-mono text-[10px] text-[color:var(--color-signal)] shrink-0">
+                  <span className="font-mono text-[11px] text-[color:var(--color-signal)] shrink-0">
                     0{i + 1}
                   </span>
                 </div>
@@ -266,7 +266,7 @@ export function MachineCarousel() {
 
       {/* Hint row */}
       <div className="mx-auto max-w-[1600px] px-6 lg:px-12 mt-2 flex items-center justify-between flex-wrap gap-4">
-        <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-[color:var(--color-steel)]">
+        <span className="font-mono text-[11px] uppercase tracking-[0.3em] text-[color:var(--color-steel)]">
           {t('hint')}
         </span>
         <Link

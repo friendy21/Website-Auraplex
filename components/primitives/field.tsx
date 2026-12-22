@@ -65,7 +65,7 @@ export function Field({
     onFocus: () => setFocused(true),
     onBlur: () => setFocused(false),
     className:
-      'w-full bg-transparent outline-none font-body text-[color:var(--color-paper)] placeholder-transparent caret-[color:var(--color-signal)]',
+      'w-full bg-transparent outline-none font-body text-[color:var(--color-paper)] placeholder-transparent caret-[color:var(--color-signal)] pointer-coarse:py-1.5',
   };
 
   return (
@@ -121,7 +121,7 @@ export function Field({
         <p
           id={errorId}
           role="alert"
-          className="ap-field-error mt-2 font-mono text-[10px] uppercase tracking-widest text-[color:var(--color-alert)]"
+          className="ap-field-error mt-2 font-mono text-[11px] uppercase tracking-widest text-[color:var(--color-alert)]"
         >
           {error}
         </p>
@@ -129,7 +129,7 @@ export function Field({
         helper && (
           <p
             id={helperId}
-            className="mt-2 font-mono text-[10px] uppercase tracking-widest text-[color:var(--color-steel)]"
+            className="mt-2 font-mono text-[11px] uppercase tracking-widest text-[color:var(--color-steel)]"
           >
             {helper}
           </p>

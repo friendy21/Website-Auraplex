@@ -40,7 +40,7 @@ export function WhatsAppCta({
       href={whatsappLink(message)}
       target="_blank"
       rel="noopener noreferrer"
-      className={`inline-flex items-center gap-2 rounded-full bg-[#25D366] px-3.5 py-2 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[color:var(--color-ink)] transition-colors hover:bg-[#3ee27b] ${className}`.trim()}
+      className={`inline-flex items-center gap-2 rounded-full bg-[#25D366] px-3.5 py-2 pointer-coarse:py-3 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[color:var(--color-ink)] transition-colors hover:bg-[#3ee27b] ${className}`.trim()}
     >
       <WhatsAppGlyph className="h-4 w-4 shrink-0" />
       {t('whatsappCta')}

@@ -45,7 +45,7 @@ export function SpecTable({ specs }: Props) {
               <td className="relative py-3 px-4 w-1">
                 <div className="spec-rule absolute left-0 top-2 bottom-2 w-px bg-[color:var(--color-signal)] origin-top" />
               </td>
-              <td className="py-3 px-4 text-[color:var(--color-steel)] uppercase text-[10px] tracking-widest w-1/3">
+              <td className="py-3 px-4 text-[color:var(--color-steel)] uppercase text-[11px] tracking-widest w-1/3">
                 <span className="spec-cell">{s.label}</span>
               </td>
               <td className="py-3 px-4">

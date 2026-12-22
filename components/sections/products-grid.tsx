@@ -6,7 +6,7 @@ import { ParallaxProductImage } from '@/components/sections/parallax-product-ima
 import { EmptyState } from '@/components/primitives/empty-state';
 import { machineTags, type Category, type Machine } from '@/lib/catalog';
 
-type SortKey = 'featured' | 'photographed' | 'az';
+type SortKey = 'featured' | 'az';
 
 interface Props {
   machines: Machine[];
@@ -111,13 +111,11 @@ export function ProductsGrid({
     : machines;
 
   const sorted = sortMachines(filtered, sort);
-  const photographedCount = sorted.filter((m) => m.image !== null).length;
-  const pendingCount = sorted.length - photographedCount;
 
   return (
     <>
       {/* ── CONTROLS BAR ── */}
-      <section className="sticky top-14 z-30 bg-[color:var(--color-ink)]/90 backdrop-blur-xl border-b border-[color:var(--color-neutral-700)]">
+      <section className="md:sticky md:top-14 z-30 bg-[color:var(--color-ink)]/90 backdrop-blur-xl border-b border-[color:var(--color-neutral-700)]">
         <div className="mx-auto max-w-[1600px] px-6 lg:px-12 py-4 flex items-center justify-between gap-6 flex-wrap">
           {/* Category tabs with a signal pill on the active tab. The pill is
               rendered in EVERY tab and driven off `aria-pressed`, so the wipe
@@ -130,7 +128,7 @@ export function ProductsGrid({
                   key={c.label}
                   onClick={() => setCategory(c.key)}
                   aria-pressed={active}
-                  className="cat-tab relative px-3 py-1.5 flex items-center gap-2 transition-colors duration-300"
+                  className="cat-tab relative px-3 py-1.5 pointer-coarse:py-3 flex items-center gap-2 transition-colors duration-300"
                 >
                   <span
                     aria-hidden="true"
@@ -140,7 +138,7 @@ export function ProductsGrid({
                     {c.label}
                   </span>
                   <span
-                    className={`relative z-10 text-[10px] ${
+                    className={`relative z-10 text-[11px] ${
                       active
                         ? 'text-[color:var(--color-signal-bright)]'
                         : 'text-[color:var(--color-neutral-400)]'
@@ -162,7 +160,7 @@ export function ProductsGrid({
                   key={s.key}
                   onClick={() => setSort(s.key)}
                   aria-pressed={sort === s.key}
-                  className={`px-2.5 py-1 transition-colors duration-300 ${
+                  className={`px-2.5 py-1 pointer-coarse:py-3 transition-colors duration-300 ${
                     sort === s.key
                       ? 'text-[color:var(--color-signal)]'
                       : 'text-[color:var(--color-steel-soft)] hover:text-[color:var(--color-paper)]'
@@ -178,7 +176,7 @@ export function ProductsGrid({
 
       {/* ── RESULT COUNTER ── */}
       <section className="mx-auto max-w-[1600px] px-6 lg:px-12 pt-8 pb-4 flex items-end justify-between flex-wrap gap-3">
-        <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-[color:var(--color-steel)]">
+        <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-[color:var(--color-steel)]">
           {t.showing?.replace('{n}', String(sorted.length))}
           {category && t.ofTotal?.replace('{total}', String(machines.length))}
           {category && (
@@ -187,11 +185,6 @@ export function ProductsGrid({
               · <span className="text-[color:var(--color-signal)]">{t[`cat_${category}`]}</span>
             </>
           )}
-        </div>
-        <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-[color:var(--color-neutral-400)]">
-          {t.photographedSummary
-            ?.replace('{photo}', String(photographedCount))
-            ?.replace('{pending}', String(pendingCount))}
         </div>
       </section>
 
@@ -232,7 +225,7 @@ export function ProductsGrid({
                         />
                       ) : (
                         <div className="absolute inset-0 flex items-center justify-center">
-                          <div className="font-mono text-[9px] uppercase tracking-[0.3em] text-[color:var(--color-neutral-400)] text-center leading-relaxed">
+                          <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-[color:var(--color-neutral-400)] text-center leading-relaxed">
                             {t.photographyPending}
                           </div>
                         </div>
@@ -240,11 +233,11 @@ export function ProductsGrid({
 
                       {/* Top meta row */}
                       <div className="absolute top-3 left-3 right-3 flex items-start justify-between gap-2 z-10">
-                        <div className="font-mono text-[9px] uppercase tracking-[0.25em] bg-[color:var(--color-ink)]/70 backdrop-blur-sm px-2 py-1 text-[color:var(--color-signal)] group-hover:text-[color:var(--color-ink)] group-hover:bg-[color:var(--color-signal)] transition-colors duration-500">
+                        <div className="font-mono text-[11px] uppercase tracking-[0.25em] bg-[color:var(--color-ink)]/70 backdrop-blur-sm px-2 py-1 text-[color:var(--color-signal)] group-hover:text-[color:var(--color-ink)] group-hover:bg-[color:var(--color-signal)] transition-colors duration-500">
                           {t[`cat_${p.category}`]}
                         </div>
                         {p.featured && (
-                          <div className="font-mono text-[9px] uppercase tracking-[0.25em] text-[color:var(--color-ink)] bg-[color:var(--color-signal)] px-2 py-1 animate-pulse">
+                          <div className="font-mono text-[11px] uppercase tracking-[0.25em] text-[color:var(--color-ink)] bg-[color:var(--color-signal)] px-2 py-1 animate-pulse">
                             {t.featuredBadge}
                           </div>
                         )}
@@ -252,7 +245,7 @@ export function ProductsGrid({
 
                       {/* Gallery indicator */}
                       {p.image && p.gallery.length > 1 && (
-                        <div className="absolute bottom-3 right-3 font-mono text-[9px] uppercase tracking-[0.25em] text-[color:var(--color-steel-soft)] bg-[color:var(--color-ink)]/70 backdrop-blur-sm px-2 py-1 z-10 transition-opacity duration-300 group-hover:opacity-0">
+                        <div className="absolute bottom-3 right-3 font-mono text-[11px] uppercase tracking-[0.25em] text-[color:var(--color-steel-soft)] bg-[color:var(--color-ink)]/70 backdrop-blur-sm px-2 py-1 z-10 transition-opacity duration-300 group-hover:opacity-0">
                           ◇ {t.shotsLabel?.replace('{n}', String(p.gallery.length))}
                         </div>
                       )}
@@ -260,7 +253,7 @@ export function ProductsGrid({
                       {/* Hover overlay */}
                       <div className="absolute inset-x-0 bottom-0 translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-[cubic-bezier(0.65,0,0.35,1)] bg-gradient-to-t from-[color:var(--color-ink)] via-[color:var(--color-ink)]/90 to-transparent pt-16 pb-5 px-5 z-10">
                         <div className="flex items-center justify-between gap-3">
-                          <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-[color:var(--color-signal)]">
+                          <span className="font-mono text-[11px] uppercase tracking-[0.25em] text-[color:var(--color-signal)]">
                             {t.viewMachineLong}
                           </span>
                           <span className="font-mono text-sm text-[color:var(--color-signal)] -translate-x-1 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all duration-500 delay-150">
@@ -281,7 +274,7 @@ export function ProductsGrid({
                           {tags.map((tag) => (
                             <span
                               key={tag}
-                              className="font-mono text-[9px] uppercase tracking-[0.15em] text-[color:var(--color-steel-soft)] border border-[color:var(--color-neutral-700)] px-2 py-1"
+                              className="font-mono text-[11px] uppercase tracking-[0.15em] text-[color:var(--color-steel-soft)] border border-[color:var(--color-neutral-700)] px-2 py-1"
                             >
                               {tag}
                             </span>
@@ -290,7 +283,7 @@ export function ProductsGrid({
                       )}
 
                       <div className="flex items-end justify-between gap-2 pt-3 border-t border-[color:var(--color-neutral-700)]">
-                        <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-[color:var(--color-neutral-400)] leading-relaxed">
+                        <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-[color:var(--color-neutral-400)] leading-relaxed">
                           {p.monthlyPrice != null ? (
                             <>
                               {t.from}
@@ -306,7 +299,7 @@ export function ProductsGrid({
                             </span>
                           )}
                         </div>
-                        <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-[color:var(--color-steel)] group-hover:text-[color:var(--color-signal)] group-hover:translate-x-1 transition-all duration-300">
+                        <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-[color:var(--color-steel)] group-hover:text-[color:var(--color-signal)] group-hover:translate-x-1 transition-all duration-300">
                           {t.viewMachine} →
                         </div>
                       </div>
@@ -342,12 +335,6 @@ function sortMachines(machines: Machine[], sort: SortKey): Machine[] {
   const arr = [...machines];
   if (sort === 'az') {
     return arr.sort((a, b) => a.name.localeCompare(b.name));
-  }
-  if (sort === 'photographed') {
-    return arr.sort((a, b) => {
-      if (!!a.image !== !!b.image) return a.image ? -1 : 1;
-      return a.name.localeCompare(b.name);
-    });
   }
   return arr.sort((a, b) => {
     if (a.featured !== b.featured) return a.featured ? -1 : 1;

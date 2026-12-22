@@ -61,7 +61,7 @@ function Input({
 }) {
   return (
     <label className="block">
-      <span className="font-mono text-[10px] uppercase tracking-widest text-[color:var(--color-steel)] block mb-1">
+      <span className="font-mono text-[11px] uppercase tracking-widest text-[color:var(--color-steel)] block mb-1">
         {label}{required && ' *'}
       </span>
       <input

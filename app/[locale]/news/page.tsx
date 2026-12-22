@@ -57,7 +57,7 @@ export default async function NewsPage({
       <section className="mx-auto max-w-[1600px] px-6 lg:px-12 py-16 border-y border-[color:var(--color-neutral-700)]">
         <div className="grid grid-cols-12 gap-6 items-end">
           <Reveal variant="up" className="col-span-12 md:col-span-4">
-            <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-[color:var(--color-steel)] mb-3">
+            <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-[color:var(--color-steel)] mb-3">
               {t('divider.editionLabel')}
             </div>
             <div className="font-display text-3xl tracking-[-0.01em]">
@@ -65,7 +65,7 @@ export default async function NewsPage({
             </div>
           </Reveal>
           <Reveal variant="up" delay={80} className="col-span-12 md:col-span-4">
-            <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-[color:var(--color-steel)] mb-3">
+            <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-[color:var(--color-steel)] mb-3">
               {t('divider.cadenceLabel')}
             </div>
             <div className="font-display text-3xl tracking-[-0.01em]">
@@ -77,7 +77,7 @@ export default async function NewsPage({
             delay={160}
             className="col-span-12 md:col-span-4"
           >
-            <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-[color:var(--color-steel)] mb-3">
+            <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-[color:var(--color-steel)] mb-3">
               {t('divider.filedLabel')}
             </div>
             <div className="font-display text-3xl tracking-[-0.01em]">
@@ -103,13 +103,13 @@ export default async function NewsPage({
                   className="group grid grid-cols-12 gap-6 py-10 hover:bg-[color:var(--color-neutral-800)]/30 transition-colors"
                 >
                   <div className="col-span-12 md:col-span-3 flex md:flex-col gap-4 md:gap-2 items-baseline">
-                    <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-[color:var(--color-signal)] inline-flex items-center gap-2">
+                    <span className="font-mono text-[11px] uppercase tracking-[0.3em] text-[color:var(--color-signal)] inline-flex items-center gap-2">
                       <span className="h-1 w-1 bg-[color:var(--color-signal)]" />
                       {localizedNewsCategory(post.category, locale)}
                     </span>
                     <time
                       dateTime={post.date}
-                      className="font-mono text-[10px] uppercase tracking-[0.2em] text-[color:var(--color-steel)]"
+                      className="font-mono text-[11px] uppercase tracking-[0.2em] text-[color:var(--color-steel)]"
                     >
                       {new Date(post.date).toLocaleDateString(`${locale}-MY`, {
                         year: 'numeric',

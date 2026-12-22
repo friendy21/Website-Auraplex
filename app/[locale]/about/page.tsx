@@ -194,7 +194,7 @@ export default async function AboutPage({
               delay={i * 80}
               className="bg-[color:var(--color-ink)] p-10 md:p-12"
             >
-              <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-[color:var(--color-neutral-400)] mb-4">
+              <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-[color:var(--color-neutral-400)] mb-4">
                 0{i + 1}
               </div>
               <h3 className="font-display text-3xl tracking-[-0.01em] mb-3">
@@ -267,7 +267,7 @@ function Stat({ n, l }: { n: string; l: string }) {
       <div className="font-display text-4xl md:text-6xl text-[color:var(--color-signal)] tracking-[-0.02em]">
         {n}
       </div>
-      <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-[color:var(--color-steel)] mt-3">
+      <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-[color:var(--color-steel)] mt-3">
         {l}
       </div>
     </Reveal>

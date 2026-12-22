@@ -83,7 +83,7 @@ export function ProductsHero({ eyebrow, title, subtitle, imageSrc, imageAlt }: P
           holds the h1 and the subtitle, one of which is the LCP element on
           mobile where the machine visual never renders. */}
       <div className="products-hero__copy relative z-10">
-        <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-[color:var(--color-signal)] mb-4">
+        <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-[color:var(--color-signal)] mb-4">
           — {eyebrow}
         </div>
         <div className="flex items-end justify-between flex-wrap gap-6">

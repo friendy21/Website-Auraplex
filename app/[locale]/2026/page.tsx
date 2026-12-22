@@ -126,7 +126,7 @@ export default async function YearInReviewPage({
               {t('lede')}
             </p>
             <div className="col-span-12 md:col-span-4 md:col-start-9 self-end">
-              <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-[color:var(--color-neutral-600)] mb-3">
+              <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-[color:var(--color-neutral-600)] mb-3">
                 {t('filedFromLabel')}
               </div>
               <div className="font-display text-2xl leading-tight whitespace-pre-line">
@@ -140,7 +140,7 @@ export default async function YearInReviewPage({
       {/* ────── INDUSTRY MARQUEE ────── */}
       <section className="border-y border-[color:var(--color-neutral-200)] py-8 overflow-hidden">
         <div className="flex items-center gap-6 mb-6 px-6 lg:px-12">
-          <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-[color:var(--color-neutral-600)]">
+          <span className="font-mono text-[11px] uppercase tracking-[0.3em] text-[color:var(--color-neutral-600)]">
             {t('industriesLabel')}
           </span>
         </div>
@@ -173,7 +173,7 @@ export default async function YearInReviewPage({
       <section className="mx-auto max-w-[1600px] px-6 lg:px-12 py-32 lg:py-48">
         <div className="grid grid-cols-12 gap-6 mb-16">
           <Reveal variant="up" className="col-span-12 md:col-span-3">
-            <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-[color:var(--color-signal-deep)] mb-4">
+            <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-[color:var(--color-signal-deep)] mb-4">
               {t('work.eyebrow')}
             </div>
           </Reveal>
@@ -203,7 +203,7 @@ export default async function YearInReviewPage({
                   className="object-contain p-20 transition-transform duration-700 group-hover:scale-[1.03]"
                 />
               )}
-              <div className="absolute top-8 left-8 font-mono text-[10px] uppercase tracking-[0.3em] text-[color:var(--color-neutral-600)]">
+              <div className="absolute top-8 left-8 font-mono text-[11px] uppercase tracking-[0.3em] text-[color:var(--color-neutral-600)]">
                 {t('work.coverLabel')} · {localizedCategoryLabel(hero.category, locale)}
               </div>
               <div className="absolute bottom-8 left-8 right-8 flex items-end justify-between">
@@ -246,7 +246,7 @@ export default async function YearInReviewPage({
                       className="object-contain p-10 transition-transform duration-700 group-hover:scale-[1.04]"
                     />
                   )}
-                  <div className="absolute top-6 left-6 font-mono text-[10px] uppercase tracking-[0.3em] text-[color:var(--color-neutral-600)]">
+                  <div className="absolute top-6 left-6 font-mono text-[11px] uppercase tracking-[0.3em] text-[color:var(--color-neutral-600)]">
                     0{i + 2} / {localizedCategoryLabel(m.category, locale)}
                   </div>
                   <div className="absolute bottom-6 left-6 right-6">
@@ -265,7 +265,7 @@ export default async function YearInReviewPage({
       <section className="mx-auto max-w-[1600px] px-6 lg:px-12 py-32 lg:py-48">
         <div className="grid grid-cols-12 gap-6 mb-20">
           <Reveal variant="up" className="col-span-12 md:col-span-3">
-            <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-[color:var(--color-signal-deep)] mb-4">
+            <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-[color:var(--color-signal-deep)] mb-4">
               {t('stats.eyebrow')}
             </div>
           </Reveal>
@@ -299,7 +299,7 @@ export default async function YearInReviewPage({
                   <div className="font-display text-5xl md:text-7xl tracking-[-0.03em] leading-none mb-3">
                     <AnimatedNumber value={s.value} suffix={s.suffix} />
                   </div>
-                  <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-[color:var(--color-neutral-600)] leading-relaxed">
+                  <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-[color:var(--color-neutral-600)] leading-relaxed">
                     {statLabels[i]}
                   </div>
                 </div>
@@ -314,7 +314,7 @@ export default async function YearInReviewPage({
         <div className="grid grid-cols-12 gap-x-0 gap-y-12 lg:gap-6 items-center">
           <div className="col-span-12 lg:col-span-5 min-w-0">
             <Reveal variant="up">
-              <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-[color:var(--color-signal-deep)] mb-6">
+              <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-[color:var(--color-signal-deep)] mb-6">
                 — {t('range.eyebrow')}
               </div>
               <h2 className="font-display text-[clamp(2rem,5vw,4rem)] tracking-[-0.03em] leading-[0.95] mb-12">
@@ -337,7 +337,7 @@ export default async function YearInReviewPage({
           </div>
           <div className="col-span-12 lg:col-span-7 min-w-0">
             <Reveal variant="up" delay={150}>
-              <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-[color:var(--color-signal-deep)] mb-6">
+              <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-[color:var(--color-signal-deep)] mb-6">
                 — {t('range.whereEyebrow')}
               </div>
               <CoverageMap />
@@ -350,7 +350,7 @@ export default async function YearInReviewPage({
       <section className="border-t border-[color:var(--color-neutral-200)] mx-auto max-w-[1600px] px-6 lg:px-12 py-32 lg:py-48">
         <div className="grid grid-cols-12 gap-6 mb-20">
           <Reveal variant="up" className="col-span-12 md:col-span-3">
-            <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-[color:var(--color-signal-deep)] mb-4">
+            <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-[color:var(--color-signal-deep)] mb-4">
               {t('team.eyebrow')}
             </div>
           </Reveal>
@@ -376,7 +376,7 @@ export default async function YearInReviewPage({
               delay={i * 80}
               className="bg-[color:var(--color-paper)] p-10 md:p-14 group hover:bg-[color:var(--color-neutral-100)] transition-colors"
             >
-              <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-[color:var(--color-neutral-600)] mb-6">
+              <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-[color:var(--color-neutral-600)] mb-6">
                 0{i + 1}
               </div>
               <h3 className="font-display text-4xl md:text-5xl tracking-[-0.02em] mb-4">
@@ -395,7 +395,7 @@ export default async function YearInReviewPage({
         <div className="mx-auto max-w-[1600px] px-6 lg:px-12 mb-16">
           <div className="grid grid-cols-12 gap-6">
             <Reveal variant="up" className="col-span-12 md:col-span-3">
-              <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-[color:var(--color-signal-bright)] mb-4">
+              <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-[color:var(--color-signal-bright)] mb-4">
                 {t('timeline.eyebrow')}
               </div>
             </Reveal>
@@ -429,7 +429,7 @@ export default async function YearInReviewPage({
             </div>
 
             <div className="relative z-10 max-w-3xl">
-              <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-[color:var(--color-signal-bright)] mb-4">
+              <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-[color:var(--color-signal-bright)] mb-4">
                 Auraplex · {localizedCategoryLabel(m.category, locale)}
               </div>
               {/* Real machine name (links into the catalogue) */}
@@ -455,7 +455,7 @@ export default async function YearInReviewPage({
                   ))}
                 </div>
                 <div className="h-px flex-1 bg-gradient-to-r from-[color:var(--color-neutral-700)] to-transparent" />
-                <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-[color:var(--color-neutral-400)]">
+                <span className="font-mono text-[11px] uppercase tracking-[0.3em] text-[color:var(--color-neutral-400)]">
                   0{i + 1} / 0{showcase.length}
                 </span>
               </div>
@@ -467,7 +467,7 @@ export default async function YearInReviewPage({
       {/* ────── FOUNDER'S NOTE ────── */}
       <section className="mx-auto max-w-[1100px] px-6 lg:px-12 py-32 lg:py-48">
         <Reveal variant="up">
-          <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-[color:var(--color-signal-deep)] mb-12">
+          <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-[color:var(--color-signal-deep)] mb-12">
             {t('founder.eyebrow')}
           </div>
         </Reveal>
@@ -525,7 +525,7 @@ export default async function YearInReviewPage({
           <Reveal variant="up">
             <div className="flex items-end justify-between mb-16 flex-wrap gap-6">
               <div>
-                <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-[color:var(--color-signal-deep)] mb-4">
+                <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-[color:var(--color-signal-deep)] mb-4">
                   {t('catalogue.eyebrow')}
                 </div>
                 <h2 className="font-display text-[clamp(2rem,5vw,5rem)] tracking-[-0.03em] leading-[1]">
@@ -565,13 +565,13 @@ export default async function YearInReviewPage({
                     />
                   ) : (
                     <div className="absolute inset-0 flex items-center justify-center p-4">
-                      <div className="font-mono text-[9px] uppercase tracking-[0.25em] text-[color:var(--color-neutral-600)] text-center whitespace-pre-line">
+                      <div className="font-mono text-[11px] uppercase tracking-[0.25em] text-[color:var(--color-neutral-600)] text-center whitespace-pre-line">
                         {t('catalogue.pending')}
                       </div>
                     </div>
                   )}
                 </Link>
-                <div className="mt-2 font-mono text-[10px] uppercase tracking-wider text-[color:var(--color-neutral-600)] leading-tight px-1">
+                <div className="mt-2 font-mono text-[11px] uppercase tracking-wider text-[color:var(--color-neutral-600)] leading-tight px-1">
                   {m.name}
                 </div>
               </Reveal>
@@ -579,7 +579,7 @@ export default async function YearInReviewPage({
           </div>
 
           <Reveal variant="up" delay={200}>
-            <div className="mt-16 font-mono text-[10px] uppercase tracking-[0.3em] text-[color:var(--color-neutral-600)] text-center">
+            <div className="mt-16 font-mono text-[11px] uppercase tracking-[0.3em] text-[color:var(--color-neutral-600)] text-center">
               {t('catalogue.summary', {
                 total: MACHINES.length,
                 photo: photographed.length,
@@ -592,7 +592,7 @@ export default async function YearInReviewPage({
       {/* ────── CLOSER ────── */}
       <section className="mx-auto max-w-[1600px] px-6 lg:px-12 py-32 lg:py-48">
         <Reveal variant="up">
-          <div className="flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.3em] text-[color:var(--color-signal-deep)] mb-12">
+          <div className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.3em] text-[color:var(--color-signal-deep)] mb-12">
             <span className="inline-block w-8 border-t border-[color:var(--color-signal)]" />
             {t('closer.eyebrow')}
           </div>

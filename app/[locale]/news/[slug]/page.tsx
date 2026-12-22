@@ -162,7 +162,7 @@ export default async function NewsArticlePage({
         <Reveal variant="up">
           <Link
             href={`/${locale}/news`}
-            className="font-mono text-xs uppercase tracking-[0.3em] text-[color:var(--color-signal)] hover:text-[color:var(--color-paper)] transition-colors inline-flex items-center gap-2"
+            className="font-mono text-xs uppercase tracking-[0.3em] text-[color:var(--color-signal)] hover:text-[color:var(--color-paper)] transition-colors inline-flex min-h-11 items-center gap-2"
           >
             ← {t('back')}
           </Link>

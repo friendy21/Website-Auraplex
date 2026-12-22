@@ -53,7 +53,7 @@ export default async function TermsPage({
 
       <Reveal variant="up" delay={100}>
         <div className="border border-[color:var(--color-signal)]/40 bg-[color:var(--color-signal)]/5 p-8 mb-12">
-          <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-[color:var(--color-signal)] mb-3">
+          <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-[color:var(--color-signal)] mb-3">
             In short
           </div>
           <p className="prose-editorial text-[color:var(--color-paper)]">

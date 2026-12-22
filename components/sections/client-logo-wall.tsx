@@ -28,7 +28,7 @@ export function ClientLogoWall({ eyebrow, footnote }: Props) {
     <section className="border-y border-[color:var(--color-neutral-700)]">
       <div className="mx-auto max-w-[1600px] px-6 lg:px-12 py-20">
         <Reveal variant="up">
-          <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-[color:var(--color-signal)] mb-10 flex items-center gap-3">
+          <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-[color:var(--color-signal)] mb-10 flex items-center gap-3">
             <span className="h-px w-12 bg-[color:var(--color-signal)]" />
             {eyebrow}
           </div>
@@ -49,7 +49,7 @@ export function ClientLogoWall({ eyebrow, footnote }: Props) {
           </div>
         </Reveal>
         <Reveal variant="up" delay={200}>
-          <p className="mt-12 font-mono text-[10px] uppercase tracking-[0.3em] text-[color:var(--color-steel)] text-center">
+          <p className="mt-12 font-mono text-[11px] uppercase tracking-[0.3em] text-[color:var(--color-steel)] text-center">
             {footnote}
           </p>
         </Reveal>

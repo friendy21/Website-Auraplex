@@ -106,7 +106,7 @@ export default async function ServicesPage({
                 i % 2 === 0 ? 'lg:border-r' : ''
               } ${i < 2 ? 'border-b' : 'lg:border-b-0 border-b'}`}
             >
-              <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-[color:var(--color-signal)] mb-6">
+              <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-[color:var(--color-signal)] mb-6">
                 — {s.num}
               </div>
               <h2 className="font-display text-[clamp(2rem,4vw,3.5rem)] tracking-[-0.02em] leading-[1.05] mb-6">
@@ -140,7 +140,7 @@ export default async function ServicesPage({
       <section className="mx-auto max-w-[1600px] px-6 lg:px-12 py-32">
         <div className="grid grid-cols-12 gap-6 mb-16">
           <Reveal variant="up" className="col-span-12 md:col-span-3">
-            <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-[color:var(--color-signal)] mb-4">
+            <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-[color:var(--color-signal)] mb-4">
               — {t('process.eyebrow')}
             </div>
           </Reveal>
@@ -170,7 +170,7 @@ export default async function ServicesPage({
       {/* ────── ROTATING MACHINE CAROUSEL (pure CSS) ────── */}
       <section className="border-t border-[color:var(--color-neutral-700)] bg-[color:var(--color-ink)] py-20 overflow-hidden">
         <div className="mx-auto max-w-[1600px] px-6 lg:px-12 mb-2">
-          <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-[color:var(--color-signal)]">
+          <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-[color:var(--color-signal)]">
             — {t('carouselEyebrow')}
           </div>
         </div>

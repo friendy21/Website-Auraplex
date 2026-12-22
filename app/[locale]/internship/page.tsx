@@ -105,7 +105,7 @@ export default async function InternshipPage({
               className="object-cover object-[center_30%]"
             />
             <div className="absolute bottom-6 left-6 right-6 flex items-end justify-between">
-              <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-[color:var(--color-paper)] bg-[color:var(--color-ink)]/70 backdrop-blur-sm px-3 py-2">
+              <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-[color:var(--color-paper)] bg-[color:var(--color-ink)]/70 backdrop-blur-sm px-3 py-2">
                 {t('teamCaption')}
               </div>
             </div>
@@ -118,7 +118,7 @@ export default async function InternshipPage({
         <div className="mx-auto max-w-[1600px] px-6 lg:px-12 py-24 grid grid-cols-1 md:grid-cols-3 gap-12">
           {(['paid', 'duration', 'floor'] as const).map((key, i) => (
             <Reveal key={key} variant="up" delay={i * 100}>
-              <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-[color:var(--color-signal)] mb-6">
+              <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-[color:var(--color-signal)] mb-6">
                 0{i + 1}
               </div>
               <h2 className="font-display text-2xl md:text-3xl tracking-[-0.01em] mb-4">
@@ -136,7 +136,7 @@ export default async function InternshipPage({
       <section className="mx-auto max-w-[1600px] px-6 lg:px-12 py-32">
         <div className="grid grid-cols-12 gap-6 mb-16">
           <Reveal variant="up" className="col-span-12 md:col-span-3">
-            <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-[color:var(--color-signal)] mb-4">
+            <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-[color:var(--color-signal)] mb-4">
               — {t('disciplines.eyebrow')}
             </div>
           </Reveal>
@@ -159,7 +159,7 @@ export default async function InternshipPage({
               delay={i * 60}
               className="bg-[color:var(--color-ink)] p-10 md:p-12"
             >
-              <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-[color:var(--color-neutral-400)] mb-4">
+              <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-[color:var(--color-neutral-400)] mb-4">
                 0{i + 1}
               </div>
               <h3 className="font-display text-3xl tracking-[-0.01em] mb-3">
@@ -180,7 +180,7 @@ export default async function InternshipPage({
       >
         <div className="grid grid-cols-12 gap-6">
           <Reveal variant="up" className="col-span-12 lg:col-span-5">
-            <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-[color:var(--color-signal)] mb-4">
+            <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-[color:var(--color-signal)] mb-4">
               — {tCareers('apply.eyebrow')}
             </div>
             <h2 className="font-display text-[clamp(2rem,5vw,4.5rem)] tracking-[-0.02em] leading-[1.05]">
@@ -208,7 +208,7 @@ export default async function InternshipPage({
       <section className="border-t border-[color:var(--color-neutral-700)] mx-auto max-w-[1600px] px-6 lg:px-12 py-32">
         <div className="grid grid-cols-12 gap-6 mb-16">
           <Reveal variant="up" className="col-span-12 md:col-span-3">
-            <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-[color:var(--color-signal)] mb-4">
+            <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-[color:var(--color-signal)] mb-4">
               — {tCareers('faq.eyebrow')}
             </div>
           </Reveal>

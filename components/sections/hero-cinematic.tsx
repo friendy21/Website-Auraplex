@@ -49,7 +49,11 @@ export function HeroCinematic() {
     // `overflow-hidden`, which makes it a scroll container, so an anonymous
     // `view()` written on a descendant would bind to this non-scrolling box
     // instead of the document and never advance.
-    <section className="hero-stage relative h-[100dvh] w-full overflow-hidden bg-[color:var(--color-ink)]">
+    // min-h, not h: on a short screen (a 1366×768 laptop, a 640px phone) the
+    // headline + copy + buttons are taller than the viewport. With a fixed
+    // height they were centred and then clipped, so the two main buttons sat
+    // below the hero's bottom edge. The section now grows to fit its content.
+    <section className="hero-stage relative min-h-[100dvh] w-full overflow-hidden bg-[color:var(--color-ink)]">
       {/* ── Bespoke tunnel background (single element) ──
           Was style={{ opacity: tunnelOpacity, scale: tunnelScale }}. */}
       <div className="hero-tunnel-dive absolute inset-0">
@@ -108,20 +112,22 @@ export function HeroCinematic() {
           the ancestor of the LCP element, so its opacity is an EXIT only: it is
           exactly 1 at scroll position 0 and holds 1 through the first 5% of the
           hero's scroll range. See RULE ZERO in styles/motion/hero.css. */}
-      <div className="hero-copy relative z-10 mx-auto flex h-full max-w-[1600px] flex-col justify-center px-6 pt-24 lg:px-12">
+      {/* Bottom padding keeps the buttons clear of the floating AI and
+          WhatsApp buttons on phones (pb-32) and of the scroll cue on desktop. */}
+      <div className="hero-copy relative z-10 mx-auto flex min-h-[100dvh] max-w-[1600px] flex-col justify-center px-6 pt-24 pb-32 lg:px-12 lg:pb-20">
         {/* Eyebrow — SIGNAL SWEEP. CSS-driven so it paints from server HTML.
             The old version animated `letterSpacing`, which is a LAYOUT property:
             it reflowed the eyebrow row on every frame and was a measured CLS
             source (0.005 per shift, three times during load). Tracking is now
             static and only the hairline scales — transform-only, no reflow. */}
-        <div className="mb-8 flex items-center gap-3 font-mono text-xs uppercase tracking-[0.3em] text-[color:var(--color-signal)]">
+        <div className="mb-[clamp(1rem,3.5vh,2rem)] flex items-center gap-3 font-mono text-xs uppercase tracking-[0.3em] text-[color:var(--color-signal)]">
           <span className="signal-sweep h-px w-16 bg-[color:var(--color-signal)]" />
           <span className="hero-rise">{t('heroEyebrow')}</span>
         </div>
 
         {/* H1 — loud, CSS-driven LCP flight */}
         <h1
-          className="font-display tracking-[-0.03em] leading-[0.86] text-[clamp(3.25rem,10.2vw,11rem)] max-w-[15ch]"
+          className="font-display tracking-[-0.03em] leading-[0.86] text-[clamp(3.25rem,min(10.2vw,15vh),11rem)] max-w-[15ch]"
           style={{ perspective: 900 }}
         >
           {words.map((word, i) => {
@@ -133,12 +139,12 @@ export function HeroCinematic() {
         {/* Subtitle — THE LCP ELEMENT (larger than the H1 on mobile).
             CSS transform-only entrance so it paints from the server HTML
             instead of waiting for hydration. See .hero-rise. */}
-        <p className="hero-rise hero-rise-2 mt-10 max-w-2xl prose-editorial text-[color:var(--color-steel-soft)] text-lg">
+        <p className="hero-rise hero-rise-2 mt-[clamp(1rem,3.5vh,2.5rem)] max-w-2xl prose-editorial text-[color:var(--color-steel-soft)] text-lg">
           {t('heroSub')}
         </p>
 
         {/* CTAs */}
-        <div className="hero-rise hero-rise-3 mt-12 flex flex-wrap gap-4">
+        <div className="hero-rise hero-rise-3 mt-[clamp(1.25rem,4vh,3rem)] flex flex-wrap gap-4">
           <Magnetic strength={0.4} radius={100}>
             <Button asChild size="lg">
               <Link href="/products">{t('ctaPrimary')} →</Link>

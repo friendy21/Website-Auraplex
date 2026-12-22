@@ -55,7 +55,7 @@ export default async function MachineFinderPage({
         <div className="mt-12 grid grid-cols-1 sm:grid-cols-3 gap-px bg-[color:var(--color-neutral-700)] border border-[color:var(--color-neutral-700)]">
           {steps.map((s) => (
             <div key={s.n} className="bg-[color:var(--color-ink)] p-6">
-              <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-[color:var(--color-signal)] mb-3">
+              <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-[color:var(--color-signal)] mb-3">
                 {s.n}
               </div>
               <h2 className="font-display text-lg tracking-[-0.01em] mb-2">{s.title}</h2>

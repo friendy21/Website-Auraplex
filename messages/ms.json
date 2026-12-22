@@ -274,12 +274,10 @@
     "sortLabel": "Susun",
     "sort": {
       "featured": "Pilihan",
-      "photographed": "Difoto",
       "az": "A — Z"
     },
     "showing": "Memaparkan {n}",
     "ofTotal": " daripada {total}",
-    "photographedSummary": "{photo} difoto · {pending} menunggu",
     "featuredBadge": "★ Pilihan",
     "shotsLabel": "{n} gambar",
     "photographyPending": "Foto akan datang",

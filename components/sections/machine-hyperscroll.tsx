@@ -205,7 +205,7 @@ export function MachineHyperscroll({ machines }: Props) {
         <div className="mx-auto max-w-[1600px] px-6 lg:px-12">
           <div className="mb-10 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <div>
-              <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-[color:var(--color-signal)] mb-4 flex items-center gap-3">
+              <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-[color:var(--color-signal)] mb-4 flex items-center gap-3">
                 <span className="h-px w-12 bg-[color:var(--color-signal)]" />
                 {t('eyebrow')}
               </div>
@@ -215,7 +215,7 @@ export function MachineHyperscroll({ machines }: Props) {
             </div>
             <Link
               href="/products"
-              className="font-mono text-[10px] uppercase tracking-[0.2em] text-[color:var(--color-steel)] hover:text-[color:var(--color-signal)] transition self-start md:self-auto"
+              className="inline-flex min-h-11 items-center font-mono text-[11px] uppercase tracking-[0.2em] text-[color:var(--color-steel)] hover:text-[color:var(--color-signal)] transition self-start md:self-auto"
             >
               {t('browseAll')} →
             </Link>
@@ -243,13 +243,13 @@ export function MachineHyperscroll({ machines }: Props) {
                     sizes="(max-width: 768px) 50vw, 25vw"
                     className="object-contain p-6 transition-transform duration-500 group-hover:scale-[1.05]"
                   />
-                  <span className="absolute top-3 left-3 font-mono text-[10px] text-[color:var(--color-steel)]">
+                  <span className="absolute top-3 left-3 font-mono text-[11px] text-[color:var(--color-steel)]">
                     {String(i + 1).padStart(2, '0')}
                   </span>
                 </div>
                 <div className="border-t border-[color:var(--color-neutral-700)] p-4">
-                  <h3 className="font-display text-base leading-tight line-clamp-2">{m.name}</h3>
-                  <span className="mt-2 inline-block font-mono text-[9px] uppercase tracking-[0.2em] text-[color:var(--color-steel)] group-hover:text-[color:var(--color-signal)] transition">
+                  <h3 className="font-display text-base leading-tight">{m.name}</h3>
+                  <span className="mt-2 inline-block font-mono text-[11px] uppercase tracking-[0.2em] text-[color:var(--color-steel)] group-hover:text-[color:var(--color-signal)] transition">
                     {t('view')} →
                   </span>
                 </div>
@@ -308,7 +308,7 @@ export function MachineHyperscroll({ machines }: Props) {
                   >
                     <span className="absolute -top-px -left-px h-3 w-3 border-t border-l border-[color:var(--color-paper)]" />
                     <span className="absolute -bottom-px -right-px h-3 w-3 border-b border-r border-[color:var(--color-paper)]" />
-                    <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-[color:var(--color-signal)] border-b border-[color:var(--color-neutral-700)] pb-3">
+                    <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.2em] text-[color:var(--color-signal)] border-b border-[color:var(--color-neutral-700)] pb-3">
                       <span>ID-{String(idx).padStart(2, '0')}</span>
                       <span className="h-2.5 w-2.5 bg-[color:var(--color-signal)]" />
                     </div>
@@ -318,7 +318,7 @@ export function MachineHyperscroll({ machines }: Props) {
                     <h3 className="font-display text-2xl leading-tight tracking-[-0.01em] line-clamp-2">
                       {machine.name}
                     </h3>
-                    <div className="absolute bottom-6 left-7 right-7 flex justify-between font-mono text-[9px] uppercase tracking-[0.2em] text-[color:var(--color-steel)]">
+                    <div className="absolute bottom-6 left-7 right-7 flex justify-between font-mono text-[11px] uppercase tracking-[0.2em] text-[color:var(--color-steel)]">
                       <span>Auraplex</span>
                       <span className="text-[color:var(--color-signal)] group-hover:translate-x-1 transition-transform">{t('view')} →</span>
                     </div>
@@ -342,7 +342,7 @@ export function MachineHyperscroll({ machines }: Props) {
         />
 
         {/* HUD */}
-        <div className="pointer-events-none absolute inset-6 z-30 font-mono text-[10px] uppercase tracking-[0.3em] text-[color:var(--color-steel-soft)]">
+        <div className="pointer-events-none absolute inset-6 z-30 font-mono text-[11px] uppercase tracking-[0.3em] text-[color:var(--color-steel-soft)]">
           <div className="absolute top-0 left-0 text-[color:var(--color-signal)]">— {t('eyebrow')}</div>
           <div className="absolute top-0 right-0">{t('hudDrag')}</div>
           <div className="absolute bottom-0 left-0">Auraplex · Selangor</div>

@@ -109,7 +109,7 @@ export default async function ContactPage({
             {oneLineAddress(business)}
           </div>
 
-          <div className="mt-12 pt-8 border-t border-[color:var(--color-neutral-700)] font-mono text-[10px] uppercase tracking-[0.3em] text-[color:var(--color-steel)] leading-relaxed">
+          <div className="mt-12 pt-8 border-t border-[color:var(--color-neutral-700)] font-mono text-[11px] uppercase tracking-[0.3em] text-[color:var(--color-steel)] leading-relaxed">
             <span className="text-[color:var(--color-signal)]">
               {t('response.lead')}
             </span>{' '}
@@ -130,7 +130,7 @@ export default async function ContactPage({
               Mr. Chan — as liquid-glass cards with direct wa.me links. */}
       <section className="mx-auto max-w-[1600px] px-6 lg:px-12 pb-32">
         <Reveal variant="up">
-          <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-[color:var(--color-signal)] mb-4 flex items-center gap-3">
+          <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-[color:var(--color-signal)] mb-4 flex items-center gap-3">
             <span className="h-px w-12 bg-[color:var(--color-signal)]" />
             {t('people.eyebrow')}
           </div>
@@ -151,7 +151,7 @@ export default async function ContactPage({
                 rel="noreferrer"
                 className="glass block p-8 group"
               >
-                <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-[color:var(--color-signal)] mb-6">
+                <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-[color:var(--color-signal)] mb-6">
                   {t('people.direct')}
                 </div>
                 <div className="font-display text-3xl tracking-[-0.01em] mb-2 group-hover:text-[color:var(--color-signal)] transition-colors">
@@ -186,12 +186,12 @@ function Contact({
 }) {
   return (
     <div>
-      <div className="text-[10px] uppercase tracking-widest text-[color:var(--color-steel)] mb-1">
+      <div className="text-[11px] uppercase tracking-widest text-[color:var(--color-steel)] mb-1">
         {label}
       </div>
       <a
         href={href}
-        className="text-[color:var(--color-paper)] hover:text-[color:var(--color-signal)] transition"
+        className="inline-block py-3 -my-3 text-[color:var(--color-paper)] hover:text-[color:var(--color-signal)] transition"
       >
         {value}
       </a>

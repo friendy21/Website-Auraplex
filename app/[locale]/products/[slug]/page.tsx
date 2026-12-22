@@ -145,7 +145,7 @@ export default async function ProductPage({
               <span className="font-display text-[clamp(3rem,9vw,7rem)] leading-none text-[color:var(--color-signal)]/25 select-none">
                 ◍
               </span>
-              <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-[color:var(--color-steel)]">
+              <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-[color:var(--color-steel)]">
                 {td('noPhotoEyebrow')}
               </div>
               <p className="max-w-sm text-sm text-[color:var(--color-steel-soft)] leading-relaxed">
@@ -158,18 +158,18 @@ export default async function ProductPage({
         <div className="col-span-12 lg:col-span-5 lg:pl-4 flex flex-col">
           <nav
             aria-label="Breadcrumb"
-            className="font-mono text-[10px] uppercase tracking-[0.2em] text-[color:var(--color-steel)] mb-4"
+            className="font-mono text-[11px] uppercase tracking-[0.2em] text-[color:var(--color-steel)] mb-4"
           >
             <ol className="flex flex-wrap items-center gap-x-2 gap-y-1">
-              {trail.slice(0, -1).map((c) => (
+              {trail.slice(0, -1).map((c, i) => (
                 <li key={c.url} className="flex items-center gap-2">
+                  {i > 0 && <span aria-hidden="true">/</span>}
                   <Link
                     href={c.url.slice(SITE.length)}
-                    className="hover:text-[color:var(--color-signal)] transition-colors"
+                    className="inline-flex min-h-6 items-center pointer-coarse:min-h-11 hover:text-[color:var(--color-signal)] transition-colors"
                   >
                     {c.name}
                   </Link>
-                  <span aria-hidden="true">/</span>
                 </li>
               ))}
             </ol>
@@ -192,7 +192,7 @@ export default async function ProductPage({
               {tags.map((tag) => (
                 <span
                   key={tag}
-                  className="font-mono text-[10px] uppercase tracking-[0.15em] border border-[color:var(--color-neutral-700)] px-2.5 py-1 text-[color:var(--color-steel-soft)]"
+                  className="font-mono text-[11px] uppercase tracking-[0.15em] border border-[color:var(--color-neutral-700)] px-2.5 py-1 text-[color:var(--color-steel-soft)]"
                 >
                   {tag}
                 </span>
@@ -207,7 +207,6 @@ export default async function ProductPage({
           ) : (
             <MachineQuickSpec
               family={localizedCategoryLabel(p.category, locale)}
-              photos={p.gallery.length}
               hasModel={hasMachineModel(slug)}
             />
           )}

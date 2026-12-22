@@ -274,12 +274,10 @@
     "sortLabel": "Sort",
     "sort": {
       "featured": "Featured",
-      "photographed": "Photographed",
       "az": "A — Z"
     },
     "showing": "Showing {n}",
     "ofTotal": " of {total}",
-    "photographedSummary": "{photo} photographed · {pending} pending",
     "featuredBadge": "★ Featured",
     "shotsLabel": "{n} shots",
     "photographyPending": "Photography pending",

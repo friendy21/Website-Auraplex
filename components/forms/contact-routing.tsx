@@ -44,7 +44,7 @@ export function ContactRouting({ locale }: { locale: string }) {
         <Reveal variant="fade">
           <div className="mb-6 border border-[color:var(--color-signal)] bg-[color:var(--color-signal)]/5 px-5 py-4 flex items-center gap-3">
             <span className="h-1.5 w-1.5 bg-[color:var(--color-signal)] rounded-full animate-pulse" />
-            <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-[color:var(--color-signal)]">
+            <span className="font-mono text-[11px] uppercase tracking-[0.3em] text-[color:var(--color-signal)]">
               {t('routing', { team: t(`departments.${department}`) })}
             </span>
           </div>

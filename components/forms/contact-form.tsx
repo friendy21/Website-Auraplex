@@ -57,7 +57,7 @@ export function ContactForm({
           native <select> for better mobile touch + visual consistency
           with the rest of the design system. */}
       <fieldset className="pb-4">
-        <legend className="font-mono text-[10px] uppercase tracking-[0.3em] text-[color:var(--color-steel)] mb-3">
+        <legend className="font-mono text-[11px] uppercase tracking-[0.3em] text-[color:var(--color-steel)] mb-3">
           {t('intent.label')}
         </legend>
         <input type="hidden" name="intent" value={intent} />
@@ -70,7 +70,7 @@ export function ContactForm({
                 key={key}
                 onClick={() => setIntent(key)}
                 aria-pressed={active}
-                className={`px-3 py-2 font-mono text-[11px] uppercase tracking-[0.15em] border transition-colors ${
+                className={`px-3 py-2 pointer-coarse:py-3 font-mono text-[11px] uppercase tracking-[0.15em] border transition-colors ${
                   active
                     ? 'border-[color:var(--color-signal)] text-[color:var(--color-signal)] bg-[color:var(--color-signal)]/10'
                     : 'border-[color:var(--color-neutral-700)] text-[color:var(--color-steel)] hover:border-[color:var(--color-signal)] hover:text-[color:var(--color-signal)]'

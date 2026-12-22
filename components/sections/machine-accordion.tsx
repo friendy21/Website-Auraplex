@@ -111,7 +111,7 @@ export function MachineAccordion({ items }: Props) {
         {/* Header */}
         <div className="mb-8 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
-            <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-[color:var(--color-signal)] mb-4 flex items-center gap-3">
+            <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-[color:var(--color-signal)] mb-4 flex items-center gap-3">
               <span className="h-px w-12 bg-[color:var(--color-signal)]" />
               {t('eyebrow')}
             </div>
@@ -122,7 +122,7 @@ export function MachineAccordion({ items }: Props) {
 
           {!isNarrow && (
             <div className="flex items-center gap-3">
-              <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-[color:var(--color-steel)] hidden lg:block">
+              <span className="font-mono text-[11px] uppercase tracking-[0.25em] text-[color:var(--color-steel)] hidden lg:block">
                 {t('hint')}
               </span>
               <button
@@ -155,7 +155,7 @@ export function MachineAccordion({ items }: Props) {
                 className="h-2 w-2 rounded-full transition-all duration-500"
                 style={{ background: accent, boxShadow: `0 0 14px ${hexA(accent, 0.6)}` }}
               />
-              <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[color:var(--color-steel-soft)]">
+              <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[color:var(--color-steel-soft)]">
                 {String(active + 1).padStart(2, '0')} / {String(items.length).padStart(2, '0')} · {items[active]?.label}
               </span>
             </div>
@@ -316,12 +316,12 @@ function Panel({
         <Stagger active={active} delay={120} reduced={reduced}>
           <div className="flex gap-2 mb-3">
             <span
-              className="font-mono text-[10px] uppercase tracking-[0.2em] rounded-full px-2.5 py-1 border"
+              className="font-mono text-[11px] uppercase tracking-[0.2em] rounded-full px-2.5 py-1 border"
               style={{ borderColor: hexA(accent, 0.5), color: accent, background: hexA(accent, 0.1) }}
             >
               {m.label}
             </span>
-            <span className="font-mono text-[10px] uppercase tracking-[0.2em] rounded-full px-2.5 py-1 border border-[color:var(--color-neutral-700)] text-[color:var(--color-steel-soft)] bg-[color:var(--color-ink)]/40">
+            <span className="font-mono text-[11px] uppercase tracking-[0.2em] rounded-full px-2.5 py-1 border border-[color:var(--color-neutral-700)] text-[color:var(--color-steel-soft)] bg-[color:var(--color-ink)]/40">
               {t('origin')}
             </span>
           </div>
@@ -347,7 +347,7 @@ function Panel({
             <Link
               href={`/products/${m.slug}`}
               data-cursor="caliper"
-              className="font-mono text-[10px] uppercase tracking-[0.2em] rounded-full px-4 py-2 text-[color:var(--color-ink)] font-bold hover:-translate-y-px transition"
+              className="font-mono text-[11px] uppercase tracking-[0.2em] rounded-full px-4 py-2 text-[color:var(--color-ink)] font-bold hover:-translate-y-px transition"
               style={{ background: accent }}
               onClick={(e) => e.stopPropagation()}
             >
@@ -450,12 +450,12 @@ function MobileAccordion({
               />
               <span className="min-w-0 flex-1">
                 <span
-                  className="block font-mono text-[9px] uppercase tracking-[0.25em]"
+                  className="block font-mono text-[11px] uppercase tracking-[0.25em]"
                   style={{ color: accent }}
                 >
                   {String(i + 1).padStart(2, '0')} · {m.label}
                 </span>
-                <span className="block font-display text-lg leading-tight truncate">
+                <span className="block font-display text-lg leading-tight">
                   {m.name}
                 </span>
               </span>
@@ -493,7 +493,7 @@ function MobileAccordion({
                   <Meta k={t('metaPhotos')} v={String(m.photos)} />
                   <Link
                     href={`/products/${m.slug}`}
-                    className="ml-auto font-mono text-[10px] uppercase tracking-[0.2em] rounded-full px-4 py-2 text-[color:var(--color-ink)] font-bold"
+                    className="ml-auto font-mono text-[11px] uppercase tracking-[0.2em] rounded-full px-4 py-2 pointer-coarse:py-3 text-[color:var(--color-ink)] font-bold"
                     style={{ background: accent }}
                   >
                     {t('viewMachine')} →
