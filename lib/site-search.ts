@@ -33,7 +33,14 @@ export function tokens(query: string): string[] {
   return [...new Set(out)].slice(0, 12);
 }
 
-export type SiteHit = { title: string; path: string; type: KnowledgeDoc['type']; snippet: string; score: number };
+export type SiteHit = {
+  title: string;
+  path: string;
+  type: KnowledgeDoc['type'];
+  snippet: string;
+  score: number;
+  image?: string;
+};
 
 function snippet(text: string, hit: string | undefined): string {
   const flat = text.replace(/\s+/g, ' ').trim();
@@ -84,5 +91,5 @@ export function searchDocs(docs: KnowledgeDoc[], query: string, limit = 3): Site
       return true;
     })
     .slice(0, limit);
-  return picked.map(({ d, score, first }) => ({ title: d.title, path: d.path, type: d.type, snippet: snippet(d.text, first), score: Math.round(score * 10) / 10 }));
+  return picked.map(({ d, score, first }) => ({ title: d.title, path: d.path, type: d.type, image: d.image, snippet: snippet(d.text, first), score: Math.round(score * 10) / 10 }));
 }

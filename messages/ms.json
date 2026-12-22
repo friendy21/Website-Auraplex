@@ -493,7 +493,9 @@
       "Kami mahu membuat prototaip lekapan secara dalaman dengan pencetakan 3D."
     ],
     "machineFinderRateLimited": "Anda menghantar terlalu banyak soalan dalam masa singkat. Sila tunggu seminit dan cuba lagi, atau WhatsApp pasukan kami.",
-    "machineFinderRetry": "Cuba lagi"
+    "machineFinderRetry": "Cuba lagi",
+    "machineFinderNotSure": "Saya tidak pasti — cadangkan mesin yang paling hampir",
+    "machineFinderNotSureMessage": "Saya tidak pasti tentang selebihnya. Berdasarkan apa yang saya beritahu setakat ini, sila cadangkan mesin yang paling hampir."
   },
   "footer": {
     "rights": "© 2026 Auraplex SDN BHD. Hak cipta terpelihara.",
@@ -1161,7 +1163,24 @@
     "whatsappCta": "Hubungi pasukan kami di WhatsApp",
     "whatsappMessage": "Hai Auraplex, saya ada soalan: {question}",
     "whatsappMessageMachine": "Hai Auraplex, saya ingin sebut harga untuk {machine}.",
-    "whatsappMessageGeneric": "Hai Auraplex, saya ingin bertanya tentang mesin anda."
+    "whatsappMessageGeneric": "Hai Auraplex, saya ingin bertanya tentang mesin anda.",
+    "suggested": "Cuba tanya",
+    "retry": "Cuba lagi",
+    "errorRateLimit": "Anda menghantar terlalu banyak soalan dalam masa singkat. Sila tunggu seminit dan cuba lagi, atau WhatsApp pasukan kami.",
+    "starters": [
+      "Apakah mesin pelabel yang anda buat?",
+      "Mesin mana yang melabel botol bulat?",
+      "Adakah anda menyediakan pemasangan dan latihan?",
+      "Bagaimana saya mendapatkan sebut harga?"
+    ],
+    "followUps": [
+      "Bolehkah anda membina mesin tersuai?",
+      "Adakah anda membaiki pelabel jenama lain?",
+      "Bolehkah saya melawat kilang anda?",
+      "Di mana lokasi anda?",
+      "Apakah perbezaan antara automatik dan separa automatik?",
+      "Mesin mana yang melabel bahagian atas kotak?"
+    ]
   },
   "labellingLanding": {
     "eyebrow": "{count} mesin pelabel · Dibina di Seri Kembangan, Selangor",

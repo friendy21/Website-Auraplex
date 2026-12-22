@@ -493,7 +493,9 @@
       "We want to prototype fixtures in-house with 3D printing."
     ],
     "machineFinderRateLimited": "You've sent a lot of questions in a short time. Please wait a minute and try again, or WhatsApp our team.",
-    "machineFinderRetry": "Try again"
+    "machineFinderRetry": "Try again",
+    "machineFinderNotSure": "I'm not sure — suggest the closest machine",
+    "machineFinderNotSureMessage": "I'm not sure about the rest. Based on what I've told you so far, please suggest the closest machine."
   },
   "footer": {
     "rights": "© 2026 Auraplex SDN BHD. All rights reserved.",
@@ -1161,7 +1163,24 @@
     "whatsappCta": "Talk to our team on WhatsApp",
     "whatsappMessage": "Hi Auraplex, I have a question: {question}",
     "whatsappMessageMachine": "Hi Auraplex, I'd like a quote for the {machine}.",
-    "whatsappMessageGeneric": "Hi Auraplex, I'd like to ask about your machines."
+    "whatsappMessageGeneric": "Hi Auraplex, I'd like to ask about your machines.",
+    "suggested": "Try asking",
+    "retry": "Try again",
+    "errorRateLimit": "You've sent a lot of questions in a short time. Please wait a minute and try again, or WhatsApp our team.",
+    "starters": [
+      "What labelling machines do you make?",
+      "Which machine labels round bottles?",
+      "Do you offer installation and training?",
+      "How do I get a quote?"
+    ],
+    "followUps": [
+      "Can you build a custom machine?",
+      "Do you repair other brands of labellers?",
+      "Can I visit your factory?",
+      "Where are you located?",
+      "What is the difference between automatic and semi-automatic?",
+      "Which machine labels the top of a box?"
+    ]
   },
   "labellingLanding": {
     "eyebrow": "{count} labelling machines · Built in Seri Kembangan, Selangor",

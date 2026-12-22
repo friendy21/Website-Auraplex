@@ -183,6 +183,24 @@ export function MachineFinderChat({ machines }: { machines: FinderMachine[] }) {
           />
         ))}
 
+        {/* After a question from the AI: a way out of an endless interview.
+            "Not sure" asks it to suggest the closest machine from what it knows. */}
+        {!pending &&
+          !recommendation &&
+          messages.length > 2 &&
+          messages[messages.length - 1].role === 'assistant' &&
+          !messages[messages.length - 1].error && (
+            <div>
+              <button
+                type="button"
+                onClick={() => send(t('machineFinderNotSureMessage'))}
+                className="border border-[color:var(--color-signal)]/40 bg-[color:var(--color-signal)]/5 px-3.5 py-2 text-left text-xs leading-snug text-[color:var(--color-paper)] transition-colors hover:border-[color:var(--color-signal)] hover:bg-[color:var(--color-signal)]/15"
+              >
+                {t('machineFinderNotSure')}
+              </button>
+            </div>
+          )}
+
         {messages.length === 1 && !pending && starters.length > 0 && (
           <div className="pt-2">
             <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-[color:var(--color-steel)] mb-3">

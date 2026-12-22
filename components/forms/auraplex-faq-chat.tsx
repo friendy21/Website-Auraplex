@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Send, Sparkles, X } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
@@ -26,6 +27,9 @@ import { ChatText } from '@/components/forms/chat-text';
  *     draft of this file placed the FAB at bottom-24 believing StickyCta sat
  *     lower; that put the cerulean FAB directly on top of the cerulean "Get a
  *     quote" pill. Keep this above StickyCta if either component moves.
+ *   - From sm (640px) the WhatsApp button shows its label and is ~148px wide, so
+ *     the FAB moves to right-[11.5rem] there; below sm WhatsApp is icon-only and
+ *     the FAB sits at right-24.
  *   - Mobile (<md): StickyCta is hidden and the FAB stacks HORIZONTALLY with
  *     WhatsApp at bottom-6, sitting at right-24 (≈72px to the left of WhatsApp
  *     at right-6). Stacking vertically on a 375-wide viewport put the FAB in
@@ -34,7 +38,9 @@ import { ChatText } from '@/components/forms/chat-text';
  *     the bottom edge instead of floating in the middle.
  *
  * Backend:
- *   POSTs to NEXT_PUBLIC_CHAT_API_URL + '/chat'. Auto-detects locale from
+ *   POSTs to this site's own /api/ai/chat, which screens the question, calls
+ *   the AI service, and checks the answer against the website's text before
+ *   returning it (guardrails: lib/ai-guardrails.ts). Auto-detects locale from
  *   next-intl (en | ms | zh). Session id persisted in localStorage.
  *
  * i18n:
@@ -42,11 +48,8 @@ import { ChatText } from '@/components/forms/chat-text';
  *   See the JSON patch below the component.
  */
 
-const API_URL =
-  process.env.NEXT_PUBLIC_CHAT_API_URL ?? 'https://chat-api.auraplex.info';
-
 /** A page on this site that matches the visitor's question (from /api/site-search). */
-type Related = { title: string; path: string };
+type Related = { title: string; path: string; type?: string; image?: string };
 
 type Msg = {
   role: 'user' | 'bot' | 'error';
@@ -81,6 +84,8 @@ export function AuraplexFaqChat() {
   const [messages, setMessages] = useState<Msg[]>([]);
   const [input, setInput] = useState('');
   const [busy, setBusy] = useState(false);
+  /** The last question asked, so a failed request can be retried in one tap. */
+  const lastQuestion = useRef('');
   // Lazy initialiser rather than a restore-in-useEffect: this repo's
   // react-hooks/set-state-in-effect rule (correctly) rejects the latter, and
   // sessionId is never rendered, so reading it during the first render cannot
@@ -113,13 +118,18 @@ export function AuraplexFaqChat() {
     }
   }, [open]);
 
-  async function send() {
-    const text = input.trim();
+  /** Send the typed question, or `question` when a suggestion chip was tapped. */
+  async function send(question?: string, opts: { again?: boolean } = {}) {
+    const text = (question ?? input).trim();
     if (!text || busy) return;
 
-    setMessages((m) => [...m, { role: 'user', content: text }]);
+    // A retry replaces the failure notice instead of repeating the question.
+    setMessages((m) =>
+      opts.again ? m.slice(0, -1) : [...m, { role: 'user', content: text }],
+    );
     setInput('');
     setBusy(true);
+    lastQuestion.current = text;
 
     // Look the question up in the site's own content at the same time, so
     // every reply — including an error — can carry links to the right pages.
@@ -127,7 +137,7 @@ export function AuraplexFaqChat() {
     let reply: Pick<Msg, 'role' | 'content'>;
 
     try {
-      const res = await fetch(`${API_URL}/chat`, {
+      const res = await fetch('/api/ai/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -138,8 +148,7 @@ export function AuraplexFaqChat() {
       });
 
       if (res.status === 429) {
-        const j = await res.json().catch(() => ({}));
-        reply = { role: 'error', content: j.detail || t('errorGeneric') };
+        reply = { role: 'error', content: t('errorRateLimit') };
       } else if (!res.ok) {
         reply = { role: 'error', content: t('errorGeneric') };
       } else {
@@ -156,6 +165,14 @@ export function AuraplexFaqChat() {
     setBusy(false);
     inputRef.current?.focus();
   }
+
+  // Tappable questions: the starters before the first question, then follow-ups
+  // not yet asked. They only ever offer things the site can answer.
+  const asked = new Set(messages.filter((m) => m.role === 'user').map((m) => m.content.trim().toLowerCase()));
+  const pool = (messages.length <= 1 ? t.raw('starters') : t.raw('followUps')) as string[];
+  const suggestions = open && messages.length > 0
+    ? pool.filter((q) => !asked.has(q.trim().toLowerCase())).slice(0, messages.length <= 1 ? 4 : 3)
+    : [];
 
   // Open + seed the welcome message. Seeding here rather than in an effect
   // keeps the same behaviour (welcome appears on first open, and only once)
@@ -183,7 +200,7 @@ export function AuraplexFaqChat() {
           type="button"
           onClick={openPanel}
           aria-label={t('openAria')}
-          className="fixed bottom-6 right-24 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-[color:var(--color-signal)] text-[color:var(--color-ink)] shadow-2xl transition-transform hover:scale-105 hover:bg-[color:var(--color-signal-bright)] md:bottom-44 md:right-6 lg:bottom-48"
+          className="fixed bottom-6 right-24 sm:right-[11.5rem] z-40 flex h-14 w-14 items-center justify-center rounded-full bg-[color:var(--color-signal)] text-[color:var(--color-ink)] shadow-2xl transition-transform hover:scale-105 hover:bg-[color:var(--color-signal-bright)] md:bottom-44 md:right-6 lg:bottom-48"
         >
           {/* An AI sparkle with an "AI" tag — distinct from WhatsApp's speech bubble. */}
           <Sparkles className="h-6 w-6" strokeWidth={1.75} aria-hidden="true" />
@@ -249,8 +266,23 @@ export function AuraplexFaqChat() {
             className="relative flex-1 space-y-4 overflow-y-auto p-4" data-lenis-prevent
           >
             {messages.map((m, i) => (
-              <MessageBubble key={i} msg={m} />
+              <MessageBubble
+                key={i}
+                msg={m}
+                onRetry={
+                  m.role === 'error' && i === messages.length - 1 && !busy
+                    ? () => void send(lastQuestion.current, { again: true })
+                    : undefined
+                }
+              />
             ))}
+            {!busy && (
+              <Suggestions
+                questions={suggestions}
+                onPick={(q) => void send(q)}
+                label={t('suggested')}
+              />
+            )}
             {busy && (
               <div className="max-w-[85%]">
                 <div className="mb-1.5 font-mono text-[9px] uppercase tracking-[0.25em] text-[color:var(--color-steel)]">
@@ -298,7 +330,7 @@ export function AuraplexFaqChat() {
             </div>
             <button
               type="button"
-              onClick={send}
+              onClick={() => void send()}
               disabled={busy || !input.trim()}
               aria-label={t('send')}
               className="flex h-9 w-9 shrink-0 items-center justify-center border border-[color:var(--color-signal)] bg-[color:var(--color-signal)]/10 text-[color:var(--color-signal)] transition-colors hover:bg-[color:var(--color-signal)] hover:text-[color:var(--color-ink)] disabled:cursor-not-allowed disabled:opacity-30"
@@ -312,7 +344,38 @@ export function AuraplexFaqChat() {
   );
 }
 
-function MessageBubble({ msg }: { msg: Msg }) {
+function Suggestions({
+  questions,
+  onPick,
+  label,
+}: {
+  questions: string[];
+  onPick: (q: string) => void;
+  label: string;
+}) {
+  if (questions.length === 0) return null;
+  return (
+    <div>
+      <div className="mb-2 font-mono text-[9px] uppercase tracking-[0.25em] text-[color:var(--color-steel)]">
+        {label}
+      </div>
+      <div className="flex flex-wrap gap-2">
+        {questions.map((q) => (
+          <button
+            key={q}
+            type="button"
+            onClick={() => onPick(q)}
+            className="border border-[color:var(--color-signal)]/40 bg-[color:var(--color-signal)]/5 px-3 py-1.5 text-left text-xs leading-snug text-[color:var(--color-paper)] transition-colors hover:border-[color:var(--color-signal)] hover:bg-[color:var(--color-signal)]/15"
+          >
+            {q}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function MessageBubble({ msg, onRetry }: { msg: Msg; onRetry?: () => void }) {
   const t = useTranslations('faqChat');
   const isUser = msg.role === 'user';
   const isError = msg.role === 'error';
@@ -341,19 +404,34 @@ function MessageBubble({ msg }: { msg: Msg }) {
                 <div className="mb-1.5 font-mono text-[9px] uppercase tracking-[0.2em] text-[color:var(--color-steel)]">
                   {t('related')}
                 </div>
-                <ul className="space-y-1">
+                <ul className="space-y-2">
                   {msg.related.map((r) => (
                     <li key={r.path}>
                       <Link
                         href={r.path}
-                        className="text-sm text-[color:var(--color-signal-bright)] underline-offset-4 hover:underline"
+                        className="group flex items-center gap-3 text-sm text-[color:var(--color-signal-bright)]"
                       >
-                        {r.title} →
+                        {r.image ? (
+                          // A small picture makes a machine easy to recognise at a glance.
+                          <span className="relative h-11 w-11 shrink-0 overflow-hidden border border-[color:var(--color-neutral-700)] bg-white">
+                            <Image src={r.image} alt="" fill sizes="44px" className="object-contain p-0.5" />
+                          </span>
+                        ) : null}
+                        <span className="underline-offset-4 group-hover:underline">{r.title} →</span>
                       </Link>
                     </li>
                   ))}
                 </ul>
               </div>
+            )}
+            {isError && onRetry && (
+              <button
+                type="button"
+                onClick={onRetry}
+                className="mr-2 inline-flex items-center border border-[color:var(--color-signal)] px-3.5 py-2 font-mono text-[10px] uppercase tracking-[0.12em] text-[color:var(--color-signal-bright)] transition-colors hover:bg-[color:var(--color-signal)] hover:text-[color:var(--color-ink)]"
+              >
+                {t('retry')}
+              </button>
             )}
             <WhatsAppCta question={msg.question} />
           </div>

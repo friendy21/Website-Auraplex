@@ -38,6 +38,8 @@ export type KnowledgeDoc = {
   /** Site-relative path, e.g. /en/products/top-labelling-machine. */
   path: string;
   text: string;
+  /** Cover picture (site-relative), when the page has one — shown on result cards. */
+  image?: string;
 };
 
 const MESSAGES = {
@@ -157,6 +159,7 @@ export async function getKnowledge(locale: KnowledgeLocale): Promise<KnowledgeDo
         type: 'machine',
         title: m.name,
         path: `/products/${m.slug}`,
+        image: m.image ?? undefined,
         text: [
           `${m.name} (${localizedCategoryLabel(m.category, locale)}).`,
           m.summary,
@@ -178,6 +181,7 @@ export async function getKnowledge(locale: KnowledgeLocale): Promise<KnowledgeDo
         type: 'guide',
         title: g.title,
         path: `/guides/${g.slug}`,
+        image: g.image,
         text: [g.summary, g.rich ? richTextToPlain(g.rich) : guideBlocksToText(g.body)].filter(Boolean).join('\n'),
       }),
     );
@@ -191,6 +195,7 @@ export async function getKnowledge(locale: KnowledgeLocale): Promise<KnowledgeDo
         type: 'news',
         title: n.title,
         path: `/news/${n.slug}`,
+        image: n.image,
         text: [
           `${localizedNewsCategory(n.category, locale)} · ${n.date}`,
           n.summary,
@@ -210,4 +215,14 @@ export async function getKnowledge(locale: KnowledgeLocale): Promise<KnowledgeDo
   }
 
   return docs;
+}
+
+/**
+ * All the site text the AI is allowed to quote — English plus the visitor's
+ * language. The guardrails (lib/ai-guardrails.ts) check every figure in an AI
+ * answer against this.
+ */
+export async function getSiteText(locale: KnowledgeLocale): Promise<string> {
+  const docs = locale === 'en' ? await getKnowledge('en') : [...(await getKnowledge('en')), ...(await getKnowledge(locale))];
+  return docs.map((d) => d.text).join('\n');
 }

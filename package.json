@@ -14,7 +14,8 @@
     "pagefind": "pagefind --site .next/server/app --output-path public/pagefind",
     "postbuild": "npm run pagefind",
     "seed:cms": "tsx scripts/seed-cms.ts",
-    "posters": "tsx scripts/fetch-video-posters.ts"
+    "posters": "tsx scripts/fetch-video-posters.ts",
+    "check:ai": "tsx scripts/check-ai-guardrails.ts"
   },
   "dependencies": {
     "@ai-sdk/anthropic": "^4.0.102",

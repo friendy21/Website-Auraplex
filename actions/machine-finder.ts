@@ -1,7 +1,11 @@
 'use server';
 
 import { machineTags, type Machine } from '@/lib/catalog';
+import { headers } from 'next/headers';
 import { getMachines } from '@/lib/content/machines';
+import { checkInput, checkOutput } from '@/lib/ai-guardrails';
+import { getSiteText } from '@/lib/knowledge';
+import { allowAiRequest } from '@/lib/rate-limit';
 import { storeLead } from '@/lib/kv';
 
 /**
@@ -77,6 +81,23 @@ export async function machineFinderRecommend(
     return { ok: false, error: 'History cannot be empty', reason: 'unavailable' };
   }
 
+  if (!allowAiRequest(await headers(), 'finder')) {
+    return { ok: false, error: 'Rate limit exceeded', reason: 'rate_limited' };
+  }
+
+  // Guardrails (lib/ai-guardrails.ts): screen the visitor's newest message
+  // before it reaches the model, and cap what each turn can contain.
+  const last = history[history.length - 1];
+  if (last.role === 'user') {
+    const verdict = checkInput(last.content, locale);
+    if (!verdict.ok) {
+      console.warn(`[ai-guardrail] finder input blocked: ${verdict.reason}`);
+      return { ok: true, reply: verdict.reply, recommendation: null };
+    }
+    history = [...history.slice(0, -1), { role: 'user', content: verdict.text }];
+  }
+  history = history.slice(-12).map((m) => ({ role: m.role, content: m.content.slice(0, 1500) }));
+
   const body = JSON.stringify({
     history,
     catalog: buildCatalogPayload(await getMachines()),
@@ -122,11 +143,24 @@ export async function machineFinderRecommend(
           | null;
       };
 
-      return {
-        ok: true,
-        reply: data.reply ?? '',
-        recommendation: data.recommendation ?? null,
-      };
+      // Guardrails: only figures the website itself states may reach the
+      // visitor, and the recommended machine must really be in the catalogue.
+      const siteText = await getSiteText(locale);
+      const reply = (data.reply ?? '').trim() ? checkOutput(data.reply, siteText, locale) : null;
+      const catalogue = await getMachines();
+      const rec =
+        data.recommendation && catalogue.some((m) => m.slug === data.recommendation?.recommendedSlug)
+          ? {
+              ...data.recommendation,
+              reasons: (data.recommendation.reasons ?? []).filter(
+                (r) => checkOutput(r, siteText, locale).redactions.length === 0,
+              ),
+            }
+          : null;
+      if (reply?.redactions.length) {
+        console.warn(`[ai-guardrail] finder output redacted: ${reply.redactions.join('; ')}`);
+      }
+      return { ok: true, reply: reply?.text ?? '', recommendation: rec };
     } catch (err) {
       lastError = err instanceof Error ? err.message : 'Unknown error';
       console.error(`[machine-finder] attempt ${attempt}: ${lastError}`);

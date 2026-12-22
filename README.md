@@ -54,6 +54,14 @@ Two AI features talk to the self-hosted AI service (`chat-api`, not in this repo
 the floating **AI assistant** (`components/forms/auraplex-faq-chat.tsx`) and the
 **Machine Finder** (`actions/machine-finder.ts`). On the website side:
 
+- **Strict guardrails, enforced here in code** (`lib/ai-guardrails.ts`), not left to the
+  AI's instructions: questions that try to override the rules or are unrelated to
+  Auraplex never reach the model; any speed, price, delivery time, warranty or
+  certification in an answer that the website does not itself state is removed; the
+  chat widget goes through `/api/ai/chat` so this applies to it too (the AI service
+  address is the server setting `CHAT_API_URL`); both features are rate-limited.
+  `npm run check:ai` tests them. The instructions to give the AI service, and an
+  acceptance test, are in [docs/ai-assistant-guidelines.md](docs/ai-assistant-guidelines.md).
 - **Every answer comes with a WhatsApp button** (`components/forms/whatsapp-cta.tsx`),
   pre-filled with the visitor's question or the machine just recommended — also
   on errors, so a failed request is never a dead end.
