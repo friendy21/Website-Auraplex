@@ -7,7 +7,7 @@ old page to its matching new page hands that ranking to www.auraplex.info.
 
 | File | What it is |
 |---|---|
-| `cloudflare-bulk-redirects.csv` | 162 redirect rules, ready to import into Cloudflare Bulk Redirects (no header row, Cloudflare's column order). |
+| `cloudflare-bulk-redirects.csv` | 165 redirect rules, ready to import into Cloudflare Bulk Redirects (no header row, Cloudflare's column order). |
 | `coverage.csv` | Every page listed in the two old sites' sitemaps (387) and where it will land, for checking by eye. |
 
 Every rule matches `www.` and the bare domain, and every path under it.
@@ -79,17 +79,18 @@ ends.
    `https://www.auraplex.info`.
 3. Keep the redirects running for at least a year, ideally for good.
 
+## Ported pages
+
+The 8 how-to articles on auraplex.com.my (`/latestnews/nid/200951` …
+`205811`) now live as guides at `/en/guides/…`, and the three 2026 posts
+(MIMF 2026, Poultry Asia 2026, UPM Career Fair 2026) as news at
+`/en/news/…`. Their rules point straight at those pages.
+
 ## Pages with no equal on the new site yet
 
 These are redirected to the closest page. Each would rank better as a
 real page here:
 
-- **8 how-to articles on auraplex.com.my**, e.g. "What is a labelling
-  machine and how does it work?", "How to choose the right labelling
-  machine", "Automatic vs semi-automatic", "Labelling machine vs label
-  applicator".
-- **2026 news:** MIMF 2026, Poultry Asia 2026, UPM Career Fair 2026
-  (→ `/en/news`).
 - **7 packaging machines and 3 coding printers** not in the new catalogue
   (→ packaging filter or `/en/products`): carton sealer, capping, vacuum,
   induction, L-bar + shrink tunnel, carton erector, liquid filling, TIJ,

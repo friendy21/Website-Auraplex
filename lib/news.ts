@@ -9,7 +9,8 @@
  *
  * Editorial guidelines:
  *  - Posts are the REAL events published on auraplex.com.my (MIMF /
- *    Metaltech / MAHA exhibitions + the MIMF innovation recognition).
+ *    Metaltech / MAHA / Poultry Asia exhibitions, the UPM career fair +
+ *    the MIMF innovation recognition).
  *    No fabricated customer names, specs, or throughput numbers.
  *  - Cross-link to /products, /contact, /2026 where natural.
  *  - Body is plain markdown-ish strings — the detail page renders them
@@ -21,7 +22,7 @@ export type NewsPost = {
   /** ISO 8601, e.g. '2026-11-12'. Used for sort + display. */
   date: string;
   /** One-word category for the chip — Cohort / Exhibition / Build / Review. */
-  category: 'Cohort' | 'Exhibition' | 'Build' | 'Review' | 'Service';
+  category: 'Cohort' | 'Exhibition' | 'Build' | 'Review' | 'Service' | 'Careers';
   /** Headline, sentence-case, no trailing period unless it's a question. */
   title: string;
   /** One-sentence summary for the list view. */
@@ -35,6 +36,8 @@ export type NewsPost = {
   image?: string;
   /** Optional descriptive alt text for the hero image. */
   imageAlt?: string;
+  /** Extra event photos, shown as a grid under the body (alt = imageAlt + n). */
+  gallery?: string[];
   /** Optional related route (e.g. '/internship', '/2026') for the CTA. */
   ctaHref?: string;
   ctaLabel?: string;
@@ -43,6 +46,72 @@ export type NewsPost = {
 };
 
 export const NEWS: NewsPost[] = [
+  // ── 2026 posts ported from auraplex.com.my/latestnews (nids 193283,
+  // 208614, 232802) so they keep their search value after the 301s.
+  {
+    slug: 'upm-career-fair-2026',
+    date: '2026-11-26',
+    category: 'Careers',
+    title: 'UPM Career Fair 2026',
+    summary:
+      'Auraplex took part in the career fair at Universiti Putra Malaysia (UPM) on 26 November 2026, meeting students and growing our talent pool.',
+    image: '/exhibitions/upm-career-fair-2026.webp',
+    imageAlt: 'Auraplex team talking with students at the UPM Career Fair 2026',
+    gallery: [
+      '/exhibitions/upm-career-fair-2026-2.webp',
+      '/exhibitions/upm-career-fair-2026-3.webp',
+      '/exhibitions/upm-career-fair-2026-4.webp',
+    ],
+    ctaHref: '/internship',
+    ctaLabel: 'See internships',
+    body: [
+      'Auraplex took part in the career fair organized at Universiti Putra Malaysia (UPM) on 26 November 2026.',
+      'We joined to find talented individuals, understand their thinking and, most importantly, enrich our talent pool so we can keep improving how we operate.',
+      'At our booth, we explained to everyone who stopped by the value we create for our customers and what our daily operations look like.',
+      'A big thank you to all the students who supported us throughout the career fair!',
+    ],
+  },
+  {
+    slug: 'poultry-asia-2026',
+    date: '2026-09-22',
+    category: 'Exhibition',
+    title: 'Poultry Asia 2026 — World Trade Centre',
+    summary:
+      'Auraplex Sdn Bhd exhibited at Poultry Asia 2026 at the World Trade Centre (WTC), 22–24 September 2026.',
+    image: '/exhibitions/poultry-asia-2026.webp',
+    imageAlt: 'The Auraplex team at the Poultry Asia 2026 booth, World Trade Centre',
+    gallery: ['/exhibitions/poultry-asia-2026-2.webp', '/exhibitions/poultry-asia-2026-3.webp'],
+    ctaHref: '/products/labelling-machines',
+    ctaLabel: 'See our labelling machines',
+    body: [
+      'Auraplex Sdn Bhd joined the Poultry Asia 2026 exhibition, held at the World Trade Centre (WTC) from 22 to 24 September 2026.',
+      'The exhibition gave us the chance to meet people from many industries, which helps us keep up with current industry trends. It also strengthened our public exposure, let us showcase our expertise and gave visitors a good experience with us.',
+      "We put understanding our customers' requirements first, and providing the solutions that suit them. Thank you for supporting us!",
+    ],
+  },
+  {
+    slug: 'malaysia-international-machinery-fair-2026',
+    date: '2026-07-16',
+    category: 'Exhibition',
+    title: 'Malaysia International Machinery Fair 2026',
+    summary:
+      'Auraplex Sdn Bhd joined the 37th Malaysia International Machinery Fair (MIMF) at MITEC, Kuala Lumpur, from 16 to 18 July 2026.',
+    image: '/exhibitions/mimf-2026.webp',
+    imageAlt: 'The Auraplex team at its booth at the Malaysia International Machinery Fair 2026, MITEC',
+    gallery: [
+      '/exhibitions/mimf-2026-2.webp',
+      '/exhibitions/mimf-2026-3.webp',
+      '/exhibitions/mimf-2026-4.webp',
+      '/exhibitions/mimf-2026-5.webp',
+      '/exhibitions/mimf-2026-6.webp',
+    ],
+    ctaHref: '/products/labelling-machines',
+    ctaLabel: 'See our labelling machines',
+    body: [
+      'Auraplex Sdn Bhd joined the 37th Malaysia International Machinery Fair (MIMF), held at MITEC from 16 to 18 July 2026.',
+      'We took this valuable opportunity to raise our brand’s profile with the public, show what makes us competitive, build strong customer relationships and offer solutions to our customers. Thank you for your support!',
+    ],
+  },
   {
     slug: 'mimf-best-company-for-innovation',
     date: '2024-12-10',

@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next';
 import { locales } from '@/lib/i18n';
 import { MACHINES } from '@/lib/catalog';
 import { NEWS } from '@/lib/news';
+import { GUIDES } from '@/lib/guides';
 import { SITE } from '@/lib/seo';
 import { ABOUT_BUILD_VIDEO_URL, VIDEO_META } from '@/lib/video-meta';
 import { youtubeId, youtubeThumbnail } from '@/lib/youtube';
@@ -58,6 +59,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/machine-finder',
     '/case-studies',
     '/news',
+    '/guides',
     '/internship',
     '/2026',
     '/about',
@@ -105,11 +107,24 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       });
     }
     for (const n of NEWS) {
+      const photos = [n.image, ...(n.gallery ?? [])].filter((src): src is string => !!src);
       urls.push({
         url: `${SITE}/${locale}/news/${n.slug}`,
         lastModified: new Date(n.date),
         priority: 0.5,
         alternates: alternates(`/news/${n.slug}`),
+        ...(photos.length > 0 ? { images: photos.map((src) => `${SITE}${src}`) } : {}),
+      });
+    }
+    // Evergreen how-tos that support the labelling hub — ranked above news.
+    for (const g of GUIDES) {
+      urls.push({
+        url: `${SITE}/${locale}/guides/${g.slug}`,
+        lastModified: new Date(g.date),
+        changeFrequency: 'yearly',
+        priority: 0.7,
+        alternates: alternates(`/guides/${g.slug}`),
+        images: [g.image, ...(g.gallery ?? [])].map((src) => `${SITE}${src}`),
       });
     }
   }

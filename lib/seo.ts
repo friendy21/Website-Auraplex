@@ -68,6 +68,11 @@ const PAGE_META: Record<string, Record<MetaLocale, MetaText>> = {
     ms: { title: 'Berita & Acara — Auraplex', description: 'Berita Auraplex, anugerah industri, kemas kini pameran dan pengumuman dari lantai kilang Seri Kembangan.' },
     zh: { title: '新闻与活动 — Auraplex', description: 'Auraplex 新闻、行业奖项、展会动态与来自史里肯邦安车间的公告。' },
   },
+  guides: {
+    en: { title: 'Labelling Machine Guides: Types & How They Work | Auraplex', description: 'What a labelling machine is, how it works, and how to choose between top, wrap-around, two-side, bottom, automatic and semi-automatic machines.' },
+    ms: { title: 'Panduan Mesin Pelabel: Jenis & Cara Berfungsi | Auraplex', description: 'Apakah mesin pelabel, cara ia berfungsi dan cara memilih antara mesin pelabel atas, balut keliling, dua sisi, bawah, automatik dan separa automatik.' },
+    zh: { title: '贴标机指南：类型与工作原理 | Auraplex', description: '什么是贴标机、贴标机如何工作，以及如何在顶部、环绕、双面、底部、全自动与半自动贴标机之间做出选择。' },
+  },
   caseStudies: {
     en: { title: 'Recognition & Milestones — Auraplex', description: 'Auraplex SDN BHD — recognised as a best company for innovation at MIMF 2024, and on the floor at Malaysia International Machinery Fair and Metaltech (MITEC, Kuala Lumpur).' },
     ms: { title: 'Pengiktirafan & Pencapaian — Auraplex', description: 'Auraplex SDN BHD — diiktiraf sebagai syarikat terbaik untuk inovasi di MIMF 2024, dan hadir di Malaysia International Machinery Fair serta Metaltech (MITEC, Kuala Lumpur).' },
@@ -460,18 +465,23 @@ export function articleSchema(a: {
   image: string | null;
   slug: string;
   locale: string;
+  /** 'news' (default) → NewsArticle at /news/…; 'guides' → Article at /guides/…
+   *  (evergreen how-tos aren't news, so NewsArticle would misdescribe them). */
+  section?: 'news' | 'guides';
 }) {
+  const section = a.section ?? 'news';
   return {
     '@context': 'https://schema.org',
-    '@type': 'NewsArticle',
+    '@type': section === 'guides' ? 'Article' : 'NewsArticle',
     headline: a.title,
     description: a.description,
+    inLanguage: a.locale === 'ms' ? 'ms-MY' : a.locale === 'zh' ? 'zh-MY' : 'en-MY',
     datePublished: a.datePublished,
     dateModified: a.datePublished,
     image: a.image
       ? `${SITE}${a.image}`
       : `${SITE}/api/og?title=${encodeURIComponent(a.title)}`,
-    mainEntityOfPage: `${SITE}/${a.locale}/news/${a.slug}`,
+    mainEntityOfPage: `${SITE}/${a.locale}/${section}/${a.slug}`,
     author: {
       '@type': 'Organization',
       name: 'Auraplex SDN BHD',

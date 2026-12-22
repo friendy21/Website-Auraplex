@@ -26,6 +26,7 @@ const CATEGORY_CHIP_I18N: Record<string, Record<NewsPost['category'], string>> =
     Build: 'Pembinaan',
     Review: 'Pengiktirafan',
     Service: 'Servis',
+    Careers: 'Kerjaya',
   },
   zh: {
     Cohort: '实习期',
@@ -33,10 +34,46 @@ const CATEGORY_CHIP_I18N: Record<string, Record<NewsPost['category'], string>> =
     Build: '研发',
     Review: '荣誉',
     Service: '服务',
+    Careers: '招聘',
   },
 };
 
 const MS: Record<string, NewsI18n> = {
+  'upm-career-fair-2026': {
+    title: 'Karnival Kerjaya UPM 2026',
+    summary:
+      'Auraplex menyertai karnival kerjaya di Universiti Putra Malaysia (UPM) pada 26 November 2026, bertemu pelajar dan memperkukuh kumpulan bakat kami.',
+    body: [
+      'Auraplex menyertai karnival kerjaya yang dianjurkan di Universiti Putra Malaysia (UPM) pada 26 November 2026.',
+      'Kami menyertainya untuk mencari individu berbakat, memahami pemikiran mereka dan, yang paling penting, memperkaya kumpulan bakat kami supaya kami dapat terus menambah baik cara kami beroperasi.',
+      'Di gerai kami, kami menerangkan kepada semua pengunjung nilai yang kami cipta untuk pelanggan serta operasi harian kami.',
+      'Terima kasih kepada semua pelajar yang menyokong kami sepanjang karnival kerjaya ini!',
+    ],
+    ctaLabel: 'Lihat latihan amali',
+    imageAlt: 'Pasukan Auraplex berbual dengan pelajar di Karnival Kerjaya UPM 2026',
+  },
+  'poultry-asia-2026': {
+    title: 'Poultry Asia 2026 — World Trade Centre',
+    summary:
+      'Auraplex Sdn Bhd mempamerkan di Poultry Asia 2026 di World Trade Centre (WTC), 22–24 September 2026.',
+    body: [
+      'Auraplex Sdn Bhd menyertai pameran Poultry Asia 2026 yang diadakan di World Trade Centre (WTC) dari 22 hingga 24 September 2026.',
+      'Pameran ini memberi kami peluang untuk bertemu orang daripada pelbagai industri, yang membantu kami mengikuti trend industri semasa. Ia juga mengukuhkan pendedahan kami kepada orang ramai, membolehkan kami mempamerkan kepakaran kami dan memberikan pengalaman yang baik kepada pengunjung.',
+      'Kami mengutamakan pemahaman terhadap keperluan pelanggan dan menyediakan penyelesaian yang sesuai untuk mereka. Terima kasih atas sokongan anda!',
+    ],
+    ctaLabel: 'Lihat mesin pelabel kami',
+    imageAlt: 'Pasukan Auraplex di gerai Poultry Asia 2026, World Trade Centre',
+  },
+  'malaysia-international-machinery-fair-2026': {
+    summary:
+      'Auraplex Sdn Bhd menyertai Malaysia International Machinery Fair (MIMF) ke-37 di MITEC, Kuala Lumpur, dari 16 hingga 18 Julai 2026.',
+    body: [
+      'Auraplex Sdn Bhd menyertai Malaysia International Machinery Fair (MIMF) ke-37 yang diadakan di MITEC dari 16 hingga 18 Julai 2026.',
+      'Kami merebut peluang berharga ini untuk meningkatkan pendedahan jenama kami kepada orang ramai, menunjukkan daya saing kami, membina hubungan yang kukuh dengan pelanggan dan menawarkan penyelesaian kepada pelanggan kami. Terima kasih atas sokongan anda!',
+    ],
+    ctaLabel: 'Lihat mesin pelabel kami',
+    imageAlt: 'Pasukan Auraplex di gerai mereka di Malaysia International Machinery Fair 2026, MITEC',
+  },
   'mimf-best-company-for-innovation': {
     title: 'Diiktiraf sebagai syarikat terbaik untuk inovasi di MIMF',
     summary:
@@ -102,6 +139,41 @@ const MS: Record<string, NewsI18n> = {
 };
 
 const ZH: Record<string, NewsI18n> = {
+  'upm-career-fair-2026': {
+    title: '2026 年 UPM 招聘会',
+    summary:
+      'Auraplex 于 2026 年 11 月 26 日参加了马来西亚博特拉大学（UPM）招聘会，与学生交流并充实我们的人才库。',
+    body: [
+      'Auraplex 参加了于 2026 年 11 月 26 日在马来西亚博特拉大学（UPM）举办的招聘会。',
+      '我们参加招聘会是为了寻找优秀人才、了解他们的想法，更重要的是充实我们的人才库，以持续优化我们的运营。',
+      '在展位上，我们向每一位驻足的来访者详细介绍了我们为客户创造的价值以及我们的日常运营。',
+      '衷心感谢所有在招聘会期间支持我们的同学！',
+    ],
+    ctaLabel: '查看实习机会',
+    imageAlt: 'Auraplex 团队在 2026 年 UPM 招聘会上与学生交流',
+  },
+  'poultry-asia-2026': {
+    title: '2026 年 Poultry Asia 亚洲家禽展 — 世界贸易中心',
+    summary: 'Auraplex Sdn Bhd 于 2026 年 9 月 22 日至 24 日参展了在世界贸易中心（WTC）举办的 Poultry Asia 2026。',
+    body: [
+      'Auraplex Sdn Bhd 参加了于 2026 年 9 月 22 日至 24 日在世界贸易中心（WTC）举办的 Poultry Asia 2026 展会。',
+      '通过此次展会，我们有机会结识来自各行各业的朋友，帮助我们紧跟当前的行业趋势。同时，展会也提升了我们的公众曝光度，让我们得以展示专业能力，并为来访者带来良好的体验。',
+      '我们始终把了解客户需求、为客户提供合适的解决方案放在首位。感谢您的支持！',
+    ],
+    ctaLabel: '查看我们的贴标机',
+    imageAlt: 'Auraplex 团队于 Poultry Asia 2026 展位，世界贸易中心',
+  },
+  'malaysia-international-machinery-fair-2026': {
+    title: '2026 年马来西亚国际机械展',
+    summary:
+      'Auraplex Sdn Bhd 于 2026 年 7 月 16 日至 18 日参加了在吉隆坡 MITEC 举办的第 37 届马来西亚国际机械展（MIMF）。',
+    body: [
+      'Auraplex Sdn Bhd 参加了于 2026 年 7 月 16 日至 18 日在 MITEC 举办的第 37 届马来西亚国际机械展（MIMF）。',
+      '我们把握这一宝贵机会，提升品牌的公众曝光度、展现我们的竞争力、与客户建立稳固的关系，并为客户提供解决方案。感谢您的支持！',
+    ],
+    ctaLabel: '查看我们的贴标机',
+    imageAlt: 'Auraplex 团队于 2026 年马来西亚国际机械展展位，MITEC',
+  },
   'mimf-best-company-for-innovation': {
     title: '在 MIMF 荣获最佳创新企业认可',
     summary:

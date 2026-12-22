@@ -14,6 +14,7 @@ import {
 } from '@/lib/seo';
 import { getMachinesByCategory, type Machine } from '@/lib/catalog';
 import { localizeMachines } from '@/lib/catalog-i18n';
+import { GUIDES, GUIDE_UI, guideLocale, localizeGuide } from '@/lib/guides';
 import { whatsappLink } from '@/lib/utils';
 
 /**
@@ -126,6 +127,8 @@ export default async function LabellingMachinesPage({
   const faq = t.raw('faq.items') as { q: string; a: string }[];
   const intro = t.raw('intro') as string[];
   const crumbs = crumbLabels(locale);
+  const guideUi = GUIDE_UI[guideLocale(locale)];
+  const guides = GUIDES.map((g) => localizeGuide(g, locale));
 
   const itemList = {
     '@context': 'https://schema.org',
@@ -266,6 +269,38 @@ export default async function LabellingMachinesPage({
           </ul>
         </section>
       ))}
+
+      {/* ────── Guides — the how-to articles that explain each machine type ────── */}
+      <section
+        id="guides"
+        className="mx-auto max-w-[1600px] px-6 lg:px-12 py-24 border-t border-[color:var(--color-neutral-700)]"
+      >
+        <div className="grid grid-cols-12 gap-6">
+          <div className="col-span-12 md:col-span-4">
+            <h2 className="font-display text-3xl md:text-4xl tracking-[-0.02em] leading-[1.05]">
+              <Link href={`/${locale}/guides`} className="hover:text-[color:var(--color-signal)] transition-colors">
+                {guideUi.indexTitle}
+              </Link>
+            </h2>
+            <p className="mt-4 max-w-sm text-[color:var(--color-steel-soft)]">{guideUi.hubBody}</p>
+          </div>
+          <ul className="col-span-12 md:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-x-10 border-t border-[color:var(--color-neutral-700)]">
+            {guides.map((g) => (
+              <li key={g.slug} className="border-b border-[color:var(--color-neutral-700)]">
+                <Link
+                  href={`/${locale}/guides/${g.slug}`}
+                  className="group flex items-baseline justify-between gap-4 py-4 hover:text-[color:var(--color-signal)] transition-colors"
+                >
+                  <span>{g.title}</span>
+                  <span aria-hidden="true" className="font-mono text-[color:var(--color-signal)] transition-transform group-hover:translate-x-1">
+                    →
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
       {/* ────── FAQ — answers are in the HTML (native <details>), so the
              content matches the FAQPage JSON-LD above. ────── */}

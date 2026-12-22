@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import { setRequestLocale, getTranslations } from 'next-intl/server';
 import { Reveal } from '@/components/motion/reveal';
 import { Button } from '@/components/primitives/button';
-import { buildMetadata, articleSchema } from '@/lib/seo';
+import { buildMetadata, articleSchema, ogLocale } from '@/lib/seo';
 import { NEWS, getNewsPost } from '@/lib/news';
 import { localizeNewsPost, localizedNewsCategory } from '@/lib/news-i18n';
 
@@ -31,6 +31,7 @@ export async function generateMetadata({
     title: `${post.title} — Auraplex`,
     description: post.summary,
     path: `/${locale}/news/${slug}`,
+    locale: ogLocale(locale),
   });
 }
 
@@ -120,6 +121,25 @@ export default async function NewsArticlePage({
             ))}
           </div>
         </Reveal>
+
+        {post.gallery && post.gallery.length > 0 && (
+          <div className="mt-16 grid grid-cols-2 sm:grid-cols-3 gap-3">
+            {post.gallery.map((src, i) => (
+              <div
+                key={src}
+                className="relative aspect-square overflow-hidden border border-[color:var(--color-neutral-700)] bg-[color:var(--color-neutral-800)]"
+              >
+                <Image
+                  src={src}
+                  alt={`${post.imageAlt ?? post.title} (${i + 2})`}
+                  fill
+                  sizes="(max-width: 640px) 50vw, 256px"
+                  className="object-cover"
+                />
+              </div>
+            ))}
+          </div>
+        )}
 
         {post.ctaHref && post.ctaLabel && (
           <Reveal variant="up" delay={400}>
