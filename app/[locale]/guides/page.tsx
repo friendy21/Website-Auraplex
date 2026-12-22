@@ -96,7 +96,7 @@ export default async function GuidesPage({
 
       <section className="mx-auto max-w-[1600px] px-6 lg:px-12 pb-24">
         <ul className="divide-y divide-[color:var(--color-neutral-700)] border-y border-[color:var(--color-neutral-700)]">
-          {guides.map((g) => (
+          {guides.map((g, i) => (
             <li key={g.slug}>
               <Link
                 href={`/${locale}/guides/${g.slug}`}
@@ -108,6 +108,9 @@ export default async function GuidesPage({
                     alt={g.imageAlt}
                     fill
                     sizes="(max-width: 768px) 100vw, 25vw"
+                    // The first card sits at the top of the viewport on phones, so
+                    // its photo is the page's LCP element: fetch it eagerly.
+                    {...(i === 0 ? { loading: 'eager' as const, fetchPriority: 'high' as const } : {})}
                     className="object-contain p-3 transition-transform duration-500 group-hover:scale-[1.04]"
                   />
                 </div>

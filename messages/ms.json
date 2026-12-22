@@ -552,7 +552,8 @@
     "close": "Tutup",
     "searchPlaceholder": "Cari mesin, kajian kes…",
     "searchNoMatches": "Tiada padanan",
-    "loading": "Memuatkan"
+    "loading": "Memuatkan",
+    "quickContact": "Hubungan pantas"
   },
   "page2026": {
     "eyebrow": "Ulasan Tahun · 2026",
@@ -724,7 +725,8 @@
       "build": {
         "eyebrow": "Di lantai kilang",
         "heading": "Tengok kami bina satu.",
-        "iframeTitle": "Bagaimana kami bina mesin Auraplex — video YouTube"
+        "iframeTitle": "Bagaimana kami bina mesin Auraplex — video YouTube",
+        "play": "Main video"
       },
       "h1Line1": "Kami mereka mesin",
       "h1Line2": "untuk lantai yang kami lawati.",
@@ -1220,5 +1222,8 @@
       "whatsappMsg": "Hai Auraplex, saya sedang mencari mesin pelabel.",
       "nap": "Auraplex SDN BHD · No 5, Jalan BS9/7B, Taman Bukit Serdang, Seksyen 9, 43300 Seri Kembangan, Selangor · 1700-82-6502 · 03-8940 7709"
     }
+  },
+  "legal": {
+    "englishOnly": "Halaman ini disediakan dalam bahasa Inggeris sahaja, dan teks bahasa Inggeris ialah versi yang terpakai. Jika anda memerlukan terjemahan atau bantuan, hubungi kami di"
   }
 }

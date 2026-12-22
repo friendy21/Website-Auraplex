@@ -35,7 +35,9 @@ export function AutoCarousel3D({ items }: Props) {
       ref={stage}
       className="acx-scene h-[58vh] min-h-[400px] w-full select-none"
       style={{ cursor: 'grab', touchAction: 'pan-y' }}
-      role="list"
+      // A labelled group of links. (It was role=list/listitem, but an <a> is not a
+      // valid listitem and a wrapper <div> sat between the list and its items.)
+      role="group"
       aria-label={`Auraplex — ${t('dragToSpin')}`}
       onClickCapture={(e) => {
         if (moved.current > 6) {
@@ -54,7 +56,6 @@ export function AutoCarousel3D({ items }: Props) {
             key={m.slug + i}
             href={`/products/${m.slug}`}
             data-cursor="caliper"
-            role="listitem"
             aria-label={m.name}
             draggable={false}
             className="acx-card group block border border-[color:var(--color-neutral-700)] bg-[color:var(--color-neutral-800)] transition-[border-color] duration-300 hover:border-[color:var(--color-signal)]"
@@ -62,7 +63,8 @@ export function AutoCarousel3D({ items }: Props) {
           >
             <Image
               src={m.image}
-              alt={m.name}
+              // Decorative: the link's aria-label already names the machine.
+              alt=""
               fill
               sizes="280px"
               draggable={false}

@@ -94,8 +94,10 @@ export default async function NewsPage({
       <section className="mx-auto max-w-[1600px] px-6 lg:px-12 py-24">
         <ul className="divide-y divide-[color:var(--color-neutral-700)]">
           {localizeNewsPosts(await getNewsByDate(), locale).map((post, i) => (
-            <Reveal key={post.slug} variant="up" delay={i * 60}>
-              <li>
+            // Reveal renders a <div>, so it goes INSIDE the <li>: a <ul> may only
+            // contain <li> children.
+            <li key={post.slug}>
+              <Reveal variant="up" delay={i * 60}>
                 <Link
                   href={`/${locale}/news/${post.slug}`}
                   className="group grid grid-cols-12 gap-6 py-10 hover:bg-[color:var(--color-neutral-800)]/30 transition-colors"
@@ -109,7 +111,7 @@ export default async function NewsPage({
                       dateTime={post.date}
                       className="font-mono text-[10px] uppercase tracking-[0.2em] text-[color:var(--color-steel)]"
                     >
-                      {new Date(post.date).toLocaleDateString('en-MY', {
+                      {new Date(post.date).toLocaleDateString(`${locale}-MY`, {
                         year: 'numeric',
                         month: 'short',
                         day: 'numeric',
@@ -153,8 +155,8 @@ export default async function NewsPage({
                     </span>
                   </div>
                 </Link>
-              </li>
-            </Reveal>
+              </Reveal>
+            </li>
           ))}
         </ul>
       </section>

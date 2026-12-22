@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import { setRequestLocale, getTranslations } from 'next-intl/server';
 import { Reveal } from '@/components/motion/reveal';
 import { Button } from '@/components/primitives/button';
-import { buildMetadata, articleSchema, ogLocale } from '@/lib/seo';
+import { buildMetadata, articleSchema, articleTitle, ogLocale } from '@/lib/seo';
 import { getNewsByDate, getNewsPost } from '@/lib/content/news';
 import { RichText } from '@/components/content/rich-text';
 import { localizeNewsPost, localizedNewsCategory } from '@/lib/news-i18n';
@@ -29,7 +29,7 @@ export async function generateMetadata({
   }
   const post = localizeNewsPost(raw, locale);
   return buildMetadata({
-    title: `${post.title} — Auraplex`,
+    title: articleTitle(post.title),
     description: post.summary,
     path: `/${locale}/news/${slug}`,
     locale: ogLocale(locale),
@@ -82,6 +82,7 @@ export default async function NewsArticlePage({
                   alt={post.imageAlt ?? post.title}
                   fill
                   priority
+                  fetchPriority="high"
                   sizes="100vw"
                   className="object-cover"
                 />

@@ -50,13 +50,13 @@ const PAGE_META: Record<string, Record<MetaLocale, MetaText>> = {
     zh: { title: '关于 Auraplex — 马来西亚本土贴标机制造商', description: '马来西亚设计制造,经久耐用。Auraplex 在雪兰莪史里肯邦安自有工厂设计并制造贴标机与包装机,本地零件与工程师支持。' },
   },
   contact: {
-    en: { title: 'Contact Auraplex — Labelling Machine Quote Malaysia', description: 'Get a labelling machine quote, book a factory tour or request service. Auraplex, Seri Kembangan, Selangor — near Kuala Lumpur, Puchong and Putrajaya. Call 1700-82-6502.' },
-    ms: { title: 'Hubungi Auraplex — Sebut Harga Mesin Pelabel Malaysia', description: 'Dapatkan sebut harga mesin pelabel, tempah lawatan kilang atau minta servis. Auraplex, Seri Kembangan, Selangor — berhampiran Kuala Lumpur dan Puchong. Hubungi 1700-82-6502.' },
+    en: { title: 'Contact Auraplex — Labelling Machine Quote Malaysia', description: 'Get a labelling machine quote, book a factory tour or request service. Auraplex, Seri Kembangan, Selangor, near Kuala Lumpur. Call 1700-82-6502.' },
+    ms: { title: 'Hubungi Auraplex — Sebut Harga Mesin Pelabel Malaysia', description: 'Dapatkan sebut harga mesin pelabel, tempah lawatan kilang atau minta servis. Auraplex, Seri Kembangan, Selangor, dekat Kuala Lumpur. Hubungi 1700-82-6502.' },
     zh: { title: '联系 Auraplex — 马来西亚贴标机报价', description: '获取贴标机报价、预约工厂参观或申请维修服务。Auraplex 位于雪兰莪史里肯邦安,邻近吉隆坡、蒲种与布城。热线 1700-82-6502。' },
   },
   services: {
-    en: { title: 'Labelling Machine Repair & Service Malaysia | Auraplex', description: 'Installation, maintenance, repair, spare parts, operator training and custom automation for labelling and packaging machines — Auraplex engineers across Malaysia.' },
-    ms: { title: 'Servis & Pembaikan Mesin Pelabel Malaysia | Auraplex', description: 'Pemasangan, penyelenggaraan, pembaikan, alat ganti, latihan operator dan automasi tersuai untuk mesin pelabel dan pembungkusan — jurutera Auraplex di seluruh Malaysia.' },
+    en: { title: 'Labelling Machine Repair & Service Malaysia | Auraplex', description: 'Installation, maintenance, repair, spare parts, operator training and custom automation for labelling and packaging machines across Malaysia.' },
+    ms: { title: 'Servis & Pembaikan Mesin Pelabel Malaysia | Auraplex', description: 'Pemasangan, penyelenggaraan, pembaikan, alat ganti, latihan operator dan automasi tersuai untuk mesin pelabel dan pembungkusan di seluruh Malaysia.' },
     zh: { title: '马来西亚贴标机维修、安装与保养 | Auraplex', description: '贴标机与包装机的安装、保养、维修、零件、操作培训与定制自动化 — Auraplex 工程师服务全马。' },
   },
   machineFinder: {
@@ -75,8 +75,8 @@ const PAGE_META: Record<string, Record<MetaLocale, MetaText>> = {
     zh: { title: '贴标机指南：类型与工作原理 | Auraplex', description: '什么是贴标机、贴标机如何工作，以及如何在顶部、环绕、双面、底部、全自动与半自动贴标机之间做出选择。' },
   },
   caseStudies: {
-    en: { title: 'Recognition & Milestones — Auraplex', description: 'Auraplex SDN BHD — recognised as a best company for innovation at MIMF 2024, and on the floor at Malaysia International Machinery Fair and Metaltech (MITEC, Kuala Lumpur).' },
-    ms: { title: 'Pengiktirafan & Pencapaian — Auraplex', description: 'Auraplex SDN BHD — diiktiraf sebagai syarikat terbaik untuk inovasi di MIMF 2024, dan hadir di Malaysia International Machinery Fair serta Metaltech (MITEC, Kuala Lumpur).' },
+    en: { title: 'Recognition & Milestones — Auraplex', description: 'Auraplex Sdn Bhd was recognised as a best company for innovation at MIMF 2024, and exhibits at MIMF and Metaltech (MITEC, Kuala Lumpur).' },
+    ms: { title: 'Pengiktirafan & Pencapaian — Auraplex', description: 'Auraplex Sdn Bhd diiktiraf sebagai syarikat terbaik untuk inovasi di MIMF 2024, dan hadir di MIMF serta Metaltech (MITEC, Kuala Lumpur).' },
     zh: { title: '荣誉与里程碑 — Auraplex', description: 'Auraplex SDN BHD — 在 MIMF 2024 荣获最佳创新企业,并亮相马来西亚国际机械展及 Metaltech(吉隆坡 MITEC)。' },
   },
   internship: {
@@ -187,11 +187,87 @@ export function crumbLabels(locale: string) {
   return CRUMBS[locale === 'ms' || locale === 'zh' ? locale : 'en'];
 }
 
-/** Product-page <title>, kept within ~60 chars so Google shows it whole. */
+const TITLE_MAX = 60;
+
+// Words a cut must not end on ("…with a", "…dan"), English and Malay.
+const DANGLING = new Set([
+  'a', 'an', 'and', 'or', 'of', 'the', 'to', 'for', 'with', 'in', 'on', 'by', 'at', 'as', 'from', 'that', 'which',
+  'dan', 'atau', 'yang', 'dengan', 'untuk', 'di', 'ke', 'pada', 'dari', 'sebuah',
+]);
+
+/** Cut `text` to `max` characters at a word boundary, never ending mid-phrase on a connective. */
+function cutAtWord(text: string, max: number): string {
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max);
+  const space = cut.lastIndexOf(' ');
+  const words = (space > max * 0.5 ? cut.slice(0, space) : cut).split(' ');
+  while (words.length > 3 && DANGLING.has(words[words.length - 1].toLowerCase().replace(/[^a-z]/g, ''))) words.pop();
+  return words.join(' ').replace(/[\s,;:\-–—|&+]+$/, '');
+}
+
+/**
+ * Product-page <title>, kept within 60 chars so Google shows it whole. Tries
+ * "<name> Malaysia | Auraplex", then "<name> | Auraplex", then the bare name;
+ * a name that is itself too long needs a seo.title override (lib/catalog.ts,
+ * or the admin's Google tab) and is otherwise cut at a word boundary.
+ */
 export function productTitle(name: string, locale: string): string {
   if (locale === 'zh') return `马来西亚${name} | Auraplex`;
-  const full = `${name} Malaysia | Auraplex`;
-  return full.length <= 60 ? full : `${name} | Auraplex`;
+  const candidates = [`${name} Malaysia | Auraplex`, `${name} | Auraplex`, name];
+  return candidates.find((c) => c.length <= TITLE_MAX) ?? cutAtWord(name, TITLE_MAX);
+}
+
+/** News/article <title>: "<headline> | Auraplex", dropping the brand when that would run long. */
+export function articleTitle(headline: string): string {
+  const full = `${headline} | Auraplex`;
+  return full.length <= TITLE_MAX ? full : cutAtWord(headline, TITLE_MAX);
+}
+
+const DESCRIPTION_MAX: Record<MetaLocale, number> = { en: 155, ms: 155, zh: 75 }; // CJK glyphs are ~2x as wide
+const MADE_IN: Record<MetaLocale, { full: string; short: string }> = {
+  en: {
+    full: 'Built in Selangor by Auraplex — installation, spare parts and service across Malaysia. Get a quote.',
+    short: 'Built in Selangor by Auraplex. Get a quote.',
+  },
+  ms: {
+    full: 'Dibina di Selangor oleh Auraplex — pemasangan, alat ganti dan servis di seluruh Malaysia. Dapatkan sebut harga.',
+    short: 'Dibina di Selangor oleh Auraplex. Dapatkan sebut harga.',
+  },
+  zh: {
+    full: 'Auraplex 雪兰莪制造 — 全马安装、零件与售后服务。立即询价。',
+    short: 'Auraplex 雪兰莪制造。立即询价。',
+  },
+};
+
+/** Trim to `max` at the last full sentence if one fits, else at a word, with an ellipsis. */
+function fitDescription(text: string, max: number): string {
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max);
+  const sentence = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('。'), cut.lastIndexOf('! '), cut.lastIndexOf('? '));
+  if (sentence >= max * 0.55) return cut.slice(0, sentence + 1);
+  return `${cutAtWord(text, max - 1)}…`;
+}
+
+/**
+ * Product-page meta description within the length Google shows: the machine
+ * summary plus the longest "built in Selangor" tail that still fits. Model
+ * numbers (AR320, V2) missing from the summary are put in front, so sibling
+ * machines that share a summary don't end up with identical descriptions.
+ */
+export function productDescription(name: string, summary: string, locale: string): string {
+  const loc: MetaLocale = locale === 'ms' || locale === 'zh' ? locale : 'en';
+  const max = DESCRIPTION_MAX[loc];
+  const models = name.match(/\b[A-Za-z]*\d+[A-Za-z]*\b/g) ?? [];
+  const missing = models.some((m) => !summary.toLowerCase().includes(m.toLowerCase()));
+  // Short names only: a 60-character machine name would eat the whole budget.
+  const body = (missing && name.length <= 30 ? `${name}: ${summary}` : summary).trim();
+  const lead = /[.。!?！？]$/.test(body) ? body : `${body}${loc === 'zh' ? '。' : '.'}`;
+  const join = loc === 'zh' ? '' : ' ';
+  for (const tail of [MADE_IN[loc].full, MADE_IN[loc].short]) {
+    const candidate = `${lead}${join}${tail}`;
+    if (candidate.length <= max) return candidate;
+  }
+  return fitDescription(lead, max);
 }
 
 /** OG locale tag (en_MY / ms_MY / zh_MY) for a given app locale. */

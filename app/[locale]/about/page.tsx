@@ -13,6 +13,7 @@ import { buildMetadata, localizedMeta, ogLocale } from '@/lib/seo';
 import { getFeaturedMachines, getMachines } from '@/lib/content/machines';
 import { whatsappLink } from '@/lib/utils';
 import { youtubeId } from '@/lib/youtube';
+import { YouTubeFacade } from '@/components/sections/youtube-facade';
 import { ABOUT_BUILD_VIDEO_URL as BUILD_VIDEO_URL } from '@/lib/video-meta';
 import { videoObjectSchemas } from '@/lib/seo';
 
@@ -126,8 +127,8 @@ export default async function AboutPage({
       {/* ────── BUILD VIDEO (static gallery → moving footage → stats) ──────
           Rendered only when BUILD_VIDEO_URL parses to a YouTube id, so a
           typo or empty value just hides the section instead of breaking the
-          page. aspect-video to match a 16:9 YouTube embed; loading="lazy"
-          so the iframe only fetches once scrolled near. */}
+          page. A click-to-play facade: the player (and its cookies) loads only
+          when a visitor presses play. */}
       {buildVideoId && (
         <section className="mx-auto max-w-[1600px] px-6 lg:px-12 py-24 border-t border-[color:var(--color-neutral-700)]">
           <script
@@ -145,17 +146,11 @@ export default async function AboutPage({
             </h2>
           </Reveal>
           <Reveal variant="up" delay={120}>
-            <div className="relative aspect-video overflow-hidden border border-[color:var(--color-neutral-700)] bg-[color:var(--color-neutral-800)]">
-              <iframe
-                src={`https://www.youtube-nocookie.com/embed/${buildVideoId}`}
-                title={t('build.iframeTitle')}
-                allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerPolicy="strict-origin-when-cross-origin"
-                allowFullScreen
-                loading="lazy"
-                className="absolute inset-0 h-full w-full"
-              />
-            </div>
+            <YouTubeFacade
+              videoId={buildVideoId}
+              iframeTitle={t('build.iframeTitle')}
+              playLabel={t('build.play')}
+            />
           </Reveal>
         </section>
       )}

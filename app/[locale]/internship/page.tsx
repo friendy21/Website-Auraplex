@@ -100,6 +100,7 @@ export default async function InternshipPage({
               alt={t('teamAlt')}
               fill
               priority
+              fetchPriority="high"
               sizes="100vw"
               className="object-cover object-[center_30%]"
             />
@@ -120,9 +121,9 @@ export default async function InternshipPage({
               <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-[color:var(--color-signal)] mb-6">
                 0{i + 1}
               </div>
-              <h3 className="font-display text-2xl md:text-3xl tracking-[-0.01em] mb-4">
+              <h2 className="font-display text-2xl md:text-3xl tracking-[-0.01em] mb-4">
                 {t(`why.${key}.title`)}
-              </h3>
+              </h2>
               <p className="prose-editorial text-sm text-[color:var(--color-steel-soft)]">
                 {t(`why.${key}.body`)}
               </p>

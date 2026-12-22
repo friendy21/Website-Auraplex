@@ -81,6 +81,7 @@ export function ParallaxProductImage({
         fill
         sizes={sizes}
         priority={priority}
+        fetchPriority={priority ? 'high' : undefined}
         className="object-contain p-4 transition-all duration-700 group-hover:scale-[1.08] [filter:brightness(0.85)] group-hover:[filter:brightness(1)]"
         style={style}
       />

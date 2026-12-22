@@ -5,7 +5,7 @@ import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import { CursorSpotlight } from '@/components/motion/cursor-spotlight';
 import { TiltCard } from '@/components/motion/tilt-card';
-import { youtubeId, youtubeThumbnail } from '@/lib/youtube';
+import { youtubeId, youtubePoster } from '@/lib/youtube';
 
 /**
  * A slide in the carousel: either a still image or a YouTube video. The video
@@ -43,7 +43,7 @@ type Props = {
  *   - touch users can now SWIPE the gallery, which was impossible before;
  *   - the snap, momentum and rubber-band are compositor-driven, so paging
  *     through six machine shots costs the main thread nothing;
- *   - only the cover is `priority`; the remaining slides sit outside the
+ *   - only the first slide is `priority`; the remaining slides sit outside the
  *     viewport horizontally, so the browser's own lazy-loading defers them
  *     (a stacked crossfade would have had to download every full-size shot).
  *
@@ -68,8 +68,9 @@ type Props = {
  *
  * Preserved exactly: the `role="listbox"` / `role="option"` strip with its
  * `aria-selected` and per-thumbnail `aria-label`s, the ArrowLeft/ArrowRight
- * handler and its wrap-around, the shot counter, the X-Ray chip, the
- * `priority` on the cover.
+ * handler and its wrap-around, the shot counter, the X-Ray chip, and the
+ * `priority` on the first slide (the video poster, or the cover photo when
+ * there is no video).
  *
  * Reduced motion needs no JS branch any more: the smooth scroll comes from the
  * CSS `scroll-behavior` on the track, and the global block in globals.css
@@ -225,10 +226,15 @@ export function ProductGallery({ images, alt, productId, videos = [] }: Props) {
                         className="pgal-play group/play absolute inset-0 h-full w-full cursor-pointer"
                       >
                         <Image
-                          src={youtubeThumbnail(slide.id)}
+                          src={youtubePoster(slide.id)}
                           alt=""
                           fill
+                          // The first slide is the page's LCP element. The poster is a
+                          // tiny 480x360 image (a local copy under /yt/, or YouTube's own
+                          // thumbnail), so the optimiser would only add a round trip.
+                          unoptimized
                           priority={i === 0}
+                          fetchPriority={i === 0 ? 'high' : undefined}
                           sizes="(max-width: 1024px) 100vw, 60vw"
                           className="object-cover"
                         />
@@ -260,6 +266,10 @@ export function ProductGallery({ images, alt, productId, videos = [] }: Props) {
               // precede it in the slide list.
               const imageIndex = i - videoCount;
               const isCoverImage = imageIndex === 0;
+              // Only the slide shown on load is preloaded. With videos the cover
+              // photo is the second slide, off-screen; preloading it would
+              // compete with the video poster for the LCP bandwidth.
+              const isFirstSlide = i === 0;
               const shouldMorph = !hasVideo && isCoverImage && active === i;
               return (
                 <div key={slide.src} className="pgal-slide relative h-full w-full shrink-0">
@@ -268,7 +278,8 @@ export function ProductGallery({ images, alt, productId, videos = [] }: Props) {
                     alt={isCoverImage ? alt : `${alt} — ${t('gallery.viewSuffix', { n: imageIndex + 1 })}`}
                     fill
                     sizes="(max-width: 1024px) 100vw, 60vw"
-                    priority={isCoverImage}
+                    priority={isFirstSlide}
+                    fetchPriority={isFirstSlide ? 'high' : undefined}
                     className="object-contain p-4 md:p-8 lg:p-12 transition-[filter] duration-500 ease-out group-hover:[filter:invert(0.92)_hue-rotate(180deg)_grayscale(0.25)_contrast(1.05)]"
                     style={
                       shouldMorph
@@ -341,7 +352,7 @@ export function ProductGallery({ images, alt, productId, videos = [] }: Props) {
                   {slide.kind === 'video' ? (
                     <>
                       <Image
-                        src={youtubeThumbnail(slide.id)}
+                        src={youtubePoster(slide.id)}
                         alt=""
                         fill
                         sizes="(max-width: 768px) 25vw, 12vw"

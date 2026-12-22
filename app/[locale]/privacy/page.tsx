@@ -1,6 +1,7 @@
 import { PlainLink as Link } from '@/lib/navigation';
 import { setRequestLocale } from 'next-intl/server';
 import { Reveal } from '@/components/motion/reveal';
+import { LegalLanguageNotice } from '@/components/content/legal-language-notice';
 import { Button } from '@/components/primitives/button';
 import { buildMetadata, localizedMeta, ogLocale, SITE_HOST } from '@/lib/seo';
 
@@ -30,7 +31,11 @@ export default async function PrivacyPage({
   setRequestLocale(locale);
 
   return (
-    <article className="mx-auto max-w-3xl px-6 lg:px-12 pt-40 pb-32">
+    <article
+      // The body is English whatever the page language; say so for screen readers.
+      lang="en"
+      className="mx-auto max-w-3xl px-6 lg:px-12 pt-40 pb-32"
+    >
       <Reveal variant="up">
         <div className="font-mono text-xs uppercase tracking-[0.3em] text-[color:var(--color-signal)] mb-6 flex items-center gap-3">
           <span className="h-px w-12 bg-[color:var(--color-signal)]" />
@@ -43,6 +48,8 @@ export default async function PrivacyPage({
           Last updated · {LAST_UPDATED}
         </p>
       </Reveal>
+
+      <LegalLanguageNotice locale={locale} />
 
       <Reveal variant="up" delay={100}>
         <div className="border border-[color:var(--color-signal)]/40 bg-[color:var(--color-signal)]/5 p-8 mb-12">

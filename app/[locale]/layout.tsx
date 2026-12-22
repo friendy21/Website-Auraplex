@@ -169,12 +169,17 @@ export default async function LocaleLayout({
               <Suspense fallback={null}>
                 <Footer locale={locale} />
               </Suspense>
-              <Suspense fallback={null}>
-                <WhatsAppButton />
-              </Suspense>
-              <Suspense fallback={null}>
-                <StickyCta />
-              </Suspense>
+              {/* The floating contact buttons sit in their own landmark, so every
+                  piece of page content is inside one (WCAG "region" rule). The
+                  aside has no box of its own: its children are position: fixed. */}
+              <aside aria-label={tc('quickContact')}>
+                <Suspense fallback={null}>
+                  <WhatsAppButton />
+                </Suspense>
+                <Suspense fallback={null}>
+                  <StickyCta />
+                </Suspense>
+              </aside>
               <Suspense fallback={null}>
                 <AuraplexFaqChat />
               </Suspense>

@@ -218,21 +218,19 @@ function Panel({
   };
 
   return (
+    // A labelled group, not a role=button: the panel contains the "View machine"
+    // link, and an interactive element may not contain another one. Mouse and
+    // touch select a panel by hover/click; keyboard users tab to each panel's
+    // link, and focusing it (onFocus bubbles) opens that panel.
     <div
-      role="button"
-      tabIndex={0}
+      role="group"
+      aria-label={m.name}
       onMouseEnter={onSelect}
       onFocus={onSelect}
       onClick={onSelect}
-      onKeyDown={(e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          onSelect();
-        }
-      }}
       onMouseMove={onMove}
       onMouseLeave={onLeave}
-      className="group relative overflow-hidden cursor-pointer min-w-0 outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--color-signal)] focus-visible:ring-inset"
+      className="group relative overflow-hidden cursor-pointer min-w-0 focus-within:ring-2 focus-within:ring-[color:var(--color-signal)] focus-within:ring-inset"
       style={{
         flex: active ? '3.4 1 0%' : '1 1 0%',
         transition: `flex ${dur}ms ${ease}`,

@@ -56,10 +56,15 @@ const config: NextConfig = {
       // revalidating — lets Cloudflare and browsers keep them instead of
       // re-fetching from the origin every 4 hours.
       {
-        source: '/:dir(brand|clients|exhibitions|products)/:path*',
+        source: '/:dir(brand|clients|exhibitions|products|guides)/:path*',
         headers: [
           { key: 'Cache-Control', value: 'public, max-age=604800, stale-while-revalidate=2592000' },
         ],
+      },
+      // Video poster images, named by YouTube id: a given file never changes.
+      {
+        source: '/yt/:path*',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
       },
       {
         source: '/fonts/(.*)',

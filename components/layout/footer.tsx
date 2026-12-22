@@ -106,9 +106,9 @@ export async function Footer({ locale }: { locale: string }) {
         </FooterCol>
 
         <FooterCol index={1}>
-          <h3 className="font-mono text-[10px] uppercase tracking-[0.3em] text-[color:var(--color-signal)] mb-5">
+          <h2 className="font-mono text-[10px] uppercase tracking-[0.3em] text-[color:var(--color-signal)] mb-5">
             {t('nav.products')}
-          </h3>
+          </h2>
           <ul className="space-y-3 text-sm">
             <li>
               <FooterLink href="/products/labelling-machines">
@@ -132,9 +132,9 @@ export async function Footer({ locale }: { locale: string }) {
         </FooterCol>
 
         <FooterCol index={2}>
-          <h3 className="font-mono text-[10px] uppercase tracking-[0.3em] text-[color:var(--color-signal)] mb-5">
+          <h2 className="font-mono text-[10px] uppercase tracking-[0.3em] text-[color:var(--color-signal)] mb-5">
             {t('nav.company')}
-          </h3>
+          </h2>
           <ul className="space-y-3 text-sm">
             <li>
               <FooterLink href="/about">{t('nav.about')}</FooterLink>

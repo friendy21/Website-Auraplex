@@ -71,16 +71,16 @@ function StepCard({
         {/* Signal top edge */}
         <span className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-[color:var(--color-signal)] via-[color:var(--color-signal-bright)] to-transparent" />
 
-        {/* Ghost number */}
+        {/* Ghost number — a faint watermark, drawn with CSS content so it isn't
+            page text (it is far below any contrast threshold by design). */}
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute -top-6 right-4 md:right-10 font-display text-[clamp(6rem,16vw,14rem)] leading-none text-[color:var(--color-signal)]/10"
-        >
-          {step.num}
-        </span>
+          data-num={step.num}
+          className="pointer-events-none absolute -top-6 right-4 md:right-10 font-display text-[clamp(6rem,16vw,14rem)] leading-none text-[color:var(--color-signal)]/10 after:content-[attr(data-num)]"
+        />
 
         <div className="relative max-w-3xl">
-          <div className="mb-4 font-mono text-[10px] uppercase tracking-[0.3em] text-[color:var(--color-signal)]">
+          <div className="mb-4 font-mono text-[10px] uppercase tracking-[0.3em] text-[color:var(--color-signal-bright)]">
             {t('step')} {step.num}
           </div>
           <h3 className="mb-5 font-display text-[clamp(1.9rem,4.5vw,3.5rem)] tracking-[-0.02em] leading-[1.02]">

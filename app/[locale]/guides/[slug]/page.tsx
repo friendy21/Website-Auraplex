@@ -206,6 +206,7 @@ export default async function GuidePage({
             alt={g.imageAlt}
             fill
             priority
+            fetchPriority="high"
             sizes="(max-width: 768px) 100vw, 768px"
             className="object-contain p-4"
           />
@@ -265,7 +266,8 @@ export default async function GuidePage({
                     {m.image ? (
                       <Image
                         src={m.image}
-                        alt={m.name}
+                        // Decorative: the card's heading below already names the machine.
+                        alt=""
                         fill
                         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                         className="object-contain p-6 transition-transform duration-500 group-hover:scale-[1.03]"

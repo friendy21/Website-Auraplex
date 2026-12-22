@@ -19,6 +19,8 @@ export function youtubeId(url: string): string | null {
   }
 }
 
+import { VIDEO_POSTERS } from './video-posters';
+
 /**
  * YouTube hqdefault thumbnail — always 4:3 (480x360) and always present for a
  * valid id. The gallery frame is aspect-[4/3], so the thumbnail covers it
@@ -26,4 +28,15 @@ export function youtubeId(url: string): string | null {
  */
 export function youtubeThumbnail(id: string): string {
   return `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+}
+
+/**
+ * Poster image for a video's click-to-play slide. Served from this site
+ * (/yt/<id>.webp, see scripts/fetch-video-posters.ts) when we have a copy:
+ * same origin, cacheable for a year, and no dependency on i.ytimg.com at
+ * request time. Videos added since the last `npm run posters` fall back to
+ * YouTube's own thumbnail.
+ */
+export function youtubePoster(id: string): string {
+  return VIDEO_POSTERS.has(id) ? `/yt/${id}.webp` : youtubeThumbnail(id);
 }

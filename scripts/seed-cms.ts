@@ -218,6 +218,7 @@ async function seedMachines(): Promise<Map<string, Id>> {
       // Required fields must be present in every language the admin saves.
       const t: Record<string, unknown> = { name: l.name, summary: l.summary };
       if (l.specs.length && !same(l.specs, m.specs)) t.specs = l.specs;
+      if (m.seo?.title?.[loc]) t.metaTitle = m.seo.title[loc];
       translations[loc] = t;
     }
     const id = await upsert(
@@ -234,6 +235,7 @@ async function seedMachines(): Promise<Map<string, Id>> {
         specs: m.specs,
         speed: m.speed,
         monthlyPrice: m.monthlyPrice,
+        metaTitle: m.seo?.title?.en ?? null,
         videos: m.videos.map((url) => {
           const v = VIDEO_META[youtubeId(url) ?? ''];
           return v

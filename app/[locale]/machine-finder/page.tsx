@@ -58,7 +58,7 @@ export default async function MachineFinderPage({
               <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-[color:var(--color-signal)] mb-3">
                 {s.n}
               </div>
-              <h3 className="font-display text-lg tracking-[-0.01em] mb-2">{s.title}</h3>
+              <h2 className="font-display text-lg tracking-[-0.01em] mb-2">{s.title}</h2>
               <p className="text-sm text-[color:var(--color-steel-soft)] leading-relaxed">
                 {s.body}
               </p>

@@ -72,6 +72,7 @@ export function ProductsHero({ eyebrow, title, subtitle, imageSrc, imageAlt }: P
             fill
             sizes="600px"
             priority
+            fetchPriority="high"
             className="object-contain p-10 [filter:drop-shadow(0_28px_50px_color-mix(in_oklab,var(--color-signal)_22%,transparent))]"
           />
         </div>

@@ -58,7 +58,8 @@ export function RelatedMachines({ family, familyKey, items }: Props) {
               {m.image ? (
                 <Image
                   src={m.image}
-                  alt={m.name}
+                  // Decorative: the card's heading below already names the machine.
+                  alt=""
                   fill
                   sizes="(max-width: 768px) 50vw, 25vw"
                   className="object-contain p-6 transition-transform duration-500 group-hover:scale-[1.05]"

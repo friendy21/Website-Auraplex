@@ -428,6 +428,26 @@ const MACHINE_VIDEOS: Record<string, string | string[]> = {
   'vertical-wrap-around-labelling-machine': 'https://youtu.be/WoZUDI-xsl8',
 };
 
+/**
+ * Search-title overrides for machines whose full name is too long for a 60
+ * character <title> (Google cuts longer ones). Editable per machine in the
+ * content admin's "Google (SEO)" tab; these are the built-in values.
+ */
+const MACHINE_SEO: Record<string, NonNullable<Machine['seo']>> = {
+  'top-labelling-machine-with-thermal-transfer-printer-auto-feeder': {
+    title: {
+      en: 'Top Labeller with Thermal Transfer Printer | Auraplex',
+      ms: 'Pelabel Atas dengan Pencetak Pindah Terma | Auraplex',
+    },
+  },
+  'top-labelling-machine-with-thermal-transfer-printer-auto-feeder-v2': {
+    title: {
+      en: 'Top Labeller, Thermal Transfer Printer V2 | Auraplex',
+      ms: 'Pelabel Atas, Pencetak Pindah Terma V2 | Auraplex',
+    },
+  },
+};
+
 export const MACHINES: Machine[] = MACHINES_RAW.map((m) => {
   const real = REAL_IMAGES[m.slug];
   const image = real ?? COVER_FIX[m.slug] ?? m.image;
@@ -445,6 +465,7 @@ export const MACHINES: Machine[] = MACHINES_RAW.map((m) => {
     monthlyPrice: null,
     specs: MACHINE_DETAILS[m.slug]?.specs ?? [],
     videos: normaliseVideos(MACHINE_VIDEOS[m.slug]),
+    seo: MACHINE_SEO[m.slug],
   };
 });
 

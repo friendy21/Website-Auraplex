@@ -27,6 +27,7 @@ const CATEGORY_CHIP_I18N: Record<string, Record<NewsPost['category'], string>> =
     Review: 'Pengiktirafan',
     Service: 'Servis',
     Careers: 'Kerjaya',
+    Award: 'Anugerah',
   },
   zh: {
     Cohort: '实习期',
@@ -35,6 +36,7 @@ const CATEGORY_CHIP_I18N: Record<string, Record<NewsPost['category'], string>> =
     Review: '荣誉',
     Service: '服务',
     Careers: '招聘',
+    Award: '奖项',
   },
 };
 
@@ -44,7 +46,6 @@ const MS: Record<string, NewsI18n> = {
     summary:
       'Auraplex menyertai karnival kerjaya di Universiti Putra Malaysia (UPM) pada 26 November 2026, bertemu pelajar dan memperkukuh kumpulan bakat kami.',
     body: [
-      'Auraplex menyertai karnival kerjaya yang dianjurkan di Universiti Putra Malaysia (UPM) pada 26 November 2026.',
       'Kami menyertainya untuk mencari individu berbakat, memahami pemikiran mereka dan, yang paling penting, memperkaya kumpulan bakat kami supaya kami dapat terus menambah baik cara kami beroperasi.',
       'Di gerai kami, kami menerangkan kepada semua pengunjung nilai yang kami cipta untuk pelanggan serta operasi harian kami.',
       'Terima kasih kepada semua pelajar yang menyokong kami sepanjang karnival kerjaya ini!',
@@ -55,9 +56,8 @@ const MS: Record<string, NewsI18n> = {
   'poultry-asia-2026': {
     title: 'Poultry Asia 2026 — World Trade Centre',
     summary:
-      'Auraplex Sdn Bhd mempamerkan di Poultry Asia 2026 di World Trade Centre (WTC), 22–24 September 2026.',
+      'Auraplex Sdn Bhd berpameran di Poultry Asia 2026 di World Trade Centre (WTC), 22–24 September 2026.',
     body: [
-      'Auraplex Sdn Bhd menyertai pameran Poultry Asia 2026 yang diadakan di World Trade Centre (WTC) dari 22 hingga 24 September 2026.',
       'Pameran ini memberi kami peluang untuk bertemu orang daripada pelbagai industri, yang membantu kami mengikuti trend industri semasa. Ia juga mengukuhkan pendedahan kami kepada orang ramai, membolehkan kami mempamerkan kepakaran kami dan memberikan pengalaman yang baik kepada pengunjung.',
       'Kami mengutamakan pemahaman terhadap keperluan pelanggan dan menyediakan penyelesaian yang sesuai untuk mereka. Terima kasih atas sokongan anda!',
     ],
@@ -68,7 +68,6 @@ const MS: Record<string, NewsI18n> = {
     summary:
       'Auraplex Sdn Bhd menyertai Malaysia International Machinery Fair (MIMF) ke-37 di MITEC, Kuala Lumpur, dari 16 hingga 18 Julai 2026.',
     body: [
-      'Auraplex Sdn Bhd menyertai Malaysia International Machinery Fair (MIMF) ke-37 yang diadakan di MITEC dari 16 hingga 18 Julai 2026.',
       'Kami merebut peluang berharga ini untuk meningkatkan pendedahan jenama kami kepada orang ramai, menunjukkan daya saing kami, membina hubungan yang kukuh dengan pelanggan dan menawarkan penyelesaian kepada pelanggan kami. Terima kasih atas sokongan anda!',
     ],
     ctaLabel: 'Lihat mesin pelabel kami',
@@ -77,10 +76,9 @@ const MS: Record<string, NewsI18n> = {
   'mimf-best-company-for-innovation': {
     title: 'Diiktiraf sebagai syarikat terbaik untuk inovasi di MIMF',
     summary:
-      'Auraplex SDN BHD telah diiktiraf sebagai syarikat terbaik untuk inovasi di Malaysia International Machinery Fair (MITEC, Kuala Lumpur).',
+      'Auraplex Sdn Bhd telah diiktiraf sebagai syarikat terbaik untuk inovasi di Malaysia International Machinery Fair (MIMF), MITEC, Kuala Lumpur.',
     body: [
-      'Auraplex SDN BHD telah diiktiraf sebagai syarikat terbaik untuk inovasi di Malaysia International Machinery Fair, yang diadakan di MITEC, Kuala Lumpur.',
-      'Auraplex pakar dalam pembuatan mesin pelabelan, mesin pembungkusan, pencetak 3D dan mesin tersuai, serta komited untuk menyampaikan penyelesaian automasi berkualiti tinggi yang disesuaikan dengan keperluan anda.',
+      'Auraplex pakar dalam pembuatan mesin pelabelan, mesin pembungkusan, pencetak 3D dan mesin tersuai, serta komited menyampaikan penyelesaian automasi berkualiti tinggi yang disesuaikan dengan keperluan anda.',
     ],
     ctaLabel: 'Lihat mesin',
     imageAlt: 'Auraplex di Malaysia International Machinery Fair, MITEC Kuala Lumpur',
@@ -88,10 +86,9 @@ const MS: Record<string, NewsI18n> = {
   'metaltech-hybrid-exhibition-2024': {
     title: 'Pameran Hibrid Metaltech 2024 — MITEC',
     summary:
-      'Auraplex menyertai salah satu pameran peralatan terbesar di MITEC, Kuala Lumpur, memperkenalkan mesin kami kepada orang ramai dalam industri pembuatan.',
+      'Auraplex menyertai salah satu pameran peralatan terbesar di MITEC, Kuala Lumpur, dari 13 hingga 15 Julai 2024, memperkenalkan syarikat kami kepada orang ramai.',
     body: [
-      'Auraplex Sdn Bhd menyertai salah satu pameran peralatan terbesar, yang diadakan di MITEC, Kuala Lumpur, memperkenalkan syarikat dan mesin kami kepada orang ramai.',
-      'Pengunjung melihat sendiri mesin pelabelan, pembungkusan dan automasi kami serta membincangkan keperluan barisan mereka dengan jurutera yang membinanya.',
+      'Pameran ini memberi kami peluang yang baik untuk memasarkan dan memperkenalkan syarikat kami kepada orang ramai. Jika anda tidak sempat melawat kami di sana, sila hubungi kami.',
     ],
     ctaLabel: 'Hubungi kami',
     imageAlt: 'Gerai Auraplex di Pameran Hibrid Metaltech 2024, MITEC',
@@ -100,28 +97,25 @@ const MS: Record<string, NewsI18n> = {
     summary:
       'Auraplex Sdn Bhd menyertai MIMF 2023 di MITEC, Kuala Lumpur, 13–15 Julai 2023, memperkenalkan syarikat kami kepada orang ramai.',
     body: [
-      'Auraplex Sdn Bhd telah menyertai salah satu pameran peralatan terbesar, Malaysia International Machinery Fair 2023, yang diadakan di MITEC, Kuala Lumpur dari 13 hingga 15 Julai 2023.',
-      'Pameran ini merupakan peluang untuk memperkenalkan syarikat dan mesin kami kepada orang ramai serta bertemu pengeluar dari seluruh rantau.',
+      'Ia merupakan peluang yang sangat baik untuk kami memasarkan dan memperkenalkan syarikat kami kepada orang ramai. Jika anda tidak dapat melawat kami di sana, sila hubungi kami.',
     ],
     ctaLabel: 'Lihat mesin',
     imageAlt: 'Auraplex di Malaysia International Machinery Fair 2023, MITEC',
   },
   'malaysia-international-machinery-fair-2022': {
     summary:
-      'Auraplex mempamerkan di Malaysia International Machinery Fair 2022, membawa mesin kami ke lantai pembuatan.',
+      'Auraplex Sdn Bhd menyertai Malaysia International Machinery Fair 2022 di MITEC, Kuala Lumpur, dari 1 hingga 3 Disember 2022.',
     body: [
-      'Auraplex Sdn Bhd mempamerkan di Malaysia International Machinery Fair 2022, memperkenalkan mesin pelabelan, pembungkusan dan automasi kami kepada orang ramai.',
-      'Ia merupakan peluang awal untuk bertemu pengeluar dan memahami cabaran barisan yang kini kami bina mesin untuk menyelesaikannya.',
+      'Ia merupakan pendedahan yang bagus untuk kami mempromosikan dan memperkenalkan syarikat kami kepada dunia luar. Jika anda terlepas melawat kami di sana, hubungi kami sekarang.',
     ],
     ctaLabel: 'Lihat mesin',
     imageAlt: 'Auraplex di Malaysia International Machinery Fair 2022',
   },
   'metaltech-hybrid-exhibition-2022': {
     title: 'Pameran Hibrid Metaltech 2022 — MITEC',
-    summary: 'Auraplex menyertai Pameran Hibrid Metaltech 2022 di MITEC, Kuala Lumpur.',
+    summary: 'Auraplex Sdn Bhd menyertai Pameran Hibrid Metaltech 2022 di MITEC, Kuala Lumpur, pada 22–25 Jun 2022.',
     body: [
-      'Auraplex Sdn Bhd menyertai Pameran Hibrid Metaltech 2022, yang diadakan di MITEC, Kuala Lumpur.',
-      'Pameran ini mendedahkan mesin kami kepada komuniti pembuatan dan kejuruteraan di Lembah Klang dan sekitarnya.',
+      'Kami berpeluang bertemu beribu-ribu pempamer tempatan dan antarabangsa daripada pelbagai sektor industri, dengan profil khusus dalam alat mesin dan teknologi kepingan logam, perkakasan dan bekalan industri, robotik dan automasi, serta metrologi ketepatan, yang disusun dalam dewan pameran berbeza.',
     ],
     ctaLabel: 'Hubungi kami',
     imageAlt: 'Auraplex di Pameran Hibrid Metaltech 2022, MITEC',
@@ -129,10 +123,9 @@ const MS: Record<string, NewsI18n> = {
   'agro-job-fair-maha-2022': {
     title: 'Karnival Kerjaya Agro di Pameran MAHA 2022',
     summary:
-      'Auraplex mengambil bahagian dalam Karnival Kerjaya Agro di pameran MAHA pada 2022, bertemu pengeluar pemprosesan pertanian.',
+      'Auraplex mengambil bahagian dalam Karnival Kerjaya Agro yang diadakan bersempena MAHA 2022 (4–14 Ogos 2022, Serdang).',
     body: [
-      'Auraplex Sdn Bhd mengambil bahagian dalam Karnival Kerjaya Agro di pameran MAHA (Malaysia Agriculture, Horticulture & Agrotourism) pada 2022.',
-      'Ia merupakan peluang untuk bertemu pengeluar pemprosesan pertanian yang barisan pembungkusan dan pelabelan mereka dilayani oleh mesin kami.',
+      'Auraplex Sdn Bhd menyertai Karnival Kerjaya Agro yang diadakan bersempena Pameran Pertanian, Hortikultur dan Agropelancongan Malaysia (MAHA) 2022. Ia merupakan peluang yang hebat untuk kami dan membantu mengubah persepsi anak muda terhadap kerjaya mereka.',
     ],
     imageAlt: 'Auraplex di Karnival Kerjaya Agro, Pameran MAHA 2022',
   },
@@ -144,7 +137,6 @@ const ZH: Record<string, NewsI18n> = {
     summary:
       'Auraplex 于 2026 年 11 月 26 日参加了马来西亚博特拉大学（UPM）招聘会，与学生交流并充实我们的人才库。',
     body: [
-      'Auraplex 参加了于 2026 年 11 月 26 日在马来西亚博特拉大学（UPM）举办的招聘会。',
       '我们参加招聘会是为了寻找优秀人才、了解他们的想法，更重要的是充实我们的人才库，以持续优化我们的运营。',
       '在展位上，我们向每一位驻足的来访者详细介绍了我们为客户创造的价值以及我们的日常运营。',
       '衷心感谢所有在招聘会期间支持我们的同学！',
@@ -156,7 +148,6 @@ const ZH: Record<string, NewsI18n> = {
     title: '2026 年 Poultry Asia 亚洲家禽展 — 世界贸易中心',
     summary: 'Auraplex Sdn Bhd 于 2026 年 9 月 22 日至 24 日参展了在世界贸易中心（WTC）举办的 Poultry Asia 2026。',
     body: [
-      'Auraplex Sdn Bhd 参加了于 2026 年 9 月 22 日至 24 日在世界贸易中心（WTC）举办的 Poultry Asia 2026 展会。',
       '通过此次展会，我们有机会结识来自各行各业的朋友，帮助我们紧跟当前的行业趋势。同时，展会也提升了我们的公众曝光度，让我们得以展示专业能力，并为来访者带来良好的体验。',
       '我们始终把了解客户需求、为客户提供合适的解决方案放在首位。感谢您的支持！',
     ],
@@ -168,7 +159,6 @@ const ZH: Record<string, NewsI18n> = {
     summary:
       'Auraplex Sdn Bhd 于 2026 年 7 月 16 日至 18 日参加了在吉隆坡 MITEC 举办的第 37 届马来西亚国际机械展（MIMF）。',
     body: [
-      'Auraplex Sdn Bhd 参加了于 2026 年 7 月 16 日至 18 日在 MITEC 举办的第 37 届马来西亚国际机械展（MIMF）。',
       '我们把握这一宝贵机会，提升品牌的公众曝光度、展现我们的竞争力、与客户建立稳固的关系，并为客户提供解决方案。感谢您的支持！',
     ],
     ctaLabel: '查看我们的贴标机',
@@ -177,9 +167,8 @@ const ZH: Record<string, NewsI18n> = {
   'mimf-best-company-for-innovation': {
     title: '在 MIMF 荣获最佳创新企业认可',
     summary:
-      'Auraplex SDN BHD 在马来西亚国际机械展（MITEC，吉隆坡）荣获最佳创新企业认可。',
+      'Auraplex Sdn Bhd 在马来西亚国际机械展（MIMF，吉隆坡 MITEC）荣获最佳创新企业认可。',
     body: [
-      'Auraplex SDN BHD 在吉隆坡 MITEC 举办的马来西亚国际机械展上荣获最佳创新企业认可。',
       'Auraplex 专注于制造贴标机、包装机、3D 打印机及定制机器，致力于提供量身定制的高质量自动化解决方案。',
     ],
     ctaLabel: '浏览机器',
@@ -188,39 +177,37 @@ const ZH: Record<string, NewsI18n> = {
   'metaltech-hybrid-exhibition-2024': {
     title: '2024 年 Metaltech 混合展 — MITEC',
     summary:
-      'Auraplex 参加了在吉隆坡 MITEC 举办的大型设备展之一，向制造业公众介绍我们的机器。',
+      'Auraplex 于 2024 年 7 月 13 日至 15 日参加了在吉隆坡 MITEC 举办的大型设备展之一，向公众介绍我们的公司。',
     body: [
-      'Auraplex Sdn Bhd 参加了在吉隆坡 MITEC 举办的大型设备展之一，向公众介绍我们的公司与机器。',
-      '参观者亲身了解了我们的贴标、包装与自动化机器，并与打造这些机器的工程师讨论了各自的生产线需求。',
+      '此次展会让我们有机会向公众推广并介绍公司。如果您当时未能前来参观，欢迎随时联系我们。',
     ],
     ctaLabel: '联系我们',
     imageAlt: 'Auraplex 于 2024 年 Metaltech 混合展的展位，MITEC',
   },
   'malaysia-international-machinery-fair-2023': {
+    title: '2023 年马来西亚国际机械展',
     summary:
       'Auraplex Sdn Bhd 于 2023 年 7 月 13 至 15 日参加了在吉隆坡 MITEC 举办的 MIMF 2023，向公众介绍我们的公司。',
     body: [
-      'Auraplex Sdn Bhd 参加了大型设备展之一 —— 于 2023 年 7 月 13 日至 15 日在吉隆坡 MITEC 举办的马来西亚国际机械展 2023。',
-      '此次展会是我们向公众介绍公司与机器、并结识区域内制造商的良机。',
+      '这是我们向公众推广和介绍公司的绝佳机会。如果您未能到场参观，请联系我们。',
     ],
     ctaLabel: '浏览机器',
     imageAlt: 'Auraplex 于马来西亚国际机械展 2023，MITEC',
   },
   'malaysia-international-machinery-fair-2022': {
-    summary: 'Auraplex 参展了马来西亚国际机械展 2022，将我们的机器带到制造现场。',
+    title: '2022 年马来西亚国际机械展',
+    summary: 'Auraplex Sdn Bhd 于 2022 年 12 月 1 日至 3 日参加了在吉隆坡 MITEC 举办的马来西亚国际机械展 2022。',
     body: [
-      'Auraplex Sdn Bhd 参展了马来西亚国际机械展 2022，向公众展示我们的贴标、包装与自动化机器。',
-      '这是我们早期结识制造商、了解生产线难题的机会 —— 如今我们正为解决这些难题而打造机器。',
+      '这让我们有很好的机会向外界宣传并介绍我们的公司。如果您错过了现场参观，现在就联系我们。',
     ],
     ctaLabel: '浏览机器',
     imageAlt: 'Auraplex 于马来西亚国际机械展 2022',
   },
   'metaltech-hybrid-exhibition-2022': {
     title: '2022 年 Metaltech 混合展 — MITEC',
-    summary: 'Auraplex 参加了在吉隆坡 MITEC 举办的 2022 年 Metaltech 混合展。',
+    summary: 'Auraplex Sdn Bhd 于 2022 年 6 月 22 日至 25 日参加了在吉隆坡 MITEC 举办的 2022 年 Metaltech 混合展。',
     body: [
-      'Auraplex Sdn Bhd 参加了在吉隆坡 MITEC 举办的 2022 年 Metaltech 混合展。',
-      '此次展会让我们的机器展现在巴生谷及周边地区的制造与工程界面前。',
+      '我们有机会结识数以千计来自本地和国际的参展商，涵盖机床与钣金技术、工业五金与用品、机器人与自动化以及精密计量等行业领域，并按不同展馆布置。',
     ],
     ctaLabel: '联系我们',
     imageAlt: 'Auraplex 于 2022 年 Metaltech 混合展，MITEC',
@@ -228,10 +215,9 @@ const ZH: Record<string, NewsI18n> = {
   'agro-job-fair-maha-2022': {
     title: '2022 年 MAHA 展农业招聘会',
     summary:
-      'Auraplex 参加了 2022 年 MAHA 展的农业招聘会，结识农产品加工制造商。',
+      'Auraplex 参加了与 MAHA 2022（2022 年 8 月 4 日至 14 日，雪兰莪 Serdang）同期举办的农业招聘会。',
     body: [
-      'Auraplex Sdn Bhd 参加了 2022 年 MAHA（马来西亚农业、园艺与农业旅游展）的农业招聘会。',
-      '这是结识农产品加工制造商的机会 —— 我们的机器正是为服务他们的包装与贴标生产线而打造。',
+      'Auraplex Sdn Bhd 参加了与 2022 年马来西亚农业、园艺与农业旅游展（MAHA）同期举办的农业招聘会。这对我们来说是一次很好的机会，也帮助年轻人改变了对职业的看法。',
     ],
     imageAlt: 'Auraplex 于 2022 年 MAHA 展农业招聘会',
   },

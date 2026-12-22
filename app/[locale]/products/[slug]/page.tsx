@@ -15,6 +15,7 @@ import {
   ogLocale,
   productSchema,
   productTitle,
+  productDescription,
   breadcrumbSchema,
   crumbLabels,
   videoObjectSchemas,
@@ -46,17 +47,9 @@ export async function generateMetadata({
   // Optional overrides typed in the admin's "Google (SEO)" tab.
   const seoTitle = raw.seo?.title?.[seoLocale(locale)];
   const seoDescription = raw.seo?.description?.[seoLocale(locale)];
-  const suffix: Record<string, string> = {
-    en: 'Built in Selangor by Auraplex — installation, spare parts and service across Malaysia. Get a quote.',
-    ms: 'Dibina di Selangor oleh Auraplex — pemasangan, alat ganti dan servis di seluruh Malaysia. Dapatkan sebut harga.',
-    zh: 'Auraplex 雪兰莪制造 — 全马安装、零件与售后服务。立即询价。',
-  };
-  // Append the local-service suffix only when it still fits in the ~160
-  // chars Google displays; longer machine summaries stand on their own.
-  const withSuffix = `${p.summary} ${suffix[locale] ?? suffix.en}`;
   return buildMetadata({
     title: seoTitle || productTitle(p.name, locale),
-    description: seoDescription || (withSuffix.length <= 160 ? withSuffix : p.summary),
+    description: seoDescription || productDescription(p.name, p.summary, locale),
     path: `/${locale}/products/${slug}`,
     image: p.image ?? undefined,
     locale: ogLocale(locale),

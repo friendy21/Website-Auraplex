@@ -552,7 +552,8 @@
     "close": "Close",
     "searchPlaceholder": "Search machines, case studies…",
     "searchNoMatches": "No matches",
-    "loading": "Loading"
+    "loading": "Loading",
+    "quickContact": "Quick contact"
   },
   "page2026": {
     "eyebrow": "Year in Review · 2026",
@@ -598,7 +599,7 @@
       "Medical Devices",
       "Cosmetics",
       "Printing",
-      "Plastic Molding",
+      "Plastic Moulding",
       "Logistics",
       "Bakery",
       "Lubricant Oil",
@@ -724,7 +725,8 @@
       "build": {
         "eyebrow": "On the floor",
         "heading": "Watch us build one.",
-        "iframeTitle": "How we build Auraplex machines — YouTube video"
+        "iframeTitle": "How we build Auraplex machines — YouTube video",
+        "play": "Play the video"
       },
       "h1Line1": "We engineer machines",
       "h1Line2": "for the floors we visit.",
@@ -1040,7 +1042,7 @@
         "eyebrow": "Recognition · MIMF 2024",
         "h2Line1": "Best company",
         "h2Line2": "for innovation.",
-        "body": "Auraplex SDN BHD specializes in manufacturing labelling machines, packaging machines, 3D printers and customized machines — recognised at the Malaysia International Machinery Fair as a best company for innovation.",
+        "body": "Auraplex SDN BHD specialises in manufacturing labelling machines, packaging machines, 3D printers and customized machines — recognised at the Malaysia International Machinery Fair as a best company for innovation.",
         "date": "10 Dec 2024 · MITEC, Kuala Lumpur",
         "alt": "Auraplex recognised for innovation at MIMF, MITEC Kuala Lumpur"
       },
@@ -1220,5 +1222,8 @@
       "whatsappMsg": "Hi Auraplex, I’m looking for a labelling machine.",
       "nap": "Auraplex SDN BHD · No 5, Jalan BS9/7B, Taman Bukit Serdang, Seksyen 9, 43300 Seri Kembangan, Selangor · 1700-82-6502 · 03-8940 7709"
     }
+  },
+  "legal": {
+    "englishOnly": "This page is provided in English."
   }
 }
