@@ -1,6 +1,7 @@
 'use server';
 
-import { MACHINES, machineTags, type Machine } from '@/lib/catalog';
+import { machineTags, type Machine } from '@/lib/catalog';
+import { getMachines } from '@/lib/content/machines';
 import { storeLead } from '@/lib/kv';
 
 /**
@@ -41,8 +42,12 @@ export type MachineFinderResult =
  * about slug/name/category/tags/summary — not images, generated fields or
  * per-locale copy. Keeping this small keeps the prompt fast.
  *
+ * The catalogue is read through lib/content/machines, so the recommender sees
+ * the machines as currently published in the content admin (or the built-in
+ * catalogue when the admin isn't configured).
+ *
  * IMPORTANT: `machineTags(m)` reads `m.nameEn ?? m.name` internally, so we
- * MUST pass the un-localized Machine object here (which is what MACHINES holds).
+ * MUST pass the un-localized Machine object here (which is what getMachines returns).
  * The `name` we send to the backend uses the same fallback so the recommender
  * sees a stable English name regardless of the caller's locale.
  */
@@ -73,7 +78,7 @@ export async function machineFinderRecommend(
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         history,
-        catalog: buildCatalogPayload(MACHINES),
+        catalog: buildCatalogPayload(await getMachines()),
         locale,
       }),
       // Recommender: ~15-30s cold, 3-10s warm. Guard against proxy trims.

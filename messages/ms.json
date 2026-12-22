@@ -1145,17 +1145,21 @@
   "faqChat": {
     "title": "Sokongan Auraplex",
     "subtitle": "Bertanya tentang produk kami",
-    "welcome": "Hai! Saya pembantu sokongan Auraplex. Tanyakan saya tentang mesin pelabel, mesin pembungkusan, pencetak 3D, perisian, atau perkhidmatan kami.",
+    "welcome": "Hai! Saya pembantu AI Auraplex. Tanyakan saya tentang mesin pelabel, mesin pembungkusan, pencetak 3D atau perkhidmatan kami — saya menjawab berdasarkan maklumat di laman web ini. Untuk sebut harga atau perkara segera, pasukan kami ada di WhatsApp.",
     "placeholder": "Tanyakan soalan...",
     "send": "Hantar",
-    "openAria": "Buka sembang sokongan",
-    "closeAria": "Tutup sembang sokongan",
+    "openAria": "Buka pembantu AI Auraplex",
+    "closeAria": "Tutup pembantu AI",
     "userLabel": "Anda",
     "assistantLabel": "Auraplex AI",
     "thinking": "Sedang berfikir",
-    "sources": "Sumber",
     "errorGeneric": "Maaf, ada masalah. Sila cuba lagi.",
-    "errorConnection": "Ralat sambungan. Sila semak internet anda dan cuba lagi."
+    "errorConnection": "Ralat sambungan. Sila semak internet anda dan cuba lagi.",
+    "related": "Daripada laman web kami",
+    "whatsappCta": "Hubungi pasukan kami di WhatsApp",
+    "whatsappMessage": "Hai Auraplex, saya ada soalan: {question}",
+    "whatsappMessageMachine": "Hai Auraplex, saya ingin sebut harga untuk {machine}.",
+    "whatsappMessageGeneric": "Hai Auraplex, saya ingin bertanya tentang mesin anda."
   },
   "labellingLanding": {
     "eyebrow": "{count} mesin pelabel · Dibina di Seri Kembangan, Selangor",

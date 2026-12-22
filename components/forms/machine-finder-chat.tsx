@@ -2,13 +2,14 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { PlainLink as Link } from '@/lib/navigation';
-import { ArrowRight, Send } from 'lucide-react';
+import { ArrowRight, Send, Sparkles } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import {
   machineFinderRecommend,
   recordMachineFinderLead,
 } from '@/actions/machine-finder';
 import { Button } from '@/components/primitives/button';
+import { WhatsAppCta } from '@/components/forms/whatsapp-cta';
 
 type Msg = { role: 'user' | 'assistant'; content: string };
 type Confidence = 'high' | 'medium' | 'low';
@@ -162,6 +163,8 @@ export function MachineFinderChat({ machines }: { machines: FinderMachine[] }) {
             isLast={i === messages.length - 1}
             pending={pending && i === messages.length - 1}
             animateIn={i >= seedCount}
+            // What the visitor last asked, so the WhatsApp message has context.
+            question={messages.slice(0, i).reverse().find((x) => x.role === 'user')?.content}
           />
         ))}
 
@@ -195,12 +198,15 @@ export function MachineFinderChat({ machines }: { machines: FinderMachine[] }) {
               <div className="font-display text-xl tracking-[-0.01em]">
                 {recommendation.name}
               </div>
-              <Button asChild size="sm">
-                <Link href={`/${locale}/products/${recommendation.slug}`}>
-                  {t('machineFinderViewMachine')}
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-              </Button>
+              <div className="flex flex-wrap items-center gap-3">
+                <WhatsAppCta machine={recommendation.name} />
+                <Button asChild size="sm">
+                  <Link href={`/${locale}/products/${recommendation.slug}`}>
+                    {t('machineFinderViewMachine')}
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+                </Button>
+              </div>
             </div>
             {recommendation.reasons.length > 0 && (
               <ul className="mt-4 space-y-1.5 border-t border-[color:var(--color-signal)]/20 pt-4">
@@ -248,12 +254,14 @@ function MessageBubble({
   isLast,
   pending,
   animateIn,
+  question,
 }: {
   role: 'user' | 'assistant';
   content: string;
   isLast: boolean;
   pending: boolean;
   animateIn: boolean;
+  question?: string;
 }) {
   const isUser = role === 'user';
   const empty = content === '';
@@ -281,6 +289,12 @@ function MessageBubble({
             {content}
           </div>
         )}
+        {/* Every assistant reply offers a person on WhatsApp. */}
+        {!isUser && !empty && (
+          <div className="mt-3 border-t border-[color:var(--color-neutral-700)] pt-3">
+            <WhatsAppCta question={question} />
+          </div>
+        )}
       </div>
     </div>
   );
@@ -297,7 +311,7 @@ function RoleLabel({ isUser }: { isUser: boolean }) {
         </span>
       ) : (
         <span className="flex items-center gap-2">
-          <span className="h-1 w-1 bg-[color:var(--color-signal)] rounded-full" />
+          <Sparkles className="h-3 w-3 text-[color:var(--color-signal)]" aria-hidden="true" />
           {t('machineFinderAiLabel')}
         </span>
       )}

@@ -1145,17 +1145,21 @@
   "faqChat": {
     "title": "Auraplex Support",
     "subtitle": "Ask about our products",
-    "welcome": "Hi! I'm the Auraplex support assistant. Ask me about our labelling machines, packaging machines, 3D printers, software, or services.",
+    "welcome": "Hi! I'm the Auraplex AI assistant. Ask me about our labelling machines, packaging machines, 3D printers or services — I answer from what's on this website. For a quote or anything urgent, our team is on WhatsApp.",
     "placeholder": "Ask a question...",
     "send": "Send",
-    "openAria": "Open support chat",
-    "closeAria": "Close support chat",
+    "openAria": "Open the Auraplex AI assistant",
+    "closeAria": "Close the AI assistant",
     "userLabel": "You",
     "assistantLabel": "Auraplex AI",
     "thinking": "Thinking",
-    "sources": "Sources",
     "errorGeneric": "Sorry, something went wrong. Please try again.",
-    "errorConnection": "Connection error. Please check your internet and try again."
+    "errorConnection": "Connection error. Please check your internet and try again.",
+    "related": "From our website",
+    "whatsappCta": "Talk to our team on WhatsApp",
+    "whatsappMessage": "Hi Auraplex, I have a question: {question}",
+    "whatsappMessageMachine": "Hi Auraplex, I'd like a quote for the {machine}.",
+    "whatsappMessageGeneric": "Hi Auraplex, I'd like to ask about your machines."
   },
   "labellingLanding": {
     "eyebrow": "{count} labelling machines · Built in Seri Kembangan, Selangor",

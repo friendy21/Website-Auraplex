@@ -129,3 +129,17 @@ export function richTextToParagraphs(rich: RichText | undefined): string[] {
     .map((n) => text(n.children).trim())
     .filter(Boolean);
 }
+
+/** All the text of a rich-text document as plain lines (headings, paragraphs, list items). */
+export function richTextToPlain(rich: RichText | undefined): string {
+  const inline = (xs: RichInline[]): string =>
+    xs.map((x) => (x.type === 'text' ? x.text : x.type === 'link' ? inline(x.children) : ' ')).join('');
+  return (rich ?? [])
+    .map((n) => {
+      if (n.type === 'list') return n.items.map((i) => `- ${inline(i).trim()}`).join('\n');
+      if (n.type === 'image') return n.alt;
+      return inline(n.children).trim();
+    })
+    .filter(Boolean)
+    .join('\n');
+}

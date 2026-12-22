@@ -1145,17 +1145,21 @@
   "faqChat": {
     "title": "Auraplex 客户支持",
     "subtitle": "咨询我们的产品",
-    "welcome": "你好！我是 Auraplex 客户支持助手。请询问我们的贴标机、包装机、3D 打印机、软件或服务。",
+    "welcome": "你好！我是 Auraplex AI 助手。欢迎询问我们的贴标机、包装机、3D 打印机或服务 —— 我会根据本网站的内容为您解答。如需报价或有紧急事项，我们的团队在 WhatsApp 上随时联系。",
     "placeholder": "输入您的问题...",
     "send": "发送",
-    "openAria": "打开支持聊天",
-    "closeAria": "关闭支持聊天",
+    "openAria": "打开 Auraplex AI 助手",
+    "closeAria": "关闭 AI 助手",
     "userLabel": "您",
     "assistantLabel": "Auraplex AI",
     "thinking": "思考中",
-    "sources": "来源",
     "errorGeneric": "抱歉，出错了。请重试。",
-    "errorConnection": "连接错误。请检查网络后重试。"
+    "errorConnection": "连接错误。请检查网络后重试。",
+    "related": "来自我们的网站",
+    "whatsappCta": "通过 WhatsApp 联系我们的团队",
+    "whatsappMessage": "你好 Auraplex，我有一个问题：{question}",
+    "whatsappMessageMachine": "你好 Auraplex，我想咨询 {machine} 的报价。",
+    "whatsappMessageGeneric": "你好 Auraplex，我想咨询你们的机器。"
   },
   "labellingLanding": {
     "eyebrow": "{count} 款贴标机 · 雪兰莪史里肯邦安制造",

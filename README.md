@@ -48,6 +48,29 @@ through **`lib/content/*`**, never directly:
 - Interface text (`messages/*.json`), testimonials, client logos and the
   WhatsApp number are still edited in code.
 
+## AI assistants
+
+Two AI features talk to the self-hosted AI service (`chat-api`, not in this repo):
+the floating **AI assistant** (`components/forms/auraplex-faq-chat.tsx`) and the
+**Machine Finder** (`actions/machine-finder.ts`). On the website side:
+
+- **Every answer comes with a WhatsApp button** (`components/forms/whatsapp-cta.tsx`),
+  pre-filled with the visitor's question or the machine just recommended — also
+  on errors, so a failed request is never a dead end.
+- **Every answer is followed by links to the matching pages of this site**, from
+  `/api/site-search` (`lib/site-search.ts`), which searches the live content — pages,
+  machines, guides, news, FAQs and contact details, in the visitor's language.
+- **The whole site is available as reference material** for the AI service to ingest:
+  - `/knowledge.json?locale=en|ms|zh|all` — one plain-text document per page, with its URL;
+  - `/llms-full.txt?locale=en|ms|zh` — the same as a single Markdown file;
+  - `/llms.txt` — the short map of the site.
+
+  They are built from the same content as the pages (including what was last
+  published in the content admin), about 55 KB of text per language. Point the AI
+  service's ingestion at one of these URLs and re-run it after content changes.
+- The Machine Finder sends the catalogue as currently published (`getMachines()`),
+  not the built-in copy.
+
 ## Stack notes
 
 - **Tailwind v4** — CSS-first config in `styles/globals.css` using `@theme`. OKLCH tokens.

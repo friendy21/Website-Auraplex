@@ -1,8 +1,10 @@
 'use client';
 
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
-import { MessageCircle, Send, X } from 'lucide-react';
+import { Send, Sparkles, X } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
+import { PlainLink as Link } from '@/lib/navigation';
+import { WhatsAppCta } from '@/components/forms/whatsapp-cta';
 
 /**
  * Auraplex FAQ Chat — floating support widget.
@@ -42,18 +44,33 @@ import { useLocale, useTranslations } from 'next-intl';
 const API_URL =
   process.env.NEXT_PUBLIC_CHAT_API_URL ?? 'https://chat-api.auraplex.info';
 
-type Source = {
-  filename: string;
-  product_line: string;
-  product_id: string;
-  score: number;
-};
+/** A page on this site that matches the visitor's question (from /api/site-search). */
+type Related = { title: string; path: string };
 
 type Msg = {
   role: 'user' | 'bot' | 'error';
   content: string;
-  sources?: Source[];
+  /** Pages of this site that best match the question, shown under the answer. */
+  related?: Related[];
+  /** The visitor question this message answers — pre-fills the WhatsApp message. */
+  question?: string;
 };
+
+/**
+ * The pages on this site that best match `question`. Never throws: if the search
+ * is unavailable the answer simply has no links, and the WhatsApp button is
+ * still there.
+ */
+async function findRelated(question: string, locale: string): Promise<Related[]> {
+  try {
+    const res = await fetch(`/api/site-search?q=${encodeURIComponent(question)}&locale=${locale}`);
+    if (!res.ok) return [];
+    const data = (await res.json()) as { results?: Related[] };
+    return (data.results ?? []).slice(0, 3);
+  } catch {
+    return [];
+  }
+}
 
 export function AuraplexFaqChat() {
   const t = useTranslations('faqChat');
@@ -103,6 +120,11 @@ export function AuraplexFaqChat() {
     setInput('');
     setBusy(true);
 
+    // Look the question up in the site's own content at the same time, so
+    // every reply — including an error — can carry links to the right pages.
+    const relatedPromise = findRelated(text, locale);
+    let reply: Pick<Msg, 'role' | 'content'>;
+
     try {
       const res = await fetch(`${API_URL}/chat`, {
         method: 'POST',
@@ -116,32 +138,22 @@ export function AuraplexFaqChat() {
 
       if (res.status === 429) {
         const j = await res.json().catch(() => ({}));
-        setMessages((m) => [
-          ...m,
-          { role: 'error', content: j.detail || t('errorGeneric') },
-        ]);
-        return;
+        reply = { role: 'error', content: j.detail || t('errorGeneric') };
+      } else if (!res.ok) {
+        reply = { role: 'error', content: t('errorGeneric') };
+      } else {
+        const data = await res.json();
+        if (data.session_id) setSessionId(data.session_id);
+        reply = { role: 'bot', content: data.answer };
       }
-      if (!res.ok) {
-        setMessages((m) => [...m, { role: 'error', content: t('errorGeneric') }]);
-        return;
-      }
-
-      const data = await res.json();
-      if (data.session_id) setSessionId(data.session_id);
-      setMessages((m) => [
-        ...m,
-        { role: 'bot', content: data.answer, sources: data.sources ?? [] },
-      ]);
     } catch {
-      setMessages((m) => [
-        ...m,
-        { role: 'error', content: t('errorConnection') },
-      ]);
-    } finally {
-      setBusy(false);
-      inputRef.current?.focus();
+      reply = { role: 'error', content: t('errorConnection') };
     }
+
+    const related = await relatedPromise;
+    setMessages((m) => [...m, { ...reply, related, question: text }]);
+    setBusy(false);
+    inputRef.current?.focus();
   }
 
   // Open + seed the welcome message. Seeding here rather than in an effect
@@ -172,7 +184,14 @@ export function AuraplexFaqChat() {
           aria-label={t('openAria')}
           className="fixed bottom-6 right-24 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-[color:var(--color-signal)] text-[color:var(--color-ink)] shadow-2xl transition-transform hover:scale-105 hover:bg-[color:var(--color-signal-bright)] md:bottom-44 md:right-6 lg:bottom-48"
         >
-          <MessageCircle className="h-6 w-6" />
+          {/* An AI sparkle with an "AI" tag — distinct from WhatsApp's speech bubble. */}
+          <Sparkles className="h-6 w-6" strokeWidth={1.75} aria-hidden="true" />
+          <span
+            aria-hidden="true"
+            className="absolute -right-1 -top-1 rounded-full bg-[color:var(--color-ink)] px-1.5 py-[3px] font-mono text-[9px] font-bold leading-none text-[color:var(--color-signal-bright)] ring-2 ring-[color:var(--color-signal)]"
+          >
+            AI
+          </span>
         </button>
       )}
 
@@ -196,9 +215,11 @@ export function AuraplexFaqChat() {
           <div className="relative flex items-center justify-between border-b border-[color:var(--color-neutral-700)] bg-[color:var(--color-ink)] px-4 py-3.5">
             <div className="flex items-center gap-2.5">
               <span
-                className="h-1.5 w-1.5 rounded-full bg-[color:var(--color-signal)]"
+                className="flex h-8 w-8 items-center justify-center rounded-full bg-[color:var(--color-signal)] text-[color:var(--color-ink)]"
                 aria-hidden
-              />
+              >
+                <Sparkles className="h-4 w-4" strokeWidth={1.75} />
+              </span>
               <div>
                 <div className="font-mono text-[11px] uppercase tracking-[0.25em] text-[color:var(--color-paper)]">
                   {t('title')}
@@ -227,7 +248,7 @@ export function AuraplexFaqChat() {
             className="relative flex-1 space-y-4 overflow-y-auto p-4" data-lenis-prevent
           >
             {messages.map((m, i) => (
-              <MessageBubble key={i} msg={m} sourcesLabel={t('sources')} />
+              <MessageBubble key={i} msg={m} />
             ))}
             {busy && (
               <div className="max-w-[85%]">
@@ -290,13 +311,7 @@ export function AuraplexFaqChat() {
   );
 }
 
-function MessageBubble({
-  msg,
-  sourcesLabel,
-}: {
-  msg: Msg;
-  sourcesLabel: string;
-}) {
+function MessageBubble({ msg }: { msg: Msg }) {
   const t = useTranslations('faqChat');
   const isUser = msg.role === 'user';
   const isError = msg.role === 'error';
@@ -318,12 +333,28 @@ function MessageBubble({
         <div className="whitespace-pre-wrap text-sm leading-relaxed text-[color:var(--color-paper)]">
           {msg.content}
         </div>
-        {msg.sources && msg.sources.length > 0 && (
-          <div className="mt-2 border-t border-[color:var(--color-neutral-700)] pt-2 font-mono text-[10px] uppercase tracking-wider text-[color:var(--color-steel)]">
-            {sourcesLabel}:{' '}
-            {Array.from(
-              new Set(msg.sources.map((s) => s.filename).filter(Boolean)),
-            ).join(', ')}
+        {!isUser && (
+          <div className="mt-3 space-y-3 border-t border-[color:var(--color-neutral-700)] pt-3">
+            {msg.related && msg.related.length > 0 && (
+              <div>
+                <div className="mb-1.5 font-mono text-[9px] uppercase tracking-[0.2em] text-[color:var(--color-steel)]">
+                  {t('related')}
+                </div>
+                <ul className="space-y-1">
+                  {msg.related.map((r) => (
+                    <li key={r.path}>
+                      <Link
+                        href={r.path}
+                        className="text-sm text-[color:var(--color-signal-bright)] underline-offset-4 hover:underline"
+                      >
+                        {r.title} →
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            <WhatsAppCta question={msg.question} />
           </div>
         )}
       </div>
