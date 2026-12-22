@@ -11,7 +11,7 @@ export function FaqSection() {
   const items = t.raw('items') as { q: string; a: string }[];
 
   return (
-    <section className="mx-auto max-w-[1600px] px-6 lg:px-12 py-24 lg:py-32">
+    <section id="faq" className="mx-auto max-w-[1600px] px-6 lg:px-12 py-24 lg:py-32 scroll-mt-24">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema(items)) }} />
       <div className="grid grid-cols-12 gap-6">
         <Reveal variant="up" className="col-span-12 md:col-span-4">

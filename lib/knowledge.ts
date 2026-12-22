@@ -18,7 +18,9 @@ import { localizeGuide, type GuideBlock } from '@/lib/guides';
 import { getMachines } from '@/lib/content/machines';
 import { getGuides } from '@/lib/content/guides';
 import { getNewsByDate } from '@/lib/content/news';
-import { formatOpeningHours, getBusinessDetails, oneLineAddress } from '@/lib/content/settings';
+import { SALES_CONTACTS, formatOpeningHours, getBusinessDetails, oneLineAddress } from '@/lib/content/settings';
+import { buildAllowedContacts, type AllowedContacts } from '@/lib/contact-patterns';
+import { toPassages, type Passage } from '@/lib/passages';
 import { richTextToPlain } from '@/lib/content/rich-text';
 import { SERVICE_AREAS, SITE, localizedMeta } from '@/lib/seo';
 import { VIDEO_META } from '@/lib/video-meta';
@@ -134,7 +136,7 @@ export async function getKnowledge(locale: KnowledgeLocale): Promise<KnowledgeDo
         CONTACT_WORDS[locale],
         `Address: ${oneLineAddress(business)}.`,
         `Phone: ${business.phone}${business.salesHotline ? `; sales hotline ${business.salesHotline}` : ''}. Email: ${business.email}.`,
-        `WhatsApp: https://wa.me/${WHATSAPP_NUMBER}`,
+        `WhatsApp: https://wa.me/${WHATSAPP_NUMBER}. Sales on WhatsApp: ${SALES_CONTACTS.map((p) => `${p.name} ${p.phone}`).join('; ')}.`,
         hours ? `Opening hours: ${hours}.` : '',
         `Areas served: ${SERVICE_AREAS.join(', ')}.`,
         `Social: ${business.social.map((s) => `${s.platform} ${s.url}`).join('; ')}.`,
@@ -215,6 +217,29 @@ export async function getKnowledge(locale: KnowledgeLocale): Promise<KnowledgeDo
   }
 
   return docs;
+}
+
+/**
+ * The same text cut into small passages (one per FAQ entry, ~500 characters of a
+ * long page, one per contact fact): what a question is matched against, and what
+ * the AI service is handed to answer from. See lib/passages.ts.
+ */
+export async function getPassages(locale: KnowledgeLocale): Promise<Passage[]> {
+  return toPassages(await getKnowledge(locale));
+}
+
+/**
+ * The only phone numbers and email the AI assistants may give out — the ones in
+ * the content admin's Business details plus the sales WhatsApp lines. Anything
+ * else in an answer is corrected or removed (lib/ai-guardrails.ts).
+ */
+export async function getAiContacts(): Promise<AllowedContacts> {
+  const b = await getBusinessDetails();
+  return buildAllowedContacts({
+    email: b.email,
+    phone: b.phone,
+    phones: [b.salesHotline, ...SALES_CONTACTS.map((p) => p.phone)],
+  });
 }
 
 /**

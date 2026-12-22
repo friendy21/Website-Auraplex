@@ -47,6 +47,16 @@ export const BUILT_IN_BUSINESS: BusinessDetails = {
   ],
 };
 
+/**
+ * The salespeople customers can WhatsApp directly. One list, used by the contact
+ * page and by the AI assistants (which may quote only these numbers).
+ */
+export const SALES_CONTACTS = [
+  { name: 'Mr. Kan', phone: '012-667 5762', wa: '60126675762' },
+  { name: 'Mr. Khor', phone: '016-201 0251', wa: '60162010251' },
+  { name: 'Mr. Chan', phone: '010-392 5767', wa: '60103925767' },
+] as const;
+
 /** tel: link target — keeps a leading + and the digits. */
 export function telHref(display: string): string {
   return `tel:${display.replace(/(?!^\+)[^\d]/g, '')}`;

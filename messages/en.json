@@ -722,7 +722,8 @@
       "gallery": {
         "eyebrow": "Inside Auraplex",
         "heading": "Built on the floor.",
-        "sub": "Designed, built and tested in Seri Kembangan."
+        "sub": "Designed, built and tested in Seri Kembangan.",
+        "viewAll": "View all machines"
       },
       "build": {
         "eyebrow": "On the floor",
@@ -1158,6 +1159,7 @@
     "errorGeneric": "Sorry, something went wrong. Please try again.",
     "errorConnection": "Connection error. Please check your internet and try again.",
     "related": "From our website",
+    "relatedClosest": "Closest pages on our website",
     "whatsappCta": "Talk to our team on WhatsApp",
     "whatsappMessage": "Hi Auraplex, I have a question: {question}",
     "whatsappMessageMachine": "Hi Auraplex, I'd like a quote for the {machine}.",

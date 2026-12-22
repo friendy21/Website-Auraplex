@@ -15,7 +15,8 @@
     "postbuild": "npm run pagefind",
     "seed:cms": "tsx scripts/seed-cms.ts",
     "posters": "tsx scripts/fetch-video-posters.ts",
-    "check:ai": "tsx scripts/check-ai-guardrails.ts"
+    "check:ai": "tsx scripts/check-ai-guardrails.ts",
+    "eval:ai": "tsx scripts/eval-ai-retrieval.ts"
   },
   "dependencies": {
     "@ai-sdk/anthropic": "^4.0.102",

@@ -62,6 +62,8 @@ the floating **AI assistant** (`components/forms/auraplex-faq-chat.tsx`) and the
   address is the server setting `CHAT_API_URL`); both features are rate-limited.
   `npm run check:ai` tests them. The instructions to give the AI service, and an
   acceptance test, are in [docs/ai-assistant-guidelines.md](docs/ai-assistant-guidelines.md).
+  The plan for making the AI better (finding the right passages, choosing the model,
+  leads, measuring) is in [docs/ai-master-plan.md](docs/ai-master-plan.md).
 - **Every answer comes with a WhatsApp button** (`components/forms/whatsapp-cta.tsx`),
   pre-filled with the visitor's question or the machine just recommended — also
   on errors, so a failed request is never a dead end.

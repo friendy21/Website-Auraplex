@@ -722,7 +722,8 @@
       "gallery": {
         "eyebrow": "走进 Auraplex",
         "heading": "在车间打造。",
-        "sub": "在史里肯邦安设计、制造与测试。"
+        "sub": "在史里肯邦安设计、制造与测试。",
+        "viewAll": "查看全部机器"
       },
       "build": {
         "eyebrow": "工厂现场",
@@ -1158,6 +1159,7 @@
     "errorGeneric": "抱歉，出错了。请重试。",
     "errorConnection": "连接错误。请检查网络后重试。",
     "related": "来自我们的网站",
+    "relatedClosest": "网站上最相关的页面",
     "whatsappCta": "通过 WhatsApp 联系我们的团队",
     "whatsappMessage": "你好 Auraplex，我有一个问题：{question}",
     "whatsappMessageMachine": "你好 Auraplex，我想咨询 {machine} 的报价。",

@@ -205,7 +205,7 @@ export default async function InternshipPage({
       </section>
 
       {/* ────── FAQ — reuses careers.faq keys (single source of truth) ────── */}
-      <section className="border-t border-[color:var(--color-neutral-700)] mx-auto max-w-[1600px] px-6 lg:px-12 py-32">
+      <section id="faq" className="border-t border-[color:var(--color-neutral-700)] mx-auto max-w-[1600px] px-6 lg:px-12 py-32 scroll-mt-24">
         <div className="grid grid-cols-12 gap-6 mb-16">
           <Reveal variant="up" className="col-span-12 md:col-span-3">
             <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-[color:var(--color-signal)] mb-4">

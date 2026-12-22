@@ -306,7 +306,7 @@ export default async function LabellingMachinesPage({
 
       {/* ────── FAQ — answers are in the HTML (native <details>), so the
              content matches the FAQPage JSON-LD above. ────── */}
-      <section className="mx-auto max-w-[1600px] px-6 lg:px-12 py-24 border-t border-[color:var(--color-neutral-700)]">
+      <section id="faq" className="mx-auto max-w-[1600px] px-6 lg:px-12 py-24 border-t border-[color:var(--color-neutral-700)] scroll-mt-24">
         <div className="grid grid-cols-12 gap-6">
           <div className="col-span-12 md:col-span-4">
             <div className="font-mono text-xs uppercase tracking-[0.3em] text-[color:var(--color-signal)] mb-4">

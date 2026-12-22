@@ -10,10 +10,15 @@
  *                and replaces any sentence that states a speed, price, delivery
  *                time, warranty or certification which the website's own text
  *                does not state — the AI may only repeat figures that are
- *                published on the site, never invent them.
+ *                published on the site, never invent them. It also puts every
+ *                phone number and email in an answer into the exact form the
+ *                website publishes, and drops a sentence that quotes one that
+ *                is not ours.
  *
  * Pure functions, no I/O: see scripts/check-ai-guardrails.ts (npm run check:ai).
  */
+
+import { fixContactDetails, type AllowedContacts } from '@/lib/contact-patterns';
 
 export type GuardLocale = 'en' | 'ms' | 'zh';
 
@@ -36,6 +41,50 @@ const EMPTY_ANSWER: Record<GuardLocale, string> = {
   en: "I couldn't put together a reliable answer to that. Our team can help directly on WhatsApp.",
   ms: 'Saya tidak dapat memberikan jawapan yang boleh dipercayai untuk itu. Pasukan kami boleh membantu terus di WhatsApp.',
   zh: '我暂时无法就此给出可靠的答复。我们的团队可以通过 WhatsApp 直接为您解答。',
+};
+
+/**
+ * What a visitor sees when the model has nothing to say about their question.
+ * The pages below the answer are the closest the site has; the contact details
+ * are ours, from the Business details.
+ */
+function unknownReply(locale: GuardLocale, c?: AllowedContacts): string {
+  const reach = c ? { en: ` — WhatsApp, email ${c.email} or call ${c.phone}`, ms: ` — WhatsApp, e-mel ${c.email} atau telefon ${c.phone}`, zh: `——WhatsApp、邮箱 ${c.email} 或致电 ${c.phone}` }[locale] : '';
+  return {
+    en: `I couldn't find a clear answer to that on our website. The pages below are the closest. Our team can confirm the details with you directly${reach || ' on WhatsApp'}.`,
+    ms: `Saya tidak menemui jawapan yang jelas di laman web kami. Halaman di bawah paling hampir. Pasukan kami boleh mengesahkan butirannya terus dengan anda${reach || ' di WhatsApp'}.`,
+    zh: `我在网站上没有找到明确的答案，下方是最相关的页面。我们的团队可以直接与您确认详情${reach || '，请通过 WhatsApp 联系'}。`,
+  }[locale];
+}
+
+const CONTACT_MARK = '\u0001contact\u0001';
+
+/** In place of a phone number, email or link that is not ours. */
+function contactHandoff(locale: GuardLocale, c?: AllowedContacts): string {
+  return {
+    en: c ? `You can reach our team on WhatsApp, by email at ${c.email} or by phone on ${c.phone}.` : 'You can reach our team on WhatsApp.',
+    ms: c ? `Anda boleh menghubungi pasukan kami melalui WhatsApp, e-mel ${c.email} atau telefon ${c.phone}.` : 'Anda boleh menghubungi pasukan kami melalui WhatsApp.',
+    zh: c ? `您可以通过 WhatsApp、邮箱 ${c.email} 或电话 ${c.phone} 联系我们的团队。` : '您可以通过 WhatsApp 联系我们的团队。',
+  }[locale];
+}
+
+// A link to anywhere but this site (or a host the site itself publishes) is not
+// something the assistant may hand to a visitor.
+const OWN_HOSTS = new Set(['auraplex.info', 'www.auraplex.info', 'wa.me']);
+const URL_HOST_RE = /\bhttps?:\/\/([^\s/<>"]+)|\bwww\.([^\s/<>"]+)/gi;
+function hasForeignLink(sentence: string, knownSquashed: string): boolean {
+  for (const m of sentence.matchAll(URL_HOST_RE)) {
+    const host = (m[1] ?? `www.${m[2]}`).toLowerCase().replace(/[.,;:!?)\]]+$/, '');
+    if (!OWN_HOSTS.has(host) && !knownSquashed.includes(host)) return true;
+  }
+  return false;
+}
+
+/** The model saying it has no information (short answers only; a long answer with a caveat is kept). */
+const NO_INFO: Record<GuardLocale, RegExp> = {
+  en: /\b(?:i|we)\s*(?:do\s*not|don['’]t|cannot|can['’]t|could\s*not|couldn['’]t|am\s+(?:not\s+able|unable)\s+to)\s+(?:have|find|provide|know|answer)\b[^.!?]{0,50}\b(?:information|details|answer|data|that|this)\b|\bno\s+(?:specific\s+|relevant\s+)?information\b|\bnot\s+(?:sure|able)\s+(?:about|how\s+to\s+answer)\b/i,
+  ms: /(?:saya|kami)\s+(?:tidak|tak)\s+(?:mempunyai|ada|dapat\s+(?:mencari|menemui|menjawab|memberikan)|tahu)[^.!?]{0,40}(?:maklumat|butiran|jawapan|itu|perkara)|\btiada\s+maklumat/i,
+  zh: /(?:我|我们)(?:没有|无法|不能|找不到|不知道)[^。！？]{0,12}(?:信息|资料|答案|详情|内容)|没有(?:相关|具体)?(?:的)?(?:信息|资料)/,
 };
 
 // ── Input ────────────────────────────────────────────────────────────────────
@@ -117,16 +166,28 @@ function stated(known: string, claim: string): boolean {
   return false;
 }
 
-export type OutputVerdict = { text: string; redactions: string[] };
+export type OutputVerdict = { text: string; redactions: string[]; unknown: boolean };
+
+export type OutputOptions = {
+  /** Our phone numbers and email: any other in an answer is corrected or removed. */
+  contacts?: AllowedContacts;
+  /** Replace a short "I don't have that information" with a helpful pointer (chat only). */
+  detectUnknown?: boolean;
+};
+
+// One sentence: text up to a stop that is followed by whitespace/end, or a CJK stop.
+const SENTENCE =
+  /(?:(?:[^.!?。！？]|[.!?](?=\S))+(?:[.!?]+(?=\s|$)|[。！？]+)?|[.!?。！？]+)\s*/g;
 
 /**
  * @param knowledge  all the site text the AI is allowed to quote (English plus
  *                   the visitor's language); figures are checked against it.
  */
-export function checkOutput(reply: unknown, knowledge: string, locale: GuardLocale): OutputVerdict {
+export function checkOutput(reply: unknown, knowledge: string, locale: GuardLocale, opts: OutputOptions = {}): OutputVerdict {
   const known = squash(knowledge);
   const redactions: string[] = [];
   let handoffAdded = false;
+  let contactMarked = false;
 
   const paragraphs = String(reply ?? '')
     .replace(/\r\n/g, '\n')
@@ -136,10 +197,27 @@ export function checkOutput(reply: unknown, knowledge: string, locale: GuardLoca
 
   const kept: string[] = [];
   for (const p of paragraphs) {
-    const sentences = p.match(/[^.!?。！？]+[.!?。！？]*\s*/g) ?? [p];
+    // A full stop only ends a sentence when whitespace (or the end) follows it.
+    // The earlier splitter cut at every "." and so turned sales.auraplex@gmail.com
+    // into "sales. auraplex@gmail. com", and split "RM 2.50" in two, which could
+    // hide a price from the claim check. CJK stops always end a sentence.
+    const sentences = p.match(SENTENCE) ?? [p];
     const out: string[] = [];
-    for (const s of sentences) {
-      const unsupported = CLAIMS.find(({ kind, re, needsContext }) => {
+    for (const raw of sentences) {
+      // Phone numbers and emails: ours are rewritten to the published form; one
+      // that is not ours is treated like any other invented fact.
+      let s = raw;
+      let foreignContact = hasForeignLink(raw, known);
+      if (foreignContact) redactions.push('link:foreign');
+      if (opts.contacts) {
+        const fixed = fixContactDetails(raw, opts.contacts);
+        s = fixed.text;
+        if (fixed.unknown.length) {
+          foreignContact = true;
+          redactions.push(`contact:${fixed.unknown[0]}`);
+        }
+      }
+      const unsupported = foreignContact || CLAIMS.find(({ kind, re, needsContext }) => {
         if (needsContext && !needsContext.test(s)) return false;
         const matches = s.match(re);
         if (!matches) return false;
@@ -148,21 +226,34 @@ export function checkOutput(reply: unknown, knowledge: string, locale: GuardLoca
         return bad.length > 0;
       });
       if (!unsupported) {
-        out.push(s.trim());
+        out.push(s); // keeps its own trailing space, so nothing is re-spaced
+      } else if (foreignContact) {
+        // Marked now, filled in below: only added if the answer does not already
+        // give our own details.
+        if (!contactMarked) out.push(CONTACT_MARK);
+        contactMarked = true;
       } else if (!handoffAdded) {
         // One clear hand-off in place of the invented figure, not one per sentence.
-        out.push(HANDOFF[locale]);
+        out.push(locale === 'zh' ? HANDOFF[locale] : `${HANDOFF[locale]} `);
         handoffAdded = true;
       }
     }
-    if (out.length) kept.push(out.join(' '));
+    const joined = out.join('').trim();
+    if (joined) kept.push(joined);
   }
 
   let text = kept.join('\n\n').trim();
+  if (contactMarked) {
+    const hasOurs = !!opts.contacts && (text.includes(opts.contacts.email) || opts.contacts.phones.some((ph) => text.includes(ph.display)));
+    text = text.replace(CONTACT_MARK, hasOurs ? '' : `${contactHandoff(locale, opts.contacts)} `).replace(/[ \t]{2,}/g, ' ').replace(/\s+\n/g, '\n').trim();
+  }
   if (text.length > MAX_OUTPUT_CHARS) {
     const cut = text.slice(0, MAX_OUTPUT_CHARS);
     const end = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('。'), cut.lastIndexOf('\n'));
     text = (end > MAX_OUTPUT_CHARS * 0.5 ? cut.slice(0, end + 1) : cut).trim();
   }
-  return { text: text || EMPTY_ANSWER[locale], redactions };
+  if (opts.detectUnknown && text && text.length <= 300 && NO_INFO[locale].test(text)) {
+    return { text: unknownReply(locale, opts.contacts), redactions, unknown: true };
+  }
+  return { text: text || EMPTY_ANSWER[locale], redactions, unknown: false };
 }

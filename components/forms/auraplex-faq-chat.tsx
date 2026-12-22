@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
-import { Send, Sparkles, X } from 'lucide-react';
+import { BookOpen, Building2, CircleHelp, Cog, FileText, Newspaper, Send, Sparkles, X, type LucideIcon } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import { PlainLink as Link } from '@/lib/navigation';
 import { WhatsAppCta } from '@/components/forms/whatsapp-cta';
@@ -58,6 +58,18 @@ type Msg = {
   related?: Related[];
   /** The visitor question this message answers — pre-fills the WhatsApp message. */
   question?: string;
+  /** The AI had no answer: the pages shown are the closest the site has, not a match. */
+  unknown?: boolean;
+};
+
+/** Pages without a picture get an icon for their kind, so every card has a thumbnail. */
+const TYPE_ICON: Record<string, LucideIcon> = {
+  faq: CircleHelp,
+  machine: Cog,
+  guide: BookOpen,
+  news: Newspaper,
+  company: Building2,
+  page: FileText,
 };
 
 /**
@@ -134,7 +146,7 @@ export function AuraplexFaqChat() {
     // Look the question up in the site's own content at the same time, so
     // every reply — including an error — can carry links to the right pages.
     const relatedPromise = findRelated(text, locale);
-    let reply: Pick<Msg, 'role' | 'content'>;
+    let reply: Pick<Msg, 'role' | 'content' | 'unknown'>;
 
     try {
       const res = await fetch('/api/ai/chat', {
@@ -154,7 +166,7 @@ export function AuraplexFaqChat() {
       } else {
         const data = await res.json();
         if (data.session_id) setSessionId(data.session_id);
-        reply = { role: 'bot', content: data.answer };
+        reply = { role: 'bot', content: data.answer, unknown: data.unknown === true };
       }
     } catch {
       reply = { role: 'error', content: t('errorConnection') };
@@ -344,6 +356,18 @@ export function AuraplexFaqChat() {
   );
 }
 
+function TypeIcon({ type }: { type?: string }) {
+  const Icon = TYPE_ICON[type ?? 'page'] ?? FileText;
+  return (
+    <span
+      aria-hidden="true"
+      className="flex h-11 w-11 shrink-0 items-center justify-center border border-[color:var(--color-neutral-700)] bg-[color:var(--color-ink)] text-[color:var(--color-signal)]"
+    >
+      <Icon className="h-5 w-5" strokeWidth={1.5} />
+    </span>
+  );
+}
+
 function Suggestions({
   questions,
   onPick,
@@ -402,7 +426,7 @@ function MessageBubble({ msg, onRetry }: { msg: Msg; onRetry?: () => void }) {
             {msg.related && msg.related.length > 0 && (
               <div>
                 <div className="mb-1.5 font-mono text-[11px] uppercase tracking-[0.2em] text-[color:var(--color-steel)]">
-                  {t('related')}
+                  {msg.unknown ? t('relatedClosest') : t('related')}
                 </div>
                 <ul className="space-y-2">
                   {msg.related.map((r) => (
@@ -416,7 +440,9 @@ function MessageBubble({ msg, onRetry }: { msg: Msg; onRetry?: () => void }) {
                           <span className="relative h-11 w-11 shrink-0 overflow-hidden border border-[color:var(--color-neutral-700)] bg-white">
                             <Image src={r.image} alt="" fill sizes="44px" className="object-contain p-0.5" />
                           </span>
-                        ) : null}
+                        ) : (
+                          <TypeIcon type={r.type} />
+                        )}
                         <span className="underline-offset-4 group-hover:underline">{r.title} →</span>
                       </Link>
                     </li>

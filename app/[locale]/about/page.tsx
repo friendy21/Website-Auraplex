@@ -11,6 +11,7 @@ import { PageHud } from '@/components/layout/page-hud';
 import { Button } from '@/components/primitives/button';
 import { buildMetadata, localizedMeta, ogLocale } from '@/lib/seo';
 import { getFeaturedMachines, getMachines } from '@/lib/content/machines';
+import { localizeMachine } from '@/lib/catalog-i18n';
 import { whatsappLink } from '@/lib/utils';
 import { youtubeId } from '@/lib/youtube';
 import { YouTubeFacade } from '@/components/sections/youtube-facade';
@@ -50,6 +51,11 @@ export default async function AboutPage({
   const featured = await getFeaturedMachines();
   const photographed = MACHINES.filter((m) => m.image !== null).length;
   const buildVideoId = youtubeId(BUILD_VIDEO_URL);
+  // Flagship (featured) machines first, then the rest of the catalogue, each
+  // appearing once. Every tile links to its own product page.
+  const galleryMachines = [...featured, ...MACHINES]
+    .filter((m, i, all) => m.image && all.findIndex((x) => x.id === m.id) === i)
+    .slice(0, 6);
 
   return (
     <>
@@ -118,10 +124,12 @@ export default async function AboutPage({
         eyebrow={t('gallery.eyebrow')}
         heading={t('gallery.heading')}
         sub={t('gallery.sub')}
-        items={MACHINES.filter((m) => m.image).slice(0, 6).map((m) => ({
+        items={galleryMachines.map((m) => ({
           src: m.image as string,
-          alt: m.name,
+          alt: localizeMachine(m, locale).name,
+          href: `/products/${m.slug}`,
         }))}
+        viewAll={{ href: '/products', label: t('gallery.viewAll') }}
       />
 
       {/* ────── BUILD VIDEO (static gallery → moving footage → stats) ──────

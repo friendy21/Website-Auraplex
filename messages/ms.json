@@ -722,7 +722,8 @@
       "gallery": {
         "eyebrow": "Dalam Auraplex",
         "heading": "Dibina di lantai kilang.",
-        "sub": "Direka, dibina dan diuji di Seri Kembangan."
+        "sub": "Direka, dibina dan diuji di Seri Kembangan.",
+        "viewAll": "Lihat semua mesin"
       },
       "build": {
         "eyebrow": "Di lantai kilang",
@@ -1158,6 +1159,7 @@
     "errorGeneric": "Maaf, ada masalah. Sila cuba lagi.",
     "errorConnection": "Ralat sambungan. Sila semak internet anda dan cuba lagi.",
     "related": "Daripada laman web kami",
+    "relatedClosest": "Halaman paling hampir di laman web kami",
     "whatsappCta": "Hubungi pasukan kami di WhatsApp",
     "whatsappMessage": "Hai Auraplex, saya ada soalan: {question}",
     "whatsappMessageMachine": "Hai Auraplex, saya ingin sebut harga untuk {machine}.",

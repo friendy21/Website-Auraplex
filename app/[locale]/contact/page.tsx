@@ -9,6 +9,7 @@ import {
   formatOpeningHours,
   getBusinessDetails,
   oneLineAddress,
+  SALES_CONTACTS,
   telHref,
 } from '@/lib/content/settings';
 
@@ -17,11 +18,7 @@ import {
 //   WhatsApp persons (listed on the live site footer):
 //     Mr. Kan  012-667 5762 · Mr. Khor 016-201 0251 · Mr. Chan 010-392 5767
 
-const PEOPLE = [
-  { name: 'Mr. Kan', phone: '012-667 5762', wa: '60126675762' },
-  { name: 'Mr. Khor', phone: '016-201 0251', wa: '60162010251' },
-  { name: 'Mr. Chan', phone: '010-392 5767', wa: '60103925767' },
-] as const;
+const PEOPLE = SALES_CONTACTS;
 
 export async function generateMetadata({
   params,

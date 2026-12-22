@@ -4,7 +4,7 @@ import { machineTags, type Machine } from '@/lib/catalog';
 import { headers } from 'next/headers';
 import { getMachines } from '@/lib/content/machines';
 import { checkInput, checkOutput } from '@/lib/ai-guardrails';
-import { getSiteText } from '@/lib/knowledge';
+import { getAiContacts, getSiteText } from '@/lib/knowledge';
 import { allowAiRequest } from '@/lib/rate-limit';
 import { storeLead } from '@/lib/kv';
 
@@ -146,15 +146,19 @@ export async function machineFinderRecommend(
       // Guardrails: only figures the website itself states may reach the
       // visitor, and the recommended machine must really be in the catalogue.
       const siteText = await getSiteText(locale);
-      const reply = (data.reply ?? '').trim() ? checkOutput(data.reply, siteText, locale) : null;
+      const contacts = await getAiContacts();
+      const reply = (data.reply ?? '').trim() ? checkOutput(data.reply, siteText, locale, { contacts }) : null;
       const catalogue = await getMachines();
       const rec =
         data.recommendation && catalogue.some((m) => m.slug === data.recommendation?.recommendedSlug)
           ? {
               ...data.recommendation,
-              reasons: (data.recommendation.reasons ?? []).filter(
-                (r) => checkOutput(r, siteText, locale).redactions.length === 0,
-              ),
+              // A reason with anything unsupported is dropped; the rest are shown
+              // as checked, so contact details keep their published form.
+              reasons: (data.recommendation.reasons ?? [])
+                .map((r) => checkOutput(r, siteText, locale, { contacts }))
+                .filter((v) => v.redactions.length === 0 && v.text)
+                .map((v) => v.text),
             }
           : null;
       if (reply?.redactions.length) {

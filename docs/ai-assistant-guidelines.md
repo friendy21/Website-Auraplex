@@ -36,7 +36,8 @@ What the website enforces on every conversation:
 - **Blocked and redacted answers are logged by category** (`[ai-guardrail] …`
   lines in the website's server log), never with the visitor's text.
 
-Run `npm run check:ai` to test the guardrails (39 fixed examples).
+Run `npm run check:ai` to test the guardrails (72 fixed examples). `npm run eval:ai -- <site url>` scores how well the website
+finds the right passage for a list of real questions in English, Malay and Chinese.
 
 ## What the AI service is told
 
@@ -45,6 +46,32 @@ content changes:
 
 - `https://www.auraplex.info/llms-full.txt` (English; add `?locale=ms` or `?locale=zh`)
 - or `https://www.auraplex.info/knowledge.json` — one document per page, with its URL.
+- or, better for retrieval, `https://www.auraplex.info/knowledge.json?format=passages`
+  — the same text cut into small passages (one per FAQ entry, about 500
+  characters of a long page, one per contact fact), each with its own link.
+
+### What the website sends with each question (`context`)
+
+The website now finds the passages that answer the question itself
+(`lib/site-search.ts`) and sends up to four of them with it:
+
+```json
+POST /chat
+{ "question": "...", "session_id": "...", "locale": "en",
+  "context": [ { "title": "Do you offer custom configurations?",
+                 "url": "https://www.auraplex.info/en#faq",
+                 "text": "Yes — every machine can be tailored to …" } ] }
+```
+
+`context` is missing when nothing on the site matched the question. **A change is
+needed in `chat-api`** to use it: when `context` is present, put it in the prompt
+as the website text for this question and answer from it first, naming the page
+(`url`) it came from. A service that does not know `context` ignores it (and one that
+rejects it with HTTP 422 is retried without it), so nothing breaks before then.
+
+When the model still says it has no information — or cannot be reached — and the
+site's own FAQ answers the question, the website gives that FAQ answer word for
+word instead (log line `[ai-chat] answered from the FAQ`).
 
 ### System prompt — AI assistant (`/chat`)
 
@@ -61,6 +88,8 @@ SOURCE OF TRUTH
   there, say you don't have that information and hand over to the team (see HAND-OFF).
 - Never use outside knowledge about Auraplex, its competitors or its prices.
 - Quote machine names exactly as in the website text.
+- If the request includes website passages for this question, answer from them
+  first and name the page they came from.
 
 NEVER INVENT. You must not state, estimate, round or imply any of these unless the
 exact figure is written in the website text: machine speed or throughput, price or
