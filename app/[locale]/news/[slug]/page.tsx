@@ -158,7 +158,7 @@ export default async function NewsArticlePage({
         )}
       </article>
 
-      <section className="mx-auto max-w-3xl px-6 lg:px-12 pb-32 border-t border-[color:var(--color-neutral-700)] pt-12">
+      <section className="mx-auto max-w-3xl px-6 lg:px-12 pb-20 md:pb-32 border-t border-[color:var(--color-neutral-700)] pt-12">
         <Reveal variant="up">
           <Link
             href={`/${locale}/news`}

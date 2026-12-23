@@ -51,7 +51,7 @@ export default async function ContactPage({
     <>
       <PageHud sector="CONTACT" />
 
-      <section className="mx-auto max-w-[1600px] px-6 lg:px-12 pt-40 pb-32 grid grid-cols-12 gap-x-0 gap-y-12 md:gap-x-12">
+      <section className="mx-auto max-w-[1600px] px-6 lg:px-12 pt-40 pb-20 md:pb-32 grid grid-cols-12 gap-x-0 gap-y-12 md:gap-x-12">
         <div className="col-span-12 md:col-span-5 min-w-0">
           <Reveal variant="up" immediate>
             <div className="font-mono text-xs uppercase tracking-[0.3em] text-[color:var(--color-signal)] mb-6">
@@ -125,7 +125,7 @@ export default async function ContactPage({
               The three named WhatsApp contacts listed on the live
               autolabellermalaysia.com footer — Mr. Kan, Mr. Khor,
               Mr. Chan — as liquid-glass cards with direct wa.me links. */}
-      <section className="mx-auto max-w-[1600px] px-6 lg:px-12 pb-32">
+      <section className="mx-auto max-w-[1600px] px-6 lg:px-12 pb-20 md:pb-32">
         <Reveal variant="up">
           <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-[color:var(--color-signal)] mb-4 flex items-center gap-3">
             <span className="h-px w-12 bg-[color:var(--color-signal)]" />

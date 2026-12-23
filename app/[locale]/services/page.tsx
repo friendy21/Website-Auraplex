@@ -137,7 +137,7 @@ export default async function ServicesPage({
               7-step journey from first call to support, rendered as a
               vertical rail with numbered steps. Buyers convert when
               they can see the journey end-to-end. */}
-      <section className="mx-auto max-w-[1600px] px-6 lg:px-12 py-32">
+      <section className="mx-auto max-w-[1600px] px-6 lg:px-12 py-20 md:py-32">
         <div className="grid grid-cols-12 gap-6 mb-16">
           <Reveal variant="up" className="col-span-12 md:col-span-3">
             <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-[color:var(--color-signal)] mb-4">
@@ -182,7 +182,7 @@ export default async function ServicesPage({
       </section>
 
       {/* ────── CTA ────── */}
-      <section className="mx-auto max-w-[1600px] px-6 lg:px-12 py-32">
+      <section className="mx-auto max-w-[1600px] px-6 lg:px-12 py-20 md:py-32">
         <Reveal variant="up">
           <div className="grid grid-cols-12 gap-6 items-end">
             <div className="col-span-12 md:col-span-7">

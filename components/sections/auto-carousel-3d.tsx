@@ -33,7 +33,7 @@ export function AutoCarousel3D({ items }: Props) {
   return (
     <div
       ref={stage}
-      className="acx-scene h-[58vh] min-h-[400px] w-full select-none"
+      className="acx-scene h-[40vh] min-h-[330px] md:h-[58vh] md:min-h-[400px] w-full select-none"
       style={{ cursor: 'grab', touchAction: 'pan-y' }}
       // A labelled group of links. (It was role=list/listitem, but an <a> is not a
       // valid listitem and a wrapper <div> sat between the list and its items.)

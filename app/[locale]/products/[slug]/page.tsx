@@ -288,7 +288,7 @@ export default async function ProductPage({
 
       <section
         id="quote"
-        className="mx-auto max-w-3xl px-6 lg:px-12 py-32"
+        className="mx-auto max-w-3xl px-6 lg:px-12 py-20 md:py-32"
       >
         <div className="font-mono text-xs uppercase tracking-[0.3em] text-[color:var(--color-signal)] mb-4">
           — {td('talkToEngineerEyebrow')}

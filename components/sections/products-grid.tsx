@@ -189,7 +189,7 @@ export function ProductsGrid({
       </section>
 
       {/* ── ANIMATED GRID ── */}
-      <section className="mx-auto max-w-[1600px] px-6 lg:px-12 pb-32">
+      <section className="mx-auto max-w-[1600px] px-6 lg:px-12 pb-20 md:pb-32">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {sorted.map((p, i) => {
             const tags = machineTags(p);

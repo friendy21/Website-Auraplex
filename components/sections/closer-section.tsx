@@ -33,8 +33,12 @@ export function CloserSection() {
   const words = t('title').split(/\s+/).filter(Boolean);
 
   return (
-    <section className="closer-stage relative bg-[color:var(--color-ink)] h-[100dvh] md:h-[calc(100dvh+2400px)] motion-reduce:h-[100dvh]!">
-      <div className="sticky top-0 h-[100dvh] overflow-hidden flex items-center">
+    <section className="closer-stage relative bg-[color:var(--color-ink)] md:h-[calc(100dvh+2400px)] md:motion-reduce:h-[100dvh]!">
+      {/* Below md there is no scroll runway and no pin, so the block is as tall
+          as its content (plus air) instead of a centred 100dvh: on a phone that
+          left a screen-high dark band above and below the headline, and
+          100dvh also resizes live as Android's address bar collapses. */}
+      <div className="relative md:sticky md:top-0 md:h-[100dvh] overflow-hidden flex items-center py-24 md:py-0">
       {/* Watermark */}
       <div
         className="c-watermark absolute inset-0 flex items-center justify-center pointer-events-none select-none"

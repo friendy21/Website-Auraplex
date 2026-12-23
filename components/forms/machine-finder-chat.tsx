@@ -150,7 +150,7 @@ export function MachineFinderChat({ machines }: { machines: FinderMachine[] }) {
   }
 
   return (
-    <div className="flex flex-col h-[70vh] border border-[color:var(--color-neutral-700)] bg-[color:var(--color-neutral-800)]/40 relative overflow-hidden">
+    <div className="flex flex-col h-[70svh] border border-[color:var(--color-neutral-700)] bg-[color:var(--color-neutral-800)]/40 relative overflow-hidden">
       <div
         className="absolute inset-0 opacity-[0.04] pointer-events-none"
         style={{

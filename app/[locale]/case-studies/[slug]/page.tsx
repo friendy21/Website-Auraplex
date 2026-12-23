@@ -40,7 +40,7 @@ export default async function CaseStudyPage({
   }
 
   return (
-    <section className="mx-auto max-w-3xl px-6 lg:px-12 pt-40 pb-32 text-center">
+    <section className="mx-auto max-w-3xl px-6 lg:px-12 pt-40 pb-20 md:pb-32 text-center">
       <Reveal variant="up">
         <div className="font-mono text-xs uppercase tracking-[0.3em] text-[color:var(--color-signal)] mb-6">
           — {t('eyebrow')}

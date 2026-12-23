@@ -170,7 +170,7 @@ export default async function YearInReviewPage({
       </section>
 
       {/* ────── FEATURED MACHINES ────── */}
-      <section className="mx-auto max-w-[1600px] px-6 lg:px-12 py-32 lg:py-48">
+      <section className="mx-auto max-w-[1600px] px-6 lg:px-12 py-20 md:py-32 lg:py-48">
         <div className="grid grid-cols-12 gap-6 mb-16">
           <Reveal variant="up" className="col-span-12 md:col-span-3">
             <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-[color:var(--color-signal-deep)] mb-4">
@@ -262,7 +262,7 @@ export default async function YearInReviewPage({
       </section>
 
       {/* ────── BIG-NUMBER STATS ────── */}
-      <section className="mx-auto max-w-[1600px] px-6 lg:px-12 py-32 lg:py-48">
+      <section className="mx-auto max-w-[1600px] px-6 lg:px-12 py-20 md:py-32 lg:py-48">
         <div className="grid grid-cols-12 gap-6 mb-20">
           <Reveal variant="up" className="col-span-12 md:col-span-3">
             <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-[color:var(--color-signal-deep)] mb-4">
@@ -310,7 +310,7 @@ export default async function YearInReviewPage({
       </section>
 
       {/* ────── THE RANGE + COVERAGE (real catalogue data) ────── */}
-      <section className="border-t border-[color:var(--color-neutral-200)] mx-auto max-w-[1600px] px-6 lg:px-12 py-32 lg:py-48">
+      <section className="border-t border-[color:var(--color-neutral-200)] mx-auto max-w-[1600px] px-6 lg:px-12 py-20 md:py-32 lg:py-48">
         <div className="grid grid-cols-12 gap-x-0 gap-y-12 lg:gap-6 items-center">
           <div className="col-span-12 lg:col-span-5 min-w-0">
             <Reveal variant="up">
@@ -347,7 +347,7 @@ export default async function YearInReviewPage({
       </section>
 
       {/* ────── ENGINEERING DISCIPLINES ────── */}
-      <section className="border-t border-[color:var(--color-neutral-200)] mx-auto max-w-[1600px] px-6 lg:px-12 py-32 lg:py-48">
+      <section className="border-t border-[color:var(--color-neutral-200)] mx-auto max-w-[1600px] px-6 lg:px-12 py-20 md:py-32 lg:py-48">
         <div className="grid grid-cols-12 gap-6 mb-20">
           <Reveal variant="up" className="col-span-12 md:col-span-3">
             <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-[color:var(--color-signal-deep)] mb-4">
@@ -416,7 +416,7 @@ export default async function YearInReviewPage({
         {showcase.map((m, i) => (
           <div
             key={m.slug}
-            className="relative w-full md:w-screen min-h-[80vh] md:h-[100dvh] flex-shrink-0 flex flex-col justify-center px-6 py-20 md:py-0 lg:px-24 border-b border-[color:var(--color-neutral-800)] md:border-b-0"
+            className="relative w-full md:w-screen md:h-[100dvh] flex-shrink-0 flex flex-col justify-center px-6 py-16 md:py-0 lg:px-24 border-b border-[color:var(--color-neutral-800)] md:border-b-0"
           >
             {/* Background watermark index number */}
             <div
@@ -443,7 +443,7 @@ export default async function YearInReviewPage({
               </p>
 
               {/* Signal dots + divider */}
-              <div className="mt-16 flex items-center gap-6">
+              <div className="mt-10 md:mt-16 flex items-center gap-6">
                 <div className="flex items-center gap-3">
                   {[0, 1, 2].map((j) => (
                     <span
@@ -465,7 +465,7 @@ export default async function YearInReviewPage({
       </HorizontalScrollSection>
 
       {/* ────── FOUNDER'S NOTE ────── */}
-      <section className="mx-auto max-w-[1100px] px-6 lg:px-12 py-32 lg:py-48">
+      <section className="mx-auto max-w-[1100px] px-6 lg:px-12 py-20 md:py-32 lg:py-48">
         <Reveal variant="up">
           <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-[color:var(--color-signal-deep)] mb-12">
             {t('founder.eyebrow')}
@@ -520,7 +520,7 @@ export default async function YearInReviewPage({
       </section>
 
       {/* ────── FULL CATALOGUE GRID ────── */}
-      <section className="border-t border-[color:var(--color-neutral-200)] bg-[color:var(--color-neutral-100)] py-32 lg:py-48">
+      <section className="border-t border-[color:var(--color-neutral-200)] bg-[color:var(--color-neutral-100)] py-20 md:py-32 lg:py-48">
         <div className="mx-auto max-w-[1600px] px-6 lg:px-12">
           <Reveal variant="up">
             <div className="flex items-end justify-between mb-16 flex-wrap gap-6">
@@ -590,7 +590,7 @@ export default async function YearInReviewPage({
       </section>
 
       {/* ────── CLOSER ────── */}
-      <section className="mx-auto max-w-[1600px] px-6 lg:px-12 py-32 lg:py-48">
+      <section className="mx-auto max-w-[1600px] px-6 lg:px-12 py-20 md:py-32 lg:py-48">
         <Reveal variant="up">
           <div className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.3em] text-[color:var(--color-signal-deep)] mb-12">
             <span className="inline-block w-8 border-t border-[color:var(--color-signal)]" />

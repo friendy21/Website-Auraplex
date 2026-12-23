@@ -94,7 +94,7 @@ export default async function CaseStudiesPage({
       <ProofRail />
 
       {/* ── REAL RECOGNITION (leads the page — the actual win) ── */}
-      <section className="mx-auto max-w-[1600px] px-6 lg:px-12 py-32">
+      <section className="mx-auto max-w-[1600px] px-6 lg:px-12 py-20 md:py-32">
         <div className="grid grid-cols-12 gap-8 lg:gap-6 items-center">
           <Reveal variant="up" className="col-span-12 lg:col-span-6">
             <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-[color:var(--color-signal)] mb-6">
@@ -160,7 +160,7 @@ export default async function CaseStudiesPage({
       </section>
 
       {/* ── REAL MILESTONES TIMELINE ── */}
-      <section className="border-t border-[color:var(--color-neutral-700)] mx-auto max-w-[1600px] px-6 lg:px-12 py-32">
+      <section className="border-t border-[color:var(--color-neutral-700)] mx-auto max-w-[1600px] px-6 lg:px-12 py-20 md:py-32">
         <Reveal variant="up">
           <div className="font-mono text-xs uppercase tracking-[0.3em] text-[color:var(--color-signal)] mb-4">
             — {t('milestonesEyebrow')}
@@ -205,7 +205,7 @@ export default async function CaseStudiesPage({
         footnote={tAbout('trustedBy.footnote')}
       />
 
-      <section className="mx-auto max-w-3xl px-6 lg:px-12 py-32 text-center">
+      <section className="mx-auto max-w-3xl px-6 lg:px-12 py-20 md:py-32 text-center">
         <Reveal variant="up">
           <h2 className="font-display text-[clamp(2rem,5vw,4rem)] tracking-[-0.02em] leading-[1.05]">
             {t('cta.h2')}

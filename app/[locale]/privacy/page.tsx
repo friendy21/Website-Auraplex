@@ -34,7 +34,7 @@ export default async function PrivacyPage({
     <article
       // The body is English whatever the page language; say so for screen readers.
       lang="en"
-      className="mx-auto max-w-3xl px-6 lg:px-12 pt-40 pb-32"
+      className="mx-auto max-w-3xl px-6 lg:px-12 pt-40 pb-20 md:pb-32"
     >
       <Reveal variant="up">
         <div className="font-mono text-xs uppercase tracking-[0.3em] text-[color:var(--color-signal)] mb-6 flex items-center gap-3">

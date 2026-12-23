@@ -107,7 +107,7 @@ export default async function AboutPage({
         </div>
       </section>
 
-      <section className="mx-auto max-w-3xl px-6 lg:px-12 py-32 prose-editorial text-[color:var(--color-steel-soft)] text-lg space-y-6">
+      <section className="mx-auto max-w-3xl px-6 lg:px-12 py-20 md:py-32 prose-editorial text-[color:var(--color-steel-soft)] text-lg space-y-6">
         <Reveal variant="up">
           <p>{t('p1')}</p>
         </Reveal>
@@ -178,7 +178,7 @@ export default async function AboutPage({
         footnote={t('trustedBy.footnote')}
       />
 
-      <section className="mx-auto max-w-[1600px] px-6 lg:px-12 py-32">
+      <section className="mx-auto max-w-[1600px] px-6 lg:px-12 py-20 md:py-32">
         <div className="grid grid-cols-12 gap-6 mb-16">
           <Reveal variant="up" className="col-span-12 md:col-span-3">
             <div className="font-mono text-xs uppercase tracking-[0.3em] text-[color:var(--color-signal)] mb-4">
@@ -218,7 +218,7 @@ export default async function AboutPage({
 
       <section
         id="tour"
-        className="mx-auto max-w-[1600px] px-6 lg:px-12 py-32 border-t border-[color:var(--color-neutral-700)]"
+        className="mx-auto max-w-[1600px] px-6 lg:px-12 py-20 md:py-32 border-t border-[color:var(--color-neutral-700)]"
       >
         <div className="grid grid-cols-12 gap-6">
           <div className="col-span-12 md:col-span-5">

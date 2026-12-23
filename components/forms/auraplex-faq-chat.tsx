@@ -231,7 +231,7 @@ export function AuraplexFaqChat() {
         <div
           role="dialog"
           aria-label={t('title')}
-          className="faq-chat-panel fixed bottom-6 right-6 z-40 flex h-[600px] max-h-[calc(100vh-220px)] w-[400px] max-w-[calc(100vw-48px)] flex-col overflow-hidden border border-[color:var(--color-neutral-700)] bg-[color:var(--color-neutral-800)] shadow-2xl md:bottom-44 lg:bottom-48"
+          className="faq-chat-panel fixed bottom-6 right-6 z-40 flex h-[600px] max-h-[calc(100dvh-7rem)] w-[400px] max-w-[calc(100vw-48px)] flex-col overflow-hidden border border-[color:var(--color-neutral-700)] bg-[color:var(--color-neutral-800)] shadow-2xl md:bottom-44 md:max-h-[calc(100dvh-220px)] lg:bottom-48"
           style={
             {
               // subtle grid backdrop, echoing the machine-finder page

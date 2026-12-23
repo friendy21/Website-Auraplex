@@ -35,7 +35,7 @@ export default async function MachineFinderPage({
   const steps = t.raw('how.steps') as { n: string; title: string; body: string }[];
 
   return (
-    <section className="mx-auto max-w-4xl px-6 lg:px-12 pt-40 pb-32">
+    <section className="mx-auto max-w-4xl px-6 lg:px-12 pt-40 pb-20 md:pb-32">
       <Reveal variant="up">
         <div className="font-mono text-xs uppercase tracking-[0.3em] text-[color:var(--color-signal)] mb-6">
           — {t('eyebrow')}

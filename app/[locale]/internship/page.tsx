@@ -133,7 +133,7 @@ export default async function InternshipPage({
       </section>
 
       {/* ────── DISCIPLINES ────── */}
-      <section className="mx-auto max-w-[1600px] px-6 lg:px-12 py-32">
+      <section className="mx-auto max-w-[1600px] px-6 lg:px-12 py-20 md:py-32">
         <div className="grid grid-cols-12 gap-6 mb-16">
           <Reveal variant="up" className="col-span-12 md:col-span-3">
             <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-[color:var(--color-signal)] mb-4">
@@ -176,7 +176,7 @@ export default async function InternshipPage({
       {/* ────── APPLY ────── */}
       <section
         id="apply"
-        className="border-t border-[color:var(--color-neutral-700)] mx-auto max-w-[1600px] px-6 lg:px-12 py-32"
+        className="border-t border-[color:var(--color-neutral-700)] mx-auto max-w-[1600px] px-6 lg:px-12 py-20 md:py-32"
       >
         <div className="grid grid-cols-12 gap-6">
           <Reveal variant="up" className="col-span-12 lg:col-span-5">
@@ -205,7 +205,7 @@ export default async function InternshipPage({
       </section>
 
       {/* ────── FAQ — reuses careers.faq keys (single source of truth) ────── */}
-      <section id="faq" className="border-t border-[color:var(--color-neutral-700)] mx-auto max-w-[1600px] px-6 lg:px-12 py-32 scroll-mt-24">
+      <section id="faq" className="border-t border-[color:var(--color-neutral-700)] mx-auto max-w-[1600px] px-6 lg:px-12 py-20 md:py-32 scroll-mt-24">
         <div className="grid grid-cols-12 gap-6 mb-16">
           <Reveal variant="up" className="col-span-12 md:col-span-3">
             <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-[color:var(--color-signal)] mb-4">
