@@ -7,7 +7,7 @@
  * `pnpm catalog` after adding new photography.
  *
  * This module adds the decorative layer that doesn't belong in generated data:
- *   - human-written category summaries
+ *   - human-written display names and summaries
  *   - the featured-slug allowlist
  *   - placeholder fields (speed/price/specs) ready to be filled when real
  *     data arrives — pages render an honest "On request" fallback meanwhile.
@@ -72,6 +72,40 @@ const FEATURED_SLUGS = new Set([
 ]);
 
 /**
+ * Display names, where the one generated from the source file name reads badly
+ * ("Print Apply", "Front Back", "Semi Auto"). They live here, not in
+ * catalog.generated.ts, so a catalogue rebuild cannot undo them. Keep the words
+ * machineTags() looks for. A name over 60 characters needs a title in
+ * MACHINE_SEO below, because Google cuts longer titles.
+ */
+const MACHINE_NAMES: Record<string, string> = {
+  'semi-auto-wrap-around-labelling-machine': 'Semi-Auto Wrap-Around Labelling Machine',
+  'two-side-labelling-machine': 'Two-Side Labelling Machine',
+  'custom-top-labelling-machine-with-checking-system':
+    'Custom Top Labelling Machine with Checking System',
+  'two-in-one-wrap-around-side-labelling-machine':
+    'Two-in-One Wrap-Around & Side Labelling Machine',
+  'print-apply-top-labelling-machine': 'Print & Apply Top Labelling Machine',
+  'one-side-wrap-around-side-labelling-machine': 'One-Side Wrap-Around Labelling Machine',
+  'top-labelling-machine-with-thermal-transfer-printer-auto-feeder':
+    'Top Labelling Machine with Thermal Transfer Printer & Auto Feeder',
+  'print-apply-labeller': 'Print & Apply Labeller',
+  'top-labelling-machine-with-thermal-transfer-printer-auto-feeder-v2':
+    'Top Labelling Machine with Thermal Transfer Printer & Auto Feeder V2',
+  'customized-bottom-labelling-machine': 'Customised Bottom Labelling Machine',
+  'three-side-labelling-machine': 'Three-Side Labelling Machine',
+  'body-neck-labelling-machine': 'Body & Neck Labelling Machine',
+  'top-labelling-machine-with-corner-press-device':
+    'Top Labelling Machine with Corner Press Device',
+  'front-back-labelling-machine': 'Front & Back Labelling Machine',
+  'vertical-wrap-around-labelling-machine': 'Vertical Wrap-Around Labelling Machine',
+  'two-side-labelling-machine-with-corner-press':
+    'Two-Side Labelling Machine with Corner Press',
+  'customized-top-labelling-machine': 'Customised Top Labelling Machine',
+  'semi-auto-round-bottle-labelling-machine': 'Semi-Auto Round Bottle Labelling Machine',
+};
+
+/**
  * Real per-machine copy + specs, verified from the live Auraplex site
  * (autolabellermalaysia.com — the "Auto Labeller Malaysia" trading site),
  * fetched 2026-07. Only machines whose live application copy could be
@@ -85,47 +119,50 @@ const MACHINE_DETAILS: Record<
   { summary?: string; specs?: { label: string; value: string; unit?: string }[] }
 > = {
   'top-labelling-machine': {
-    summary: 'To apply a label on the top flat surface of a unit box or corrugated carton.',
+    summary: 'Applies a label to the flat top of a unit box or corrugated carton.',
   },
   'standard-top-labelling-machine': {
     summary:
-      'To apply a label on the top flat surface of a unit box — used for hologram labels, ice-cream lids and pouches.',
+      'Applies a label to the flat top of a unit box. It is used for hologram labels, ice-cream lids and pouches.',
   },
   'top-labelling-machine-with-corner-press-device': {
     summary:
-      'A top labelling machine with a corner-press device — applies an anti-counterfeit security label that presses neatly over a corner.',
+      'This top labelling machine has a corner-press device. It applies an anti-counterfeit security label and presses it neatly over a corner.',
   },
   'two-side-labelling-machine-with-corner-press': {
     summary:
-      'To apply a front-side corner label on a unit box or corrugated carton, pressed around the corner.',
+      'Applies a front-side corner label to a unit box or corrugated carton and presses it around the corner.',
   },
   'customized-top-labelling-machine': {
     summary:
-      "A customized top labelling machine for uneven-surface products on a customer's production line.",
+      'This top labelling machine is customised to label products with uneven surfaces on your production line.',
   },
   'bottom-labelling-machine': {
-    summary: 'Applies a label to the bottom of products — a customized bottom-labelling solution.',
+    summary:
+      'Applies a self-adhesive label to the underside of products such as cartons, trays, containers and pouches.',
   },
   'customized-bottom-labelling-machine': {
-    summary: 'Custom-made bottom labelling — e.g. for vegetable packaging.',
+    summary:
+      'This bottom labelling machine is custom-made for your product, for example for vegetable packaging.',
   },
   'egg-tray-labelling-machine': {
-    summary: 'To apply a label on egg trays — configurable for 4, 6, 10, 15 or 30-egg trays.',
+    summary:
+      'Applies a label to egg trays. It can be configured for a 4, 6, 10, 15 or 30-egg tray.',
   },
   'three-side-labelling-machine': {
-    summary: 'To apply a three-sided label on a square or rectangular container.',
+    summary: 'Applies a three-sided label to a square or rectangular container.',
   },
   'front-back-labelling-machine': {
-    summary: 'To apply front and back labels on an oval or rectangular container.',
+    summary: 'Applies front and back labels to an oval or rectangular container.',
   },
   'body-neck-labelling-machine': {
-    summary: 'To apply a body label and a neck label on a round bottle with a tapered neck.',
+    summary: 'Applies a body label and a neck label to a round bottle with a tapered neck.',
   },
   'semi-auto-round-bottle-labelling-machine': {
-    summary: 'To apply a wrap-around label on a round-shape container.',
+    summary: 'Applies a wrap-around label to a round container.',
   },
   'vertical-wrap-around-labelling-machine': {
-    summary: 'A semi-automatic machine to apply a wrap-around label on round bottles.',
+    summary: 'This semi-automatic machine applies a wrap-around label to round bottles.',
   },
   // ── The 11 labellers below previously had no copy and all shared the
   // generic CATEGORY_SUMMARY (11 identical meta descriptions per locale).
@@ -134,57 +171,54 @@ const MACHINE_DETAILS: Record<
   // specs or claims beyond what those videos state.
   'semi-auto-wrap-around-labelling-machine': {
     summary:
-      'Semi-automatic labeller for bottles and jars: a full wrap-around label on round containers, or separate front and back labels on oval and asymmetrical bottles, with a custom jig to hold odd shapes.',
+      'This semi-automatic labeller handles bottles and jars. It applies a full wrap-around label to round containers, or separate front and back labels to oval and asymmetrical bottles, with a custom jig to hold odd shapes.',
   },
   'two-side-labelling-machine': {
     summary:
-      'Labels both sides of a product in one pass — used on hand sanitizer and personal-care bottles, and suited to bottles, jars, cans and boxes. Heads, speed and configuration are tailored to your line.',
+      'Labels both sides of a product in one pass. It is used on hand sanitiser and personal-care bottles, and suits bottles, jars, cans and boxes. Heads, speed and configuration are tailored to your line.',
   },
   'custom-top-labelling-machine-with-checking-system': {
     summary:
-      'Custom top labelling machine with a checking system, built for irregular-shaped bottles. A self-equalizing jig keeps each bottle level so every label lands in the same place, and each labelled product is checked on the line.',
+      'This custom top labelling machine with a checking system is built for irregular-shaped bottles. A self-equalising jig keeps each bottle level so every label lands in the same place, and each labelled product is checked on the line.',
   },
   'two-in-one-wrap-around-side-labelling-machine': {
     summary:
-      'One machine, two jobs: full wrap-around labels on round bottles and side labels on flat-sided containers, with orientation positioning so the label lands at the same point on every product.',
+      'One machine does two jobs: full wrap-around labels on round bottles and side labels on flat-sided containers. Orientation positioning puts the label at the same point on every product.',
   },
   'print-apply-top-labelling-machine': {
     summary:
-      'Prints variable data such as batch numbers, dates or barcodes onto each label and applies it to the top of the product in the same pass — for food, beverage, pharmaceutical, cosmetic and logistics lines.',
+      'Prints variable data such as batch numbers, dates or barcodes onto each label and applies it to the top of the product in the same pass. It suits food, beverage, pharmaceutical, cosmetic and logistics lines.',
   },
   'one-side-wrap-around-side-labelling-machine': {
     summary:
-      'One-side labelling machine that applies full wrap-around labels to small and large oval metal cans. A custom jig positions each can; swap the jig set for other sizes and odd shapes. Label alignment within 1 mm.',
+      'This one-side labelling machine applies full wrap-around labels to small and large oval metal cans. A custom jig positions each can; swap the jig set for other sizes and odd shapes. Label alignment is within 1 mm.',
   },
   'top-labelling-machine-with-thermal-transfer-printer-auto-feeder': {
     summary:
-      'Top labelling machine with an automatic feeder that separates and feeds products one at a time, and a thermal transfer printer that prints batch numbers and dates onto each label before it is applied.',
+      'This top labelling machine has an automatic feeder that separates and feeds products one at a time, and a thermal transfer printer that prints batch numbers and dates onto each label before it is applied.',
   },
   'top-labelling-machine-with-thermal-transfer-printer-auto-feeder-v2': {
     summary:
-      'Updated version of our top labeller with thermal transfer printer and auto feeder: products are fed, coded and top-labelled in one continuous pass. Ask us how it compares with the first version for your product.',
+      'This is the updated version of our top labelling machine with thermal transfer printer and auto feeder. Products are fed, coded and top-labelled in one continuous pass. Ask us how it compares with the first version for your product.',
   },
   'print-apply-labeller': {
     summary:
-      'Print and apply labeller built around a TSC printer, with a pneumatic or servo tamp pad that presses each freshly printed label onto plastic containers, clamshell trays and punnets for a smooth, bubble-free finish.',
+      'This print and apply labeller is built around a TSC printer. A pneumatic or servo tamp pad presses each freshly printed label onto plastic containers, clamshell trays and punnets for a smooth, bubble-free finish.',
   },
   'flat-labelling-machine': {
     summary:
-      'For labelling flat surfaces — the tops of boxes, cartons, lids, pouches and trays — with the label wiped down flat and bubble-free as the product travels along the conveyor.',
+      'Labels the flat surfaces of products, such as the tops of boxes, cartons, lids, pouches and trays. The label is wiped down flat and bubble-free as the product travels along the conveyor.',
   },
   'flexy-applicator': {
     summary:
       'The Flexy is an adaptable label applicator, set up for different product shapes and label positions rather than one fixed job. Send us a sample and we will configure and test it on your product.',
   },
   'continuous-band-sealing-machine': {
-    summary: 'Suitable to seal any light-weight plastic packaging on a continuous band.',
-  },
-  'continuous-band-sealing-machine-v2': {
-    summary: 'Suitable to seal any light-weight plastic packaging on a continuous band.',
+    summary: 'Seals lightweight plastic packaging on a continuous band.',
   },
   'ar600-3d-printer': {
     summary:
-      'Locally built and supported 3D printer with HEPA filtration, automatic bed levelling, power-failure resume, a colour touchscreen and a filament run-out alarm.',
+      'The AR600 is a locally built and supported 3D printer with HEPA filtration and automatic bed levelling. It has power-failure resume, a colour touchscreen and a filament run-out alarm.',
     specs: [
       { label: 'Bed levelling', value: 'Automatic (BLTouch)' },
       { label: 'Filtration', value: 'HEPA' },
@@ -195,7 +229,7 @@ const MACHINE_DETAILS: Record<
   },
   'ar320-3d-printer': {
     summary:
-      'Locally built and supported 3D printer with HEPA filtration, automatic bed levelling, power-failure resume, a colour touchscreen and a filament run-out alarm.',
+      'The AR320 is a locally built and supported 3D printer with HEPA filtration and automatic bed levelling. It has power-failure resume, a colour touchscreen and a filament run-out alarm.',
     specs: [
       { label: 'Bed levelling', value: 'Automatic (BLTouch)' },
       { label: 'Filtration', value: 'HEPA' },
@@ -206,7 +240,7 @@ const MACHINE_DETAILS: Record<
   },
   'ar220-3d-printer': {
     summary:
-      'Locally built and supported 3D printer with a pause function, heated nozzle and cooling fan, and automatic filament feed.',
+      'The AR220 is a locally built and supported 3D printer with a pause function, heated nozzle and cooling fan, and automatic filament feed.',
     specs: [
       { label: 'Pause / resume', value: 'Yes' },
       { label: 'Hot end', value: 'Heated nozzle + cooling fan' },
@@ -219,12 +253,9 @@ const MACHINE_DETAILS: Record<
  * Clean cover renders imported from the original Auraplex CAD/render archive
  * (D:\WORK\Auraplex → public/products/real, via scripts/import-workimages.mjs).
  * These are watermark-free and higher quality than the scraped site images, so
- * where present they OVERRIDE both the cover and the gallery. Two of these
- * slugs (vertical-wrap-around, top-labelling-machine-v2,
- * custom-top-...-checking-system) previously had NO photo — this promotes them
- * out of the "photography pending" state. Only machines confidently identified
- * from the renders are listed; the rest keep their existing images / pending
- * state (no mismatched photos).
+ * where present they OVERRIDE both the cover and the gallery. Only machines
+ * confidently identified from the renders are listed; the rest keep their
+ * existing images / pending state (no mismatched photos).
  */
 const REAL_IMAGES: Record<string, string> = {
   'flexy-applicator': '/products/real/flexy-applicator.webp',
@@ -241,15 +272,12 @@ const REAL_IMAGES: Record<string, string> = {
   'top-labelling-machine': '/products/real/top-labelling-machine.webp',
   'vertical-wrap-around-labelling-machine':
     '/products/real/vertical-wrap-around-labelling-machine.webp',
-  'top-labelling-machine-v2': '/products/real/top-labelling-machine-v2.webp',
   'custom-top-labelling-machine-with-checking-system':
     '/products/real/custom-top-labelling-machine-with-checking-system-iso.webp',
   // Front & back = a dual-head two-sided labeller (the "LEGACY" render).
   'front-back-labelling-machine': '/products/real/front-back-labelling-machine.webp',
   // NOTE: for slugs that also have REAL_GALLERY_EXTRA entries below, the
   // cover above is slide 1 and the extras follow in listed order.
-  // v2 is the same machine as the original Continuous Band Sealing — reuse its photo.
-  'continuous-band-sealing-machine-v2': '/products/Continuous_Band_Sealing_Machine_6.png',
   // Representative real renders for the last three (closest archive match).
   'three-side-labelling-machine': '/products/real/three-side-labelling-machine.webp',
   'top-labelling-machine-with-corner-press-device':
@@ -429,21 +457,56 @@ const MACHINE_VIDEOS: Record<string, string | string[]> = {
 };
 
 /**
- * Search-title overrides for machines whose full name is too long for a 60
- * character <title> (Google cuts longer ones). Editable per machine in the
- * content admin's "Google (SEO)" tab; these are the built-in values.
+ * Search-title overrides, for two cases: the full name is too long for a 60
+ * character <title> (Google cuts longer ones; Chinese about 30), or the plain
+ * "<name> Malaysia" title would compete with a landing page in
+ * lib/landing-pages.ts for the same search. Editable per machine in the content
+ * admin's "Google (SEO)" tab; these are the built-in values.
  */
 const MACHINE_SEO: Record<string, NonNullable<Machine['seo']>> = {
+  'top-labelling-machine': {
+    title: {
+      en: 'Top Labelling Machine for Boxes & Cartons | Auraplex',
+      ms: 'Mesin Pelabel Atas untuk Kotak & Karton | Auraplex',
+      zh: '纸盒与纸箱顶部贴标机 | Auraplex',
+    },
+  },
+  'flat-labelling-machine': {
+    title: {
+      en: 'Flat Labelling Machine for Lids, Pouches & Trays | Auraplex',
+      ms: 'Mesin Pelabel Rata untuk Penutup, Pek & Dulang | Auraplex',
+      zh: '盖子、袋装产品与托盘平面贴标机 | Auraplex',
+    },
+  },
+  'two-side-labelling-machine': {
+    title: {
+      en: 'Two-Side Labelling Machine for Bottles & Boxes | Auraplex',
+      ms: 'Mesin Pelabel Dua Sisi untuk Botol & Kotak | Auraplex',
+      zh: '双面贴标机：瓶、罐与盒子两侧贴标 | Auraplex',
+    },
+  },
+  'front-back-labelling-machine': {
+    title: { zh: '正反面贴标机：椭圆与矩形容器贴标 | Auraplex' },
+  },
+  'print-apply-labeller': {
+    title: {
+      en: 'Print & Apply Labeller with TSC Printer | Auraplex',
+      ms: 'Mesin Pelabel Cetak & Tampal, Pencetak TSC | Auraplex',
+      zh: 'TSC 压贴式打印贴标机 | Auraplex',
+    },
+  },
   'top-labelling-machine-with-thermal-transfer-printer-auto-feeder': {
     title: {
-      en: 'Top Labeller with Thermal Transfer Printer | Auraplex',
-      ms: 'Pelabel Atas dengan Pencetak Pindah Terma | Auraplex',
+      en: 'Top Labelling Machine, Thermal Transfer Printer | Auraplex',
+      ms: 'Mesin Pelabel Atas, Pencetak Pindah Terma | Auraplex',
+      zh: '马来西亚热转印顶部贴标机（自动送料） | Auraplex',
     },
   },
   'top-labelling-machine-with-thermal-transfer-printer-auto-feeder-v2': {
     title: {
-      en: 'Top Labeller, Thermal Transfer Printer V2 | Auraplex',
-      ms: 'Pelabel Atas, Pencetak Pindah Terma V2 | Auraplex',
+      en: 'Top Labelling Machine V2, Thermal Transfer | Auraplex',
+      ms: 'Mesin Pelabel Atas V2, Pencetak Pindah Terma | Auraplex',
+      zh: '马来西亚热转印顶部贴标机 V2 | Auraplex',
     },
   },
 };
@@ -457,6 +520,7 @@ export const MACHINES: Machine[] = MACHINES_RAW.map((m) => {
     : m.gallery.filter((file) => !GALLERY_EXCLUDE[m.slug]?.includes(file));
   return {
     ...m,
+    name: MACHINE_NAMES[m.slug] ?? m.name,
     image,
     gallery: image ? [image, ...gallery.filter((file) => file !== image)] : gallery,
     featured: FEATURED_SLUGS.has(m.slug),
@@ -498,7 +562,7 @@ export function categoryLabel(category: Category): string {
 
 /**
  * Auto-derive feature tags from a machine's name. Names follow a stable
- * vocabulary on auraplex.com.my, so token-matching is reliable. Limited to
+ * vocabulary (MACHINE_NAMES), so token-matching is reliable. Limited to
  * the 3 most-informative tags per machine to keep cards scannable.
  */
 export function machineTags(m: Machine): string[] {

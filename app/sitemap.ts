@@ -3,6 +3,7 @@ import { locales } from '@/lib/i18n';
 import { getMachines } from '@/lib/content/machines';
 import { getNewsByDate } from '@/lib/content/news';
 import { getGuides } from '@/lib/content/guides';
+import { LANDING_PAGES, landingPath } from '@/lib/landing-pages';
 import { SITE } from '@/lib/seo';
 import { ABOUT_BUILD_VIDEO_URL, VIDEO_META, type VideoMeta } from '@/lib/video-meta';
 import { youtubeId, youtubeThumbnail } from '@/lib/youtube';
@@ -106,6 +107,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         priority: PRIORITY[route] ?? 0.6,
         alternates: alternates(route),
         ...(route === '/about' ? { videos: videoEntries([ABOUT_BUILD_VIDEO_URL]) } : {}),
+      });
+    }
+    // One page per type of labelling machine, below the hub.
+    for (const { slug } of LANDING_PAGES) {
+      urls.push({
+        url: `${SITE}/${locale}${landingPath(slug)}`,
+        lastModified: CONTENT_UPDATED,
+        changeFrequency: 'monthly',
+        priority: 0.9,
+        alternates: alternates(landingPath(slug)),
       });
     }
     for (const p of MACHINES) {

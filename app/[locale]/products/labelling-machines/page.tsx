@@ -17,6 +17,7 @@ import { getMachinesByCategory } from '@/lib/content/machines';
 import { getGuides } from '@/lib/content/guides';
 import { localizeMachines } from '@/lib/catalog-i18n';
 import { GUIDE_UI, guideLocale, localizeGuide } from '@/lib/guides';
+import { getLandingPages, landingPath, landingUi } from '@/lib/landing-pages';
 import { whatsappLink } from '@/lib/utils';
 
 /**
@@ -131,6 +132,7 @@ export default async function LabellingMachinesPage({
   const crumbs = crumbLabels(locale);
   const guideUi = GUIDE_UI[guideLocale(locale)];
   const guides = (await getGuides()).map((g) => localizeGuide(g, locale));
+  const typeUi = landingUi(locale);
 
   const itemList = {
     '@context': 'https://schema.org',
@@ -216,6 +218,40 @@ export default async function LabellingMachinesPage({
             </a>
           </Button>
         </div>
+      </section>
+
+      {/* ────── By type: links to the landing page of each type ────── */}
+      <section
+        id="types"
+        className="mx-auto max-w-[1600px] px-6 lg:px-12 py-16 border-t border-[color:var(--color-neutral-700)]"
+      >
+        <h2 className="font-display text-3xl md:text-4xl tracking-[-0.02em] leading-[1.05]">
+          {typeUi.hubHeading}
+        </h2>
+        <p className="mt-4 max-w-2xl text-[color:var(--color-steel-soft)]">{typeUi.hubBody}</p>
+        <ul className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-[color:var(--color-neutral-700)] border border-[color:var(--color-neutral-700)]">
+          {getLandingPages(locale).map((p) => (
+            <li key={p.slug} className="bg-[color:var(--color-ink)]">
+              <Link
+                href={`/${locale}${landingPath(p.slug)}`}
+                className="group flex h-full items-start justify-between gap-4 p-5 md:p-6 transition-colors hover:bg-[color:var(--color-neutral-800)]"
+              >
+                <span className="min-w-0">
+                  <span className="block font-display text-xl tracking-[-0.01em] leading-tight">{p.name}</span>
+                  <span className="mt-2 block text-sm leading-relaxed text-[color:var(--color-steel-soft)]">
+                    {p.card}
+                  </span>
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="font-mono text-[color:var(--color-signal)] transition-transform group-hover:translate-x-1"
+                >
+                  →
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
 
       {/* ────── Machines, grouped by labelling type ────── */}

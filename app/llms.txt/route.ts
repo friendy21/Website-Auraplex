@@ -3,6 +3,7 @@ import { getGuides } from '@/lib/content/guides';
 import { getNewsByDate } from '@/lib/content/news';
 import { getBusinessDetails, oneLineAddress } from '@/lib/content/settings';
 import { SITE } from '@/lib/seo';
+import { getLandingPages, landingPath } from '@/lib/landing-pages';
 
 /**
  * /llms.txt — a plain-Markdown map of the site for AI assistants and search
@@ -37,6 +38,7 @@ export async function GET() {
     '## Main pages',
     '',
     `- [Labelling machines in Malaysia](${en('/products/labelling-machines')}): every labelling machine, grouped by type, with an FAQ`,
+    ...getLandingPages('en').map((p) => `  - [${p.h1}](${en(landingPath(p.slug))}): ${p.metaDescription}`),
     `- [All products](${en('/products')}): labelling, packaging and 3D-printer catalogue`,
     `- [Services](${en('/services')}): installation, maintenance, repair, spare parts and training`,
     `- [Machine Finder](${en('/machine-finder')}): describe your product and line, get a machine recommendation`,

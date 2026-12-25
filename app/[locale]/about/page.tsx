@@ -101,7 +101,7 @@ export default async function AboutPage({
               immediate
               className="font-display text-[clamp(3rem,9vw,8rem)] tracking-[-0.03em] leading-[0.92] max-w-5xl"
             >
-              {t('h1Line1')} {t('h1Line2')}
+              {t('h1Line1')}{locale === 'zh' ? '' : ' '}{t('h1Line2')}
             </KineticReveal>
           </Reveal>
         </div>

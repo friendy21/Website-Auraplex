@@ -25,7 +25,8 @@ import { machineTags } from '@/lib/catalog';
 import { getMachine, getMachines, getMachinesByCategory } from '@/lib/content/machines';
 import { getGuides } from '@/lib/content/guides';
 import { localizeGuide, type Guide } from '@/lib/guides';
-import { localizeMachine, localizedCategoryLabel } from '@/lib/catalog-i18n';
+import { localizeMachine, localizedCategoryLabel, localizedMachineTag } from '@/lib/catalog-i18n';
+import { getLandingPages, landingPath } from '@/lib/landing-pages';
 import { hasMachineModel } from '@/lib/models';
 
 // Machines added in the content admin after a build render on first visit.
@@ -120,6 +121,14 @@ export default async function ProductPage({
   ]
     .slice(0, 3)
     .map((g) => localizeGuide(g, locale));
+  // The landing pages for this machine's type come first in the same list.
+  const landingPages = getLandingPages(locale)
+    .filter((l) => l.machines.includes(slug))
+    .slice(0, 2);
+  const reading = [
+    ...landingPages.map((l) => ({ href: `/${locale}${landingPath(l.slug)}`, title: l.h1 })),
+    ...guides.map((g) => ({ href: `/${locale}/guides/${g.slug}`, title: g.title })),
+  ];
   // Compare with the first other machine the type guide names, so always one of
   // the same type. A machine without a type guide gets no such link; the rail
   // below still lists its siblings.
@@ -258,7 +267,7 @@ export default async function ProductPage({
                   key={tag}
                   className="font-mono text-[11px] uppercase tracking-[0.15em] border border-[color:var(--color-neutral-700)] px-2.5 py-1 text-[color:var(--color-steel-soft)]"
                 >
-                  {tag}
+                  {localizedMachineTag(tag, locale)}
                 </span>
               ))}
             </div>
@@ -323,7 +332,7 @@ export default async function ProductPage({
         </section>
       )}
 
-      {guides.length > 0 && (
+      {reading.length > 0 && (
         <section className="mx-auto max-w-[1600px] px-6 lg:px-12 py-24 border-t border-[color:var(--color-neutral-700)]">
           <div className="grid grid-cols-1 gap-y-6 md:grid-cols-12 md:gap-x-6">
             <h2 className="md:col-span-4 font-display text-3xl md:text-4xl tracking-[-0.02em] leading-[1.05]">
@@ -331,13 +340,13 @@ export default async function ProductPage({
             </h2>
             <div className="md:col-span-8">
               <ul className="border-t border-[color:var(--color-neutral-700)]">
-                {guides.map((g) => (
-                  <li key={g.slug} className="border-b border-[color:var(--color-neutral-700)]">
+                {reading.map((r) => (
+                  <li key={r.href} className="border-b border-[color:var(--color-neutral-700)]">
                     <Link
-                      href={`/${locale}/guides/${g.slug}`}
+                      href={r.href}
                       className="group flex items-baseline justify-between gap-4 py-4 hover:text-[color:var(--color-signal)] transition-colors"
                     >
-                      <span>{g.title}</span>
+                      <span>{r.title}</span>
                       <span aria-hidden="true" className="font-mono text-[color:var(--color-signal)] transition-transform group-hover:translate-x-1">
                         →
                       </span>

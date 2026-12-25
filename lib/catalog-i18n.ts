@@ -24,11 +24,11 @@ const CATEGORY_SUMMARY_I18N: Record<string, Record<Category, string>> = {
     packaging:
       'Pengedapan operasi berterusan yang dibina untuk barisan pengeluaran Malaysia. Pemasangan dan sokongan alat ganti tempatan.',
     automation:
-      'Pembuatan tambahan siri AR untuk prototaip, jig dan pengeluaran jangka pendek.',
+      'Pembuatan tambahan siri AR untuk prototaip, jig dan pengeluaran kuantiti kecil.',
   },
   zh: {
-    labelling: '专为东盟容器形状设计的精密施贴器。提供本地安装与备件支持。',
-    packaging: '为马来西亚生产线打造的连续作业封口设备。提供本地安装与备件支持。',
+    labelling: '专为东盟容器形状设计的精密施贴器。提供本地安装与零件支持。',
+    packaging: '为马来西亚生产线打造的连续作业封口设备。提供本地安装与零件支持。',
     automation: 'AR 系列增材制造，适用于原型、夹具与小批量生产。',
   },
 };
@@ -36,114 +36,107 @@ const CATEGORY_SUMMARY_I18N: Record<string, Record<Category, string>> = {
 const MS: Record<string, MachineI18n> = {
   'continuous-band-sealing-machine': {
     name: 'Mesin Pengedap Jalur Berterusan',
-    summary: 'Sesuai untuk mengedap sebarang pembungkusan plastik ringan pada jalur berterusan.',
-  },
-  'continuous-band-sealing-machine-v2': {
-    name: 'Mesin Pengedap Jalur Berterusan V2',
-    summary: 'Sesuai untuk mengedap sebarang pembungkusan plastik ringan pada jalur berterusan.',
+    summary: 'Mengedap pembungkusan plastik ringan pada jalur berterusan.',
   },
   'flexy-applicator': {
     name: 'Aplikator Flexy',
-    summary: 'Flexy ialah aplikator label yang mudah disesuaikan untuk pelbagai bentuk produk dan kedudukan label, bukan hanya satu tugas tetap. Hantar sampel dan kami akan menyediakan serta mengujinya pada produk anda.',
+    summary: 'Flexy ialah aplikator label yang boleh disesuaikan untuk pelbagai bentuk produk dan kedudukan label, bukan hanya satu tugas tetap. Hantar sampel dan kami akan menyediakan serta mengujinya pada produk anda.',
   },
   'semi-auto-wrap-around-labelling-machine': {
-    name: 'Mesin Pelabelan Balut Keliling Separa Auto',
-    summary: 'Mesin pelabel separa automatik untuk botol dan balang: label balut keliling penuh pada bekas bulat, atau label depan dan belakang berasingan pada botol bujur dan tidak simetri, dengan jig tersuai untuk bentuk luar biasa.',
+    name: 'Mesin Pelabel Balut Keliling Separa Auto',
+    summary: 'Mesin pelabel separa automatik ini sesuai untuk botol dan balang. Ia menampal label balut keliling penuh pada bekas bulat, atau label depan dan belakang yang berasingan pada botol bujur dan tidak simetri, dengan jig tersuai untuk bentuk luar biasa.',
   },
   'two-side-labelling-machine': {
-    name: 'Mesin Pelabelan Dua Sisi',
-    summary: 'Melabel kedua-dua sisi produk dalam satu laluan — digunakan untuk botol pembersih tangan dan penjagaan diri, dan sesuai untuk botol, balang, tin dan kotak. Kepala, kelajuan dan konfigurasi disesuaikan dengan barisan anda.',
+    name: 'Mesin Pelabel Dua Sisi',
+    summary: 'Melabel kedua-dua sisi produk dalam satu laluan. Ia digunakan untuk botol pembersih tangan dan penjagaan diri. Ia juga sesuai untuk botol, balang, tin dan kotak. Kepala pelabel, kelajuan dan konfigurasi disesuaikan dengan barisan anda.',
   },
   'custom-top-labelling-machine-with-checking-system': {
-    name: 'Mesin Pelabelan Atas Tersuai dengan Sistem Pemeriksaan',
-    summary: 'Mesin pelabel atas tersuai dengan sistem pemeriksaan untuk botol berbentuk tidak sekata. Jig penyamaan kendiri memastikan setiap botol rata supaya label ditampal di tempat yang sama, dan setiap produk berlabel diperiksa di barisan.',
+    name: 'Mesin Pelabel Atas Tersuai dengan Sistem Pemeriksaan',
+    summary: 'Mesin pelabel atas tersuai dengan sistem pemeriksaan ini dibina untuk botol berbentuk tidak sekata. Jig penyamaan kendiri memastikan setiap botol rata supaya label ditampal di tempat yang sama, dan setiap produk berlabel diperiksa di barisan.',
   },
   'two-in-one-wrap-around-side-labelling-machine': {
-    name: 'Mesin Pelabelan Sisi Balut Keliling Dua Dalam Satu',
-    summary: 'Satu mesin, dua tugas: label balut keliling penuh pada botol bulat dan label sisi pada bekas bersisi rata, dengan penentududukan orientasi supaya label ditampal pada titik yang sama pada setiap produk.',
+    name: 'Mesin Pelabel Balut Keliling & Sisi 2 dalam 1',
+    summary: 'Satu mesin melakukan dua tugas: label balut keliling penuh pada botol bulat dan label sisi pada bekas bersisi rata. Penentududukan orientasi memastikan label ditampal pada titik yang sama pada setiap produk.',
   },
   'print-apply-top-labelling-machine': {
-    name: 'Mesin Pelabelan Atas Cetak & Tampal',
-    summary: 'Mencetak maklumat berubah seperti nombor kelompok, tarikh atau kod bar pada setiap label dan menampalnya di bahagian atas produk dalam laluan yang sama — untuk barisan makanan, minuman, farmaseutikal, kosmetik dan logistik.',
+    name: 'Mesin Pelabel Atas Cetak & Tampal',
+    summary: 'Mencetak maklumat berubah seperti nombor kelompok, tarikh atau kod bar pada setiap label dan menampalnya di bahagian atas produk dalam laluan yang sama. Ia sesuai untuk barisan makanan, minuman, farmaseutikal, kosmetik dan logistik.',
   },
   'one-side-wrap-around-side-labelling-machine': {
-    name: 'Mesin Pelabelan Sisi Balut Keliling Satu Sisi',
-    summary: 'Mesin pelabel satu sisi yang menampal label balut keliling penuh pada tin logam bujur kecil dan besar. Jig tersuai menentukan kedudukan setiap tin; tukar set jig untuk saiz dan bentuk lain. Penjajaran label dalam 1 mm.',
+    name: 'Mesin Pelabel Balut Keliling Satu Sisi',
+    summary: 'Mesin pelabel satu sisi ini menampal label balut keliling penuh pada tin logam bujur kecil dan besar. Jig tersuai menentukan kedudukan setiap tin; tukar set jig untuk saiz dan bentuk lain. Label ditampal sejajar dalam had 1 mm.',
   },
   'top-labelling-machine-with-thermal-transfer-printer-auto-feeder': {
-    name: 'Mesin Pelabelan Atas dengan Pencetak Pindah Terma & Penyuap Auto',
-    summary: 'Mesin pelabel atas dengan penyuap automatik yang memisahkan dan menyuap produk satu demi satu, serta pencetak pindah terma yang mencetak nombor kelompok dan tarikh pada setiap label sebelum ditampal.',
+    name: 'Mesin Pelabel Atas dengan Pencetak Pindah Terma & Penyuap Auto',
+    summary: 'Mesin pelabel atas ini mempunyai penyuap automatik yang memisahkan dan menyuap produk satu demi satu, serta pencetak pindah terma yang mencetak nombor kelompok dan tarikh pada setiap label sebelum ditampal.',
   },
   'bottom-labelling-machine': {
-    name: 'Mesin Pelabelan Bawah',
-    summary: 'Menampal label pada bahagian bawah produk — penyelesaian pelabelan bawah tersuai.',
+    name: 'Mesin Pelabel Bawah',
+    summary: 'Menampal label pelekat pada bahagian bawah produk seperti karton, dulang, bekas dan pek.',
   },
   'print-apply-labeller': {
-    name: 'Pelabel Cetak & Tampal',
-    summary: 'Pelabel cetak & tampal berasaskan pencetak TSC, dengan pad tekan pneumatik atau servo yang menekan setiap label yang baru dicetak pada bekas plastik, dulang clamshell dan punet untuk kemasan licin tanpa gelembung.',
+    name: 'Mesin Pelabel Cetak & Tampal',
+    summary: 'Mesin pelabel cetak & tampal ini berasaskan pencetak TSC. Pad tekan pneumatik atau servo menekan setiap label yang baru dicetak pada bekas plastik, dulang clamshell dan punet untuk kemasan licin tanpa gelembung.',
   },
   'flat-labelling-machine': {
-    name: 'Mesin Pelabelan Rata',
-    summary: 'Untuk melabel permukaan rata — bahagian atas kotak, karton, penutup, pek dan dulang — dengan label disapu rata tanpa gelembung semasa produk bergerak di sepanjang penghantar.',
+    name: 'Mesin Pelabel Rata',
+    summary: 'Melabel permukaan rata produk, seperti bahagian atas kotak, karton, penutup, pek dan dulang. Label disapu rata tanpa gelembung semasa produk bergerak di atas konveyor.',
   },
   'top-labelling-machine': {
-    name: 'Mesin Pelabelan Atas',
-    summary: 'Untuk menampal label pada permukaan rata di bahagian atas kotak unit atau karton beralun.',
+    name: 'Mesin Pelabel Atas',
+    summary: 'Menampal label pada bahagian atas yang rata pada kotak unit atau karton beralun.',
   },
   'top-labelling-machine-with-thermal-transfer-printer-auto-feeder-v2': {
-    name: 'Mesin Pelabelan Atas dengan Pencetak Pindah Terma & Penyuap Auto V2',
-    summary: 'Versi terkini mesin pelabel atas kami dengan pencetak pindah terma dan penyuap auto: produk disuap, dikodkan dan dilabel di bahagian atas dalam satu laluan berterusan. Tanya kami perbezaannya dengan versi pertama.',
+    name: 'Mesin Pelabel Atas dengan Pencetak Pindah Terma & Penyuap Auto V2',
+    summary: 'Ini versi terkini mesin pelabel atas kami dengan pencetak pindah terma dan penyuap auto. Produk disuap, dikodkan dan dilabel di bahagian atas dalam satu laluan berterusan. Tanya kami perbezaannya dengan versi pertama untuk produk anda.',
   },
   'customized-bottom-labelling-machine': {
-    name: 'Mesin Pelabelan Bawah Tersuai',
-    summary: 'Pelabelan bawah dibuat khas — cth. untuk pembungkusan sayur.',
+    name: 'Mesin Pelabel Bawah Tersuai',
+    summary: 'Mesin pelabel bawah ini dibuat khas untuk produk anda, contohnya untuk pembungkusan sayur.',
   },
   'egg-tray-labelling-machine': {
-    name: 'Mesin Pelabelan Dulang Telur',
-    summary: 'Untuk menampal label pada dulang telur — boleh dikonfigurasi untuk dulang 4, 6, 10, 15 atau 30 biji telur.',
+    name: 'Mesin Pelabel Dulang Telur',
+    summary: 'Menampal label pada dulang telur. Ia boleh dikonfigurasi untuk dulang 4, 6, 10, 15 atau 30 biji telur.',
   },
   'three-side-labelling-machine': {
-    name: 'Mesin Pelabelan Tiga Sisi',
-    summary: 'Untuk menampal label tiga sisi pada bekas segi empat sama atau segi empat tepat.',
+    name: 'Mesin Pelabel Tiga Sisi',
+    summary: 'Menampal label tiga sisi pada bekas segi empat sama atau segi empat tepat.',
   },
   'body-neck-labelling-machine': {
-    name: 'Mesin Pelabelan Badan & Leher',
-    summary: 'Untuk menampal label badan dan label leher pada botol bulat berleher tirus.',
-  },
-  'top-labelling-machine-v2': {
-    name: 'Mesin Pelabelan Atas V2',
+    name: 'Mesin Pelabel Badan & Leher',
+    summary: 'Menampal label badan dan label leher pada botol bulat berleher tirus.',
   },
   'top-labelling-machine-with-corner-press-device': {
-    name: 'Mesin Pelabelan Atas dengan Peranti Tekan Sudut',
-    summary: 'Mesin pelabelan atas dengan peranti tekan sudut — menampal label keselamatan anti-pemalsuan yang ditekan kemas di atas sudut.',
+    name: 'Mesin Pelabel Atas dengan Peranti Tekan Sudut',
+    summary: 'Mesin pelabel atas ini mempunyai peranti tekan sudut. Ia menampal label keselamatan anti-pemalsuan dan menekannya dengan kemas di atas sudut.',
   },
   'front-back-labelling-machine': {
-    name: 'Mesin Pelabelan Depan & Belakang',
-    summary: 'Untuk menampal label depan dan belakang pada bekas bujur atau segi empat tepat.',
+    name: 'Mesin Pelabel Depan & Belakang',
+    summary: 'Menampal label depan dan belakang pada bekas bujur atau segi empat tepat.',
   },
   'vertical-wrap-around-labelling-machine': {
-    name: 'Mesin Pelabelan Balut Keliling Menegak',
-    summary: 'Mesin separa automatik untuk menampal label balut keliling pada botol bulat.',
+    name: 'Mesin Pelabel Balut Keliling Menegak',
+    summary: 'Mesin separa automatik ini menampal label balut keliling pada botol bulat.',
   },
   'two-side-labelling-machine-with-corner-press': {
-    name: 'Mesin Pelabelan Dua Sisi dengan Tekan Sudut',
-    summary: 'Untuk menampal label sudut sisi depan pada kotak unit atau karton beralun, ditekan sekeliling sudut.',
+    name: 'Mesin Pelabel Dua Sisi dengan Tekan Sudut',
+    summary: 'Menampal label sudut sisi depan pada kotak unit atau karton beralun dan menekannya di sekeliling sudut.',
   },
   'customized-top-labelling-machine': {
-    name: 'Mesin Pelabelan Atas Tersuai',
-    summary: 'Mesin pelabelan atas tersuai untuk produk berpermukaan tidak rata pada barisan pengeluaran pelanggan.',
+    name: 'Mesin Pelabel Atas Tersuai',
+    summary: 'Mesin pelabel atas ini disesuaikan untuk melabel produk berpermukaan tidak rata pada barisan pengeluaran anda.',
   },
   'semi-auto-round-bottle-labelling-machine': {
-    name: 'Mesin Pelabelan Botol Bulat Separa Auto',
-    summary: 'Untuk menampal label balut keliling pada bekas berbentuk bulat.',
+    name: 'Mesin Pelabel Botol Bulat Separa Auto',
+    summary: 'Menampal label balut keliling pada bekas bulat.',
   },
   'standard-top-labelling-machine': {
-    name: 'Mesin Pelabelan Atas Standard',
-    summary: 'Untuk menampal label pada permukaan rata di atas kotak unit — digunakan untuk label hologram, penutup aiskrim dan beg paket.',
+    name: 'Mesin Pelabel Atas Standard',
+    summary: 'Menampal label pada bahagian atas kotak unit yang rata. Ia digunakan untuk label hologram, penutup aiskrim dan pek.',
   },
   'ar600-3d-printer': {
     name: 'Pencetak 3D AR600',
-    summary: 'Pencetak 3D yang dibina dan disokong tempatan dengan penapisan HEPA, pelarasan dulang automatik, sambung semula selepas gangguan kuasa, skrin sentuh warna dan penggera kehabisan filamen.',
+    summary: 'AR600 ialah pencetak 3D yang dibina dan disokong secara tempatan, dengan penapisan HEPA dan pelarasan dulang automatik. Ia mempunyai fungsi sambung semula selepas gangguan kuasa, skrin sentuh warna dan penggera kehabisan filamen.',
     specs: [
       { label: 'Pelarasan dulang', value: 'Automatik (BLTouch)' },
       { label: 'Penapisan', value: 'HEPA' },
@@ -154,7 +147,7 @@ const MS: Record<string, MachineI18n> = {
   },
   'ar320-3d-printer': {
     name: 'Pencetak 3D AR320',
-    summary: 'Pencetak 3D yang dibina dan disokong tempatan dengan penapisan HEPA, pelarasan dulang automatik, sambung semula selepas gangguan kuasa, skrin sentuh warna dan penggera kehabisan filamen.',
+    summary: 'AR320 ialah pencetak 3D yang dibina dan disokong secara tempatan, dengan penapisan HEPA dan pelarasan dulang automatik. Ia mempunyai fungsi sambung semula selepas gangguan kuasa, skrin sentuh warna dan penggera kehabisan filamen.',
     specs: [
       { label: 'Pelarasan dulang', value: 'Automatik (BLTouch)' },
       { label: 'Penapisan', value: 'HEPA' },
@@ -165,7 +158,7 @@ const MS: Record<string, MachineI18n> = {
   },
   'ar220-3d-printer': {
     name: 'Pencetak 3D AR220',
-    summary: 'Pencetak 3D yang dibina dan disokong tempatan dengan fungsi jeda, muncung berpemanas dan kipas penyejuk, serta suapan filamen automatik.',
+    summary: 'AR220 ialah pencetak 3D yang dibina dan disokong secara tempatan, dengan fungsi jeda, muncung berpemanas, kipas penyejuk dan suapan filamen automatik.',
     specs: [
       { label: 'Jeda / sambung', value: 'Ya' },
       { label: 'Hujung panas', value: 'Muncung berpemanas + kipas penyejuk' },
@@ -177,55 +170,51 @@ const MS: Record<string, MachineI18n> = {
 const ZH: Record<string, MachineI18n> = {
   'continuous-band-sealing-machine': {
     name: '连续封口机',
-    summary: '适用于在连续输送带上封合各种轻质塑料包装。',
-  },
-  'continuous-band-sealing-machine-v2': {
-    name: '连续封口机 V2',
-    summary: '适用于在连续输送带上封合各种轻质塑料包装。',
+    summary: '在连续输送带上封合轻质塑料包装。',
   },
   'flexy-applicator': {
     name: 'Flexy 施贴器',
-    summary: 'Flexy 是一款灵活的贴标施贴器,可针对不同产品形状与贴标位置进行配置,而非只适用于单一用途。欢迎寄送样品,我们为您调试并实测。',
+    summary: 'Flexy 是一款灵活的标签施贴器，可针对不同产品形状与贴标位置进行配置，而非只适用于单一用途。欢迎寄送样品，我们为您调试并实测。',
   },
   'semi-auto-wrap-around-labelling-machine': {
     name: '半自动环绕贴标机',
-    summary: '适用于瓶子与罐子的半自动贴标机:可在圆形容器上贴整圈环绕标签,或在椭圆及不对称瓶上分别贴正反面标签,并以定制夹具固定异形瓶。',
+    summary: '适用于瓶子与罐子的半自动贴标机：可在圆形容器上贴整圈环绕标签，或在椭圆及不对称瓶上分别贴正反面标签，并以定制夹具固定异形瓶。',
   },
   'two-side-labelling-machine': {
     name: '双面贴标机',
-    summary: '一次完成产品两侧贴标——已用于洗手液与个人护理瓶,也适用于瓶、罐、听与纸盒。贴标头、速度与配置均可按您的产线定制。',
+    summary: '一次完成产品两侧贴标。已用于洗手液与个人护理瓶，也适用于瓶、罐、听与纸盒。贴标头、速度与配置均可按您的产线定制。',
   },
   'custom-top-labelling-machine-with-checking-system': {
     name: '带检测系统的定制顶部贴标机',
-    summary: '为异形瓶定制、带检测系统的顶部贴标机。自平衡夹具让每个瓶子保持水平,标签每次都贴在同一位置,每件已贴标产品都在产线上接受检测。',
+    summary: '为异形瓶定制、带检测系统的顶部贴标机。自平衡夹具让每个瓶子保持水平，标签每次都贴在同一位置，每件已贴标产品都在产线上接受检测。',
   },
   'two-in-one-wrap-around-side-labelling-machine': {
-    name: '二合一环绕侧面贴标机',
-    summary: '一机两用:在圆瓶上贴整圈环绕标签,在平面容器上贴侧面标签,并具备定位功能,让每件产品的标签都贴在同一位置。',
+    name: '二合一环绕与侧面贴标机',
+    summary: '一机两用：在圆瓶上贴整圈环绕标签，在侧面平直的容器上贴侧面标签，并具备定位功能，让每件产品的标签都贴在同一位置。',
   },
   'print-apply-top-labelling-machine': {
-    name: '打印贴标顶部贴标机',
-    summary: '在每张标签上打印批号、日期或条码等可变信息,并在同一流程中贴于产品顶部——适用于食品、饮料、制药、化妆品与物流产线。',
+    name: '顶部打印贴标机',
+    summary: '在每张标签上打印批号、日期或条码等可变信息，并在同一流程中贴于产品顶部。适用于食品、饮料、制药、化妆品与物流产线。',
   },
   'one-side-wrap-around-side-labelling-machine': {
-    name: '单面环绕侧面贴标机',
-    summary: '单面贴标机,可在大小椭圆形金属罐上贴整圈环绕标签。定制夹具为每个罐体定位,更换夹具即可适配其他尺寸与异形容器,标签对位误差在 1 毫米以内。',
+    name: '单面环绕贴标机',
+    summary: '单面贴标机，可在大小椭圆形金属罐上贴整圈环绕标签。定制夹具为每个罐体定位，更换夹具即可适配其他尺寸与异形容器，标签对位误差在 1 毫米以内。',
   },
   'top-labelling-machine-with-thermal-transfer-printer-auto-feeder': {
     name: '带热转印打印机与自动送料器的顶部贴标机',
-    summary: '带自动送料器的顶部贴标机:逐件分离并输送产品,热转印打印机在贴标前将批号与日期打印在每张标签上。',
+    summary: '带自动送料器的顶部贴标机：逐件分离并输送产品，热转印打印机在贴标前将批号与日期打印在每张标签上。',
   },
   'bottom-labelling-machine': {
     name: '底部贴标机',
-    summary: '将标签贴于产品底部 — 定制底部贴标解决方案。',
+    summary: '将不干胶标签贴于纸箱、托盘、容器与袋装产品等的底部。',
   },
   'print-apply-labeller': {
-    name: '打印贴标机',
-    summary: '以 TSC 打印机为核心的打印贴标机,配备气动或伺服压贴头,将刚打印好的标签以均匀压力贴于塑料容器、翻盖盒与果蔬盒上,平整无气泡。',
+    name: '压贴式打印贴标机',
+    summary: '以 TSC 打印机为核心的打印贴标机，配备气动或伺服压贴头，将刚打印好的标签以均匀压力贴于塑料容器、翻盖盒与果蔬盒上，平整无气泡。',
   },
   'flat-labelling-machine': {
     name: '平面贴标机',
-    summary: '用于平面贴标——纸盒、纸箱、盖子、袋装产品与托盘的顶部,产品在输送带上移动时将标签抚平,平整无气泡。',
+    summary: '用于平面贴标，例如纸盒、纸箱、盖子、袋装产品与托盘的顶部。产品在输送带上移动时将标签抚平，平整无气泡。',
   },
   'top-labelling-machine': {
     name: '顶部贴标机',
@@ -233,15 +222,15 @@ const ZH: Record<string, MachineI18n> = {
   },
   'top-labelling-machine-with-thermal-transfer-printer-auto-feeder-v2': {
     name: '带热转印打印机与自动送料器的顶部贴标机 V2',
-    summary: '带热转印打印机与自动送料器的顶部贴标机升级版:产品自动送料、打码并在一个连续流程中完成顶部贴标。欢迎咨询它与第一代机型的差异。',
+    summary: 'V2 是带热转印打印机与自动送料器的顶部贴标机的升级版：产品自动送料、打码并在一个连续流程中完成顶部贴标。欢迎咨询它与第一代机型的差异。',
   },
   'customized-bottom-labelling-machine': {
     name: '定制底部贴标机',
-    summary: '定制底部贴标 — 例如用于蔬菜包装。',
+    summary: '按您的产品定制的底部贴标机，例如用于蔬菜包装。',
   },
   'egg-tray-labelling-machine': {
     name: '蛋托贴标机',
-    summary: '用于在蛋托上贴标 — 可配置为 4、6、10、15 或 30 枚装蛋托。',
+    summary: '用于在蛋托上贴标，可配置为 4、6、10、15 或 30 枚装蛋托。',
   },
   'three-side-labelling-machine': {
     name: '三面贴标机',
@@ -251,28 +240,25 @@ const ZH: Record<string, MachineI18n> = {
     name: '瓶身瓶颈贴标机',
     summary: '用于在带锥形瓶颈的圆瓶上贴瓶身标签和瓶颈标签。',
   },
-  'top-labelling-machine-v2': {
-    name: '顶部贴标机 V2',
-  },
   'top-labelling-machine-with-corner-press-device': {
     name: '带压角装置的顶部贴标机',
-    summary: '带压角装置的顶部贴标机 — 贴附防伪安全标签并沿边角平整压合。',
+    summary: '带压角装置的顶部贴标机，可贴附防伪安全标签，并沿边角平整压合。',
   },
   'front-back-labelling-machine': {
-    name: '前后贴标机',
-    summary: '用于在椭圆形或矩形容器上贴前后标签。',
+    name: '正反面贴标机',
+    summary: '用于在椭圆形或矩形容器的正面和背面贴标。',
   },
   'vertical-wrap-around-labelling-machine': {
     name: '立式环绕贴标机',
     summary: '半自动机器，用于在圆瓶上贴环绕标签。',
   },
   'two-side-labelling-machine-with-corner-press': {
-    name: '带压角的双面贴标机',
+    name: '带压角装置的双面贴标机',
     summary: '用于在单件盒或瓦楞纸箱上贴前侧边角标签，并沿边角压合。',
   },
   'customized-top-labelling-machine': {
     name: '定制顶部贴标机',
-    summary: '为客户生产线上表面不平整的产品定制的顶部贴标机。',
+    summary: '为您生产线上表面不平整的产品定制的顶部贴标机。',
   },
   'semi-auto-round-bottle-labelling-machine': {
     name: '半自动圆瓶贴标机',
@@ -280,33 +266,33 @@ const ZH: Record<string, MachineI18n> = {
   },
   'standard-top-labelling-machine': {
     name: '标准顶部贴标机',
-    summary: '用于在单件盒顶部的平面上贴标 — 适用于全息标签、雪糕盖和软包袋。',
+    summary: '用于在单件盒顶部的平面上贴标，适用于全息标签、雪糕盖和软包袋。',
   },
   'ar600-3d-printer': {
     name: 'AR600 3D 打印机',
-    summary: '本地制造并提供支持的 3D 打印机，配备 HEPA 过滤、自动调平、断电续打、彩色触摸屏及耗材用尽报警。',
+    summary: 'AR600 是本地制造并提供支持的 3D 打印机，配备 HEPA 过滤、自动调平、断电续打、彩色触摸屏及耗材用尽报警。',
     specs: [
-      { label: '床身调平', value: '自动 (BLTouch)' },
+      { label: '床身调平', value: '自动（BLTouch）' },
       { label: '过滤', value: 'HEPA' },
-      { label: '断电续打', value: '支持 (LLRP)' },
+      { label: '断电续打', value: '支持（LLRP）' },
       { label: '显示屏', value: '彩色触摸屏 + USB' },
       { label: '耗材', value: '缺料报警 + 自动送料' },
     ],
   },
   'ar320-3d-printer': {
     name: 'AR320 3D 打印机',
-    summary: '本地制造并提供支持的 3D 打印机，配备 HEPA 过滤、自动调平、断电续打、彩色触摸屏及耗材用尽报警。',
+    summary: 'AR320 是本地制造并提供支持的 3D 打印机，配备 HEPA 过滤、自动调平、断电续打、彩色触摸屏及耗材用尽报警。',
     specs: [
-      { label: '床身调平', value: '自动 (BLTouch)' },
+      { label: '床身调平', value: '自动（BLTouch）' },
       { label: '过滤', value: 'HEPA' },
-      { label: '断电续打', value: '支持 (LLRP)' },
+      { label: '断电续打', value: '支持（LLRP）' },
       { label: '显示屏', value: '彩色触摸屏 + USB' },
       { label: '耗材', value: '缺料报警 + 自动送料' },
     ],
   },
   'ar220-3d-printer': {
     name: 'AR220 3D 打印机',
-    summary: '本地制造并提供支持的 3D 打印机，具备暂停功能、加热喷嘴与冷却风扇，以及自动送料。',
+    summary: 'AR220 是本地制造并提供支持的 3D 打印机，具备暂停功能、加热喷嘴与冷却风扇，以及自动送料。',
     specs: [
       { label: '暂停 / 继续', value: '支持' },
       { label: '热端', value: '加热喷嘴 + 冷却风扇' },
@@ -322,9 +308,60 @@ const OVERLAYS: Record<string, Record<string, MachineI18n>> = { ms: MS, zh: ZH }
 // without threading a translations function through every call site.
 const CATEGORY_LABEL_I18N: Record<string, Record<Category, string>> = {
   en: { labelling: 'Labelling', packaging: 'Packaging', automation: 'Automation' },
-  ms: { labelling: 'Pelabel', packaging: 'Pembungkus', automation: 'Automasi' },
+  ms: { labelling: 'Pelabel', packaging: 'Pembungkusan', automation: 'Automasi' },
   zh: { labelling: '贴标', packaging: '包装', automation: '自动化' },
 };
+
+// machineTags() returns English chips; these are their Malay and Chinese labels.
+const TAG_I18N: Record<string, Record<string, string>> = {
+  ms: {
+    'Print & Apply': 'Cetak & Tampal',
+    'Wrap-Around': 'Balut Keliling',
+    Flat: 'Rata',
+    '2-in-1': '2 dalam 1',
+    'Two-Side': 'Dua Sisi',
+    'Three-Side': 'Tiga Sisi',
+    'Front & Back': 'Depan & Belakang',
+    'Body & Neck': 'Badan & Leher',
+    Top: 'Atas',
+    Bottom: 'Bawah',
+    Vertical: 'Menegak',
+    Vision: 'Pemeriksaan Visi',
+    'Thermal Transfer': 'Pindah Terma',
+    'Corner Press': 'Tekan Sudut',
+    'Round Bottle': 'Botol Bulat',
+    'Egg Tray': 'Dulang Telur',
+    'Auto Feeder': 'Penyuap Auto',
+    'Semi-Auto': 'Separa Auto',
+    Custom: 'Tersuai',
+  },
+  zh: {
+    'Print & Apply': '打印贴标',
+    'Wrap-Around': '环绕',
+    Flat: '平面',
+    '2-in-1': '二合一',
+    'Two-Side': '双面',
+    'Three-Side': '三面',
+    'Front & Back': '正反面',
+    'Body & Neck': '瓶身瓶颈',
+    Top: '顶部',
+    Bottom: '底部',
+    Vertical: '立式',
+    Vision: '视觉检测',
+    'Thermal Transfer': '热转印',
+    'Corner Press': '压角',
+    'Round Bottle': '圆瓶',
+    'Egg Tray': '蛋托',
+    'Auto Feeder': '自动送料',
+    'Semi-Auto': '半自动',
+    Custom: '定制',
+  },
+};
+
+/** Label for a machineTags() chip in the page's language; version tags ("v2") pass through. */
+export function localizedMachineTag(tag: string, locale: string): string {
+  return TAG_I18N[locale]?.[tag] ?? tag;
+}
 
 /** Locale-aware short category label ("Labelling" / "Pelabel" / "贴标"). */
 export function localizedCategoryLabel(category: Category, locale: string): string {

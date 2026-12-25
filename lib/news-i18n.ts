@@ -50,7 +50,7 @@ const MS: Record<string, NewsI18n> = {
       'Di gerai kami, kami menerangkan kepada semua pengunjung nilai yang kami cipta untuk pelanggan serta operasi harian kami.',
       'Terima kasih kepada semua pelajar yang menyokong kami sepanjang karnival kerjaya ini!',
     ],
-    ctaLabel: 'Lihat latihan amali',
+    ctaLabel: 'Lihat latihan industri',
     imageAlt: 'Pasukan Auraplex berbual dengan pelajar di Karnival Kerjaya UPM 2026',
   },
   'poultry-asia-2026': {
@@ -78,7 +78,7 @@ const MS: Record<string, NewsI18n> = {
     summary:
       'Auraplex Sdn Bhd telah diiktiraf sebagai syarikat terbaik untuk inovasi di Malaysia International Machinery Fair (MIMF), MITEC, Kuala Lumpur.',
     body: [
-      'Auraplex pakar dalam pembuatan mesin pelabelan, mesin pembungkusan, pencetak 3D dan mesin tersuai, serta komited menyampaikan penyelesaian automasi berkualiti tinggi yang disesuaikan dengan keperluan anda.',
+      'Auraplex pakar dalam pembuatan mesin pelabel, mesin pembungkusan, pencetak 3D dan mesin tersuai, serta komited menyampaikan penyelesaian automasi berkualiti tinggi yang disesuaikan dengan keperluan anda.',
     ],
     ctaLabel: 'Lihat mesin',
     imageAlt: 'Auraplex di Malaysia International Machinery Fair, MITEC Kuala Lumpur',

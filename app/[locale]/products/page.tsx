@@ -11,7 +11,7 @@ import { PageHud } from '@/components/layout/page-hud';
 import { buildMetadata, breadcrumbSchema, SITE, localizedMeta, ogLocale } from '@/lib/seo';
 import { machineTags, type Category, type Machine } from '@/lib/catalog';
 import { getCategoryCounts, getFeaturedMachines, getMachines } from '@/lib/content/machines';
-import { localizeMachine, localizeMachines, localizedCategoryLabel } from '@/lib/catalog-i18n';
+import { localizeMachine, localizeMachines, localizedCategoryLabel, localizedMachineTag } from '@/lib/catalog-i18n';
 
 export async function generateMetadata({
   params,
@@ -311,7 +311,7 @@ function ProductCard({
                   key={tag}
                   className="font-mono text-[11px] uppercase tracking-[0.15em] text-[color:var(--color-steel-soft)] border border-[color:var(--color-neutral-700)] px-2 py-1"
                 >
-                  {tag}
+                  {localizedMachineTag(tag, locale)}
                 </span>
               ))}
             </div>

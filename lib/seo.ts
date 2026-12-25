@@ -31,28 +31,28 @@ const PAGE_META: Record<string, Record<MetaLocale, MetaText>> = {
   // query.
   home: {
     en: { title: 'Labelling Machine Manufacturer Malaysia | Auraplex', description: 'Automatic & semi-auto labelling machines for bottles, boxes and pouches, built in Seri Kembangan, Selangor. Installation, parts and service Malaysia-wide.' },
-    ms: { title: 'Pengeluar Mesin Label & Pelabel Malaysia | Auraplex', description: 'Pengeluar mesin label automatik & separa auto untuk botol, kotak dan pek di Seri Kembangan, Selangor. Pemasangan, alat ganti dan servis seluruh Malaysia.' },
-    zh: { title: '马来西亚贴标机制造商 | Auraplex 雪兰莪', description: 'Auraplex 在雪兰莪史里肯邦安设计制造全自动与半自动贴标机,适用于瓶子、纸盒与袋装产品。全马提供安装、零件与售后服务。' },
+    ms: { title: 'Pengeluar Mesin Label & Pelabel Malaysia | Auraplex', description: 'Pengeluar mesin pelabel automatik & separa auto untuk botol, kotak dan pek di Seri Kembangan, Selangor. Pemasangan, alat ganti dan servis seluruh Malaysia.' },
+    zh: { title: '马来西亚贴标机制造商 | Auraplex 雪兰莪', description: 'Auraplex 在雪兰莪史里肯邦安设计制造全自动与半自动贴标机，适用于瓶子、纸盒与袋装产品。全马提供安装、零件与售后服务。' },
   },
   products: {
     en: { title: 'Labelling & Packaging Machines Malaysia | Auraplex', description: 'Top, side, wrap-around, bottle, bottom and print & apply labelling machines, plus band sealers and 3D printers, built in Selangor, Malaysia. Get a quote.' },
     ms: { title: 'Katalog Mesin Pelabel & Pembungkusan Malaysia | Auraplex', description: 'Mesin pelabel atas, sisi, balut keliling, botol bulat, bawah serta cetak & tampal, mesin pengedap jalur dan pencetak 3D. Dibina di Selangor, Malaysia.' },
-    zh: { title: '马来西亚贴标机与包装机产品目录 | Auraplex', description: '平面、侧面、圆瓶、环绕、底部与打印贴标机,以及连续封口机和 3D 打印机,全部在马来西亚雪兰莪制造。立即询价。' },
+    zh: { title: '马来西亚贴标机与包装机产品目录 | Auraplex', description: '平面、侧面、圆瓶、环绕、底部与打印贴标机，以及连续封口机和 3D 打印机，全部在马来西亚雪兰莪制造。立即询价。' },
   },
   labelling: {
     en: { title: 'Labelling Machines Malaysia – Auto & Semi-Auto | Auraplex', description: 'Labelling machines for bottles, boxes, egg trays and pouches: top, wrap-around, two-side, bottom, print & apply. Built in Selangor, serviced Malaysia-wide.' },
     ms: { title: 'Mesin Pelabel Malaysia – Automatik & Separa Auto | Auraplex', description: 'Mesin label untuk botol, kotak, dulang telur dan pek: atas, balut keliling, dua sisi, bawah, cetak & tampal. Dibina di Selangor, servis seluruh Malaysia.' },
-    zh: { title: '马来西亚自动贴标机 | 圆瓶、平面、侧面贴标机 | Auraplex', description: '适用于瓶子、纸盒、蛋托与袋装产品的贴标机:平面、环绕、双面、底部与打印贴标机。雪兰莪制造,全马安装与维修服务。' },
+    zh: { title: '马来西亚贴标机：全自动与半自动机型 | Auraplex', description: '适用于瓶子、纸盒、蛋托与袋装产品的贴标机：平面、环绕、双面、底部与打印贴标机。雪兰莪制造，全马安装与维修服务。' },
   },
   about: {
     en: { title: 'About Auraplex — Malaysian Labelling Machine Maker, Selangor', description: 'Auraplex designs and builds labelling and packaging machines on its own factory floor in Seri Kembangan, Selangor, with local parts and engineers.' },
     ms: { title: 'Tentang Auraplex — Pembuat Mesin Pelabel Malaysia', description: 'Direka di Malaysia, dibina untuk bertahan. Auraplex mereka dan membina mesin pelabel dan pembungkusan di kilangnya sendiri di Seri Kembangan, Selangor.' },
-    zh: { title: '关于 Auraplex — 马来西亚本土贴标机制造商', description: '马来西亚设计制造,经久耐用。Auraplex 在雪兰莪史里肯邦安自有工厂设计并制造贴标机与包装机,本地零件与工程师支持。' },
+    zh: { title: '关于 Auraplex — 马来西亚本土贴标机制造商', description: '马来西亚设计制造，经久耐用。Auraplex 在雪兰莪史里肯邦安自有工厂设计并制造贴标机与包装机，本地零件与工程师支持。' },
   },
   contact: {
     en: { title: 'Contact Auraplex — Labelling Machine Quote Malaysia', description: 'Get a labelling machine quote, book a factory tour or request service. Auraplex, Seri Kembangan, Selangor, near Kuala Lumpur. Call 1700-82-6502.' },
     ms: { title: 'Hubungi Auraplex — Sebut Harga Mesin Pelabel Malaysia', description: 'Dapatkan sebut harga mesin pelabel, tempah lawatan kilang atau minta servis. Auraplex, Seri Kembangan, Selangor, dekat Kuala Lumpur. Hubungi 1700-82-6502.' },
-    zh: { title: '联系 Auraplex — 马来西亚贴标机报价', description: '获取贴标机报价、预约工厂参观或申请维修服务。Auraplex 位于雪兰莪史里肯邦安,邻近吉隆坡、蒲种与布城。热线 1700-82-6502。' },
+    zh: { title: '联系 Auraplex — 马来西亚贴标机报价', description: '获取贴标机报价、预约工厂参观或申请维修服务。Auraplex 位于雪兰莪史里肯邦安，邻近吉隆坡、蒲种与布城。热线 1700-82-6502。' },
   },
   services: {
     en: { title: 'Labelling Machine Repair & Service Malaysia | Auraplex', description: 'Installation, maintenance, repair, spare parts, operator training and custom automation for labelling and packaging machines across Malaysia.' },
@@ -62,7 +62,7 @@ const PAGE_META: Record<string, Record<MetaLocale, MetaText>> = {
   machineFinder: {
     en: { title: 'Labelling Machine Finder: Pick the Right Model | Auraplex', description: 'Not sure which labelling machine you need? Describe your product, label and output in your own words and get matching Auraplex machines in a minute.' },
     ms: { title: 'Pencari Mesin Pelabel: Pilih Model Sesuai | Auraplex', description: 'Tidak pasti mesin pelabel mana yang sesuai? Terangkan produk, label dan jumlah pengeluaran anda, dan dapatkan cadangan mesin Auraplex yang sepadan.' },
-    zh: { title: '贴标机选型助手：找到合适的机型 | Auraplex', description: '不确定需要哪种贴标机？用自己的话描述产品、标签与产量,即可获得合适的 Auraplex 机型建议。' },
+    zh: { title: '贴标机机型推荐：找到合适的设备 | Auraplex', description: '不确定需要哪种贴标机？用自己的话描述产品、标签与产量，即可获得合适的 Auraplex 机型建议。' },
   },
   news: {
     en: { title: 'News, Exhibitions & Machine Builds | Auraplex Malaysia', description: 'Auraplex news, industry awards, exhibition updates and announcements from the Seri Kembangan floor.' },
@@ -77,17 +77,17 @@ const PAGE_META: Record<string, Record<MetaLocale, MetaText>> = {
   caseStudies: {
     en: { title: 'Recognition & Milestones — Auraplex', description: 'Auraplex Sdn Bhd was recognised as a best company for innovation at MIMF 2024, and exhibits at MIMF and Metaltech (MITEC, Kuala Lumpur).' },
     ms: { title: 'Pengiktirafan & Pencapaian — Auraplex', description: 'Auraplex Sdn Bhd diiktiraf sebagai syarikat terbaik untuk inovasi di MIMF 2024, dan hadir di MIMF serta Metaltech (MITEC, Kuala Lumpur).' },
-    zh: { title: '荣誉与里程碑 — Auraplex', description: 'Auraplex SDN BHD — 在 MIMF 2024 荣获最佳创新企业,并亮相马来西亚国际机械展及 Metaltech(吉隆坡 MITEC)。' },
+    zh: { title: '荣誉与里程碑 — Auraplex', description: 'Auraplex SDN BHD — 在 MIMF 2024 获评最佳创新企业，并亮相马来西亚国际机械展及 Metaltech(吉隆坡 MITEC)。' },
   },
   internship: {
     en: { title: 'Engineering Internship in Selangor, Malaysia | Auraplex', description: 'Paid internships at Auraplex Seri Kembangan — mechanical, electrical, controls, software, industrial design, and service. 3–6 months on the factory floor.' },
-    ms: { title: 'Latihan Industri Kejuruteraan di Selangor | Auraplex', description: 'Latihan amali bergaji di Auraplex Seri Kembangan — mekanikal, elektrik, kawalan, perisian, reka bentuk industri dan servis. 3–6 bulan di lantai kilang.' },
+    ms: { title: 'Latihan Industri Kejuruteraan di Selangor | Auraplex', description: 'Latihan industri bergaji di Auraplex Seri Kembangan — mekanikal, elektrik, kawalan, perisian, reka bentuk industri dan servis. 3–6 bulan di lantai kilang.' },
     zh: { title: '雪兰莪工程实习机会 | Auraplex 马来西亚', description: 'Auraplex 史里肯邦安带薪实习 — 机械、电气、控制、软件、工业设计与服务。工厂车间实战 3–6 个月。' },
   },
   yearReview: {
     en: { title: '2026 on the floor — Auraplex', description: 'A year in machines — the Auraplex 2026 year in review. The full catalogue of labelling, packaging and automation machines, engineered in Selangor.' },
     ms: { title: '2026 di lantai kilang — Auraplex', description: 'Setahun dalam mesin — tinjauan tahun 2026 Auraplex. Katalog penuh mesin pelabel, pembungkusan dan automasi, direka di Selangor.' },
-    zh: { title: '2026 车间纪实 — Auraplex', description: '机器里的一年 — Auraplex 2026 年度回顾。贴标机、包装机与自动化设备的完整目录,雪兰莪制造。' },
+    zh: { title: '2026 车间纪实 — Auraplex', description: '机器里的一年 — Auraplex 2026 年度回顾。贴标机、包装机与自动化设备的完整目录，雪兰莪制造。' },
   },
   privacy: {
     en: { title: 'Privacy Policy (PDPA) | Auraplex Sdn Bhd Malaysia', description: 'How Auraplex SDN BHD collects, uses and protects your personal data under Malaysia’s Personal Data Protection Act 2010 (PDPA).' },
@@ -145,7 +145,7 @@ function cutAtWord(text: string, max: number): string {
  * or the admin's Google tab) and is otherwise cut at a word boundary.
  */
 export function productTitle(name: string, locale: string): string {
-  if (locale === 'zh') return `马来西亚${name} | Auraplex`;
+  if (locale === 'zh') return `马来西亚${/^[A-Za-z0-9]/.test(name) ? ' ' : ''}${name} | Auraplex`;
   const candidates = [`${name} Malaysia | Auraplex`, `${name} | Auraplex`, name];
   return candidates.find((c) => c.length <= TITLE_MAX) ?? cutAtWord(name, TITLE_MAX);
 }

@@ -85,7 +85,7 @@ export default async function ServicesPage({
           as="h1"
           className="font-display text-[clamp(3rem,9vw,8rem)] tracking-[-0.03em] leading-[0.92] max-w-5xl"
         >
-          {t('h1Line1')} {t('h1Line2')}
+          {t('h1Line1')}{locale === 'zh' ? '' : ' '}{t('h1Line2')}
         </KineticReveal>
         <Reveal variant="up" delay={200}>
           <p className="mt-12 max-w-2xl prose-editorial text-[color:var(--color-steel-soft)] text-xl">

@@ -261,7 +261,7 @@ export const GUIDES: Guide[] = [
           'Pilih mesin pelabel mengikut bentuk dan saiz produk, spesifikasi label, kedudukan label, kelajuan dan tahap automasi. Panduan praktikal daripada Auraplex.',
         summary:
           'Mesin pelabel yang sesuai bergantung pada bentuk dan dimensi produk, spesifikasi label, kedudukan label, kelajuan pengeluaran dan tahap automasi.',
-        imageAlt: 'Mesin pelabel Auraplex dengan penghantar',
+        imageAlt: 'Mesin pelabel Auraplex dengan konveyor',
         body: [
           {
             type: 'p',
@@ -390,7 +390,7 @@ export const GUIDES: Guide[] = [
           { type: 'h2', text: 'Mesin pelabel separa automatik' },
           {
             type: 'p',
-            text: '**Mesin pelabel separa automatik** biasanya memerlukan operator untuk meletakkan atau memuatkan produk secara manual sebelum label ditampal. Ia boleh menjadi penyelesaian praktikal untuk **jumlah pengeluaran kecil hingga sederhana**, produk yang perlu dikendalikan secara manual, atau perniagaan yang belum bersedia untuk automasi barisan pengeluaran sepenuhnya. Contohnya, [Mesin Pelabelan Balut Keliling Separa Auto](/products/semi-auto-wrap-around-labelling-machine) dan [Mesin Pelabelan Botol Bulat Separa Auto](/products/semi-auto-round-bottle-labelling-machine) kami.',
+            text: '**Mesin pelabel separa automatik** biasanya memerlukan operator untuk meletakkan atau memuatkan produk secara manual sebelum label ditampal. Ia boleh menjadi penyelesaian praktikal untuk **jumlah pengeluaran kecil hingga sederhana**, produk yang perlu dikendalikan secara manual, atau perniagaan yang belum bersedia untuk automasi barisan pengeluaran sepenuhnya. Contohnya, [Mesin Pelabel Balut Keliling Separa Auto](/products/semi-auto-wrap-around-labelling-machine) dan [Mesin Pelabel Botol Bulat Separa Auto](/products/semi-auto-round-bottle-labelling-machine) kami.',
           },
           { type: 'h2', text: 'Cara membuat keputusan' },
           {
@@ -499,7 +499,7 @@ export const GUIDES: Guide[] = [
           { type: 'h2', text: 'Cara ia berfungsi' },
           {
             type: 'p',
-            text: 'Selepas penderia produk mengesan produk, mesin mengeluarkan label daripada gulungan label dan menampalnya pada produk semasa produk berputar atau dikawal melalui mekanisme pelabelan. Ini membolehkan label diletakkan dengan tepat mengelilingi produk.',
+            text: 'Selepas sensor produk mengesan produk, mesin mengeluarkan label daripada gulungan label dan menampalnya pada produk semasa produk berputar atau dikawal melalui mekanisme pelabelan. Ini membolehkan label diletakkan dengan tepat mengelilingi produk.',
           },
           { type: 'h2', text: 'Pilihan konfigurasi' },
           {
@@ -616,12 +616,12 @@ export const GUIDES: Guide[] = [
           { type: 'h2', text: 'Cara ia berfungsi' },
           {
             type: 'p',
-            text: 'Apabila penderia produk mengesan produk, mesin pelabel atas mengeluarkan label daripada gulungan label dan menampalnya dengan tepat pada permukaan atas. Sistem ini boleh disesuaikan untuk pelbagai saiz produk, dimensi label dan kelajuan pengeluaran mengikut keperluan pelanggan.',
+            text: 'Apabila sensor produk mengesan produk, mesin pelabel atas mengeluarkan label daripada gulungan label dan menampalnya dengan tepat pada permukaan atas. Sistem ini boleh disesuaikan untuk pelbagai saiz produk, dimensi label dan kelajuan pengeluaran mengikut keperluan pelanggan.',
           },
           { type: 'h2', text: 'Integrasi barisan pengeluaran' },
           {
             type: 'p',
-            text: 'Mesin pelabel atas juga boleh diintegrasikan dengan **sistem penghantar, pencetak kod atau tarikh luput dan peralatan barisan pengeluaran yang lain** untuk proses pembungkusan yang lebih cekap. Contohnya, [Mesin Pelabelan Atas dengan Pencetak Pindah Terma & Penyuap Auto](/products/top-labelling-machine-with-thermal-transfer-printer-auto-feeder) kami mencetak nombor kelompok dan tarikh pada setiap label sebelum label ditampal.',
+            text: 'Mesin pelabel atas juga boleh diintegrasikan dengan **sistem konveyor, pencetak kod atau tarikh luput dan peralatan barisan pengeluaran yang lain** untuk proses pembungkusan yang lebih cekap. Contohnya, [Mesin Pelabel Atas, Pencetak Pindah Terma & Penyuap Auto](/products/top-labelling-machine-with-thermal-transfer-printer-auto-feeder) kami mencetak nombor kelompok dan tarikh pada setiap label sebelum label ditampal.',
           },
           {
             type: 'p',
@@ -738,7 +738,7 @@ export const GUIDES: Guide[] = [
           { type: 'h2', text: 'Cara ia berfungsi' },
           {
             type: 'p',
-            text: 'Apabila penderia produk mengesan produk, mesin menampal label depan dan belakang secara serentak. Bergantung pada bentuk produk dan konfigurasi mesin, sistem boleh dilaraskan untuk mengekalkan **kedudukan, jarak dan penjajaran label** yang konsisten sepanjang pengeluaran.',
+            text: 'Apabila sensor produk mengesan produk, mesin menampal label depan dan belakang secara serentak. Bergantung pada bentuk produk dan konfigurasi mesin, sistem boleh dilaraskan untuk mengekalkan **kedudukan, jarak dan penjajaran label** yang konsisten sepanjang pengeluaran.',
           },
           { type: 'h2', text: 'Pilihan' },
           {
@@ -747,7 +747,7 @@ export const GUIDES: Guide[] = [
           },
           {
             type: 'p',
-            text: 'Auraplex menyediakan **mesin pelabel dua sisi dan penyelesaian pelabelan tersuai di Malaysia**, untuk pelanggan di seluruh **Semenanjung dan Malaysia Timur**. Kami boleh menilai sampel produk dan label anda untuk mencadangkan konfigurasi yang sesuai dengan keperluan pengeluaran anda. Lihat [Mesin Pelabelan Dua Sisi](/products/two-side-labelling-machine) dan [Mesin Pelabelan Depan & Belakang](/products/front-back-labelling-machine) kami.',
+            text: 'Auraplex menyediakan **mesin pelabel dua sisi dan penyelesaian pelabelan tersuai di Malaysia**, untuk pelanggan di seluruh **Semenanjung dan Malaysia Timur**. Kami boleh menilai sampel produk dan label anda untuk mencadangkan konfigurasi yang sesuai dengan keperluan pengeluaran anda. Lihat [Mesin Pelabel Dua Sisi](/products/two-side-labelling-machine) dan [Mesin Pelabel Depan & Belakang](/products/front-back-labelling-machine) kami.',
           },
         ],
       },
@@ -780,7 +780,7 @@ export const GUIDES: Guide[] = [
           },
           {
             type: 'p',
-            text: 'Auraplex 在马来西亚提供**双面贴标机及定制贴标方案**，服务**西马与东马**客户。我们可评估您的产品与标签样品，为您的生产需求推荐合适的配置。查看我们的[双面贴标机](/products/two-side-labelling-machine)与[前后贴标机](/products/front-back-labelling-machine)。',
+            text: 'Auraplex 在马来西亚提供**双面贴标机及定制贴标方案**，服务**西马与东马**客户。我们可评估您的产品与标签样品，为您的生产需求推荐合适的配置。查看我们的[双面贴标机](/products/two-side-labelling-machine)与[正反面贴标机](/products/front-back-labelling-machine)。',
           },
         ],
       },
@@ -858,7 +858,7 @@ export const GUIDES: Guide[] = [
           },
           {
             type: 'p',
-            text: 'Auraplex menyediakan **mesin pelabel bawah dan penyelesaian pelabelan tersuai**. Kami boleh menilai spesifikasi produk dan label anda untuk mencadangkan mesin pelabel yang sesuai dengan keperluan pengeluaran anda. Lihat [Mesin Pelabelan Bawah](/products/bottom-labelling-machine) dan [Mesin Pelabelan Bawah Tersuai](/products/customized-bottom-labelling-machine) kami.',
+            text: 'Auraplex menyediakan **mesin pelabel bawah dan penyelesaian pelabelan tersuai**. Kami boleh menilai spesifikasi produk dan label anda untuk mencadangkan mesin pelabel yang sesuai dengan keperluan pengeluaran anda. Lihat [Mesin Pelabel Bawah](/products/bottom-labelling-machine) dan [Mesin Pelabel Bawah Tersuai](/products/customized-bottom-labelling-machine) kami.',
           },
         ],
       },
@@ -961,12 +961,12 @@ export const GUIDES: Guide[] = [
           { type: 'h2', text: 'Apakah aplikator label?' },
           {
             type: 'p',
-            text: 'Aplikator label secara amnya ialah sistem atau peranti yang mengeluarkan label dan menampalnya pada produk. Ia boleh dipasang pada penghantar, mesin pembungkusan atau barisan pengeluaran sedia ada. Aplikator label sering sesuai apabila pelanggan sudah mempunyai sistem pengendalian produk dan hanya memerlukan fungsi penampalan label. Contohnya, [Aplikator Flexy](/products/flexy-applicator) kami.',
+            text: 'Aplikator label secara amnya ialah sistem atau peranti yang mengeluarkan label dan menampalnya pada produk. Ia boleh dipasang pada konveyor, mesin pembungkusan atau barisan pengeluaran sedia ada. Aplikator label sering sesuai apabila pelanggan sudah mempunyai sistem pengendalian produk dan hanya memerlukan fungsi penampalan label. Contohnya, [Aplikator Flexy](/products/flexy-applicator) kami.',
           },
           { type: 'h2', text: 'Apakah mesin pelabel?' },
           {
             type: 'p',
-            text: 'Mesin pelabel ialah sistem yang lebih lengkap yang boleh merangkumi aplikator label, penghantar, sistem penentududukan produk, penderia dan sistem kawalan. Bergantung pada aplikasi, fungsi tambahan seperti pemisahan produk, pemeriksaan label, pencetakan, pengesahan kod bar atau kod QR dan penolakan automatik juga boleh diintegrasikan.',
+            text: 'Mesin pelabel ialah sistem yang lebih lengkap yang boleh merangkumi aplikator label, konveyor, sistem penentududukan produk, sensor dan sistem kawalan. Bergantung pada aplikasi, fungsi tambahan seperti pemisahan produk, pemeriksaan label, pencetakan, pengesahan kod bar atau kod QR dan penolakan automatik juga boleh diintegrasikan.',
           },
           { type: 'h2', text: 'Perbezaannya secara ringkas' },
           {

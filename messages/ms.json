@@ -6,7 +6,7 @@
   "nav": {
     "products": "Mesin",
     "machineFinder": "Pencari Mesin",
-    "services": "Khidmat",
+    "services": "Servis",
     "caseStudies": "Kajian Kes",
     "news": "Berita",
     "careers": "Kerjaya",
@@ -14,7 +14,7 @@
     "internship": "Latihan Industri",
     "about": "Tentang Kami",
     "company": "Syarikat",
-    "contact": "Hubungi",
+    "contact": "Hubungi Kami",
     "quote": "Dapatkan sebut harga",
     "whatsapp": "WhatsApp kami",
     "guides": "Panduan",
@@ -22,18 +22,18 @@
   },
   "home": {
     "heroEyebrow": "Auraplex · MY · 2026",
-    "heroLiveSpecLabel": "Spec langsung",
-    "heroScrollLabel": "Skrol",
+    "heroLiveSpecLabel": "Spesifikasi terkini",
+    "heroScrollLabel": "Tatal",
     "heroVideoTitle": "Lantai kilang Auraplex",
-    "heroWhatsappMsg": "Hi Auraplex, saya lihat laman web anda dan ingin berbual.",
+    "heroWhatsappMsg": "Hai Auraplex, saya telah melihat laman web anda dan ingin berbincang.",
     "heroH1": "Mesin pelabel, direka di Malaysia.",
-    "heroSub": "Dibina untuk tahan lama. Mesin label automatik dan separa automatik, mesin pembungkusan dan automasi khusus — direka, dibina, dipasang dan diselenggara dari lantai kilang kami di Seri Kembangan, Selangor.",
-    "heroCallout": "Pelabel · Pembungkus · Cetakan 3D · Automasi khusus",
+    "heroSub": "Dibina untuk tahan lama. Mesin pelabel automatik dan separa automatik, mesin pembungkusan dan automasi tersuai yang direka, dibina, dipasang dan diservis dari kilang kami di Seri Kembangan, Selangor.",
+    "heroCallout": "Pelabelan · Pembungkusan · Cetakan 3D · Automasi tersuai",
     "ctaPrimary": "Lihat mesin",
-    "ctaSecondary": "Hubungi WhatsApp",
+    "ctaSecondary": "Berbual di WhatsApp",
     "ticker": {
       "machines": "Mesin dalam katalog",
-      "families": "Keluarga kejuruteraan",
+      "families": "Kategori mesin",
       "since": "Beroperasi sejak",
       "recognition": "Pengiktirafan"
     },
@@ -43,35 +43,35 @@
         {
           "num": "01",
           "title": "Dibina di sini.",
-          "body": "Pembuatan tempatan, jurutera tempatan, sokongan tempatan. Penghantaran 4 minggu, bukan berbulan dari China."
+          "body": "Pembuatan tempatan, jurutera tempatan, sokongan tempatan. Penghantaran dalam 4 minggu, bukan berbulan-bulan dari China."
         },
         {
           "num": "02",
-          "title": "Automasi hujung-ke-hujung.",
-          "body": "Pelabel, pembungkus, cetakan 3D, MES & SCADA — direka sebagai satu penyelesaian, bukan cantuman."
+          "title": "Automasi menyeluruh.",
+          "body": "Pelabelan, pembungkusan, cetakan 3D, MES & SCADA — direka sebagai satu penyelesaian, bukan komponen yang disambung kemudian."
         },
         {
           "num": "03",
-          "title": "Khusus secara lalai.",
-          "body": "Setiap lantai berbeza. Kami mereka mengikut bekas, kelajuan, dan barisan sedia ada anda."
+          "title": "Tersuai sejak awal.",
+          "body": "Setiap kilang berbeza. Kami mereka bentuk mengikut bekas, kapasiti pengeluaran dan barisan sedia ada anda."
         }
       ]
     },
     "categories": {
       "labelling": "Mesin Pelabel",
-      "packaging": "Mesin Pembungkus",
-      "automation": "Pencetak 3D & Automasi Khusus"
+      "packaging": "Mesin Pembungkusan",
+      "automation": "Pencetak 3D & Automasi Tersuai"
     },
     "whatWeMake": {
       "eyebrow": "Apa yang kami buat",
-      "headingLine1": "Tiga keluarga,",
-      "headingLine2": "satu lantai kejuruteraan.",
+      "headingLine1": "Tiga kategori,",
+      "headingLine2": "satu kilang.",
       "viewLabel": "{n, plural, =0 {Lihat rangkaian} other {Lihat # mesin}}"
     },
     "familySummaries": {
-      "labelling": "Pengaplikasi pelekat sendiri untuk setiap bekas — atas, sisi, balut keliling, cetak-dan-tampal, dan sistem tersuai.",
-      "packaging": "Pengedap jalur berterusan yang dibina untuk barisan pengeluaran Malaysia.",
-      "automation": "Pencetakan 3D siri AR dan automasi tersuai untuk prototaip dan pengeluaran kecil."
+      "labelling": "Aplikator label pelekat untuk setiap jenis bekas — atas, sisi, balut keliling, cetak & tampal, dan sistem tersuai.",
+      "packaging": "Mesin pengedap jalur berterusan yang dibina untuk barisan pengeluaran di Malaysia.",
+      "automation": "Pencetakan 3D siri AR dan automasi tersuai untuk prototaip dan pengeluaran kuantiti kecil."
     },
     "hyperscroll": {
       "eyebrow": "Mesin pilihan",
@@ -84,7 +84,7 @@
         "PELABELAN",
         "PEMBUNGKUSAN",
         "AUTOMASI",
-        "PRESISI",
+        "KETEPATAN",
         "SELANGOR",
         "DIBINA DI SINI"
       ]
@@ -92,17 +92,17 @@
     "showcaseAccordion": {
       "eyebrow": "Galeri pameran",
       "heading": "Lima pilihan utama.",
-      "hint": "Tuding untuk kembang · ← → untuk melangkah",
+      "hint": "Tuding untuk kembangkan · ← → untuk beralih",
       "origin": "Dibina di Selangor",
-      "metaFamily": "Keluarga",
+      "metaFamily": "Kategori",
       "metaPhotos": "Foto",
       "metaSupport": "Sokongan",
       "supportValue": "Tempatan",
       "viewMachine": "Lihat mesin"
     },
     "machineFinderCta": {
-      "title": "Tidak pasti mesin yang sesuai?",
-      "body": "Terangkan produk dan barisan anda. Kami akan cadangkan mesin yang tepat, konfigurasi, dan tempoh penghantaran.",
+      "title": "Tidak pasti mesin mana yang sesuai?",
+      "body": "Terangkan produk dan barisan pengeluaran anda. Kami akan cadangkan mesin, konfigurasi dan tempoh penghantaran yang sesuai.",
       "cta": "Mulakan Pencari Mesin"
     },
     "faq": {
@@ -114,56 +114,56 @@
         },
         {
           "q": "Adakah anda menyediakan pemasangan?",
-          "a": "Ya. Setiap mesin termasuk pemasangan di tapak, integrasi barisan, dan latihan operator merentas Semenanjung Malaysia, Sabah, dan Sarawak."
+          "a": "Ya. Setiap mesin disertakan dengan pemasangan di tapak, integrasi barisan dan latihan operator di seluruh Semenanjung Malaysia, Sabah dan Sarawak."
         },
         {
-          "q": "Apakah jaminannya?",
-          "a": "Dua tahun alat ganti dan tenaga kerja, dengan pelan perlindungan lanjutan pilihan sehingga lima tahun."
+          "q": "Apakah waranti yang diberikan?",
+          "a": "Waranti dua tahun untuk alat ganti dan upah kerja, dengan pelan perlindungan lanjutan pilihan sehingga lima tahun."
         },
         {
           "q": "Adakah konfigurasi tersuai disediakan?",
-          "a": "Ya — setiap mesin boleh disesuaikan dengan bentuk bekas, sasaran kelajuan, bahan label, dan topologi barisan sedia ada. Bawa sampel ke lantai kilang Seri Kembangan — kami akan mereka mengikut realiti anda."
+          "a": "Ya. Setiap mesin boleh disesuaikan dengan bentuk bekas, sasaran kapasiti, bahan label dan susun atur barisan sedia ada anda. Bawa sampel ke kilang kami di Seri Kembangan — kami akan mereka bentuk mengikut keperluan sebenar anda."
         },
         {
           "q": "Adakah anda mengendalikan dokumentasi eksport?",
-          "a": "Ya — kami menghantar merentas ASEAN dengan dokumentasi CE, SIRIM, dan asal penuh."
+          "a": "Ya. Kami menghantar ke seluruh ASEAN dengan dokumentasi penuh untuk CE, SIRIM dan negara asal."
         },
         {
-          "q": "Bekas apa yang disokong oleh pelabel anda?",
-          "a": "Bulat, bujur, segi empat, kerucut, dan bentuk khusus dari 30mm hingga 250mm diameter. Pelabelan balut, depan-belakang, atas, dan bawah disokong."
+          "q": "Bekas apa yang boleh dilabel oleh mesin anda?",
+          "a": "Bentuk bulat, bujur, segi empat, kon dan tersuai berdiameter 30mm hingga 250mm. Pelabelan balut keliling, depan dan belakang, atas dan bawah semuanya disokong."
         }
       ]
     },
     "ctaFooter": {
-      "eyebrow": "Tamat siaran · Hubungi kami",
-      "title": "Sedia untuk berbual?",
+      "eyebrow": "Hubungi kami",
+      "title": "Sedia untuk berbincang?",
       "quote": "Dapatkan sebut harga",
       "tour": "Jadualkan lawatan kilang",
       "whatsapp": "WhatsApp kami",
-      "whatsappMsg": "Hi Auraplex."
+      "whatsappMsg": "Hai Auraplex."
     },
     "carousel": {
-      "eyebrow": "Lantai kilang, berputar",
+      "eyebrow": "Mesin dari kilang kami",
       "h2": "Lapan mesin. Satu pusingan.",
-      "hint": "Tuding untuk jeda · klik mana-mana mesin untuk buka",
+      "hint": "Tuding untuk jeda · klik mana-mana mesin untuk membukanya",
       "cta": "Lihat semua 28"
     },
     "manifesto": {
       "eyebrow": "Auraplex · Seri Kembangan",
-      "title": "Presisi bukan ciri tambahan.",
-      "body": "Ia asas setiap mesin yang keluar dari lantai kami. Dibina di sini. Diservis di sini. Direka untuk tahan lebih lama daripada talian pengeluaran.",
+      "title": "Ketepatan bukan ciri tambahan.",
+      "body": "Ia asas setiap mesin yang keluar dari kilang kami. Dibina di sini. Diservis di sini. Direka untuk tahan lebih lama daripada barisan pengeluaran anda.",
       "region": "Selangor · Malaysia · ASEAN"
     },
     "showcase": {
       "eyebrow": "02 / Katalog",
-      "h2Line1": "Tiga keluarga.",
+      "h2Line1": "Tiga kategori.",
       "h2Line2": "Satu janji: dibina di sini.",
-      "familyLabel": "Keluarga"
+      "familyLabel": "Kategori"
     },
     "featured": {
-      "eyebrow": "Pilihan · Mesin",
+      "eyebrow": "Mesin · Pilihan",
       "h2": "Dibina sendiri di Selangor. Difoto di lantai kilang.",
-      "body": "Setiap mesin dalam katalog direka di sini di Malaysia, diuji pada barisan pengeluaran sebenar, dan disokong oleh pasukan tempatan dalam bahasa yang difahami lantai anda.",
+      "body": "Setiap mesin dalam katalog direka di Malaysia, diuji pada barisan pengeluaran sebenar, dan disokong oleh pasukan tempatan dalam bahasa yang digunakan di kilang anda.",
       "viewMachine": "Lihat mesin",
       "totalLabel": "{count} mesin dalam katalog",
       "browseAll": "Lihat katalog penuh"
@@ -171,26 +171,26 @@
     "narrative": {
       "dateline": "Seri Kembangan · Selangor",
       "s1Line1": "Satu mesin.",
-      "s1Line2": "Diterangkan dalam pergerakan.",
-      "inMotion": "Dalam pergerakan / {machineName}",
+      "s1Line2": "Dilihat semasa beroperasi.",
+      "inMotion": "Sedang beroperasi / {machineName}",
       "specs": {
         "container": "Bekas",
         "containerValue": "30 – 250 mm Ø",
-        "vision": "Penglihatan",
+        "vision": "Visi",
         "visionValue": "Pengesanan 1 ms",
         "labelFeed": "Suapan label",
         "labelFeedValue": "dipacu servo",
-        "throughput": "Kelajuan",
+        "throughput": "Kapasiti",
         "throughputValue": "120 unit/min berterusan",
-        "reject": "Reject",
-        "rejectValue": "kendalian auto-penyelewengan",
+        "reject": "Tolakan",
+        "rejectValue": "pengendalian sisihan automatik",
         "output": "Output",
-        "outputValue": "sedia integrasi barisan"
+        "outputValue": "sedia untuk integrasi barisan"
       },
       "labelGraphic": "Auraplex · Buatan Malaysia",
       "counter": "daripada 28 mesin",
       "closerLine1": "28 mesin.",
-      "closerLine2": "Satu lantai.",
+      "closerLine2": "Satu kilang.",
       "closerCta": "Lihat semua"
     },
     "testimonials": {
@@ -213,31 +213,31 @@
           "author": "Pameran · 2022–2024"
         },
         {
-          "quote": "Jurutera tempatan, alat ganti yang boleh dicapai, servis yang boleh dihubungi.",
+          "quote": "Jurutera tempatan, alat ganti yang boleh diambil sendiri, servis yang mudah dihubungi.",
           "author": "Dibina di Malaysia"
         }
       ]
     },
     "zoomA": {
-      "eyebrow": "Presisi · dibina di Selangor",
+      "eyebrow": "Ketepatan · direka di Selangor",
       "h2Line1": "Direka",
-      "h2Line2": "di lantai ini.",
-      "body": "Mekanikal, elektrikal, kawalan, pemasangan — semuanya di bawah satu bumbung di Seri Kembangan. Tiada rebrand, tiada kejuruteraan luar."
+      "h2Line2": "di kilang ini.",
+      "body": "Mekanikal, elektrikal, kawalan, pemasangan — semuanya di bawah satu bumbung di Seri Kembangan. Tiada penjenamaan semula, tiada kejuruteraan daripada pihak luar."
     },
     "zoomB": {
-      "eyebrow": "Penglihatan · pemeriksaan bersepadu",
-      "h2Line1": "Penolakan",
-      "h2Line2": "gred penglihatan.",
-      "body": "Pemeriksaan penglihatan bersepadu pada barisan Custom Top Labelling — dibina dan ditala di lantai kilang kami di Seri Kembangan."
+      "eyebrow": "Visi · pemeriksaan bersepadu",
+      "h2Line1": "Pemeriksaan",
+      "h2Line2": "dengan sistem visi.",
+      "body": "Pemeriksaan visi bersepadu pada barisan pelabel atas tersuai — dibina dan ditala di kilang kami di Seri Kembangan."
     },
     "valueProp02": {
       "label": "Di bawah satu bumbung",
       "items": [
-        "Pelabelan pelekat sendiri",
+        "Pelabelan label pelekat",
         "Mesin pembungkusan",
         "Cetakan & imbasan 3D",
         "Penyelesaian MES & SCADA",
-        "Automasi khusus"
+        "Automasi tersuai"
       ],
       "leadTimeLabel": "Tempoh penghantaran biasa",
       "leadTimeUnit": " minggu"
@@ -245,7 +245,7 @@
   },
   "products": {
     "title": "Mesin pelabel & pembungkusan",
-    "subtitle": "Direka untuk realiti pengeluaran ASEAN.",
+    "subtitle": "Direka untuk keadaan sebenar pengeluaran di ASEAN.",
     "filters": {
       "category": "Kategori",
       "speed": "Kelajuan",
@@ -264,13 +264,13 @@
       "Cetak & Tampal",
       "Dibina di Selangor",
       "28 Mesin",
-      "Sedia ASEAN"
+      "Sedia untuk ASEAN"
     ],
-    "marqueeText": "PRESISI · DIREKA · DI SELANGOR",
+    "marqueeText": "KETEPATAN · DIREKA · DI SELANGOR",
     "categories": {
       "all": "Semua",
       "labelling": "Pelabel",
-      "packaging": "Pembungkus",
+      "packaging": "Pembungkusan",
       "automation": "Automasi"
     },
     "sortLabel": "Susun",
@@ -286,38 +286,38 @@
     "priceOnRequest": "Harga atas permintaan",
     "perMonth": "/bln",
     "perMonthLong": "sebulan",
-    "noMatch": "Tiada mesin sepadan dengan penapis ini",
+    "noMatch": "Tiada mesin yang sepadan dengan penapis ini",
     "seeAll": "Lihat semua mesin",
     "detail": {
       "categoryEyebrowSpeedSuffix": "unit/min",
-      "noPhotoEyebrow": "Di lantai kilang · foto belum tersedia",
-      "noPhotoBody": "Mesin {family} ini dibina dan diservis dari lantai kilang kami di Seri Kembangan. Bercakap dengan jurutera di bawah untuk foto, lukisan dan spesifikasi tersuai.",
+      "noPhotoEyebrow": "Di kilang · foto belum tersedia",
+      "noPhotoBody": "Mesin {family} ini dibina dan diservis dari kilang kami di Seri Kembangan. Hubungi jurutera kami di bawah untuk foto, lukisan dan spesifikasi yang disesuaikan.",
       "summaryHeading": "Spesifikasi",
-      "specsFallback": "Spesifikasi penuh untuk mesin ini — lengkung kelajuan, kesesuaian bekas, dimensi, keperluan kuasa dan udara — tersedia atas permintaan. Minta spesifikasi di atas atau berbincang dengan jurutera untuk pecahan yang disesuaikan.",
+      "specsFallback": "Spesifikasi penuh mesin ini — keluk kapasiti, kesesuaian bekas, dimensi, serta keperluan kuasa dan udara — tersedia atas permintaan. Minta spesifikasi di atas atau berbincang dengan jurutera untuk butiran yang disesuaikan.",
       "fromLabel": "Dari",
       "quoteOnRequest": "Sebut harga atas permintaan",
       "getQuote": "Dapatkan sebut harga",
       "openConfigurator": "Konfigurator 3D",
       "whatsapp": "WhatsApp",
-      "whatsappMsg": "Berminat dengan {name}",
+      "whatsappMsg": "Saya berminat dengan {name}",
       "featuresEyebrow": "Ciri-ciri",
-      "talkToEngineerEyebrow": "Berbual dengan jurutera",
+      "talkToEngineerEyebrow": "Berbincang dengan jurutera",
       "getDetailedQuote": "Dapatkan sebut harga terperinci.",
       "specSheetTrigger": "Minta spesifikasi",
       "specSheetTitle": "Minta spesifikasi mesin ini",
-      "specSheetBody": "Tinggalkan maklumat anda dan jurutera kami akan menghubungi anda dengan spesifikasi mesin ini: dimensi, kelajuan, kesesuaian bekas dan keperluan pemasangan.",
+      "specSheetBody": "Tinggalkan maklumat anda dan jurutera kami akan menghubungi anda dengan spesifikasi mesin ini: dimensi, kapasiti, kesesuaian bekas dan keperluan pemasangan.",
       "specSheetSent": "Permintaan diterima. Jurutera kami akan menghubungi anda dengan spesifikasi mesin ini.",
       "pricingLabel": "Harga",
       "pricingValue": "Sebut harga ikut barisan",
-      "pricingNote": "Diberi harga mengikut bekas dan hasil pengeluaran anda — biasanya dalam 1 hari bekerja.",
+      "pricingNote": "Harga ditetapkan mengikut bekas dan kapasiti pengeluaran anda — biasanya dalam 1 hari bekerja.",
       "quickSpec": {
-        "family": "Keluarga",
+        "family": "Kategori",
         "origin": "Asal",
         "originValue": "Seri Kembangan, MY",
-        "photography": "Fotografi",
+        "photography": "Foto",
         "shots": "{n} foto",
         "pending": "Belum ada",
-        "leadTime": "Masa penghantaran",
+        "leadTime": "Tempoh penghantaran",
         "leadTimeValue": "Atas permintaan",
         "support": "Sokongan",
         "supportValue": "Pemasangan & alat ganti tempatan",
@@ -333,28 +333,28 @@
         "support": "Sokongan",
         "supportValue": "Pemasangan, alat ganti & servis tempatan",
         "built": "Dibina",
-        "builtValue": "Direka, dibuat & diuji sendiri",
+        "builtValue": "Direka, dibuat & diuji di kilang sendiri",
         "view": "Lihat"
       },
       "related": {
-        "moreIn": "Lagi dalam {family}",
-        "heading": "Bandingkan dalam keluarga.",
+        "moreIn": "Mesin {family} lain",
+        "heading": "Bandingkan dalam kategori ini.",
         "viewAll": "Lihat semua",
         "pending": "Belum difoto"
       },
       "gallery": {
         "aria": "Galeri {name}",
-        "showView": "Tunjuk pandangan {n}",
+        "showView": "Tunjuk paparan {n}",
         "showVideo": "Tunjuk video demo",
         "showVideoN": "Tunjuk video demo {n}",
-        "playVideo": "Main video demo",
-        "playVideoN": "Main video demo {n}",
-        "viewSuffix": "pandangan {n}",
+        "playVideo": "Mainkan video demo",
+        "playVideoN": "Mainkan video demo {n}",
+        "viewSuffix": "paparan {n}",
         "countLabel": "Galeri · {images, plural, other {# gambar}}{videos, plural, =0 {} other { · # video}}"
       },
       "video": {
-        "eyebrow": "Di barisan",
-        "heading": "Lihat ia beroperasi.",
+        "eyebrow": "Di barisan pengeluaran",
+        "heading": "Lihat mesin ini beroperasi.",
         "iframeTitle": "{name} — video YouTube"
       },
       "guides": {
@@ -363,22 +363,22 @@
       }
     },
     "applications": {
-      "title": "Layari mengikut aplikasi",
-      "subtitle": "Mula daripada kerja, bukan keluarga mesin.",
+      "title": "Cari mengikut kegunaan",
+      "subtitle": "Mulakan dengan kerja anda, bukan jenis mesin.",
       "items": [
         {
           "title": "Label botol & balang",
-          "body": "Atas, sisi, balut keliling dan cetak-&-tampal untuk bekas bulat dan berbentuk.",
+          "body": "Atas, sisi, balut keliling dan cetak & tampal untuk bekas bulat dan bekas berbentuk lain.",
           "category": "labelling"
         },
         {
-          "title": "Kedap beg & paket",
-          "body": "Pengedapan jalur berterusan untuk barisan pengeluaran.",
+          "title": "Kedap pek & beg",
+          "body": "Pengedapan jalur berterusan yang dibina untuk barisan pengeluaran.",
           "category": "packaging"
         },
         {
-          "title": "Prototaip & larian pendek",
-          "body": "Pencetakan 3D siri AR dan automasi tersuai untuk lekapan dan bahagian.",
+          "title": "Prototaip & kuantiti kecil",
+          "body": "Pencetakan 3D siri AR dan automasi tersuai untuk jig dan komponen.",
           "category": "automation"
         }
       ],
@@ -395,7 +395,7 @@
       "square": "Segi empat"
     },
     "containerSize": "Saiz bekas",
-    "throughput": "Kadar pengeluaran",
+    "throughput": "Kapasiti pengeluaran",
     "unitsPerMin": "unit/min",
     "addOns": "Tambahan",
     "vision": "Sistem visi",
@@ -404,34 +404,34 @@
     "loadingModel": "Memuatkan model…",
     "specShape": "Bentuk",
     "specDiameter": "Diameter",
-    "specThroughput": "Kadar",
+    "specThroughput": "Kapasiti",
     "specVision": "Visi",
     "specReject": "Tolakan",
     "specIntegration": "Integrasi",
     "yes": "Ya",
     "pricingLabel": "Harga",
-    "pricingValue": "Sebut harga per barisan",
+    "pricingValue": "Sebut harga ikut barisan",
     "pricingNote": "Hantar spesifikasi anda — jurutera akan menetapkan harga, biasanya dalam 1 hari bekerja.",
     "sendSpec": "Hantar spesifikasi & dapatkan sebut harga",
-    "copyLink": "Salin pautan boleh kongsi",
+    "copyLink": "Salin pautan untuk dikongsi",
     "linkCopied": "Pautan disalin",
     "previewSoonBadge": "Pratonton 3D akan datang",
-    "previewSoonBody": "Model interaktif untuk {productName} sedang dihasilkan. Terangkan barisan anda di sebelah kiri — hantar spesifikasi dan jurutera akan menyebut harganya.",
+    "previewSoonBody": "Model interaktif untuk {productName} sedang dihasilkan. Terangkan barisan anda di sebelah kiri — hantar spesifikasi dan jurutera akan memberikan sebut harga.",
     "summaryContainer": "bekas {shape}",
     "summaryThroughput": "sasaran {n} unit/min",
     "metaTitle": "Konfigurasikan {name} — Auraplex",
-    "metaDescription": "Terangkan barisan anda — bekas, kadar pengeluaran, tambahan — dan hantar spesifikasi kepada jurutera Auraplex untuk sebut harga."
+    "metaDescription": "Terangkan barisan anda — bekas, kapasiti pengeluaran, tambahan — dan hantar spesifikasi kepada jurutera Auraplex untuk sebut harga."
   },
   "forms": {
     "errors": {
-      "summary": "Sila semak medan yang ditandakan.",
+      "summary": "Sila semak ruangan yang ditandakan.",
       "name": "Sila masukkan nama anda (sekurang-kurangnya 2 aksara).",
       "email": "Sila masukkan alamat e-mel yang sah.",
       "phone": "Sila masukkan nombor telefon yang sah, contohnya 012-345 6789.",
       "message": "Sila tulis mesej antara 10 hingga 2,000 aksara.",
       "cv": "Sila masukkan pautan penuh yang bermula dengan https://",
-      "generic": "Sila semak medan ini.",
-      "sendFailed": "Tidak dapat menghantar sekarang. Sila cuba lagi atau WhatsApp kami.",
+      "generic": "Sila semak ruangan ini.",
+      "sendFailed": "Borang tidak dapat dihantar sekarang. Sila cuba lagi atau WhatsApp kami.",
       "company": "Sila masukkan nama syarikat anda (sekurang-kurangnya 2 aksara).",
       "university": "Sila masukkan nama universiti anda (sekurang-kurangnya 2 aksara).",
       "semester": "Sila masukkan semester semasa anda.",
@@ -445,21 +445,21 @@
     "email": "E-mel",
     "message": "Mesej",
     "submit": "Hantar",
-    "thanks": "Terima kasih — kami akan hubungi anda dalam satu hari bekerja.",
+    "thanks": "Terima kasih — kami akan menghubungi anda dalam masa satu hari bekerja.",
     "sending": "Menghantar…",
     "received": "Diterima",
-    "machineFinderWelcome": "Beritahu saya apa yang anda hasilkan dan kelajuan barisan anda. Saya akan padankan dengan mesin yang sesuai.",
+    "machineFinderWelcome": "Beritahu saya produk yang anda hasilkan dan kelajuan barisan pengeluaran anda. Saya akan cadangkan mesin yang sesuai.",
     "machineFinderPlaceholder": "Terangkan produk dan barisan anda…",
     "machineFinderError": "— Sambungan terputus. Cuba lagi, atau WhatsApp kami jika berterusan.",
     "machineFinderAiLabel": "Auraplex AI",
     "machineFinderUserLabel": "Anda",
-    "machineFinderRecommendationIntro": "Berdasarkan keperluan anda, ini adalah cadangan saya:",
-    "machineFinderRecommendation": "Mesin disyorkan",
+    "machineFinderRecommendationIntro": "Berdasarkan keperluan anda, ini cadangan saya:",
+    "machineFinderRecommendation": "Mesin yang disyorkan",
     "machineFinderViewMachine": "Lihat mesin",
     "specSheetCta": "Hantar permintaan",
     "send": "Hantar",
     "intent": {
-      "label": "Apa yang kami boleh bantu?",
+      "label": "Apa yang boleh kami bantu?",
       "options": {
         "quote": "Minta sebut harga",
         "service": "Servis & sokongan",
@@ -470,9 +470,9 @@
       }
     },
     "internship": {
-      "thanks": "Permohonan diterima — kami menyemak setiap CV dalam 5 hari bekerja dan akan membalas.",
+      "thanks": "Permohonan diterima — kami menyemak setiap CV dalam masa 5 hari bekerja dan akan membalas sama ada anda diterima atau tidak.",
       "submit": "Hantar permohonan",
-      "fieldLabel": "Disiplin yang mana?",
+      "fieldLabel": "Bidang yang mana?",
       "fields": {
         "mechanical": "Mekanikal",
         "electrical": "Elektrikal",
@@ -485,22 +485,22 @@
       "university": "Universiti",
       "semester": "Semester semasa",
       "semesterHelper": "cth. Tahun 3 Sem 1, atau Tahun 4 Sem 2",
-      "startDate": "Tarikh mula terawal",
+      "startDate": "Tarikh mula paling awal",
       "startDateHelper": "cth. Januari 2027, atau \"secepat mungkin\"",
       "durationMonths": "Tempoh (bulan)",
       "cvUrl": "Pautan CV",
-      "cvUrlHelper": "Drive, Dropbox, GitHub — mana-mana yang boleh dikongsi",
+      "cvUrlHelper": "Drive, Dropbox, GitHub — apa-apa pautan yang boleh dikongsi",
       "portfolioUrl": "Portfolio / GitHub (pilihan)",
-      "portfolioUrlHelper": "Pautan kepada projek, disertasi atau repo anda",
+      "portfolioUrlHelper": "Pautan ke projek, disertasi atau repo anda",
       "motivation": "Mengapa Auraplex?",
-      "motivationHelper": "Mesin atau masalah apa yang anda ingin sentuh? 2–3 ayat sudah memadai."
+      "motivationHelper": "Mesin atau masalah apa yang anda ingin kerjakan? 2–3 ayat sudah memadai."
     },
     "machineFinderStarterLabel": "Cuba salah satu",
     "machineFinderStarters": [
-      "Kami membotolkan sos 500 ml dan perlukan label wrap-around pada ~40 unit/min.",
-      "Balang kosmetik bulat, label atas, larian pendek dengan kerap menukar produk.",
-      "Mengimpal beg pada barisan berterusan — mesin pembungkusan apa yang sesuai?",
-      "Kami mahu membuat prototaip lekapan secara dalaman dengan pencetakan 3D."
+      "Kami membotolkan sos 500 ml dan memerlukan label balut keliling pada ~40 unit/min.",
+      "Balang kosmetik bulat, label atas, kuantiti kecil dan kerap bertukar produk.",
+      "Mengedap pek pada barisan berterusan — mesin pembungkusan mana yang sesuai?",
+      "Kami mahu membuat prototaip jig sendiri dengan pencetakan 3D."
     ],
     "machineFinderRateLimited": "Anda menghantar terlalu banyak soalan dalam masa singkat. Sila tunggu seminit dan cuba lagi, atau WhatsApp pasukan kami.",
     "machineFinderRetry": "Cuba lagi",
@@ -521,7 +521,7 @@
     "privacy": "Privasi",
     "terms": "Terma",
     "seoTitle": "Pengeluar mesin pelabel di Malaysia",
-    "seoBody": "Auraplex Sdn Bhd mereka dan membina mesin pelabel automatik dan separa automatik, aplikator label pelekat, mesin pelabel botol, balut keliling, atas, sisi, depan & belakang serta cetak & lekat, termasuk mesin pengedap dan pembungkusan — di Seri Kembangan, Selangor. Pemasangan, alat ganti dan servis di seluruh Malaysia.",
+    "seoBody": "Auraplex Sdn Bhd mereka bentuk dan membina mesin pelabel automatik dan separa automatik, aplikator label pelekat, mesin pelabel botol, mesin pelabel balut keliling, atas, sisi, depan & belakang serta cetak & tampal, dan juga mesin pengedap jalur dan mesin pembungkusan — di Seri Kembangan, Selangor. Pemasangan, alat ganti dan servis di seluruh Malaysia.",
     "seoAreas": "Berkhidmat di Selangor, Kuala Lumpur, Putrajaya, Negeri Sembilan, Melaka, Johor, Pulau Pinang, Perak, Kedah, Pahang, Terengganu, Kelantan, Sabah, Sarawak dan Labuan.",
     "popular": "Mesin popular",
     "copyright": "© {year} Auraplex SDN BHD. Hak cipta terpelihara."
@@ -535,13 +535,13 @@
     "nextMachine": "Mesin seterusnya",
     "thinking": "Sedang berfikir",
     "language": "Bahasa",
-    "dragToSpin": "seret untuk pusing",
-    "dragToRotate": "Seret untuk putar",
+    "dragToSpin": "seret untuk memutarkannya",
+    "dragToRotate": "Seret untuk memutarkannya",
     "machinesCount": "{n, plural, other {# mesin}}",
     "whatsapp": "WhatsApp",
     "whatsappAria": "WhatsApp kami",
-    "whatsappDefaultMsg": "Hi Auraplex, saya ingin mengetahui lebih lanjut tentang mesin anda.",
-    "menuToggle": "Togol menu",
+    "whatsappDefaultMsg": "Hai Auraplex, saya ingin mengetahui lebih lanjut tentang mesin anda.",
+    "menuToggle": "Buka/tutup menu",
     "search": "Cari",
     "disciplines": [
       {
@@ -550,7 +550,7 @@
       },
       {
         "role": "Elektrikal",
-        "focus": "PLC, sensor, motor, sistem penglihatan."
+        "focus": "PLC, sensor, motor, sistem visi."
       },
       {
         "role": "Kawalan",
@@ -558,77 +558,77 @@
       },
       {
         "role": "Pemasangan",
-        "focus": "Pentauliahan di tapak merentas ASEAN."
+        "focus": "Pentauliahan di tapak di seluruh ASEAN."
       },
       {
         "role": "Servis",
-        "focus": "Respons, saluran alat ganti, latihan operator."
+        "focus": "Respons, bekalan alat ganti, latihan operator."
       },
       {
         "role": "R&D",
-        "focus": "Rig khusus, pembuatan aditif siri AR."
+        "focus": "Sistem tersuai, pembuatan tambahan siri AR."
       }
     ],
     "close": "Tutup",
     "searchPlaceholder": "Cari mesin, kajian kes…",
     "searchNoMatches": "Tiada padanan",
     "loading": "Memuatkan",
-    "quickContact": "Hubungan pantas",
+    "quickContact": "Hubungi segera",
     "homeAria": "Laman utama Auraplex",
-    "callAria": "Hubungi {phone}",
+    "callAria": "Telefon {phone}",
     "sound": "Bunyi",
     "searchHint": "Hasil dipaparkan di bawah semasa anda menaip.",
     "searchResults": "{count, plural, other {# hasil}}",
-    "whatsappProductMsg": "Hi Auraplex, saya berminat dengan {name}. {url}",
+    "whatsappProductMsg": "Hai Auraplex, saya berminat dengan {name}. {url}",
     "breadcrumbAria": "Laluan navigasi",
     "pauseMotion": "Jeda gerakan",
     "playMotion": "Mainkan gerakan"
   },
   "page2026": {
-    "eyebrow": "Ulasan Tahun · 2026",
+    "eyebrow": "Ulasan Tahunan · 2026",
     "hudLabel": "AURAPLEX // ULASAN 2026",
-    "coverageAria": "Liputan mesin Auraplex mengalir dari Selangor merentasi Malaysia, ASEAN dan Asia-Pasifik",
+    "coverageAria": "Liputan mesin Auraplex dari Selangor ke seluruh Malaysia, ASEAN dan Asia-Pasifik",
     "range": {
-      "eyebrow": "Rangkaian, 2026",
+      "eyebrow": "Rangkaian mesin, 2026",
       "h2Line1": "{count} mesin,",
-      "h2Line2": "tiga keluarga.",
+      "h2Line2": "tiga kategori.",
       "centerLabel": "mesin",
       "labelling": "Pelabelan",
       "automation": "Automasi",
       "packaging": "Pembungkusan",
-      "whereEyebrow": "Di mana ia beroperasi"
+      "whereEyebrow": "Di mana mesin kami beroperasi"
     },
     "sphereSlides": [
       {
         "title": "Direka di Selangor",
-        "desc": "Setiap mesin direka, dibina dan diuji di lantai Seri Kembangan kami."
+        "desc": "Setiap mesin direka, dibina dan diuji di kilang kami di Seri Kembangan."
       },
       {
         "title": "Dua puluh lapan mesin",
-        "desc": "Pelabelan, pembungkusan dan automasi — satu katalog, dibina untuk barisan ASEAN."
+        "desc": "Pelabelan, pembungkusan dan automasi — satu katalog, dibina untuk barisan pengeluaran ASEAN."
       },
       {
-        "title": "Kepersisan, berulang",
-        "desc": "Pengaplikasi tepat paksi ditala kepada bentuk bekas dan hasil pengeluaran anda."
+        "title": "Ketepatan yang berulang",
+        "desc": "Aplikator berpaksi tepat yang ditala mengikut bentuk bekas dan kapasiti pengeluaran anda."
       },
       {
         "title": "Sokongan tempatan",
-        "desc": "Pemasangan, latihan dan alat ganti daripada jurutera yang sama yang membinanya."
+        "desc": "Pemasangan, latihan dan alat ganti daripada jurutera yang membina mesin itu sendiri."
       }
     ],
     "h1Line1": "2026 di lantai kilang.",
-    "h1Line2": "Setahun dalam mesin.",
-    "lede": "Kami membina mesin pelabelan, pembungkusan dan automasi — dua puluh lapan dalam katalog — direka, dibina dan diuji di lantai kilang kami di Seri Kembangan, dan dipamerkan merentas ASEAN di MIMF dan Metaltech. Inilah tahunnya, mengikut urutan ia berlaku.",
-    "filedFromLabel": "Difailkan dari",
+    "h1Line2": "Setahun bersama mesin.",
+    "lede": "Kami membina mesin pelabel, mesin pembungkusan dan mesin automasi — dua puluh lapan dalam katalog — yang direka, dibina dan diuji di kilang kami di Seri Kembangan, dan dipamerkan merentas ASEAN di MIMF dan Metaltech. Inilah kisah tahun ini, mengikut urutan.",
+    "filedFromLabel": "Dilaporkan dari",
     "filedFromValue": "Seri Kembangan, Selangor\nMalaysia",
-    "industriesLabel": "Industri disokong — 2026",
+    "industriesLabel": "Industri yang dilayani — 2026",
     "industries": [
       "Makanan & Minuman",
       "Farmaseutikal",
       "Peranti Perubatan",
       "Kosmetik",
       "Percetakan",
-      "Acuan Plastik",
+      "Pengacuan Plastik",
       "Logistik",
       "Bakeri",
       "Minyak Pelincir",
@@ -637,7 +637,7 @@
     "work": {
       "eyebrow": "§ 01 / Kerja",
       "h2Line1": "{count, plural, =1 {Satu} =2 {Dua} =3 {Tiga} =4 {Empat} =5 {Lima} other {#}} mesin yang",
-      "h2Line2": "mentakrifkan tahun ini.",
+      "h2Line2": "mencorakkan tahun ini.",
       "coverLabel": "Mesin utama",
       "open": "Buka"
     },
@@ -645,39 +645,39 @@
       "eyebrow": "§ 02 / Apa kata pembeli",
       "h2": "Perkataan yang paling kerap kami dengar.",
       "words": [
-        "presisi",
+        "tepat",
         "tempatan",
         "dibina di sini",
         "bersepadu",
-        "balut-sekeliling",
-        "khusus",
+        "balut keliling",
+        "tersuai",
         "boleh diukur",
         "penghantaran pantas",
         "boleh dipercayai",
         "boleh diservis",
-        "pindahan haba",
-        "dua-sisi",
-        "tekanan sudut",
+        "pindah terma",
+        "dua sisi",
+        "tekan sudut",
         "Selangor",
-        "cetak & sapu",
+        "cetak & tampal",
         "flexy",
-        "continuous-band",
+        "jalur berterusan",
         "siri AR",
         "direka",
         "empat minggu"
       ]
     },
     "stats": {
-      "eyebrow": "§ 03 / Tahun, dalam angka",
-      "h2Line1": "Sesetengahnya",
-      "h2Line2": "membanggakan.",
-      "h2Line3": "Sesetengahnya hanya fakta.",
+      "eyebrow": "§ 03 / Tahun ini dalam angka",
+      "h2Line1": "Sebahagiannya",
+      "h2Line2": "kami banggakan.",
+      "h2Line3": "Selebihnya fakta semata-mata.",
       "items": [
         {
           "label": "mesin dalam katalog"
         },
         {
-          "label": "keluarga kejuruteraan"
+          "label": "kategori mesin"
         },
         {
           "label": "mesin difoto di lantai kilang"
@@ -686,7 +686,7 @@
           "label": "pameran sejak 2022"
         },
         {
-          "label": "negeri Malaysia dilayan"
+          "label": "negeri di Malaysia yang dilayani"
         },
         {
           "label": "anugerah inovasi · MIMF 2024"
@@ -695,7 +695,7 @@
           "label": "bahasa — EN · BM · ZH"
         },
         {
-          "label": "kawalan luar sumber"
+          "label": "kawalan daripada pihak luar"
         }
       ]
     },
@@ -704,7 +704,7 @@
       "h2Line1": "Cukup kecil",
       "h2Line2": "untuk mengenali",
       "h2Line3": "barisan anda.",
-      "body": "Enam disiplin kejuruteraan dalam satu lantai kilang. Setiap mesin yang keluar dari bangunan ini telah disentuh oleh kesemuanya."
+      "body": "Enam bidang kejuruteraan dalam satu kilang. Setiap mesin yang keluar dari bangunan ini telah melalui kesemuanya."
     },
     "timeline": {
       "eyebrow": "§ 05 / Mesin demi mesin",
@@ -712,30 +712,30 @@
       "h2Line2": "Dibina di sini, mengikut pesanan."
     },
     "founder": {
-      "eyebrow": "§ 06 / Nota dari lantai kilang",
-      "lead": "Apabila kami memulakan Auraplex, kami membuat satu keputusan yang membentuk setiap mesin sejak itu: bina di sini.",
-      "leadSub": "Tiada penjenamaan semula dari Wenzhou. Tiada kawalan diluar-sumber. Tiada penghantaran laut 14 minggu untuk alat ganti yang anda perlukan semalam.",
-      "p1": "Membina di sini adalah yang membayar balik kepada pembeli. Pengeluar dengan pelabel tersekat mendapat jurutera Auraplex di lantai kilang dengan alat ganti yang betul — bukan tiket sokongan dan anggaran penghantaran dari luar negara. Jurutera tempatan, dan alat ganti yang anda boleh pandu untuk ambil.",
-      "p2": "Merentasi katalog — pelabelan, pembungkusan, automasi dan rig tersuai — setiap mesin direka, dibina dan diuji di lantai kilang kami di Seri Kembangan oleh pasukan yang sama yang memasang dan menyelenggarakannya. Pasukan R&D dan pasukan servis berkongsi lantai, jadi pembetulan cepat dan nyata.",
-      "p3": "Pada 2026, kerja itu diiktiraf di Malaysia International Machinery Fair sebagai syarikat terbaik untuk inovasi. Kami memberi tumpuan lebih kepada rig tersuai sepenuhnya — dibina di sini, disokong oleh jurutera yang pengurus loji anda boleh panggil dengan nama.",
+      "eyebrow": "§ 06 / Catatan dari kilang",
+      "lead": "Ketika memulakan Auraplex, kami membuat satu keputusan yang membentuk setiap mesin sejak itu: bina di sini.",
+      "leadSub": "Tiada penjenamaan semula dari Wenzhou. Tiada kawalan daripada pihak luar. Tiada penghantaran laut 14 minggu untuk alat ganti yang anda perlukan semalam.",
+      "p1": "Pembinaan di sini memberi pulangan kepada pembeli. Pengeluar yang mesin pelabelnya tersekat mendapat jurutera Auraplex di kilangnya dengan alat ganti yang betul — bukan tiket sokongan dan anggaran penghantaran dari luar negara. Jurutera tempatan, dan alat ganti yang boleh anda ambil sendiri.",
+      "p2": "Bagi seluruh katalog — pelabelan, pembungkusan, automasi dan sistem tersuai — setiap mesin direka, dibina dan diuji di kilang kami di Seri Kembangan oleh pasukan yang sama yang memasang dan menservisnya. Pasukan R&D dan pasukan servis bekerja di kilang yang sama, jadi masalah diselesaikan dengan cepat dan betul.",
+      "p3": "Pada tahun 2026, hasil kerja itu mendapat pengiktirafan syarikat terbaik untuk inovasi di Malaysia International Machinery Fair. Kami kini memberi lebih tumpuan kepada sistem tersuai untuk barisan penuh — dibina di sini, disokong oleh jurutera yang dikenali namanya oleh pengurus kilang anda.",
       "signature": "— Pasukan kejuruteraan Auraplex",
       "ctaPrimary": "Hubungi jurutera",
       "ctaWhatsapp": "WhatsApp kami",
-      "ctaWhatsappMsg": "Lihat ulasan tahun 2026 — ingin berbual tentang mesin."
+      "ctaWhatsappMsg": "Saya telah melihat ulasan tahun 2026 dan ingin berbincang tentang mesin."
     },
     "catalogue": {
       "eyebrow": "§ 07 / Katalog penuh",
       "h2Line1": "Setiap mesin yang kami hantar",
       "h2Line2": "tahun ini.",
-      "browse": "Layari katalog",
+      "browse": "Lihat katalog",
       "summary": "{total} mesin · {photo} difoto di lantai kilang · 3 kategori",
       "pending": "Foto\nakan datang"
     },
     "closer": {
-      "eyebrow": "Akhir fail · 2026",
+      "eyebrow": "Penutup · 2026",
       "h2Line1": "Jumpa anda di",
-      "h2Line2": "lantai kilang.",
-      "body": "Lawatan diadakan mingguan. Kopi adalah dari kami. Bawa bekas sampel — kami akan jalankannya pada aplikator terdekat semasa anda menonton.",
+      "h2Line2": "kilang kami.",
+      "body": "Lawatan diadakan setiap minggu. Kopi kami belanja. Bawa bekas sampel — kami akan mengujinya pada aplikator yang paling hampir sesuai sambil anda melihat sendiri.",
       "cta": "Tempah lawatan kilang"
     },
     "coverage": {
@@ -758,53 +758,53 @@
     "about": {
       "trustedBy": {
         "eyebrow": "Pelanggan & rakan kongsi",
-        "footnote": "Merentas makanan, minuman, FMCG dan pelabelan industri — serta pengeluar di seluruh ASEAN."
+        "footnote": "Dalam sektor makanan, minuman, FMCG dan pelabelan industri — serta pengeluar di seluruh ASEAN."
       },
       "eyebrow": "Tentang Auraplex · Seri Kembangan",
       "gallery": {
-        "eyebrow": "Dalam Auraplex",
+        "eyebrow": "Di dalam Auraplex",
         "heading": "Dibina di lantai kilang.",
         "sub": "Direka, dibina dan diuji di Seri Kembangan.",
         "viewAll": "Lihat semua mesin"
       },
       "build": {
         "eyebrow": "Di lantai kilang",
-        "heading": "Tengok kami bina satu.",
-        "iframeTitle": "Bagaimana kami bina mesin Auraplex — video YouTube",
-        "play": "Main video"
+        "heading": "Lihat kami membinanya.",
+        "iframeTitle": "Cara kami membina mesin Auraplex — video YouTube",
+        "play": "Mainkan video"
       },
-      "h1Line1": "Kami mereka mesin",
-      "h1Line2": "untuk lantai yang kami lawati.",
-      "p1": "Auraplex ialah syarikat kejuruteraan di Seri Kembangan, Selangor. Kami mereka, membina, memasang dan menyokong mesin pelabel pelekat sendiri, mesin pembungkusan, pencetak 3D dan automasi khusus untuk pengeluar di seluruh ASEAN — di bawah satu bumbung, dengan satu pasukan.",
-      "p2": "Modelnya mudah. Pengeluar tidak perlukan mesin yang lebih murah — mereka perlukan mesin yang tidak meninggalkan mereka apabila sensor rosak pada malam Selasa. Kami menggaji jurutera sepenuh masa di sini. Alat ganti dihantar dari gudang yang anda boleh pandu ke sana. Panggilan servis mendapat jurutera di lantai, bukan nombor tiket.",
-      "p3": "Katalog meliputi mesin pelabel, mesin pembungkusan, pencetak 3D, penyelesaian MES & SCADA, dan rig automasi tersuai. Apa yang menyatukannya bukanlah keluarga produk — tetapi mereka direka oleh orang yang akan berada di lantai anda pada hari pemasangan, dan dalam panggilan WhatsApp apabila sesuatu perlu diselenggara.",
+      "h1Line1": "Kami mereka bentuk mesin",
+      "h1Line2": "untuk kilang yang kami lawati.",
+      "p1": "Auraplex ialah syarikat kejuruteraan di Seri Kembangan, Selangor. Kami mereka bentuk, membina, memasang dan menyokong mesin pelabel untuk label pelekat, mesin pembungkusan, pencetak 3D dan automasi tersuai untuk pengeluar di seluruh ASEAN — di bawah satu bumbung, dengan satu pasukan.",
+      "p2": "Modelnya mudah. Pengeluar tidak memerlukan mesin yang lebih murah — mereka memerlukan mesin yang tidak membuatkan mereka terkandas apabila sensor rosak pada malam Selasa. Kami menggaji jurutera sepenuh masa di sini. Alat ganti dihantar dari gudang yang boleh anda kunjungi sendiri. Panggilan servis membawa jurutera ke kilang anda, bukan sekadar nombor tiket.",
+      "p3": "Katalog kami meliputi mesin pelabel, mesin pembungkusan, pencetak 3D, penyelesaian MES & SCADA dan sistem automasi tersuai. Yang menyatukannya bukan jenis produk — tetapi orang yang mereka bentuknya, iaitu jurutera yang akan berada di kilang anda pada hari pemasangan, dan dalam panggilan WhatsApp apabila sesuatu perlu diservis.",
       "stat": {
         "catalog": "Mesin dalam katalog",
         "photographed": "Difoto di lantai kilang",
-        "families": "Keluarga kejuruteraan",
-        "disciplines": "Disiplin di bawah satu bumbung"
+        "families": "Kategori mesin",
+        "disciplines": "Bidang di bawah satu bumbung"
       },
       "disciplines": {
         "eyebrow": "Di bawah satu bumbung",
-        "h2Line1": "Enam disiplin.",
-        "h2Line2": "Satu lantai di Seri Kembangan."
+        "h2Line1": "Enam bidang.",
+        "h2Line2": "Satu kilang di Seri Kembangan."
       },
       "tour": {
         "eyebrow": "Lawati kami",
         "h2": "Jadualkan lawatan kilang.",
-        "body": "Cara terpantas untuk memahami mesin Auraplex adalah dengan melihatnya dibina. Berjalan di lantai bersama ketua jurutera kami. Bawa bekas sampel — kami akan jalankannya pada aplikator terdekat semasa anda menonton.",
+        "body": "Cara terpantas untuk memahami mesin Auraplex adalah dengan melihatnya dibina. Lawati kilang bersama ketua jurutera kami. Bawa bekas sampel — kami akan mengujinya pada aplikator yang paling hampir sesuai sambil anda melihat sendiri.",
         "address": "Auraplex SDN BHD · No 5, Jalan BS9/7B, Taman Bukit Serdang, Seksyen 9, 43300 Seri Kembangan, Selangor, Malaysia",
         "book": "Tempah lawatan",
         "whatsapp": "WhatsApp",
-        "whatsappMsg": "Hi — saya ingin menempah lawatan kilang."
+        "whatsappMsg": "Hai — saya ingin menempah lawatan kilang."
       }
     },
     "services": {
-      "eyebrow": "Khidmat",
+      "eyebrow": "Perkhidmatan",
       "carouselEyebrow": "Mesin yang kami pasang & servis",
       "h1Line1": "Kami bukan sekadar menghantar mesin.",
-      "h1Line2": "Kami menghantar barisan yang berfungsi.",
-      "subtitle": "Setiap pemasangan Auraplex termasuk pentauliahan, serahan operator, dan jurutera servis tempatan yang sedia membantu. Empat disiplin, semuanya di bawah satu bumbung di Seri Kembangan.",
+      "h1Line2": "Kami serahkan barisan pengeluaran yang berfungsi.",
+      "subtitle": "Setiap pemasangan Auraplex merangkumi pentauliahan, penyerahan kepada operator, dan jurutera servis tempatan yang sedia dihubungi. Empat bidang, semuanya di bawah satu bumbung di Seri Kembangan.",
       "items": [
         {
           "num": "01",
@@ -814,109 +814,109 @@
             "Tinjauan tapak + semakan keperluan kuasa/udara",
             "Pemasangan mekanikal pada barisan anda",
             "Konfigurasi PLC + HMI",
-            "Serahan kepada operator & penerimaan operasi"
+            "Penyerahan kepada operator & ujian penerimaan operasi"
           ]
         },
         {
           "num": "02",
           "name": "Penyelenggaraan & Pembaikan",
-          "summary": "Saluran alat ganti tempatan + jurutera servis di Semenanjung Malaysia, Sabah dan Sarawak.",
+          "summary": "Bekalan alat ganti tempatan + jurutera servis di Semenanjung Malaysia, Sabah dan Sarawak.",
           "deliverables": [
             "Kontrak penyelenggaraan pencegahan",
-            "Saluran alat ganti (gudang di Selangor)",
-            "Panggilan servis pembaikan",
-            "Khidmat baik pulih untuk pelabel pihak ketiga"
+            "Bekalan alat ganti (gudang di Selangor)",
+            "Servis pembaikan kerosakan",
+            "Servis baik pulih untuk mesin pelabel jenama lain"
           ]
         },
         {
           "num": "03",
           "name": "Latihan",
-          "summary": "Latihan operator + penyelia barisan di lantai kilang anda atau di fasiliti kami di Seri Kembangan.",
+          "summary": "Latihan operator + penyelia barisan di kilang anda atau di kilang kami di Seri Kembangan.",
           "deliverables": [
-            "Latihan serahan operator (termasuk dengan pemasangan)",
-            "Latihan ulangan untuk kakitangan baharu",
+            "Latihan operator semasa penyerahan (termasuk dalam pemasangan)",
+            "Latihan penyegaran untuk kakitangan baharu",
             "Diagnostik peringkat penyelia & pengurusan resipi",
             "Dokumentasi dalam EN / BM / Mandarin atas permintaan"
           ]
         },
         {
           "num": "04",
-          "name": "Automasi Khusus",
-          "summary": "Rig khusus direka untuk bekas, kelajuan atau topologi barisan yang luar biasa.",
+          "name": "Automasi Tersuai",
+          "summary": "Sistem tersuai yang direka untuk bekas, kapasiti atau susun atur barisan yang bukan standard.",
           "deliverables": [
-            "Penemuan + reka bentuk konsep",
+            "Perbincangan awal + reka bentuk konsep",
             "Integrasi mekanikal, elektrikal, kawalan",
-            "Sistem penglihatan/pemeriksaan pilihan",
-            "Dokumentasi & kit alat ganti semasa serahan"
+            "Sistem visi/pemeriksaan pilihan",
+            "Dokumentasi & kit alat ganti semasa penyerahan"
           ]
         }
       ],
       "process": {
-        "eyebrow": "Bagaimana kami membina",
+        "eyebrow": "Cara kami membina",
         "h2Line1": "Tujuh langkah dari",
-        "h2Line2": "panggilan pertama ke sokongan.",
-        "body": "Setiap mesin Auraplex — standard atau khusus — melalui proses tujuh langkah yang sama. Tempoh penghantaran tetap, harga tetap pada sebut harga, tiada perubahan mengejut pertengahan binaan.",
+        "h2Line2": "panggilan pertama hingga sokongan.",
+        "body": "Setiap mesin Auraplex — standard atau tersuai — melalui proses tujuh langkah yang sama. Tempoh penghantaran tetap, harga tetap dalam sebut harga, tiada perubahan pesanan yang mengejut semasa pembinaan.",
         "steps": [
           {
             "num": "01",
-            "name": "Penemuan",
-            "summary": "Bawa sampel bekas, kongsi topologi barisan dan sasaran kelajuan. Kami berjalan di lantai anda (atau anda di kami) dan mengesahkan skop secara bertulis."
+            "name": "Perbincangan Awal",
+            "summary": "Bawa bekas sampel, kongsikan susun atur barisan dan sasaran kapasiti anda. Kami melawat kilang anda (atau anda datang ke kilang kami) dan mengesahkan skop secara bertulis."
           },
           {
             "num": "02",
             "name": "Sebut Harga",
-            "summary": "Sebut harga tetap dalam satu hari bekerja untuk mesin standard, tiga hari untuk khusus. Tempoh penghantaran dikunci secara bertulis — biasanya 4 minggu standard, 8–12 minggu khusus."
+            "summary": "Sebut harga tetap dalam satu hari bekerja untuk mesin standard, tiga hari untuk mesin tersuai. Tempoh penghantaran ditetapkan secara bertulis — biasanya 4 minggu untuk standard, 8–12 minggu untuk tersuai."
           },
           {
             "num": "03",
             "name": "Kejuruteraan",
-            "summary": "Semakan CAD, kunci bil bahan, kelulusan skematik elektrik. Anda lihat lukisan binaan sebelum keluli dipotong."
+            "summary": "Semakan CAD, pemuktamadan senarai bahan, kelulusan skematik elektrik. Anda melihat lukisan pembinaan sebelum keluli dipotong."
           },
           {
             "num": "04",
             "name": "Pembinaan",
-            "summary": "Dipasang di lantai kami di Seri Kembangan. Jurutera yang sama yang merekanya pula yang memasang. Ujian Penerimaan Kilang (FAT) difoto dan dikongsi dengan pasukan anda."
+            "summary": "Dipasang di kilang kami di Seri Kembangan oleh jurutera yang sama yang mereka bentuknya. Ujian Penerimaan Kilang (FAT) difoto dan dikongsi dengan pasukan anda."
           },
           {
             "num": "05",
             "name": "Pemasangan",
-            "summary": "Ditauliahkan di barisan anda oleh jurutera kami. Kami mengurus integrasi barisan, pendawaian sensor, konfigurasi HMI dan tetapan resipi."
+            "summary": "Ditauliahkan di barisan anda oleh jurutera kami. Kami menguruskan integrasi barisan, pendawaian sensor, konfigurasi HMI dan tetapan resipi."
           },
           {
             "num": "06",
             "name": "Latihan",
-            "summary": "Serahan operator + penyelia barisan. Buku panduan dalam EN / BM / Mandarin. Pasukan anda mengesahkan pertukaran sebelum kami pergi."
+            "summary": "Penyerahan kepada operator + penyelia barisan. Buku panduan dalam EN / BM / Mandarin. Pasukan anda sudah mengesahkan pertukaran produk sendiri sebelum kami pulang."
           },
           {
             "num": "07",
             "name": "Sokongan",
-            "summary": "Jaminan dua tahun alat ganti dan tenaga kerja. Jurutera servis tempatan boleh dihubungi melalui telefon. Alat ganti dihantar semalaman merentas Semenanjung Malaysia."
+            "summary": "Waranti dua tahun untuk alat ganti dan upah kerja. Jurutera servis tempatan boleh dihubungi melalui telefon. Alat ganti dihantar semalaman ke seluruh Semenanjung Malaysia."
           }
         ]
       },
       "cta": {
         "h2Line1": "Sudah menggunakan mesin Auraplex?",
-        "h2Line2": "Atau pesaing?",
-        "body": "Kami juga menservis pelabel pihak ketiga. Hantar model dan gambar masalah kepada kami — kami akan sebut harga dalam satu hari bekerja.",
+        "h2Line2": "Atau mesin jenama lain?",
+        "body": "Kami juga menservis mesin pelabel jenama lain. Hantar model dan gambar kerosakan kepada kami — kami akan memberikan sebut harga dalam satu hari bekerja.",
         "primary": "Hubungi pasukan servis",
         "whatsapp": "WhatsApp",
-        "whatsappMsg": "Hi — saya perlukan servis untuk satu mesin. Boleh saya hantar gambar?"
+        "whatsappMsg": "Hai — saya perlukan servis untuk satu mesin. Boleh saya hantar gambar?"
       }
     },
     "careers": {
       "eyebrow": "Kerjaya · Latihan industri",
       "h1Line1": "Bina mesin",
-      "h1Line2": "yang sampai tepat pada masanya.",
-      "subtitle": "Auraplex menggaji jurutera, juruteknik, pemasang dan pakar khidmat merentas enam disiplin di Seri Kembangan. Kami mengambil pekerja apabila kerja menuntutnya — pasukan kecil, pemilikan sebenar.",
+      "h1Line2": "yang siap tepat pada masanya.",
+      "subtitle": "Auraplex menggaji jurutera, juruteknik, pemasang dan pakar servis dalam enam bidang di Seri Kembangan. Kami mengambil pekerja apabila ada keperluan — pasukan kecil, tanggungjawab sebenar.",
       "disciplines": {
-        "eyebrow": "Di mana anda bekerja",
-        "h2": "Enam disiplin. Satu lantai."
+        "eyebrow": "Di mana anda akan bekerja",
+        "h2": "Enam bidang. Satu kilang."
       },
       "internships": {
         "eyebrow": "Latihan industri",
         "h2Line1": "Tiga program.",
         "h2Line2": "Mesin sebenar, barisan sebenar.",
-        "body": "Kami menerima 6–8 pelatih sarjana muda setiap tahun. Anda akan bekerja pada mesin yang sedang dibina sekarang — bukan rig latihan, bukan projek sandbox. Terbuka kepada universiti Malaysia dan pelajar pertukaran ASEAN.",
+        "body": "Kami menerima 6–8 pelatih daripada kalangan pelajar ijazah sarjana muda setiap tahun. Anda akan bekerja pada mesin yang sedang dibina — bukan peralatan latihan, bukan projek percubaan. Terbuka kepada pelajar universiti di Malaysia dan pelajar pertukaran ASEAN.",
         "items": [
           {
             "field": "Kejuruteraan Mekanikal",
@@ -930,59 +930,59 @@
           },
           {
             "field": "Perisian / Kawalan",
-            "work": "Pembangunan HMI, pengurusan resipi, perisian integrasi barisan, penalaan sistem penglihatan.",
+            "work": "Pembangunan HMI, pengurusan resipi, perisian integrasi barisan, penalaan sistem visi.",
             "duration": "12 – 24 minggu"
           }
         ]
       },
       "internshipLink": {
         "eyebrow": "Mencari latihan industri?",
-        "body": "Kami ada halaman khusus untuk permohonan latihan industri — bidang lebih ringkas, FAQ disesuaikan untuk pelajar, dan permohonan dihalakan ke peti masuk pengambilan yang sama.",
+        "body": "Kami ada halaman khusus untuk permohonan latihan industri — borang yang lebih ringkas daripada borang kerjaya, soalan lazim untuk pelajar, dan permohonan dihantar ke peti masuk pengambilan yang sama.",
         "cta": "Pergi ke /internship"
       },
       "faq": {
         "eyebrow": "Soalan lazim latihan industri",
-        "h2": "Soalan yang setiap pemohon tanya.",
+        "h2": "Soalan yang ditanya oleh setiap pemohon.",
         "items": [
           {
             "q": "Adakah latihan industri bergaji?",
-            "a": "Ya. Setiap latihan mempunyai elaun RM bulanan, disahkan secara bertulis pada tawaran. Elaun bergantung kepada disiplin dan tahap kerja."
+            "a": "Ya. Setiap latihan industri mempunyai elaun bulanan dalam RM, disahkan secara bertulis semasa tawaran. Jumlah elaun bergantung pada bidang dan tahap kerja."
           },
           {
-            "q": "Berapa lama program ini?",
-            "a": "3 hingga 6 bulan secara lalai, dengan pilihan untuk dilanjutkan jika anda masih dalam semester. Pelatih yang menonjol selalu beralih kepada separa masa semasa peperiksaan akhir + sepenuh masa selepas tamat pengajian."
+            "q": "Berapa lama tempoh program ini?",
+            "a": "Biasanya 3 hingga 6 bulan, dengan pilihan untuk dilanjutkan jika anda masih dalam semester. Pelatih cemerlang sering beralih kepada kerja separa masa semasa peperiksaan akhir, kemudian sepenuh masa selepas tamat pengajian."
           },
           {
             "q": "Bila saya boleh mula?",
-            "a": "Kami menerima pelatih sepanjang tahun. Pilih tarikh yang sesuai dengan semester anda. Biasanya kami memulakan dua pelatih baharu sebulan jadi anda akan ada sekurang-kurangnya seorang lagi pelatih dalam kohort anda."
+            "a": "Kami menerima pelatih sepanjang tahun. Pilih tarikh yang sesuai dengan semester anda. Kami cuba memulakan dua pelatih baharu setiap bulan, jadi biasanya ada sekurang-kurangnya seorang lagi pelatih dalam kumpulan anda."
           },
           {
-            "q": "Adakah jarak jauh atau di tapak?",
-            "a": "Di tapak kilang kami di Seri Kembangan. Kerja kejuruteraan bermaksud menyentuh mesin sebenar — anda akan memakai but keselamatan, memegang angkup, debug pada HMI."
+            "q": "Adakah latihan ini secara jarak jauh atau di tapak?",
+            "a": "Di tapak, di kilang kami di Seri Kembangan. Kerja kejuruteraan bermaksud mengendalikan mesin sebenar — anda akan memakai but keselamatan, memegang angkup dan menyelesaikan ralat pada HMI."
           },
           {
-            "q": "Apa yang berlaku selepas latihan?",
-            "a": "Pelatih cemerlang mendapat tawaran tetap. Kami membuat tawaran sebelum anda meninggalkan bangunan, bukan beberapa minggu kemudian. Bagi yang tidak beralih, kami menulis rujukan terperinci."
+            "q": "Apa yang berlaku selepas latihan industri?",
+            "a": "Pelatih cemerlang mendapat tawaran kerja sepenuh masa. Kami membuat tawaran sebelum anda meninggalkan kilang, bukan beberapa minggu kemudian. Bagi yang tidak menyambung bersama kami, kami menulis surat rujukan yang terperinci."
           },
           {
-            "q": "Adakah saya perlu warganegara Malaysia?",
-            "a": "Tidak semestinya. Kami merekrut penduduk dan warganegara Malaysia secara lalai; pemohon antarabangsa dengan pas pelajar yang sah boleh menghubungi kami — kami akan bincang kes demi kes."
+            "q": "Adakah pemohon mesti warganegara Malaysia?",
+            "a": "Tidak semestinya. Kami biasanya mengambil penduduk dan warganegara Malaysia; pemohon antarabangsa dengan pas pelajar yang sah boleh menghubungi kami — kami akan membincangkannya mengikut kes."
           }
         ]
       },
       "apply": {
         "eyebrow": "Mohon latihan industri",
         "h2Line1": "Mohon dalam lima minit.",
-        "h2Line2": "Kami akan membalas dalam lima hari bekerja.",
-        "body": "Kami menyemak setiap CV. Borang di bawah merangkumi semua yang diperlukan oleh pasukan pengambilan kami untuk menilai permohonan anda tanpa berbalas-balas — pilih disiplin yang paling sesuai, beritahu kami bila anda boleh mula, dan kongsi pautan ke CV anda.",
+        "h2Line2": "Kami membalas dalam lima hari bekerja.",
+        "body": "Kami menyemak setiap CV. Borang di bawah merangkumi semua yang diperlukan oleh pasukan pengambilan kami untuk menilai permohonan anda tanpa perlu bertanya semula — pilih bidang yang paling sesuai, beritahu kami bila anda boleh mula, dan sertakan pautan ke CV anda.",
         "bullet1": "Latihan bergaji — elaun RM disahkan semasa tawaran",
-        "bullet2": "3–6 bulan, boleh dilanjutkan kepada tawaran tetap",
+        "bullet2": "3–6 bulan, boleh disambung dengan tawaran sepenuh masa",
         "bullet3": "Seri Kembangan, Selangor — di lantai kilang bersama jurutera"
       },
       "cv": {
         "h2Line1": "Graduan atau jurutera berpengalaman?",
         "h2Line2": "Hantar CV anda.",
-        "body": "Bukan permohonan latihan industri? E-mel CV anda dengan nota ringkas tentang disiplin yang paling menarik minat anda. Kami menyimpan senarai pendek bergulir — apabila tiba masa kami mengambil pekerja, senarai pendek adalah tempat kami bermula.",
+        "body": "Bukan permohonan latihan industri? E-melkan CV anda dengan nota ringkas tentang bidang yang paling anda minati. Kami menyimpan senarai calon yang sentiasa dikemas kini — apabila kami sedia mengambil pekerja, senarai itulah yang kami rujuk dahulu.",
         "email": "E-mel sales.auraplex@gmail.com",
         "about": "Tentang Auraplex"
       }
@@ -991,30 +991,30 @@
       "eyebrow": "Latihan Industri · Auraplex Seri Kembangan",
       "teamCaption": "Pasukan Auraplex · MIMF, Kuala Lumpur",
       "teamAlt": "Pasukan kejuruteraan Auraplex di gerai pameran mereka di MIMF, Kuala Lumpur",
-      "h1Line1": "Jurutera mesin",
-      "h1Line2": "yang anda belajar.",
-      "lede": "Latihan industri bergaji merentas enam disiplin — mekanikal, elektrikal, kawalan, perisian, reka bentuk perindustrian, dan servis. Tiga hingga enam bulan di lantai kilang Seri Kembangan, bersama jurutera yang mereka mesin yang anda akan sentuh.",
+      "h1Line1": "Bina sendiri mesin",
+      "h1Line2": "yang anda pelajari.",
+      "lede": "Latihan industri bergaji dalam enam bidang — mekanikal, elektrikal, kawalan, perisian, reka bentuk perindustrian dan servis. Tiga hingga enam bulan di kilang kami di Seri Kembangan, bersama jurutera yang mereka bentuk mesin yang akan anda kendalikan.",
       "why": {
         "paid": {
-          "title": "Bergaji, disahkan pada tawaran.",
-          "body": "Elaun RM bulanan, berskala mengikut disiplin. Jumlah elaun bertulis pada surat tawaran anda — tiada \"kita bincang nanti\"."
+          "title": "Bergaji, disahkan semasa tawaran.",
+          "body": "Elaun bulanan dalam RM, mengikut bidang. Jumlah elaun dinyatakan secara bertulis dalam surat tawaran anda — tiada \"nanti kita bincang\"."
         },
         "duration": {
           "title": "3–6 bulan.",
-          "body": "Lalai 3 bulan, boleh dilanjutkan ke 6 jika semester anda sesuai. Pelatih cemerlang selalu beralih dari pelatih → separa masa semasa peperiksaan → tetap selepas tamat pengajian."
+          "body": "Tempoh asal 3 bulan, boleh dilanjutkan hingga 6 bulan jika sesuai dengan semester anda. Pelatih cemerlang sering beralih daripada pelatih → separa masa semasa peperiksaan akhir → sepenuh masa selepas tamat pengajian."
         },
         "floor": {
-          "title": "Di lantai kilang, bukan di sudut.",
-          "body": "But keselamatan, angkup, debug HMI. Anda duduk bersebelahan jurutera yang mereka mesin yang anda kerjakan — bukan di \"meja pelatih\" jauh dari kerja sebenar."
+          "title": "Di lantai kilang, bukan di satu sudut.",
+          "body": "But keselamatan, angkup, menyelesaikan ralat HMI. Anda duduk di sebelah jurutera yang mereka bentuk mesin yang anda kerjakan — bukan di \"meja pelatih\" yang jauh daripada kerja sebenar."
         }
       },
       "disciplines": {
-        "eyebrow": "Disiplin yang anda boleh sertai",
-        "h2": "Enam bidang. Satu lantai."
+        "eyebrow": "Bidang yang boleh anda sertai",
+        "h2": "Enam bidang. Satu kilang."
       },
       "careersLink": {
-        "eyebrow": "Mencari jawatan tetap?",
-        "body": "Graduan dan jurutera berpengalaman — pergi ke /careers. Latihan industri di halaman ini; jawatan tetap di sebelah sana.",
+        "eyebrow": "Mencari kerja sepenuh masa?",
+        "body": "Graduan dan jurutera berpengalaman — pergi ke /careers. Halaman ini untuk latihan industri; kerja sepenuh masa ada di sana.",
         "cta": "Pergi ke /careers"
       }
     },
@@ -1023,18 +1023,18 @@
       "eyebrow": "Berita & Acara",
       "h1Line1": "Apa yang berlaku",
       "h1Line2": "di lantai kilang.",
-      "subtitle": "Pameran, anugerah, perkongsian, pelancaran mesin baharu. Kemas kini dari Auraplex di sini — sukuan, jujur, tanpa hiasan pemasaran.",
+      "subtitle": "Pameran, anugerah, kerjasama, pelancaran mesin baharu. Berita Auraplex disiarkan di sini — setiap suku tahun, jujur, tanpa bahasa pemasaran.",
       "divider": {
         "editionLabel": "Edisi",
         "editionValue": "001 · Sedang dirangka",
         "cadenceLabel": "Kekerapan",
-        "cadenceValue": "Sukuan",
-        "filedLabel": "Difailkan dari",
+        "cadenceValue": "Setiap suku tahun",
+        "filedLabel": "Dilaporkan dari",
         "filedValue": "Seri Kembangan, Selangor"
       },
       "empty": {
-        "h2": "Edisi pertama akan tiba tidak lama lagi.",
-        "body": "Kami lebih rela menunggu sehingga ada berita yang berbaloi diceritakan. Sementara itu — berbual dengan jurutera yang akan ada dalam edisi pertama.",
+        "h2": "Edisi pertama akan terbit tidak lama lagi.",
+        "body": "Kami lebih rela menunggu sehingga ada berita yang berbaloi untuk diceritakan. Sementara itu — berbincanglah dengan jurutera yang akan ada dalam edisi pertama.",
         "primary": "Hubungi kami",
         "secondary": "Lihat ulasan 2026"
       },
@@ -1042,15 +1042,15 @@
         "eyebrow": "Sedang dirangka",
         "h2Line1": "Artikel ini masih",
         "h2Line2": "sedang ditulis.",
-        "body": "Berita Auraplex diterbitkan sukuan. Kembali ke indeks untuk yang terkini, atau hubungi kami terus.",
+        "body": "Berita Auraplex diterbitkan setiap suku tahun. Kembali ke halaman berita untuk yang terkini, atau hubungi kami terus.",
         "back": "Kembali ke berita",
         "talkToUs": "Hubungi kami"
       }
     },
     "contact": {
-      "eyebrow": "Hubungi",
+      "eyebrow": "Hubungi kami",
       "h1": "Hubungi jurutera.",
-      "subtitle": "Kami balas dalam satu hari bekerja. Untuk perkara segera, WhatsApp paling pantas.",
+      "subtitle": "Kami membalas dalam satu hari bekerja. Untuk perkara segera, WhatsApp paling pantas.",
       "labels": {
         "sales": "Talian jualan",
         "office": "Talian pejabat",
@@ -1060,8 +1060,8 @@
       },
       "people": {
         "eyebrow": "Berbual dengan orang sebenar",
-        "h2": "Tiga talian terus. Tiada mesin penjawab.",
-        "body": "Orang yang sama yang menjawab di auraplex.com.my menjawab di sini — hantar mesej terus kepada mana-mana mereka di WhatsApp.",
+        "h2": "Tiga talian terus. Tiada menu telefon.",
+        "body": "Orang yang menjawab di auraplex.com.my juga menjawab di sini — hantar mesej terus kepada sesiapa antara mereka di WhatsApp.",
         "direct": "WhatsApp · talian terus"
       },
       "hours": {
@@ -1069,8 +1069,8 @@
         "saturday": "Sab · 09:00–15:00 MYT"
       },
       "response": {
-        "lead": "Kami balas:",
-        "body": "dalam 1 hari bekerja melalui e-mel · dalam sejam melalui WhatsApp semasa waktu pejabat."
+        "lead": "Kami membalas:",
+        "body": "dalam 1 hari bekerja melalui e-mel · dalam masa sejam melalui WhatsApp pada waktu pejabat."
       },
       "routing": "Disalurkan kepada {team}",
       "departments": {
@@ -1081,110 +1081,110 @@
       }
     },
     "caseStudies": {
-      "eyebrow": "Laporan lapangan · Sukuan",
+      "eyebrow": "Laporan lapangan · Setiap suku tahun",
       "h1Line1": "Laporan lapangan pertama",
       "recognition": {
         "eyebrow": "Pengiktirafan · MIMF 2024",
         "h2Line1": "Syarikat terbaik",
         "h2Line2": "untuk inovasi.",
-        "body": "Auraplex SDN BHD pakar dalam pembuatan mesin pelabel, mesin pembungkus, pencetak 3D dan mesin tersuai — diiktiraf di Malaysia International Machinery Fair sebagai syarikat terbaik untuk inovasi.",
+        "body": "Auraplex SDN BHD pakar dalam pembuatan mesin pelabel, mesin pembungkusan, pencetak 3D dan mesin tersuai — diiktiraf di Malaysia International Machinery Fair sebagai syarikat terbaik untuk inovasi.",
         "date": "10 Dis 2024 · MITEC, Kuala Lumpur",
         "alt": "Auraplex diiktiraf atas inovasi di MIMF, MITEC Kuala Lumpur"
       },
       "milestonesEyebrow": "Di lapangan",
-      "milestonesHeading": "Di mana kami hadir.",
+      "milestonesHeading": "Di mana kami pernah hadir.",
       "milestoneNotes": [
         "MITEC, Kuala Lumpur — salah satu pameran peralatan terbesar.",
         "MITEC, Kuala Lumpur.",
-        "Membawa mesin Auraplex ke lantai pengeluaran.",
+        "Membawa mesin Auraplex kepada sektor pembuatan.",
         "MITEC.",
-        "Bertemu pengeluar pemprosesan pertanian."
+        "Bertemu pengeluar dalam bidang pemprosesan hasil pertanian."
       ],
       "h1Line2": "sedang difoto.",
-      "subtitle": "Laporan lapangan Auraplex adalah panjang lebar, difoto di tapak, dan diterbitkan sukuan. Kami lebih rela menerbitkan satu cerita jujur daripada dua belas siaran akhbar.",
+      "subtitle": "Laporan lapangan Auraplex ditulis panjang lebar, difoto di tapak, dan diterbitkan setiap suku tahun. Kami lebih rela menerbitkan satu cerita yang jujur daripada dua belas siaran akhbar.",
       "divider": {
         "issueLabel": "Edisi 01",
-        "issueValue": "Dalam pengeluaran",
+        "issueValue": "Sedang disediakan",
         "subjectLabel": "Subjek",
-        "subjectValue": "Custom Top w/ Checking System",
-        "filedLabel": "Difailkan dari",
+        "subjectValue": "Pelabel Atas Tersuai + Pemeriksaan",
+        "filedLabel": "Dilaporkan dari",
         "filedValue": "Seri Kembangan, Selangor"
       },
       "expect": {
-        "eyebrow": "Apa yang dijangka",
-        "h2Line1": "Panjang lebar. Difoto.",
+        "eyebrow": "Apa yang boleh dijangka",
+        "h2Line1": "Laporan panjang. Bergambar.",
         "h2Line2": "Jujur tentang apa yang tidak berjaya.",
         "items": [
           {
             "num": "01",
-            "title": "Di lantai",
+            "title": "Di lantai kilang",
             "body": "Setiap laporan difoto di kilang pelanggan — bukan di bilik pameran kami."
           },
           {
             "num": "02",
             "title": "Dengan angka",
-            "body": "Kelajuan sebelum / selepas. Kadar reject sebelum / selepas. Tempoh pulang modal dalam bulan, bukan naratif."
+            "body": "Kapasiti sebelum / selepas. Kadar tolakan sebelum / selepas. Tempoh pulang modal dalam bulan, bukan sekadar cerita."
           },
           {
             "num": "03",
-            "title": "Dan kekangan",
-            "body": "Apa yang terlepas semasa pemasangan, apa yang dibetulkan iterasi kedua, apa yang kami pelajari untuk binaan seterusnya."
+            "title": "Dan masalahnya",
+            "body": "Apa yang terlepas semasa pemasangan, apa yang dibetulkan pada pusingan kedua, apa yang kami pelajari untuk pembinaan seterusnya."
           }
         ]
       },
       "cta": {
-        "h2": "Mahu edisi pertama apabila ia tiba?",
-        "body": "Atau jangan tunggu — berbual dengan jurutera yang akan ada dalam laporan. Kami akan terangkan apa yang berjaya di lantai sebenar.",
+        "h2": "Mahu edisi pertama apabila terbit?",
+        "body": "Atau tidak perlu tunggu — berbincang dengan jurutera yang akan ada dalam laporan itu. Kami akan terangkan apa yang berkesan di kilang sebenar.",
         "primary": "Hubungi jurutera",
         "secondary": "Lihat ulasan 2026"
       },
       "detail": {
-        "eyebrow": "Laporan lapangan · Dalam pengeluaran",
+        "eyebrow": "Laporan lapangan · Sedang disediakan",
         "h2Line1": "Laporan ini masih",
         "h2Line2": "sedang difoto.",
-        "body": "Laporan lapangan Auraplex diterbitkan sukuan, di tapak, dengan angka kelajuan sebenar. Edisi pertama dalam editorial. Daftar untuk mendapatkannya apabila ia tiba — atau berbual dengan pasukan terus.",
+        "body": "Laporan lapangan Auraplex disediakan setiap suku tahun, di tapak, dengan angka kapasiti sebenar. Edisi pertama sedang disunting. Daftar untuk mendapatkannya apabila terbit — atau terus berbincang dengan pasukan kami.",
         "back": "Kembali ke laporan lapangan",
         "talkToUs": "Hubungi jurutera"
       }
     },
     "machineFinder": {
-      "eyebrow": "Jurutera AI · semakan manusia 24 jam",
-      "h1": "Terangkan barisan anda. Kami padankan mesin.",
-      "subtitle": "Berbual dengan jurutera aplikasi AI kami, dilatih pada keseluruhan katalog Auraplex. Terangkan barisan anda dan ia akan padankan mesin yang sesuai — kemudian pasukan kami akan susuli.",
+      "eyebrow": "Jurutera AI · semakan manusia dalam 24 jam",
+      "h1": "Terangkan barisan anda. Kami padankan mesinnya.",
+      "subtitle": "Berbual dengan jurutera aplikasi AI kami yang dilatih dengan keseluruhan katalog Auraplex. Terangkan barisan anda dan ia akan memadankan mesin yang sesuai — kemudian pasukan kami membuat susulan.",
       "how": {
         "title": "Cara ia berfungsi",
         "steps": [
           {
             "n": "01",
             "title": "Terangkan barisan anda",
-            "body": "Produk, bekas, kadar pengeluaran dan sebarang kekangan — dalam bahasa biasa."
+            "body": "Produk, bekas, kapasiti pengeluaran dan sebarang kekangan — dalam bahasa mudah."
           },
           {
             "n": "02",
-            "title": "AI memadankan katalog",
-            "body": "Jurutera aplikasi kami, dilatih pada kesemua 28 mesin Auraplex, mencadangkan padanan terdekat."
+            "title": "AI mencari padanan dalam katalog",
+            "body": "Jurutera aplikasi kami, yang dilatih dengan kesemua 28 mesin Auraplex, mencadangkan mesin yang paling sesuai."
           },
           {
             "n": "03",
-            "title": "Manusia membuat susulan",
-            "body": "Seorang jurutera Auraplex menyemak padanan dan membuat susulan dalam masa 24 jam."
+            "title": "Pasukan kami membuat susulan",
+            "body": "Seorang jurutera Auraplex menyemak padanan itu dan membuat susulan dalam masa 24 jam."
           }
         ],
-        "note": "Cadangan adalah panduan petunjuk, bukan sebut harga yang mengikat. Mesej anda digunakan untuk menjana padanan dan memaklumkan pasukan kami."
+        "note": "Cadangan ini panduan awal sahaja, bukan sebut harga yang mengikat. Mesej anda digunakan untuk mencari padanan dan memberi maklumat kepada pasukan kami."
       }
     }
   },
   "error": {
     "eyebrow": "Barisan berhenti",
     "heading": "Sesuatu tersekat.",
-    "body": "Kami telah mencatatnya. Cuba lagi, atau kembali ke barisan.",
+    "body": "Kami telah merekodkannya. Cuba lagi, atau kembali ke barisan.",
     "refLabel": "ruj:",
     "tryAgain": "Cuba lagi",
     "home": "Laman utama"
   },
   "notFound": {
     "heading": "Tersasar dari barisan.",
-    "body": "Halaman itu tiada di sini. Mungkin ia tidak pernah wujud, atau telah ditamatkan. Mari bawa anda kembali ke mesin yang berfungsi.",
+    "body": "Halaman itu tiada di sini. Mungkin ia tidak pernah wujud, atau telah dipadam. Mari kembali ke mesin yang berfungsi.",
     "cta": "Kembali ke laman utama",
     "productsCta": "Lihat mesin",
     "whatsappCta": "WhatsApp kami",
@@ -1231,15 +1231,15 @@
     "eyebrow": "{count} mesin pelabel · Dibina di Seri Kembangan, Selangor",
     "h1": "Mesin pelabel di Malaysia",
     "intro": [
-      "Auraplex ialah pengeluar mesin pelabel di Malaysia. Setiap mesin direka dan dibina di kilang kami sendiri di Seri Kembangan, Selangor. Rangkaian kami merangkumi mesin label pelekat separa automatik dan automatik sepenuhnya: mesin pelabel atas dan rata untuk kotak, karton dan pek; mesin pelabel balut keliling dan botol bulat; pelabel dua sisi, tiga sisi serta depan dan belakang untuk bekas segi empat dan bujur; mesin pelabel badan dan leher, bawah dan dulang telur; serta sistem cetak dan tampal yang mencetak nombor kelompok dan tarikh pada setiap label.",
-      "Kebanyakan model sesuai untuk bekas bulat, bujur, segi empat dan kon berdiameter 30 mm hingga 250 mm. Jika produk anda tidak sesuai dengan model standard, kami bina mesin tersuai — bawa sampel ke kilang kami untuk diuji. Oleh kerana setiap mesin label dibuat di sini, pemasangan, latihan operator, alat ganti dan servis datang daripada pasukan tempatan yang sama di Selangor, Kuala Lumpur, Pulau Pinang, Johor, Sabah dan Sarawak. Beritahu kami produk dan sasaran pengeluaran anda, dan kami akan cadangkan mesin yang sesuai."
+      "Auraplex ialah pengeluar mesin pelabel di Malaysia. Setiap mesin direka dan dibina di kilang kami sendiri di Seri Kembangan, Selangor. Rangkaian kami merangkumi mesin pelabel separa automatik dan automatik sepenuhnya untuk label pelekat: mesin pelabel atas dan rata untuk kotak, karton dan pek; mesin pelabel balut keliling dan botol bulat; mesin pelabel dua sisi, tiga sisi serta depan dan belakang untuk bekas segi empat dan bujur; mesin pelabel badan dan leher, bawah dan dulang telur; serta sistem cetak dan tampal yang mencetak nombor kelompok dan tarikh pada setiap label.",
+      "Kebanyakan model sesuai untuk bekas bulat, bujur, segi empat dan kon berdiameter 30 mm hingga 250 mm. Jika produk anda tidak sesuai dengan model standard, kami bina mesin tersuai — bawa sampel ke kilang kami untuk diuji. Oleh sebab setiap mesin pelabel dibuat di sini, pemasangan, latihan operator, alat ganti dan servis datang daripada pasukan tempatan yang sama di Selangor, Kuala Lumpur, Pulau Pinang, Johor, Sabah dan Sarawak. Sama ada anda memanggilnya mesin pelabel, mesin label stiker atau mesin tampal label, beritahu kami produk dan sasaran pengeluaran anda, dan kami akan cadangkan model yang sesuai."
     ],
     "countLabel": "{n} mesin",
     "viewMachine": "Lihat mesin",
     "groups": {
       "top": {
         "title": "Mesin pelabel atas & rata",
-        "body": "Label pada permukaan atas kotak, karton, pek, penutup dan dulang — termasuk model dengan tekan sudut, pemeriksaan dalam talian dan pencetakan pindah terma."
+        "body": "Label pada permukaan atas kotak, karton, pek, penutup dan dulang — termasuk model dengan tekan sudut, pemeriksaan pada barisan dan pencetakan pindah terma."
       },
       "wrap": {
         "title": "Mesin pelabel balut keliling & botol bulat",
@@ -1268,7 +1268,7 @@
         },
         {
           "q": "Adakah anda membuat mesin pelabel automatik dan separa automatik?",
-          "a": "Ya. Pelabel separa automatik sesuai untuk kelompok kecil dan botol berbentuk luar biasa; pelabel penghantar automatik sesuai untuk barisan pengeluaran berterusan. Beritahu kami sasaran pengeluaran anda dan kami akan cadangkan satu."
+          "a": "Ya. Mesin pelabel separa automatik sesuai untuk kelompok kecil dan botol berbentuk luar biasa; mesin pelabel automatik berkonveyor sesuai untuk barisan pengeluaran berterusan. Beritahu kami sasaran pengeluaran anda dan kami akan cadangkan mesin yang sesuai."
         },
         {
           "q": "Bekas apakah yang boleh dilabel oleh mesin anda?",
@@ -1276,11 +1276,11 @@
         },
         {
           "q": "Berapa lama untuk mendapatkan mesin pelabel?",
-          "a": "Mesin standard dihantar dalam kira-kira 4 minggu dari pengesahan pesanan. Binaan tersuai biasanya 8–12 minggu."
+          "a": "Mesin standard dihantar dalam kira-kira 4 minggu dari pengesahan pesanan. Mesin tersuai biasanya 8–12 minggu."
         },
         {
-          "q": "Adakah anda memasang dan menyelenggara mesin pelabel di seluruh Malaysia?",
-          "a": "Ya. Setiap mesin termasuk pemasangan di tapak, integrasi barisan dan latihan operator di Semenanjung Malaysia, Sabah dan Sarawak, dengan waranti alat ganti dan buruh dua tahun serta alat ganti dari gudang kami di Selangor."
+          "q": "Adakah anda memasang dan menservis mesin pelabel di seluruh Malaysia?",
+          "a": "Ya. Setiap mesin disertakan dengan pemasangan di tapak, integrasi barisan dan latihan operator di Semenanjung Malaysia, Sabah dan Sarawak, dengan waranti dua tahun untuk alat ganti dan upah kerja serta bekalan alat ganti dari gudang kami di Selangor."
         }
       ]
     },
