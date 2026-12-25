@@ -108,7 +108,7 @@ const CONTAINER_KW: Record<Container, KW> = {
     han: '(?<![椭橢])[圆圓]|弧形|曲面|圆柱|圓柱|软管|軟管|管状|管狀|管子',
   },
   oval: { latin: 'ovals?|elliptical|elips|bujur', han: '[椭橢][圆圓]' },
-  square: { latin: 'squares?|rectang\\w+|segi ?empat(?: sama| tepat)?|persegi', han: '方形|方瓶|矩形|长方|長方' },
+  square: { latin: 'squares?|squarish|rectang\\w+|segi ?empat(?: sama| tepat)?|empat segi|persegi|petak|four[- ]sided|flat[- ]sided', han: '方形|方瓶|矩形|长方|長方|四方|方的|方罐|扁方' },
   flat: { latin: 'flat|rata|planar|lids?', han: '平面|平整|平的|盖子|盖面|瓶盖|杯盖' },
   box: { latin: 'boxe?s?|cartons?|corrugated|kotak|karton|beralun', han: '纸箱|紙箱|纸盒|紙盒|盒|箱|瓦楞' },
   // "can" alone is mostly the verb ("can you…"), so it needs a noun-like neighbour.
@@ -138,12 +138,12 @@ const POSITION_KW: Record<Position, KW> = {
   bottom: { latin: 'bottoms?|underside|underneath|under(?: the| a| each| every)? (?:trays?|box(?:es)?|packs?|products?|cartons?|containers?|pouch(?:es)?|bottles?|jars?)|base of (?:the )?\\w+|bawah|bahagian bawah', han: '底部|底面|底|下面' },
   side: { latin: 'sides?|sisi|sebelah', han: '侧面|側面|侧|側|旁边|边上' },
   // "around" alone is too common ("around 40 units"), so it only counts after "wrap".
-  wrap: { latin: 'wrap(?:s|ped|ping)?(?:[- ]?around)?|full[- ]?wrap|around the (?:bottle|body|container)|(?:se)?keliling|balut', han: '环绕|環繞|围绕|圍繞|包裹' },
+  wrap: { latin: 'wrap(?:s|ped|ping)?(?:[- ]?around)?|full[- ]?wrap|around the (?:bottle|body|container|jar)|all (?:the way )?around|(?:se)?keliling|balut|pusing (?:satu )?keliling', han: '环绕|環繞|围绕|圍繞|包裹|绕一圈|绕(?:着)?(?:瓶|罐)?(?:身)?一圈|一整圈|整圈|绕圈' },
   'front-back': {
     latin: 'front (?:and|&|/|-)? ?(?:an? |the )?back|front/back|front (?:label )?(?:and|&) (?:a |the )?back (?:label)?|depan(?: dan| &| ngan| n)? belakang|depan lain belakang lain',
     han: '前后|前後|正反|前面和后面|前面后面|前面跟后面|前面與後面',
   },
-  'two-side': { latin: 'two[- ]?sides?|both sides|dua sisi|kedua[- ]dua sisi', han: '双面|雙面|两面|兩面|两侧|兩側' },
+  'two-side': { latin: 'two[- ]?sides?|both sides|dua sisi|kedua[- ]dua sisi|dua belah|kiri kanan|left and right sides?', han: '双面|雙面|两面|兩面|两侧|兩側|两个侧面|兩個側面|两边|兩邊|左右两边|左右两侧' },
   'three-side': { latin: 'three[- ]?sides?|3[- ]?sides?|tiga sisi', han: '三面' },
   // A label pressed over a corner or edge, as people describe the seal they want: "tamper-evident seal", "sticker seal kat bucu".
   corner: {
@@ -331,7 +331,8 @@ export const CURATED_MACHINE_ATTRS: Record<string, MachineAttrs> = {
   'semi-auto-round-bottle-labelling-machine': L(['round'], ['wrap'], { semi: true }),
   'vertical-wrap-around-labelling-machine': L(['round'], ['wrap'], { semi: true }),
   'semi-auto-wrap-around-labelling-machine': L(['round', 'oval', 'irregular'], ['wrap', 'front-back'], { semi: true, features: ['jig'] }),
-  'two-in-one-wrap-around-side-labelling-machine': L(['round', 'flat'], ['wrap', 'side']),
+  // "Side labels on flat-sided containers": square and rectangular bottles are flat-sided.
+  'two-in-one-wrap-around-side-labelling-machine': L(['round', 'flat', 'square'], ['wrap', 'side']),
   'body-neck-labelling-machine': L(['round'], ['neck']),
   // Oval, rectangular, square and canned
   'front-back-labelling-machine': L(['oval', 'square'], ['front-back']),

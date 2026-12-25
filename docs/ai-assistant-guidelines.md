@@ -162,7 +162,7 @@ with Retry and WhatsApp.
 | `npm run check:ai` | All four scripts below. Pure TypeScript run with `tsx`, no Next runtime, no network. |
 | `npm run check:ai:guard` | The guardrails (811 checks). `npx tsx scripts/check-ai-guardrails.ts --mutation` switches each guard stage off in turn and proves some check then fails. |
 | `npm run check:ai:search` | Passage search (379 checks). |
-| `npm run check:ai:answer` | The answer engine, language detection, small talk, follow-ups, the model call with fake services (deadline, retry, 422, 429, breaker) and the widget's request logic (4,684 checks). Add `-- --live <site url>` to run it on that site's passages. |
+| `npm run check:ai:answer` | The answer engine, language detection, small talk, follow-ups, the model call with fake services (deadline, retry, 422, 429, breaker) and the widget's request logic (5,331 checks). Add `-- --live <site url>` to run it on that site's passages. |
 | `npm run check:finder` | The Machine Finder rules and how a model reply is accepted or replaced. |
 | `npm run eval:ai -- <site url>` | How well the right passage is found for about 150 questions in English, Malay and Chinese (machines by attribute, contacts, FAQ, follow-ups, typos, mixed language, questions the site cannot answer). `-- --fixture` runs it offline on the built-in content. Exits non-zero if a gate is missed. |
 

@@ -248,8 +248,11 @@ const LANG_NAMES_HAN = '英文|英语|英語|马来文|马来语|馬來文|馬�
  * never for "is the manual in english?" or "does your staff speak mandarin?".
  */
 const REQUEST_PATTERNS: RegExp[] = [
-  new RegExp(String.raw`(?<![a-z])(?:reply|replies|answer|respond|response|write|type|explain|text|chat)(?:\s+(?:me|us|back|to me|it|this|that|all|everything|pls|please|plz|only|also))*\s+(?:in|using|with|dalam|dlm)\s+(${LANG_NAMES}|${LANG_NAMES_HAN})(?![a-z])`, 'iu'),
-  new RegExp(String.raw`(?<![a-z])(?:in\s+)?(${LANG_NAMES})\s+(?:please|pls|plz|only please|can|boleh|blh)(?:\s*[?.!]|\s*$)`, 'iu'),
+  new RegExp(String.raw`(?<![a-z])(?:reply|replies|answer|respond|response|write|type|explain|text|chat|tell|say|describe|translate|elaborate)(?:\s+(?:me|us|back|to me|it|this|that|all|everything|pls|please|plz|only|also))*\s+(?:in|using|with|dalam|dlm)\s+(${LANG_NAMES}|${LANG_NAMES_HAN})(?![a-z])`, 'iu'),
+  // "can explain to him in chinese", "tell my boss in english", "translate it into Malay": a person or two words in between.
+  new RegExp(String.raw`(?<![a-z])(?:reply|answer|respond|write|explain|tell|describe|translate|elaborate|jawab|terangkan|terang|balas)(?:\s+[a-z']+){1,4}?\s+(?:in|into|to|using|dalam|dlm)\s+(${LANG_NAMES})(?![a-z])`, 'iu'),
+  new RegExp(String.raw`(?:只|只会|只能)(?:看得懂|看懂|懂|识|会看|会讲|会说|看)\s*(${LANG_NAMES_HAN})`, 'iu'),
+  new RegExp(String.raw`(?<![a-z])(?:in\s+)?(${LANG_NAMES})\s+(?:please|pls|plz|only please|can|boleh|blh)(?:\s*[?.!:,;]|\s*$)`, 'iu'),
   new RegExp(String.raw`(?<![a-z])(?:jawab|jwb|balas|bls|tulis|terangkan|terang|reply|guna|gunakan|pakai)(?:\s+(?:saya|sy|aku|kami|je|ja|lah|la|balik|semula|tolong|boleh|blh|ke))*\s+(?:dalam|dlm|in|guna|pakai|dengan|dgn)?\s*(?:bahasa\s+)?(${LANG_NAMES})(?![a-z])`, 'iu'),
   new RegExp(String.raw`(?:请|請|麻烦|麻煩)?(?:用|以|讲|講|说|說|回)\s*(${LANG_NAMES_HAN}|english|malay|bm)\s*(?:回复|回覆|回答|回|写|寫|讲|講|说|說|解释|解釋|翻译|翻譯)`, 'iu'),
   new RegExp(String.raw`(?:请|請|麻烦|麻煩)\s*(?:用|以)\s*(${LANG_NAMES_HAN}|english|malay|bm)`, 'iu'),
@@ -261,7 +264,7 @@ export function requestedLanguage(text: string): Lang | null {
   for (const re of REQUEST_PATTERNS) {
     const m = re.exec(s);
     if (!m) continue;
-    const l = langOfName(m[1]);
+    const l = langOfName(m[1] ?? m[2] ?? '');
     if (l) return l;
   }
   return null;

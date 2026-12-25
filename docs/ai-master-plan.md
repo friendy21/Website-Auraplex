@@ -44,7 +44,7 @@ could be told to misbehave. The real `chat-api` and the content admin's text wer
 | Wrong word-for-word answers | **0 / 439**, and 0 on questions the site cannot answer |
 | Questions the site cannot answer (81) with a confident match | **0** high, 0 medium or high |
 | Hard regressions (earlier failures kept as tests) | **40 / 40** |
-| `npm run check:ai` | guardrails 811, search 379, answer engine 4,684, finder: all pass |
+| `npm run check:ai` | guardrails 811, search 379, answer engine 5,331, finder: all pass |
 | End-to-end runs against the misbehaving stand-in (ignores the passages, wrong language, invented figures, "no information", 5xx, 40 s slow, garbage, down) | **537 / 547** pass. In all 547: no invented figure, no wrong-language answer, no foreign contact, no blank error. |
 | With the AI service stopped | 11 / 11 answered in under 100 ms (Finder about 400 ms) |
 | With the AI service slow | The site's answer after about 12 s (chat) or 25 s (Finder) |
