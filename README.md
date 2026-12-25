@@ -50,9 +50,15 @@ through **`lib/content/*`**, never directly:
 
 ## AI assistants
 
-Two AI features talk to the self-hosted AI service (`chat-api`, not in this repo):
+Two AI features can use the self-hosted AI service (`chat-api`, not in this repo):
 the floating **AI assistant** (`components/forms/auraplex-faq-chat.tsx`) and the
-**Machine Finder** (`actions/machine-finder.ts`). On the website side:
+**Machine Finder** (`actions/machine-finder.ts`). Both work without it: the website
+answers from its own text, and a model reply is shown only when it passes every
+check. If `chat-api` is down, slow, answers in the wrong language or invents a
+figure, the visitor still gets a same-language answer from the site or a hand-off
+to the team. `AI_USE_MODEL=0` switches the model off. Not done yet: a hosted model
+(waits for a decision on cost and privacy), the `chat-api` change that makes it read
+the passages the website sends (`context`), and storing AI leads. On the website side:
 
 - **Strict guardrails, enforced here in code** (`lib/ai-guardrails.ts`), not left to the
   AI's instructions: questions that try to override the rules or are unrelated to
@@ -60,10 +66,38 @@ the floating **AI assistant** (`components/forms/auraplex-faq-chat.tsx`) and the
   certification in an answer that the website does not itself state is removed; the
   chat widget goes through `/api/ai/chat` so this applies to it too (the AI service
   address is the server setting `CHAT_API_URL`); both features are rate-limited.
-  `npm run check:ai` tests them. The instructions to give the AI service, and an
+  `npm run check:ai` runs the guardrail, search, answer-engine and Machine Finder
+  checks (`check:ai:guard`, `check:ai:search`, `check:ai:answer`, `check:finder`), all
+  plain TypeScript with no Next runtime; `npm run eval:ai -- --fixture` (or a site URL)
+  scores how well the right passage is found in all three languages. The instructions to give the AI service, and an
   acceptance test, are in [docs/ai-assistant-guidelines.md](docs/ai-assistant-guidelines.md).
   The plan for making the AI better (finding the right passages, choosing the model,
   leads, measuring) is in [docs/ai-master-plan.md](docs/ai-master-plan.md).
+- **Rate limits and request size** (`lib/rate-limit.ts`, `lib/read-body.ts`): a visitor
+  gets 12 questions a minute and 90 an hour per endpoint, and the request body is
+  read with a hard cap of 8 KB (`413` beyond it). Who a visitor is comes from the
+  proxy headers, and every header a browser can send a script can forge, so:
+  `CF-Connecting-IP` is believed only while `AI_TRUST_CF_CONNECTING_IP` is not `0`
+  and `X-Forwarded-For` is read from the right, `AI_TRUSTED_PROXY_HOPS` entries in
+  (default `1`). **Lock the origin to Cloudflare** (firewall to Cloudflare's published
+  address ranges, a Cloudflare Tunnel, or Authenticated Origin Pulls); if the origin
+  can be reached directly, set `AI_TRUST_CF_CONNECTING_IP=0`. Whatever the headers
+  say, the table of visitors is bounded (20 000 entries) and never-seen-before
+  addresses are admitted at 600 a minute in total, so forged addresses do not buy a
+  fresh allowance each. The model's reply waits at most 12 seconds (the widget gives
+  up at 32 seconds); after that the website's own answer is shown.
+- **What the website answers by itself** (`lib/ai-answer.ts`; the model only rephrases a
+  "closest thing" answer and is never the source of a fact). Where the site has no
+  figure it hands off to the team instead of guessing: price, speed, capacity,
+  accuracy, power, payment, discounts, manuals and videos, customer lists,
+  comparisons with other makers, and certificates it does not name. Where it does
+  state something it keeps its limits: the export answer covers ASEAN, so a question
+  about the US, Europe or "overseas", or about installation, warranty or repair
+  abroad, gets a hand-off that quotes what the site says (never a bare "Yes, we ship
+  across ASEAN"); CE and SIRIM are answered as documents we ship with, not as a
+  certificate of one machine. A follow-up ("and for boxes?", "berapa harganya?") is
+  read with the visitor's previous question, which the widget sends as
+  `previous_question`. `npm run check:ai` covers all of it in English, Malay and Chinese.
 - **Every answer comes with a WhatsApp button** (`components/forms/whatsapp-cta.tsx`),
   pre-filled with the visitor's question or the machine just recommended — also
   on errors, so a failed request is never a dead end.
@@ -80,10 +114,15 @@ the floating **AI assistant** (`components/forms/auraplex-faq-chat.tsx`) and the
   service's ingestion at one of these URLs and re-run it after content changes.
 - The Machine Finder sends the catalogue as currently published (`getMachines()`),
   not the built-in copy.
-- If a Machine Finder request fails, the site retries once, shows the visitor a
-  "Try again" button (a rate limit gets its own message), and logs the cause in the
-  website's server log as `[machine-finder] attempt N: HTTP … / error`. Failure
-  notices are never sent back to the AI as if it had said them.
+- The Machine Finder has its own rules recommender over the catalogue
+  (`lib/machine-recommend.ts`): it asks one question at a time or recommends a real
+  machine, in English, Malay and Chinese, with no model. `/recommend` is asked only
+  when the rules are not confident, gets 25 seconds, and its reply is kept only if it
+  names a machine in the catalogue, is in the visitor's language and has no invented
+  figure. If the request itself fails, the visitor gets Retry and WhatsApp (a rate
+  limit gets its own message); the server log has codes only
+  (`[machine-finder] source=… model=…`). Failure notices are never sent back to the
+  AI as if it had said them.
 
 ## Stack notes
 
@@ -97,7 +136,7 @@ the floating **AI assistant** (`components/forms/auraplex-faq-chat.tsx`) and the
 - **Content admin** — Payload CMS in its own repo and Nomad job; see "Runtime data".
 - **Resend** — quote / contact / internship / spec-sheet confirmations + internal notifications.
 - **Vercel KV** — lead storage and ticker counters.
-- **Anthropic Claude** — Machine Finder, streamed via the Vercel AI SDK; parses a recommendation and links to the matching product.
+- **AI** — the self-hosted `chat-api` (Qwen3, outside this repo) behind `lib/model-call.ts`; the website answers by itself when it is unavailable. No hosted model is used today (see `docs/ai-master-plan.md`, Phase 2).
 
 ## Assets to drop in (optional)
 

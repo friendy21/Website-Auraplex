@@ -15,7 +15,11 @@
     "postbuild": "npm run pagefind",
     "seed:cms": "tsx scripts/seed-cms.ts",
     "posters": "tsx scripts/fetch-video-posters.ts",
-    "check:ai": "tsx scripts/check-ai-guardrails.ts",
+    "check:ai": "tsx scripts/check-ai-guardrails.ts && tsx scripts/check-ai-search.ts && tsx scripts/check-ai-answer.ts && tsx scripts/check-machine-recommend.ts",
+    "check:ai:guard": "tsx scripts/check-ai-guardrails.ts",
+    "check:ai:search": "tsx scripts/check-ai-search.ts",
+    "check:ai:answer": "tsx scripts/check-ai-answer.ts",
+    "check:finder": "tsx scripts/check-machine-recommend.ts",
     "eval:ai": "tsx scripts/eval-ai-retrieval.ts"
   },
   "dependencies": {

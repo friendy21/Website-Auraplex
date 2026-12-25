@@ -1011,11 +1011,6 @@
       "disciplines": {
         "eyebrow": "Bidang yang boleh anda sertai",
         "h2": "Enam bidang. Satu kilang."
-      },
-      "careersLink": {
-        "eyebrow": "Mencari kerja sepenuh masa?",
-        "body": "Graduan dan jurutera berpengalaman — pergi ke /careers. Halaman ini untuk latihan industri; kerja sepenuh masa ada di sana.",
-        "cta": "Pergi ke /careers"
       }
     },
     "news": {
@@ -1192,7 +1187,7 @@
   },
   "faqChat": {
     "title": "Sokongan Auraplex",
-    "subtitle": "Bertanya tentang produk kami",
+    "subtitle": "Tanya tentang produk kami",
     "welcome": "Hai! Saya pembantu AI Auraplex. Tanyakan saya tentang mesin pelabel, mesin pembungkusan, pencetak 3D atau perkhidmatan kami — saya menjawab berdasarkan maklumat di laman web ini. Untuk sebut harga atau perkara segera, pasukan kami ada di WhatsApp.",
     "placeholder": "Tanyakan soalan...",
     "send": "Hantar",

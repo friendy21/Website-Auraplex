@@ -188,3 +188,22 @@
 .chat-composer__field:focus ~ .chat-composer__glow {
   opacity: 0.25;
 }
+
+/* ── Floating FAQ chat on a short screen ──────────────────────────────────
+ * components/forms/auraplex-faq-chat.tsx offsets the open panel 11rem (lg:
+ * 12rem) from the bottom, for the stack of buttons under it on a tall
+ * desktop, and caps its height so its top stays under the fixed site
+ * header. A phone held sideways is 640px wide or more (so it gets the md
+ * offsets) but only 320 to 430px tall: the cap would leave a panel about
+ * 100px high with no room for a message. Under 520px of height the panel
+ * drops to the bottom edge and takes the height that is left under the
+ * header (about 73px, plus a gap). This rule is not in a layer, so it wins
+ * over the Tailwind utilities on the element; the inline style the
+ * component sets while the soft keyboard is up still wins over this.
+ * ──────────────────────────────────────────────────────────────────────── */
+@media (max-height: 520px) {
+  .faq-chat-panel {
+    bottom: 0.5rem;
+    max-height: calc(100dvh - 5.25rem);
+  }
+}
