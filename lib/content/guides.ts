@@ -6,7 +6,7 @@ import { cacheLife, cacheTag } from 'next/cache';
 import { GUIDES as BUILT_IN, type Guide, type GuideLocale, type GuideText } from '@/lib/guides';
 import {
   LOCALES,
-  cmsGet,
+  cmsList,
   cmsUrl,
   logFallback,
   mediaAlt,
@@ -75,7 +75,7 @@ async function loadGuides(): Promise<Guide[]> {
     return BUILT_IN;
   }
   try {
-    const res = await cmsGet<{ docs: CmsGuide[] }>('guides', {
+    const docs = await cmsList<CmsGuide>('guides', {
       locale: 'all',
       depth: '1',
       limit: '500',
@@ -83,7 +83,7 @@ async function loadGuides(): Promise<Guide[]> {
     });
     cacheLife('hours');
     // Editors set the order with sortOrder; ties fall back to the date.
-    const ordered = [...res.docs].sort(
+    const ordered = [...docs].sort(
       (a, b) => (a.sortOrder ?? 100) - (b.sortOrder ?? 100) || a.date.localeCompare(b.date),
     );
     lastGood = ordered.map(fromCms);

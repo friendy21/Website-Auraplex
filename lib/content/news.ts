@@ -5,7 +5,7 @@
 import { cacheLife, cacheTag } from 'next/cache';
 import { NEWS as BUILT_IN, type NewsPost } from '@/lib/news';
 import {
-  cmsGet,
+  cmsList,
   cmsUrl,
   logFallback,
   mediaAlt,
@@ -72,14 +72,14 @@ async function loadNews(): Promise<NewsPost[]> {
     return byDate(BUILT_IN);
   }
   try {
-    const res = await cmsGet<{ docs: CmsNews[] }>('news', {
+    const docs = await cmsList<CmsNews>('news', {
       locale: 'all',
       depth: '1',
       limit: '500',
       sort: '-date',
     });
     cacheLife('hours');
-    lastGood = byDate(res.docs.map(fromCms));
+    lastGood = byDate(docs.map(fromCms));
     return lastGood;
   } catch (err) {
     logFallback('news', err);

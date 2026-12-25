@@ -14,7 +14,7 @@ import { cacheLife, cacheTag } from 'next/cache';
 import { MACHINES as BUILT_IN, type Category, type Machine, type MachineSpec } from '@/lib/catalog';
 import { youtubeId } from '@/lib/youtube';
 import {
-  cmsGet,
+  cmsList,
   cmsUrl,
   logFallback,
   mediaPath,
@@ -119,14 +119,14 @@ async function loadMachines(): Promise<Machine[]> {
     return BUILT_IN;
   }
   try {
-    const res = await cmsGet<{ docs: CmsMachine[] }>('machines', {
+    const docs = await cmsList<CmsMachine>('machines', {
       locale: 'all',
       depth: '1',
       limit: '500',
       sort: 'sortOrder',
     });
     cacheLife('hours');
-    lastGood = res.docs.map(fromCms);
+    lastGood = docs.map(fromCms);
     return lastGood;
   } catch (err) {
     logFallback('machines', err);

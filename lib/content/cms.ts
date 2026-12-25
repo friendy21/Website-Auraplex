@@ -36,6 +36,17 @@ export async function cmsGet<T>(path: string, query: Record<string, string> = {}
   return (await res.json()) as T;
 }
 
+/**
+ * A whole collection. An empty answer counts as a failure: a new admin that has
+ * not been filled yet answers 200 with no documents, and publishing that would
+ * empty the site (every machine page a 404). The caller falls back instead.
+ */
+export async function cmsList<T>(path: string, query: Record<string, string>): Promise<T[]> {
+  const { docs } = await cmsGet<{ docs?: T[] }>(path, query);
+  if (!Array.isArray(docs) || docs.length === 0) throw new Error(`CMS ${path} has no published documents`);
+  return docs;
+}
+
 /** Pick `locale`, falling back to English (mirrors the admin's own fallback). */
 export function pick<T>(value: Localized<T>, locale: Locale): T | undefined {
   if (!value) return undefined;
@@ -79,7 +90,7 @@ export function mediaAlt(m: CmsMedia | number | string | null | undefined, local
 export function logFallback(what: string, err: unknown) {
   if (!cmsUrl()) return; // expected during builds and local dev
   console.warn(
-    `[content] ${what}: admin unreachable, serving the last content it returned ` +
+    `[content] ${what}: nothing usable from the admin, serving the last content it returned ` +
       `(built-in content if none since start-up): ${err instanceof Error ? err.message : String(err)}`,
   );
 }
