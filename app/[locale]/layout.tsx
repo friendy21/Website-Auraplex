@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { Suspense } from 'react';
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, setRequestLocale, getTranslations } from 'next-intl/server';
+import { clientMessages } from '@/lib/client-messages';
 import { notFound } from 'next/navigation';
 // Variable fonts are self-hosted from app/fonts/* so `next build` never needs
 // fonts.googleapis.com — the Nomad host that builds the image can reach the
@@ -144,7 +145,7 @@ export default async function LocaleLayout({
         />
       </head>
       <body>
-        <NextIntlClientProvider locale={locale} messages={messages}>
+        <NextIntlClientProvider locale={locale} messages={clientMessages(messages)}>
           {/* v2 perf: the PageLoader "overture" was removed. It server-rendered
               an opaque `fixed inset-0 z-[100]` panel OVER the hero H1 that could
               only be dismissed by a useEffect — i.e. after the whole bundle had
