@@ -75,9 +75,9 @@ const PAGE_META: Record<string, Record<MetaLocale, MetaText>> = {
     zh: { title: '贴标机指南：类型与工作原理 | Auraplex', description: '什么是贴标机、贴标机如何工作，以及如何在顶部、环绕、双面、底部、全自动与半自动贴标机之间做出选择。' },
   },
   caseStudies: {
-    en: { title: 'Recognition & Milestones — Auraplex', description: 'Auraplex Sdn Bhd was recognised as a best company for innovation at MIMF 2024, and exhibits at MIMF and Metaltech (MITEC, Kuala Lumpur).' },
-    ms: { title: 'Pengiktirafan & Pencapaian — Auraplex', description: 'Auraplex Sdn Bhd diiktiraf sebagai syarikat terbaik untuk inovasi di MIMF 2024, dan hadir di MIMF serta Metaltech (MITEC, Kuala Lumpur).' },
-    zh: { title: '荣誉与里程碑 — Auraplex', description: 'Auraplex SDN BHD — 在 MIMF 2024 获评最佳创新企业，并亮相马来西亚国际机械展及 Metaltech(吉隆坡 MITEC)。' },
+    en: { title: 'Recognition & Milestones — Auraplex', description: 'Auraplex Sdn Bhd was recognised as a best company for innovation, and exhibits at trade shows such as MIMF at MITEC, Kuala Lumpur.' },
+    ms: { title: 'Pengiktirafan & Pencapaian — Auraplex', description: 'Auraplex Sdn Bhd diiktiraf sebagai syarikat terbaik untuk inovasi, dan menyertai pameran seperti MIMF di MITEC, Kuala Lumpur.' },
+    zh: { title: '荣誉与里程碑 — Auraplex', description: 'Auraplex SDN BHD 获评最佳创新企业，并参加吉隆坡 MITEC 举办的马来西亚国际机械展（MIMF）等展会。' },
   },
   internship: {
     en: { title: 'Engineering Internship in Selangor, Malaysia | Auraplex', description: 'Paid internships at Auraplex Seri Kembangan — mechanical, electrical, controls, software, industrial design, and service. 3–6 months on the factory floor.' },

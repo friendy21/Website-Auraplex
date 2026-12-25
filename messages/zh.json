@@ -7,7 +7,7 @@
     "products": "产品",
     "machineFinder": "机型推荐",
     "services": "服务",
-    "caseStudies": "客户案例",
+    "caseStudies": "荣誉",
     "news": "新闻",
     "careers": "招聘",
     "yearReview": "2026 年回顾",
@@ -20,8 +20,13 @@
     "guides": "指南",
     "main": "主菜单"
   },
+  "menu": {
+    "getQuote": "获取报价",
+    "whatsapp": "WhatsApp 联系我们",
+    "call": "致电我们"
+  },
   "home": {
-    "heroEyebrow": "Auraplex · 马来西亚 · 2026",
+    "heroEyebrow": "Auraplex · 马来西亚 · 雪兰莪",
     "heroLiveSpecLabel": "实时规格",
     "heroScrollLabel": "向下滚动",
     "heroVideoTitle": "Auraplex 工厂车间",
@@ -43,7 +48,7 @@
         {
           "num": "01",
           "title": "本地制造。",
-          "body": "本地制造、本地工程师、本地支持。4 周交货，不必从中国等上几个月。"
+          "body": "本地制造、本地工程师、本地支持，全部来自我们史里肯邦安的车间。"
         },
         {
           "num": "02",
@@ -68,6 +73,10 @@
       "headingLine2": "同一个工程车间。",
       "viewLabel": "{n, plural, =0 {查看系列} other {查看 # 款机型}}"
     },
+    "seoIntro": {
+      "h2": "马来西亚制造的贴标机",
+      "body": "Auraplex 是位于雪兰莪史里肯邦安的贴标机制造商。我们设计并制造半自动与全自动不干胶贴标机：适用于纸盒、纸箱与袋装产品的顶部及平面贴标机；适用于圆瓶与罐子的环绕贴标机；适用于方形与椭圆形容器的双面、三面及正反面贴标机；瓶身瓶颈、底部与蛋托贴标机；以及可在每张标签上打印批号与日期的打印贴标机。除贴标机外，我们也制造连续封口机、AR 系列 3D 打印机，并为标准机型无法胜任的工作提供定制自动化设备。每台机器都在自有车间制造，安装、操作员培训、零件与维修均由同一支本地团队负责。告诉我们您的产品、标签与产能需求，或携带样品到工厂，我们会为您推荐合适的机型并报价。"
+    },
     "familySummaries": {
       "labelling": "适用于各种容器的不干胶贴标机：顶部、侧面、环绕、打印贴标及定制机型。",
       "packaging": "专为马来西亚生产线设计的连续封口机。",
@@ -75,7 +84,7 @@
     },
     "hyperscroll": {
       "eyebrow": "精选机型",
-      "heading": "全系列机型。",
+      "heading": "适用于各种容器的贴标机",
       "browseAll": "浏览全部",
       "view": "查看",
       "hudDrag": "机型长廊 · 向下拖动",
@@ -100,13 +109,8 @@
       "supportValue": "本地",
       "viewMachine": "查看机型"
     },
-    "machineFinderCta": {
-      "title": "不确定选哪款机型？",
-      "body": "说明您的产品和产线，我们会推荐合适的机型和配置，并告知交货期。",
-      "cta": "开始机型推荐"
-    },
     "faq": {
-      "title": "常见问题",
+      "title": "贴标机常见问题",
       "items": [
         {
           "q": "交货期需要多久？",
@@ -142,93 +146,30 @@
       "whatsapp": "WhatsApp 联系",
       "whatsappMsg": "您好 Auraplex。"
     },
-    "carousel": {
-      "eyebrow": "车间机型轮播",
-      "h2": "八台机器，转一圈看完。",
-      "hint": "悬停可暂停 · 点击机器查看详情",
-      "cta": "浏览全部 28 款"
-    },
-    "manifesto": {
-      "eyebrow": "Auraplex · 史里肯邦安",
-      "title": "精密不是附加功能。",
-      "body": "每一台从我们车间出厂的机器，都以精密为根基。本地制造，本地维修，比产线更耐用。",
-      "region": "雪兰莪 · 马来西亚 · 东盟"
-    },
-    "showcase": {
-      "eyebrow": "02 / 产品目录",
-      "h2Line1": "三大系列。",
-      "h2Line2": "一个承诺：本地制造。",
-      "familyLabel": "系列"
-    },
-    "featured": {
-      "eyebrow": "精选 · 机型",
-      "h2": "雪兰莪手工打造。车间现场拍摄。",
-      "body": "目录中的每款机型都在马来西亚设计，经实际生产线测试，并由本地团队以您工厂使用的语言提供支持。",
-      "viewMachine": "查看机型",
-      "totalLabel": "目录共 {count} 款机型",
-      "browseAll": "查看完整目录"
-    },
-    "narrative": {
-      "dateline": "史里肯邦安 · 雪兰莪",
-      "s1Line1": "一台机器。",
-      "s1Line2": "动态解说。",
-      "inMotion": "运行中 / {machineName}",
-      "specs": {
-        "container": "容器",
-        "containerValue": "30 – 250 mm Ø",
-        "vision": "视觉",
-        "visionValue": "1 毫秒检测",
-        "labelFeed": "送标",
-        "labelFeedValue": "伺服驱动",
-        "throughput": "产能",
-        "throughputValue": "持续 120 件/分钟",
-        "reject": "剔除",
-        "rejectValue": "自动处理偏差",
-        "output": "输出",
-        "outputValue": "可对接产线集成"
-      },
-      "labelGraphic": "Auraplex · 马来西亚制造",
-      "counter": "共 28 款",
-      "closerLine1": "28 款机型。",
-      "closerLine2": "一个车间。",
-      "closerCta": "查看全部"
-    },
     "testimonials": {
       "eyebrow": "实绩与认可",
       "items": [
         {
           "quote": "获评最佳创新企业。",
-          "author": "MIMF 2024 · 吉隆坡 MITEC"
+          "author": "MIMF · 吉隆坡 MITEC"
         },
         {
           "quote": "在史里肯邦安设计、制造与测试。",
           "author": "Auraplex SDN BHD"
         },
         {
-          "quote": "贴标、包装与自动化，共二十八款机型。",
+          "quote": "贴标、包装与自动化，尽在一份目录。",
           "author": "Auraplex 产品目录"
         },
         {
-          "quote": "亮相吉隆坡 MITEC 的 MIMF 与 Metaltech 展会。",
-          "author": "展会 · 2022–2024"
+          "quote": "亮相 MIMF、Metaltech 与 Poultry Asia 展会。",
+          "author": "展会 · 2022–2026"
         },
         {
           "quote": "本地工程师，零件开车可取，维修一通电话。",
           "author": "马来西亚制造"
         }
       ]
-    },
-    "zoomA": {
-      "eyebrow": "精密 · 雪兰莪制造",
-      "h2Line1": "在此",
-      "h2Line2": "车间打造。",
-      "body": "机械、电气、控制、安装，全部在史里肯邦安同一个屋檐下完成。不贴牌，工程不外包。"
-    },
-    "zoomB": {
-      "eyebrow": "视觉 · 集成检测",
-      "h2Line1": "视觉级",
-      "h2Line2": "检测。",
-      "body": "定制顶部贴标产线集成视觉检测，在我们史里肯邦安的车间制造与调校。"
     },
     "valueProp02": {
       "label": "同一个屋檐下",
@@ -255,7 +196,7 @@
     "viewMachine": "查看",
     "viewMachineLong": "查看机型",
     "from": "起价",
-    "catalogueLine": "目录 / 2026 · {count} 款机型",
+    "catalogueLine": "目录 · {count} 款机型",
     "tickerWords": [
       "贴标",
       "包装",
@@ -263,7 +204,7 @@
       "环绕",
       "打印贴标",
       "雪兰莪制造",
-      "28 款机型",
+      "本地支持",
       "服务东盟"
     ],
     "marqueeText": "精密 · 设计制造 · 雪兰莪",
@@ -272,6 +213,24 @@
       "labelling": "贴标",
       "packaging": "包装",
       "automation": "自动化"
+    },
+    "tags": {
+      "printApply": "打印贴标",
+      "wrapAround": "环绕",
+      "semiAuto": "半自动",
+      "twoSide": "双面",
+      "threeSide": "三面",
+      "cornerPress": "压角",
+      "thermalTransfer": "热转印",
+      "roundBottle": "圆瓶",
+      "bodyNeck": "瓶身瓶颈",
+      "eggTray": "蛋托",
+      "frontBack": "正反面",
+      "vision": "视觉检测",
+      "custom": "定制",
+      "flat": "平面",
+      "bottom": "底部",
+      "vertical": "立式"
     },
     "sortLabel": "排序",
     "sort": {
@@ -329,7 +288,7 @@
         "engineeredIn": "设计制造于",
         "engineeredInValue": "雪兰莪史里肯邦安",
         "recognition": "荣誉",
-        "recognitionValue": "MIMF 2024",
+        "recognitionValue": "MIMF",
         "support": "支持",
         "supportValue": "本地安装、零件与服务",
         "built": "制造",
@@ -437,7 +396,9 @@
       "semester": "请输入您目前的学期。",
       "startDate": "请告诉我们您最早可以开始的日期。",
       "motivation": "请用 20 至 2,000 个字符说明您为什么想加入 Auraplex。",
-      "durationMonths": "请输入 1 至 24 之间的整数月数。"
+      "durationMonths": "请输入 1 至 24 之间的整数月数。",
+      "cvUrl": "请输入以 https:// 开头的完整简历链接。",
+      "portfolioUrl": "请输入以 https:// 开头的完整链接，或留空此栏。"
     },
     "name": "姓名",
     "company": "公司",
@@ -470,7 +431,7 @@
       }
     },
     "internship": {
-      "thanks": "申请已收到。我们会在 5 个工作日内审阅每份简历，无论结果如何都会回复。",
+      "thanks": "申请已收到。我们会在五个工作日内审阅每份简历，无论结果如何都会回复。",
       "submit": "提交申请",
       "fieldLabel": "哪个方向？",
       "fields": {
@@ -511,7 +472,8 @@
       "intro": "您好 Auraplex，贵公司网站的表单未能发送我的请求，因此我在这里发送。",
       "quote": "我想获取{machine}的报价。",
       "specs": "请将{machine}的规格资料发给我。"
-    }
+    },
+    "privacyConsent": "提交此表格，即表示您同意我们按照<link>隐私政策</link>所述使用您的资料回复您。"
   },
   "footer": {
     "made": "马来西亚制造。",
@@ -579,10 +541,16 @@
     "sound": "声音",
     "searchHint": "输入时，结果会显示在下方。",
     "searchResults": "{count, plural, other {# 个结果}}",
-    "whatsappProductMsg": "您好 Auraplex，我对 {name} 感兴趣。{url}",
+    "whatsappProductMsg": "您好 Auraplex，我想索取 {name} 的报价。{url}",
     "breadcrumbAria": "面包屑导航",
     "pauseMotion": "暂停动画",
-    "playMotion": "播放动画"
+    "playMotion": "播放动画",
+    "mainNavAria": "主导航",
+    "soundOn": "开启声音",
+    "soundOff": "关闭声音",
+    "searchOpen": "打开搜索",
+    "pauseVideo": "暂停视频",
+    "playVideo": "播放视频"
   },
   "page2026": {
     "eyebrow": "年度回顾 · 2026",
@@ -598,27 +566,9 @@
       "packaging": "包装",
       "whereEyebrow": "机器运行地区"
     },
-    "sphereSlides": [
-      {
-        "title": "雪兰莪制造",
-        "desc": "每台机器都在我们史里肯邦安的车间设计、制造与测试。"
-      },
-      {
-        "title": "二十八款机型",
-        "desc": "贴标、包装与自动化，一份目录，为东盟产线打造。"
-      },
-      {
-        "title": "精准，始终如一",
-        "desc": "施贴器轴向精准，按您的容器形状与产能调校。"
-      },
-      {
-        "title": "本地支持",
-        "desc": "安装、培训与零件，都由制造这些机器的工程师负责。"
-      }
-    ],
     "h1Line1": "2026 车间纪事。",
     "h1Line2": "机器里的一年。",
-    "lede": "我们制造贴标机、包装机与自动化设备，目录中共二十八款机型，全部在雪兰莪史里肯邦安的车间设计、制造与测试，并在 MIMF 与 Metaltech 等东盟展会上展出。以下按时间顺序回顾这一年。",
+    "lede": "我们制造贴标机、包装机与自动化设备，全部在雪兰莪史里肯邦安的车间设计、制造与测试，并在吉隆坡 MIMF 等展会上展出。以下按时间顺序回顾这一年。",
     "filedFromLabel": "发自",
     "filedFromValue": "雪兰莪史里肯邦安\n马来西亚",
     "industriesLabel": "服务行业 · 2026",
@@ -641,32 +591,6 @@
       "coverLabel": "封面机型",
       "open": "查看"
     },
-    "wordCloud": {
-      "eyebrow": "§ 02 / 客户的声音",
-      "h2": "最常听到的词。",
-      "words": [
-        "精密",
-        "本地",
-        "本地制造",
-        "集成",
-        "环绕贴标",
-        "定制",
-        "可衡量",
-        "快速交付",
-        "可靠",
-        "可维护",
-        "热转印",
-        "双面",
-        "压角",
-        "雪兰莪",
-        "打印贴标",
-        "flexy",
-        "连续封口",
-        "AR 系列",
-        "工程师设计",
-        "四周"
-      ]
-    },
     "stats": {
       "eyebrow": "§ 03 / 用数字看这一年",
       "h2Line1": "有些数字",
@@ -680,7 +604,7 @@
           "label": "产品系列"
         },
         {
-          "label": "已在车间拍摄的机型"
+          "label": "款机型附有图片"
         },
         {
           "label": "2022 年以来参展次数"
@@ -689,7 +613,7 @@
           "label": "服务的马来西亚州属"
         },
         {
-          "label": "创新奖 · MIMF 2024"
+          "label": "创新奖 · MIMF"
         },
         {
           "label": "语言 — EN · BM · ZH"
@@ -714,10 +638,10 @@
     "founder": {
       "eyebrow": "§ 06 / 来自车间的话",
       "lead": "Auraplex 创立时，我们做了一个决定，影响了此后的每一台机器：在本地制造。",
-      "leadSub": "不从温州贴牌，不外包控制系统，也不让您为一个昨天就要用的零件等上 14 周海运。",
+      "leadSub": "在自有车间设计与制造，产线需要零件时，零件就在身边。",
       "p1": "在本地制造，才真正让买家受益。贴标机卡住时，来到车间的是带着合适零件的 Auraplex 工程师，而不是一张工单和一份海外发货预估。工程师在本地，零件开车就能取到。",
       "p2": "目录中的每台机器，无论是贴标、包装、自动化还是定制设备，都在史里肯邦安的车间设计、制造与测试，并由同一支团队负责安装与维修。研发与维修共用一个车间，问题解决得又快又实在。",
-      "p3": "2026 年，这些成果在马来西亚国际机械展（MIMF）上获评最佳创新企业。我们会进一步投入整线定制设备：本地制造，由您的厂长叫得出名字的工程师提供支持。",
+      "p3": "这些成果在马来西亚国际机械展（MIMF）上获评最佳创新企业。我们会进一步投入整线定制设备：本地制造，由您的厂长叫得出名字的工程师提供支持。",
       "signature": "— Auraplex 工程团队",
       "ctaPrimary": "联系工程师",
       "ctaWhatsapp": "WhatsApp 联系",
@@ -725,17 +649,17 @@
     },
     "catalogue": {
       "eyebrow": "§ 07 / 完整目录",
-      "h2Line1": "这一年我们交付的",
+      "h2Line1": "目录中的",
       "h2Line2": "每一台机器。",
       "browse": "浏览目录",
-      "summary": "{total} 款机型 · {photo} 款已在车间拍摄 · 3 个类别",
+      "summary": "{total} 款机型 · {photo} 款附有图片 · 3 个类别",
       "pending": "照片\n待拍摄"
     },
     "closer": {
       "eyebrow": "全文完 · 2026",
       "h2Line1": "我们在车间",
       "h2Line2": "等您。",
-      "body": "每周都有工厂参观，咖啡我们请。带上样品容器，我们会用最接近的机型当场为您试贴。",
+      "body": "预约参观工厂时带上样品容器，我们会用最接近的机型当场为您试贴。",
       "cta": "预约工厂参观"
     },
     "coverage": {
@@ -780,7 +704,7 @@
       "p3": "我们的目录涵盖贴标机、包装机械、3D 打印机、MES 与 SCADA 方案，以及定制自动化设备。把它们连在一起的不是产品系列，而是设计它们的人：安装当天会到您的车间，需要维修时会接您的 WhatsApp 电话。",
       "stat": {
         "catalog": "目录机型",
-        "photographed": "已在车间拍摄",
+        "labelling": "贴标机型号",
         "families": "产品系列",
         "disciplines": "同一屋檐下的专业"
       },
@@ -804,7 +728,7 @@
       "carouselEyebrow": "我们安装与维修的机器",
       "h1Line1": "我们不只交付机器。",
       "h1Line2": "我们交付能运转的产线。",
-      "subtitle": "每次安装 Auraplex 机器，都包含调试、操作员交接，以及随时待命的本地维修工程师。四个专业，全在史里肯邦安同一个屋檐下。",
+      "subtitle": "每次安装 Auraplex 机器，都包含调试、操作员交接，以及随时待命的本地维修工程师。四项服务，全在史里肯邦安同一个屋檐下。",
       "items": [
         {
           "num": "01",
@@ -904,41 +828,9 @@
       }
     },
     "careers": {
-      "eyebrow": "招聘 · 实习",
-      "h1Line1": "制造",
-      "h1Line2": "按时交付的机器。",
       "subtitle": "Auraplex 在史里肯邦安聘用六个专业的工程师、技术员、安装人员与维修专员。有需要时我们才招聘：团队小，但每个人都真正担起责任。",
-      "disciplines": {
-        "eyebrow": "您会加入哪个部门",
-        "h2": "六个专业。一个车间。"
-      },
       "internships": {
-        "eyebrow": "实习项目",
-        "h2Line1": "三个项目。",
-        "h2Line2": "真实的机器，真实的产线。",
-        "body": "我们每年招收 6–8 名本科实习生。您参与的是正在制造的机器，不是培训装置，也不是模拟项目。开放给马来西亚的大学生及东盟交换生。",
-        "items": [
-          {
-            "field": "机械工程",
-            "work": "机架设计、夹具、CAD 评审、车间组装支持。",
-            "duration": "12 – 24 周"
-          },
-          {
-            "field": "电气 / 机电一体化",
-            "work": "PLC 编程、传感器集成、控制柜组装、电气测试。",
-            "duration": "12 – 24 周"
-          },
-          {
-            "field": "软件 / 控制",
-            "work": "HMI 开发、配方管理、产线集成软件、视觉系统调校。",
-            "duration": "12 – 24 周"
-          }
-        ]
-      },
-      "internshipLink": {
-        "eyebrow": "正在找实习？",
-        "body": "我们为实习申请准备了专门的页面：栏位比招聘表单少，常见问题针对学生编写，申请会送到同一个招聘电邮信箱。",
-        "cta": "前往 /internship"
+        "body": "我们每年招收 6–8 名本科实习生。您参与的是正在制造的机器，不是培训装置，也不是模拟项目。开放给马来西亚的大学生及东盟交换生。"
       },
       "faq": {
         "eyebrow": "实习常见问题",
@@ -1018,28 +910,22 @@
       "eyebrow": "新闻与活动",
       "h1Line1": "车间里",
       "h1Line2": "正在发生的事。",
-      "subtitle": "展会、奖项、合作与新机型发布。Auraplex 的最新动态都在这里：每季度更新，实话实说，不做营销包装。",
+      "subtitle": "Auraplex 参加过的展会、获得的荣誉与招聘会，按时间由近到远排列。",
       "divider": {
-        "editionLabel": "期号",
-        "editionValue": "001 · 撰写中",
-        "cadenceLabel": "频率",
-        "cadenceValue": "每季度",
+        "editionLabel": "内容",
+        "editionValue": "展会与活动",
+        "cadenceLabel": "始于",
+        "cadenceValue": "2022 年",
         "filedLabel": "发自",
         "filedValue": "雪兰莪史里肯邦安"
       },
       "empty": {
-        "h2": "首期即将发布。",
-        "body": "有值得说的消息，我们才发布。在那之前，欢迎先和即将出现在首期里的工程师聊聊。",
+        "body": "想近距离了解这些机器？欢迎联系我们的工程师，或回顾这一年。",
         "primary": "联系我们",
         "secondary": "查看 2026 年回顾"
       },
       "article": {
-        "eyebrow": "撰写中",
-        "h2Line1": "这篇文章",
-        "h2Line2": "仍在撰写中。",
-        "body": "Auraplex 新闻每季度发布。请返回新闻列表查看最新内容，或直接联系我们。",
-        "back": "返回新闻",
-        "talkToUs": "联系我们"
+        "back": "返回新闻"
       }
     },
     "contact": {
@@ -1056,7 +942,7 @@
       "people": {
         "eyebrow": "直接找到人",
         "h2": "三个直线号码。没有语音菜单。",
-        "body": "接听 auraplex.com.my 来电的也是这几位，您可以直接在 WhatsApp 上联系其中任何一位。",
+        "body": "您可以直接在 WhatsApp 上联系我们销售团队中的任何一位。",
         "direct": "WhatsApp · 直线"
       },
       "hours": {
@@ -1076,27 +962,20 @@
       }
     },
     "caseStudies": {
-      "eyebrow": "实地报告 · 每季度",
+      "eyebrow": "实地报告 · 荣誉",
       "h1Line1": "首期实地报告",
       "recognition": {
-        "eyebrow": "荣誉 · MIMF 2024",
+        "eyebrow": "荣誉 · MIMF",
         "h2Line1": "最佳创新",
         "h2Line2": "企业。",
         "body": "Auraplex SDN BHD 专门制造贴标机、包装机、3D 打印机与定制机器，在马来西亚国际机械展上获评最佳创新企业。",
-        "date": "2024 年 12 月 10 日 · 吉隆坡 MITEC",
-        "alt": "Auraplex 在吉隆坡 MITEC 举行的 MIMF 上获创新表彰"
+        "date": "吉隆坡 MITEC",
+        "alt": "Auraplex 团队于吉隆坡 MITEC 的 MIMF 展位"
       },
       "milestonesEyebrow": "展会现场",
       "milestonesHeading": "我们亮相过的地方。",
-      "milestoneNotes": [
-        "吉隆坡 MITEC，规模最大的设备展会之一。",
-        "吉隆坡 MITEC。",
-        "把 Auraplex 的机器带到制造现场。",
-        "MITEC。",
-        "与农产品加工制造商会面。"
-      ],
       "h1Line2": "正在拍摄中。",
-      "subtitle": "Auraplex 实地报告内容详尽、现场拍摄、每季度发布。与其发十二篇新闻稿，我们宁愿写好一个真实的故事。",
+      "subtitle": "Auraplex 实地报告篇幅详尽，在客户现场拍摄。与其发十二篇新闻稿，我们宁愿写好一个真实的故事。",
       "divider": {
         "issueLabel": "第 01 期",
         "issueValue": "制作中",
@@ -1137,7 +1016,7 @@
         "eyebrow": "实地报告 · 制作中",
         "h2Line1": "这份报告",
         "h2Line2": "仍在拍摄中。",
-        "body": "Auraplex 实地报告每季度在现场制作，附真实的产能数据。首期正在编辑。您可以订阅，在发布时收到；也可以不等，直接联系我们的团队。",
+        "body": "Auraplex 实地报告在现场制作，附真实的产能数据。首期正在编辑。在此期间，欢迎直接联系我们的团队。",
         "back": "返回实地报告",
         "talkToUs": "联系工程师"
       }
@@ -1279,13 +1158,15 @@
         }
       ]
     },
+    "readBeforeBuy": "购买前必读",
+    "showAll": "显示全部机型",
     "cta": {
       "heading": "不确定哪款贴标机适合您？",
       "body": "把产品与标签的照片发给我们，或携带样品到我们史里肯邦安的工厂。我们为您推荐机型，并现场演示。",
       "quote": "获取报价",
       "whatsapp": "WhatsApp",
       "whatsappMsg": "您好 Auraplex，我想了解贴标机。",
-      "nap": "Auraplex SDN BHD · No 5, Jalan BS9/7B, Taman Bukit Serdang, Seksyen 9, 43300 Seri Kembangan, Selangor · 1700-82-6502 · 03-8940 7709"
+      "nap": "Auraplex SDN BHD · No 5, Jalan BS9/7B, Taman Bukit Serdang, Seksyen 9, 43300 Seri Kembangan, Selangor · 1700-82-6502 · +60-3-8940-7709"
     }
   },
   "legal": {

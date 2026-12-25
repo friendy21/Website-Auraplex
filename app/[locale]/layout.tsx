@@ -130,7 +130,8 @@ export default async function LocaleLayout({
 
   return (
     <html
-      lang={locale}
+      // Simplified Chinese is the script the zh pages use; hreflang stays zh-MY.
+      lang={locale === 'zh' ? 'zh-Hans' : locale}
       suppressHydrationWarning
       className={`${fraunces.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >

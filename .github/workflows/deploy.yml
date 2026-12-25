@@ -51,6 +51,11 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm run lint
+      # Unit tests, the AI guard/search/answer/finder checks and the retrieval gates:
+      # all run without a model, a CMS or a server, in about two minutes.
+      - run: npm test
+      - run: npm run check:ai
+      - run: npm run eval:ai -- --fixture
 
   build:
     needs: check

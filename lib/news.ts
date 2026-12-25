@@ -121,6 +121,10 @@ export const NEWS: NewsPost[] = [
       'We took this valuable opportunity to raise our brand’s profile with the public, show what makes us competitive, build strong customer relationships and offer solutions to our customers. Thank you for your support!',
     ],
   },
+  // OA-09: the award's event, edition, date and exact title are waiting for
+  // the owner to confirm from the certificate. The site has dated it 2024,
+  // 2025 and 2026, and the photo it used (mimf-2025.jpg) shows a later MIMF
+  // than this date, so the post has no photo until the facts are confirmed.
   {
     slug: 'mimf-best-company-for-innovation',
     date: '2024-12-10',
@@ -128,23 +132,25 @@ export const NEWS: NewsPost[] = [
     title: 'Recognised as a best company for innovation at MIMF',
     summary:
       'Auraplex Sdn Bhd was recognised as a best company for innovation at the Malaysia International Machinery Fair (MIMF), MITEC, Kuala Lumpur.',
-    image: '/exhibitions/mimf-2025.jpg',
-    imageAlt: 'Auraplex at the Malaysia International Machinery Fair, MITEC Kuala Lumpur',
     ctaHref: '/products',
     ctaLabel: 'Browse the machines',
     body: [
       'Auraplex specialises in manufacturing labelling machines, packaging machines, 3D printers and customised machines, and is dedicated to delivering high-quality automation solutions tailored to your needs.',
     ],
   },
+  // OA-09: this post was titled "Metaltech Hybrid Exhibition 2024, 13 to 15
+  // July", but its photo shows the 35th MIMF banner (11-13 July 2024). Until
+  // the owner confirms which event it was, it says only what both agree on.
+  // The slug is kept so the old URL keeps working.
   {
     slug: 'metaltech-hybrid-exhibition-2024',
     date: '2024-07-13',
     category: 'Exhibition',
-    title: 'Metaltech Hybrid Exhibition 2024 — MITEC',
+    title: 'Exhibiting at MITEC, Kuala Lumpur — July 2024',
     summary:
-      'Auraplex joined one of the largest equipment exhibitions at MITEC, Kuala Lumpur, from 13 to 15 July 2024, presenting our company to the general public.',
+      'Auraplex exhibited at MITEC, Kuala Lumpur, in July 2024, presenting our company to the general public.',
     image: '/exhibitions/mimf-2024.jpg',
-    imageAlt: 'Auraplex booth at the Metaltech Hybrid Exhibition 2024, MITEC',
+    imageAlt: 'The Auraplex team at its exhibition booth, MITEC Kuala Lumpur, July 2024',
     ctaHref: '/contact',
     ctaLabel: 'Talk to us',
     body: [

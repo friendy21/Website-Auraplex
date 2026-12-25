@@ -5,7 +5,7 @@ import { LegalLanguageNotice } from '@/components/content/legal-language-notice'
 import { Button } from '@/components/primitives/button';
 import { buildMetadata, localizedMeta, ogLocale, SITE_HOST } from '@/lib/seo';
 
-const LAST_UPDATED = '23 June 2026';
+const LAST_UPDATED = '26 December 2026';
 
 export async function generateMetadata({
   params,
@@ -57,12 +57,14 @@ export default async function PrivacyPage({
             In short
           </div>
           <p className="prose-editorial text-[color:var(--color-paper)]">
-            We collect only what you send us through our forms (so we can reply
-            to your enquiry) plus basic technical logs needed to run the site.
-            We don&apos;t sell your data, we don&apos;t use advertising
-            cookies, and you can ask us to show, correct or delete what we hold
-            at any time. This policy explains the details, in line with
-            Malaysia&apos;s Personal Data Protection Act 2010 (PDPA).
+            We collect what you send us through our forms, WhatsApp or our AI
+            assistant (so we can reply), plus basic technical data needed to
+            run and protect the site. Form submissions are delivered to our
+            sales inbox by email; they are not kept in a website database. We
+            don&apos;t sell your data, we don&apos;t use advertising or
+            tracking cookies, and you can ask us to show, correct or delete
+            what we hold at any time. This policy explains the details, in line
+            with Malaysia&apos;s Personal Data Protection Act 2010 (PDPA).
           </p>
         </div>
       </Reveal>
@@ -85,15 +87,10 @@ export default async function PrivacyPage({
           <p>We collect personal data in the following ways:</p>
           <ul className="space-y-2 list-disc pl-5 mt-3">
             <li>
-              <strong>Enquiry &amp; quote forms</strong> — your name, company,
-              email, phone number and the message or configuration you submit
-              when requesting a quote, contacting us, or downloading a spec
-              sheet.
-            </li>
-            <li>
-              <strong>Machine Finder</strong> — the messages you type into our
-              AI assistant and the recommendation it returns, so we can follow
-              up with the right machine.
+              <strong>Enquiry, quote and specification forms</strong> — your
+              name, company, email, phone number and the message, machine or
+              configuration you submit when you ask for a quote, contact us or
+              request a machine&apos;s specifications.
             </li>
             <li>
               <strong>Internship applications</strong> — your name, contact
@@ -101,15 +98,26 @@ export default async function PrivacyPage({
               link you choose to share.
             </li>
             <li>
-              <strong>Technical data</strong> — standard server logs and
-              anonymous error reports (e.g. IP address, browser type, pages
-              requested) generated automatically so we can keep the site
-              secure and working.
+              <strong>Machine Finder and chat assistant</strong> — the
+              questions you type, so the assistant can answer them. The chat
+              assistant keeps a random conversation identifier in your browser
+              so a conversation can continue from page to page.
             </li>
             <li>
-              <strong>Analytics</strong> — where enabled, aggregate, privacy-
-              respecting usage statistics (page views, referrers, broad
-              region) that do not use cross-site tracking cookies or
+              <strong>WhatsApp</strong> — if you message us through one of the
+              WhatsApp links on the site, we receive your phone number, your
+              WhatsApp name and your message.
+            </li>
+            <li>
+              <strong>Technical data</strong> — standard server logs (for
+              example IP address, browser type and pages requested) generated
+              automatically so we can keep the site secure and working and
+              limit abuse of our forms and assistant.
+            </li>
+            <li>
+              <strong>Analytics</strong> — Cloudflare Web Analytics gives us
+              aggregate statistics such as page views, referring sites,
+              country, browser and page load times. It does not use cookies or
               advertising identifiers.
             </li>
           </ul>
@@ -122,10 +130,13 @@ export default async function PrivacyPage({
         <Section title="3. How and why we use it">
           <p>We use your personal data to:</p>
           <ul className="space-y-2 list-disc pl-5 mt-3">
-            <li>respond to your enquiry and prepare quotes or spec sheets;</li>
             <li>
-              arrange consultations, demonstrations, installation and after-
-              sales service;
+              respond to your enquiry and prepare quotes or machine
+              specifications;
+            </li>
+            <li>
+              arrange consultations, demonstrations, installation and
+              after-sales service;
             </li>
             <li>assess internship applications;</li>
             <li>
@@ -138,33 +149,55 @@ export default async function PrivacyPage({
           </ul>
           <p className="mt-3">
             We process your data on the basis of your consent (which you give
-            by submitting a form), to take steps at your request before
-            entering a contract, and for our legitimate business interests in
-            running and improving Auraplex.
+            by submitting a form or sending us a message), to take steps at
+            your request before entering a contract, and for our legitimate
+            business interests in running and improving Auraplex.
           </p>
         </Section>
 
-        <Section title="4. Who we share it with">
+        <Section title="4. Who handles it for us">
           <p>
-            We do not sell or rent your personal data. We share it only with
-            trusted service providers who process it on our behalf, under
-            confidentiality obligations, including:
+            We do not sell or rent your personal data. The website and our AI
+            assistant run on servers managed by our own team. We share personal
+            data only with the service providers below, who process it on our
+            behalf or provide a service you choose to use:
           </p>
           <ul className="space-y-2 list-disc pl-5 mt-3">
             <li>
-              <strong>Hosting &amp; storage</strong> — our website host and
-              database provider, where form submissions are stored.
+              <strong>Cloudflare</strong> — every visit to the site passes
+              through Cloudflare&apos;s network, which delivers and protects
+              the site (and so sees your IP address and the pages you request)
+              and provides the Web Analytics described in section 2.
             </li>
             <li>
-              <strong>Email delivery</strong> — the provider that delivers our
-              acknowledgement and notification emails.
+              <strong>Resend</strong> — delivers the contents of the forms you
+              submit to our sales inbox by email, and sends you an
+              acknowledgement email.
             </li>
             <li>
-              <strong>AI assistant</strong> — the messages you send to the
-              Machine Finder are processed by a third-party AI provider purely
-              to generate a response; they are not used to advertise to you.
+              <strong>Google (Gmail)</strong> — our sales inbox is a Gmail
+              account, so enquiries and applications you send through the site
+              are stored there.
+            </li>
+            <li>
+              <strong>YouTube (Google)</strong> — machine videos are embedded
+              from youtube-nocookie.com. On product pages and the about page a
+              video loads only when you press play; the home page may play a
+              muted background video. When a video loads, YouTube receives your
+              IP address and may store data in your browser under its own
+              privacy policy.
+            </li>
+            <li>
+              <strong>WhatsApp (Meta)</strong> — when you use a WhatsApp link,
+              your message is carried by WhatsApp under its own terms and
+              privacy policy.
             </li>
           </ul>
+          <p className="mt-3">
+            The Machine Finder and chat assistant use a language model that runs
+            on our own server. Your questions are not sent to an outside AI
+            company and are not used to advertise to you.
+          </p>
           <p className="mt-3">
             We may also disclose data where required by law, regulation or a
             valid legal request.
@@ -173,20 +206,21 @@ export default async function PrivacyPage({
 
         <Section title="5. International transfers">
           <p>
-            Some of our service providers operate servers outside Malaysia.
-            Where your data is transferred abroad, we take reasonable steps to
-            ensure it remains protected to a standard consistent with the
-            PDPA.
+            Cloudflare, Resend, Google and WhatsApp operate servers outside
+            Malaysia, so data they handle for us may be transferred abroad.
+            Where that happens, we take reasonable steps to ensure it remains
+            protected to a standard consistent with the PDPA.
           </p>
         </Section>
 
         <Section title="6. How long we keep it">
           <p>
-            We keep enquiry and application data only for as long as needed to
-            handle your request and for a reasonable period afterwards for
-            follow-up, record-keeping and legal compliance, after which it is
-            deleted or anonymised. You can ask us to delete it sooner (see your
-            rights below).
+            Form submissions are not stored in a website database: they arrive
+            as emails in our sales inbox. We keep enquiry and application data
+            only for as long as needed to handle your request and for a
+            reasonable period afterwards for follow-up, record-keeping and
+            legal compliance, after which it is deleted. You can ask us to
+            delete it sooner (see your rights below).
           </p>
         </Section>
 
@@ -200,12 +234,16 @@ export default async function PrivacyPage({
           </p>
         </Section>
 
-        <Section title="8. Cookies">
+        <Section title="8. Cookies and browser storage">
           <p>
-            We use only the cookies and similar technologies necessary to run
-            the site and remember basic preferences such as your language. We
-            do not use advertising or cross-site tracking cookies. You can
-            control cookies through your browser settings.
+            This site sets one cookie of its own, which remembers the language
+            you chose. It also keeps two small items in your browser&apos;s
+            local storage: whether you turned the site&apos;s sound on, and the
+            chat assistant&apos;s conversation identifier. Cloudflare may set a
+            cookie it needs to protect the site from automated traffic, and
+            YouTube may store data when a video loads (see section 4). We do
+            not use advertising or cross-site tracking cookies. You can clear
+            or block cookies and local storage in your browser settings.
           </p>
         </Section>
 

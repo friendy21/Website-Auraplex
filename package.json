@@ -10,6 +10,8 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
+    "test": "tsx --test tests/landing-pages.test.ts tests/lead-actions.test.ts",
+    "test:e2e": "node --test \"tests/e2e/*.test.mjs\"",
     "email": "email dev --dir ./emails",
     "pagefind": "node scripts/build-search.mjs",
     "postbuild": "npm run pagefind",
@@ -61,6 +63,7 @@
     "eslint": "^10.14.0",
     "eslint-config-next": "16.4.6",
     "postcss": "^8.5.32",
+    "puppeteer-core": "^26.3.0",
     "tailwindcss": "^4.3.5",
     "tsx": "^4.23.15",
     "typescript": "^6.0.0"

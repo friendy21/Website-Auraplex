@@ -7,7 +7,7 @@
     "products": "Products",
     "machineFinder": "Machine Finder",
     "services": "Services",
-    "caseStudies": "Case Studies",
+    "caseStudies": "Recognition",
     "news": "News",
     "careers": "Careers",
     "yearReview": "2026 Review",
@@ -20,8 +20,13 @@
     "guides": "Guides",
     "main": "Main menu"
   },
+  "menu": {
+    "getQuote": "Get a quote",
+    "whatsapp": "WhatsApp us",
+    "call": "Call us"
+  },
   "home": {
-    "heroEyebrow": "Auraplex · MY · 2026",
+    "heroEyebrow": "Auraplex · MY · Selangor",
     "heroLiveSpecLabel": "Live spec",
     "heroScrollLabel": "Scroll",
     "heroVideoTitle": "Auraplex factory floor",
@@ -43,7 +48,7 @@
         {
           "num": "01",
           "title": "Built here.",
-          "body": "Local manufacturing, local engineers, local support. 4-week delivery instead of months from China."
+          "body": "Local manufacturing, local engineers, local support, all from our floor in Seri Kembangan."
         },
         {
           "num": "02",
@@ -68,6 +73,10 @@
       "headingLine2": "one engineering floor.",
       "viewLabel": "{n, plural, =0 {View the range} one {View # machine} other {View # machines}}"
     },
+    "seoIntro": {
+      "h2": "Labelling machines made in Malaysia",
+      "body": "Auraplex is a labelling machine manufacturer in Seri Kembangan, Selangor. We design and build semi-automatic and automatic self-adhesive labelling machines: top and flat labellers for boxes, cartons and pouches; wrap-around labellers for round bottles and jars; two-side, three-side and front-and-back labellers for square and oval containers; body-and-neck, bottom and egg tray labellers; and print-and-apply machines that print batch numbers and dates onto each label. Alongside the labellers we make continuous-band sealing machines, AR-series 3D printers and custom automation for jobs a standard machine does not suit. Every machine is built on our own floor, and the same local team handles installation, operator training, spare parts and servicing. Tell us about your product, your label and the output you need, or bring a sample to our factory, and we will recommend the right machine and quote it."
+    },
     "familySummaries": {
       "labelling": "Self-adhesive applicators for every container — top, side, wrap-around, print-and-apply, and custom rigs.",
       "packaging": "Continuous-band sealing built for Malaysian production lines.",
@@ -75,7 +84,7 @@
     },
     "hyperscroll": {
       "eyebrow": "Featured machines",
-      "heading": "The full range.",
+      "heading": "Labelling machines for every container",
       "browseAll": "Browse all",
       "view": "View",
       "hudDrag": "Hyperscroll · drag down",
@@ -100,13 +109,8 @@
       "supportValue": "Local",
       "viewMachine": "View machine"
     },
-    "machineFinderCta": {
-      "title": "Not sure which machine?",
-      "body": "Describe your product and your line. We'll recommend the right machine, configuration, and lead time.",
-      "cta": "Start Machine Finder"
-    },
     "faq": {
-      "title": "Frequently asked",
+      "title": "Labelling machine FAQs",
       "items": [
         {
           "q": "How long is lead time?",
@@ -142,93 +146,30 @@
       "whatsapp": "WhatsApp us",
       "whatsappMsg": "Hi Auraplex."
     },
-    "carousel": {
-      "eyebrow": "The floor, rotating",
-      "h2": "Eight machines. One revolution.",
-      "hint": "Hover to pause · click any machine to open it",
-      "cta": "Browse all 28"
-    },
-    "manifesto": {
-      "eyebrow": "Auraplex · Seri Kembangan",
-      "title": "Precision is not a feature.",
-      "body": "It is the foundation of every machine that leaves our floor. Built here. Serviced here. Engineered to outlast the line.",
-      "region": "Selangor · Malaysia · ASEAN"
-    },
-    "showcase": {
-      "eyebrow": "02 / Catalogue",
-      "h2Line1": "Three families.",
-      "h2Line2": "One promise: built here.",
-      "familyLabel": "Family"
-    },
-    "featured": {
-      "eyebrow": "Featured · Machines",
-      "h2": "Hand-built in Selangor. Photographed on the floor.",
-      "body": "Every machine in the catalogue is engineered here in Malaysia, tested on real production lines, and supported by a local team in the language your floor speaks.",
-      "viewMachine": "View machine",
-      "totalLabel": "{count} machines in the catalogue",
-      "browseAll": "See the full catalogue"
-    },
-    "narrative": {
-      "dateline": "Seri Kembangan · Selangor",
-      "s1Line1": "One machine.",
-      "s1Line2": "Described in motion.",
-      "inMotion": "In motion / {machineName}",
-      "specs": {
-        "container": "Container",
-        "containerValue": "30 – 250 mm Ø",
-        "vision": "Vision",
-        "visionValue": "1 ms detection",
-        "labelFeed": "Label feed",
-        "labelFeedValue": "servo-driven",
-        "throughput": "Throughput",
-        "throughputValue": "120 units/min sustained",
-        "reject": "Reject",
-        "rejectValue": "auto-deviation handling",
-        "output": "Output",
-        "outputValue": "line-integration ready"
-      },
-      "labelGraphic": "Auraplex · Made in Malaysia",
-      "counter": "of 28 machines",
-      "closerLine1": "28 machines.",
-      "closerLine2": "One floor.",
-      "closerCta": "See them all"
-    },
     "testimonials": {
       "eyebrow": "On the record · recognition",
       "items": [
         {
           "quote": "Recognised as a best company for innovation.",
-          "author": "MIMF 2024 · MITEC, Kuala Lumpur"
+          "author": "MIMF · MITEC, Kuala Lumpur"
         },
         {
           "quote": "Designed, built and tested in Seri Kembangan.",
           "author": "Auraplex SDN BHD"
         },
         {
-          "quote": "Labelling, packaging and automation — twenty-eight machines.",
+          "quote": "Labelling, packaging and automation, in one catalogue.",
           "author": "The Auraplex catalogue"
         },
         {
-          "quote": "On the floor at MIMF and Metaltech, MITEC.",
-          "author": "Exhibitions · 2022–2024"
+          "quote": "On the floor at MIMF, Metaltech and Poultry Asia.",
+          "author": "Exhibitions · 2022–2026"
         },
         {
           "quote": "Local engineers, parts you can drive to, service you can call.",
           "author": "Built in Malaysia"
         }
       ]
-    },
-    "zoomA": {
-      "eyebrow": "Precision · engineered in Selangor",
-      "h2Line1": "Engineered",
-      "h2Line2": "on this floor.",
-      "body": "Mechanical, electrical, controls, installation — all under one roof in Seri Kembangan. No re-badge, no outsourced engineering."
-    },
-    "zoomB": {
-      "eyebrow": "Vision · integrated checking",
-      "h2Line1": "Vision-grade",
-      "h2Line2": "checking.",
-      "body": "Integrated vision checking on the Custom Top Labelling line — built and tuned on our Seri Kembangan floor."
     },
     "valueProp02": {
       "label": "Under one roof",
@@ -255,7 +196,7 @@
     "viewMachine": "View",
     "viewMachineLong": "View machine",
     "from": "From",
-    "catalogueLine": "Catalogue / 2026 · {count} machines",
+    "catalogueLine": "Catalogue · {count} machines",
     "tickerWords": [
       "Labelling",
       "Packaging",
@@ -263,7 +204,7 @@
       "Wrap-Around",
       "Print & Apply",
       "Built in Selangor",
-      "28 Machines",
+      "Local Support",
       "ASEAN-ready"
     ],
     "marqueeText": "PRECISION · ENGINEERED · IN SELANGOR",
@@ -272,6 +213,24 @@
       "labelling": "Labelling",
       "packaging": "Packaging",
       "automation": "Automation"
+    },
+    "tags": {
+      "printApply": "Print & Apply",
+      "wrapAround": "Wrap-Around",
+      "semiAuto": "Semi-Auto",
+      "twoSide": "Two-Side",
+      "threeSide": "Three-Side",
+      "cornerPress": "Corner Press",
+      "thermalTransfer": "Thermal Transfer",
+      "roundBottle": "Round Bottle",
+      "bodyNeck": "Body & Neck",
+      "eggTray": "Egg Tray",
+      "frontBack": "Front & Back",
+      "vision": "Vision",
+      "custom": "Custom",
+      "flat": "Flat",
+      "bottom": "Bottom",
+      "vertical": "Vertical"
     },
     "sortLabel": "Sort",
     "sort": {
@@ -329,7 +288,7 @@
         "engineeredIn": "Engineered in",
         "engineeredInValue": "Seri Kembangan, Selangor",
         "recognition": "Recognition",
-        "recognitionValue": "MIMF 2024",
+        "recognitionValue": "MIMF",
         "support": "Support",
         "supportValue": "Local install, parts & service",
         "built": "Built",
@@ -437,7 +396,9 @@
       "semester": "Please enter your current semester.",
       "startDate": "Please tell us the earliest date you can start.",
       "motivation": "Please write 20 to 2,000 characters about why you want to join Auraplex.",
-      "durationMonths": "Please enter a whole number of months, from 1 to 24."
+      "durationMonths": "Please enter a whole number of months, from 1 to 24.",
+      "cvUrl": "Please enter a full link to your CV that starts with https://",
+      "portfolioUrl": "Please enter a full link that starts with https://, or leave this field empty."
     },
     "name": "Name",
     "company": "Company",
@@ -470,7 +431,7 @@
       }
     },
     "internship": {
-      "thanks": "Application received — we review every CV within 5 business days and reply either way.",
+      "thanks": "Application received. We review every CV within five business days and reply either way.",
       "submit": "Send application",
       "fieldLabel": "Which discipline?",
       "fields": {
@@ -511,7 +472,8 @@
       "intro": "Hi Auraplex, the form on your website could not send my request, so I am sending it here.",
       "quote": "I would like a quote for the {machine}.",
       "specs": "Please send me the specifications for the {machine}."
-    }
+    },
+    "privacyConsent": "By sending this form, you agree that we may use your details to reply, as described in our <link>Privacy Policy</link>."
   },
   "footer": {
     "made": "Made in Malaysia.",
@@ -579,10 +541,16 @@
     "sound": "Sound",
     "searchHint": "Results appear below as you type.",
     "searchResults": "{count, plural, one {# result} other {# results}}",
-    "whatsappProductMsg": "Hi Auraplex, I'm interested in the {name}. {url}",
+    "whatsappProductMsg": "Hi Auraplex, I'd like a quote for the {name}. {url}",
     "breadcrumbAria": "Breadcrumb",
     "pauseMotion": "Pause motion",
-    "playMotion": "Play motion"
+    "playMotion": "Play motion",
+    "mainNavAria": "Main navigation",
+    "soundOn": "Turn sound on",
+    "soundOff": "Turn sound off",
+    "searchOpen": "Open search",
+    "pauseVideo": "Pause video",
+    "playVideo": "Play video"
   },
   "page2026": {
     "eyebrow": "Year in Review · 2026",
@@ -598,27 +566,9 @@
       "packaging": "Packaging",
       "whereEyebrow": "Where they run"
     },
-    "sphereSlides": [
-      {
-        "title": "Engineered in Selangor",
-        "desc": "Every machine designed, built and tested on our Seri Kembangan floor."
-      },
-      {
-        "title": "Twenty-eight machines",
-        "desc": "Labelling, packaging and automation — one catalogue, built for ASEAN lines."
-      },
-      {
-        "title": "Precision, repeated",
-        "desc": "Axis-true applicators tuned to your container shapes and throughput."
-      },
-      {
-        "title": "Local support",
-        "desc": "Installation, training and parts from the same engineers who build them."
-      }
-    ],
     "h1Line1": "2026 on the floor.",
     "h1Line2": "A year in machines.",
-    "lede": "We build labelling, packaging and automation machines — twenty-eight in the catalogue — designed, built and tested on our floor in Seri Kembangan, and shown across ASEAN at MIMF and Metaltech. Here's the year, in the order it happened.",
+    "lede": "We build labelling, packaging and automation machines, designed, built and tested on our floor in Seri Kembangan, and shown at exhibitions such as MIMF in Kuala Lumpur. Here's the year, in the order it happened.",
     "filedFromLabel": "Filed from",
     "filedFromValue": "Seri Kembangan, Selangor\nMalaysia",
     "industriesLabel": "Industries served — 2026",
@@ -641,32 +591,6 @@
       "coverLabel": "Cover machine",
       "open": "Open"
     },
-    "wordCloud": {
-      "eyebrow": "§ 02 / What buyers say",
-      "h2": "The words that came back to us most.",
-      "words": [
-        "precise",
-        "local",
-        "built here",
-        "integrated",
-        "wrap-around",
-        "custom",
-        "measurable",
-        "fast lead time",
-        "reliable",
-        "serviceable",
-        "thermal transfer",
-        "two-side",
-        "corner press",
-        "Selangor",
-        "print & apply",
-        "flexy",
-        "continuous-band",
-        "AR-series",
-        "engineered",
-        "four weeks"
-      ]
-    },
     "stats": {
       "eyebrow": "§ 03 / The year, in numbers",
       "h2Line1": "Some of them",
@@ -680,7 +604,7 @@
           "label": "engineering families"
         },
         {
-          "label": "machines photographed on the floor"
+          "label": "machines pictured in the catalogue"
         },
         {
           "label": "exhibitions since 2022"
@@ -689,7 +613,7 @@
           "label": "Malaysian states served"
         },
         {
-          "label": "innovation award · MIMF 2024"
+          "label": "innovation award · MIMF"
         },
         {
           "label": "languages — EN · BM · ZH"
@@ -714,10 +638,10 @@
     "founder": {
       "eyebrow": "§ 06 / A note from the floor",
       "lead": "When we started Auraplex, we made one decision that's shaped every machine since: build it here.",
-      "leadSub": "No re-badging from Wenzhou. No outsourced controls. No 14-week ocean freight on a part you needed yesterday.",
+      "leadSub": "Engineered and built on our own floor, with parts close at hand when a line needs them.",
       "p1": "Building here is what pays buyers back. A manufacturer with a jammed labeller gets an Auraplex engineer on the floor with the right part — not a support ticket and an overseas shipping estimate. Local engineers, and parts you can drive to.",
       "p2": "Across the catalogue — labelling, packaging, automation and custom rigs — every machine is designed, built and tested on our Seri Kembangan floor by the same team that installs and services it. The R&D bench and the service bench share a floor, so fixes are fast and real.",
-      "p3": "In 2026 that work was recognised at the Malaysia International Machinery Fair as a best company for innovation. We're leaning further into custom, full-line rigs — built here, supported by engineers your plant manager can call by name.",
+      "p3": "That work has been recognised at the Malaysia International Machinery Fair as a best company for innovation. We're leaning further into custom, full-line rigs — built here, supported by engineers your plant manager can call by name.",
       "signature": "— The Auraplex engineering team",
       "ctaPrimary": "Talk to an engineer",
       "ctaWhatsapp": "WhatsApp us",
@@ -725,17 +649,17 @@
     },
     "catalogue": {
       "eyebrow": "§ 07 / The full catalogue",
-      "h2Line1": "Every machine we shipped",
-      "h2Line2": "this year.",
+      "h2Line1": "Every machine",
+      "h2Line2": "in the catalogue.",
       "browse": "Browse the catalogue",
-      "summary": "{total} machines · {photo} photographed on the floor · 3 categories",
+      "summary": "{total} machines · {photo} with images · 3 categories",
       "pending": "Photography\npending"
     },
     "closer": {
       "eyebrow": "End of file · 2026",
       "h2Line1": "See you on",
       "h2Line2": "the floor.",
-      "body": "Tours run weekly. Coffee's on us. Bring a sample container — we'll run it on the closest applicator while you watch.",
+      "body": "Book a factory tour and bring a sample container — we'll run it on the closest applicator while you watch.",
       "cta": "Book a factory tour"
     },
     "coverage": {
@@ -780,7 +704,7 @@
       "p3": "The catalogue covers labelling machines, packaging machinery, 3D printers, MES & SCADA solutions, and bespoke automation rigs. What ties them together isn't a product family — it's that they're engineered by people who'll be on your floor on installation day, and on a WhatsApp call when something needs servicing.",
       "stat": {
         "catalog": "Machines in the catalogue",
-        "photographed": "Photographed on the floor",
+        "labelling": "Labelling machines",
         "families": "Engineering families",
         "disciplines": "Disciplines under one roof"
       },
@@ -804,7 +728,7 @@
       "carouselEyebrow": "The machines we install & service",
       "h1Line1": "We don't ship machines.",
       "h1Line2": "We ship working lines.",
-      "subtitle": "Every Auraplex install includes commissioning, operator handover, and a local service engineer on call. Four disciplines, all under one roof in Seri Kembangan.",
+      "subtitle": "Every Auraplex install includes commissioning, operator handover, and a local service engineer on call. Four services, all under one roof in Seri Kembangan.",
       "items": [
         {
           "num": "01",
@@ -904,41 +828,9 @@
       }
     },
     "careers": {
-      "eyebrow": "Careers · Internships",
-      "h1Line1": "Build machines",
-      "h1Line2": "that ship on time.",
       "subtitle": "Auraplex employs engineers, technicians, installers and service specialists across six disciplines in Seri Kembangan. We hire when the work demands it — small team, real ownership.",
-      "disciplines": {
-        "eyebrow": "Where you'd work",
-        "h2": "Six disciplines. One floor."
-      },
       "internships": {
-        "eyebrow": "Internships",
-        "h2Line1": "Three programmes.",
-        "h2Line2": "Real machines, real lines.",
-        "body": "We host 6 – 8 undergraduate interns per year. You'll work on machines currently being built — not training rigs, not sandbox projects. Open to Malaysian universities and ASEAN exchange students.",
-        "items": [
-          {
-            "field": "Mechanical Engineering",
-            "work": "Frame design, fixture jigs, CAD review, assembly support on the floor.",
-            "duration": "12 – 24 weeks"
-          },
-          {
-            "field": "Electrical / Mechatronics",
-            "work": "PLC programming, sensor integration, panel build, electrical testing.",
-            "duration": "12 – 24 weeks"
-          },
-          {
-            "field": "Software / Controls",
-            "work": "HMI development, recipe management, line-integration software, vision-system tuning.",
-            "duration": "12 – 24 weeks"
-          }
-        ]
-      },
-      "internshipLink": {
-        "eyebrow": "Looking for an internship?",
-        "body": "We have a dedicated landing page for internship applications — fewer fields than the careers form, FAQ tailored to students, and the application routes to the same recruiting inbox.",
-        "cta": "Go to /internship"
+        "body": "We host 6 – 8 undergraduate interns per year. You'll work on machines currently being built — not training rigs, not sandbox projects. Open to Malaysian universities and ASEAN exchange students."
       },
       "faq": {
         "eyebrow": "Internship FAQ",
@@ -949,7 +841,7 @@
             "a": "Yes. Every internship has a monthly RM stipend, confirmed in writing at offer. Stipend scales with discipline and seniority of the work."
           },
           {
-            "q": "How long is the program?",
+            "q": "How long is the programme?",
             "a": "3 to 6 months by default, with the option to extend if you're still in semester. Strong performers often convert to part-time during finals + full-time on graduation."
           },
           {
@@ -1018,28 +910,22 @@
       "eyebrow": "News & Events",
       "h1Line1": "What's happening",
       "h1Line2": "on the floor.",
-      "subtitle": "Exhibitions, awards, partnerships, new machine releases. Updates from Auraplex go here — quarterly, honest, no marketing fluff.",
+      "subtitle": "Exhibitions, recognition and career fairs Auraplex has taken part in, newest first.",
       "divider": {
-        "editionLabel": "Edition",
-        "editionValue": "001 · Drafting",
-        "cadenceLabel": "Cadence",
-        "cadenceValue": "Quarterly",
+        "editionLabel": "Covers",
+        "editionValue": "Exhibitions & events",
+        "cadenceLabel": "Since",
+        "cadenceValue": "2022",
         "filedLabel": "Filed from",
         "filedValue": "Seri Kembangan, Selangor"
       },
       "empty": {
-        "h2": "First issue lands soon.",
-        "body": "We'd rather wait until we have news worth telling. In the meantime — talk to the engineers who'll be in the first issue.",
+        "body": "Want to see one of these machines up close? Talk to our engineers, or look back at the year.",
         "primary": "Talk to us",
         "secondary": "See the 2026 review"
       },
       "article": {
-        "eyebrow": "Drafting",
-        "h2Line1": "This article is still",
-        "h2Line2": "being written.",
-        "body": "Auraplex news lands quarterly. Head back to the index for the latest, or talk to us directly.",
-        "back": "Back to news",
-        "talkToUs": "Talk to us"
+        "back": "Back to news"
       }
     },
     "contact": {
@@ -1056,7 +942,7 @@
       "people": {
         "eyebrow": "Talk to a person",
         "h2": "Three direct lines. No phone tree.",
-        "body": "The same people who answer on auraplex.com.my answer here — message any of them directly on WhatsApp.",
+        "body": "Message any of our sales team directly on WhatsApp.",
         "direct": "WhatsApp · direct line"
       },
       "hours": {
@@ -1076,27 +962,20 @@
       }
     },
     "caseStudies": {
-      "eyebrow": "Field reports · Quarterly",
+      "eyebrow": "Field reports · Recognition",
       "h1Line1": "The first field report",
       "recognition": {
-        "eyebrow": "Recognition · MIMF 2024",
+        "eyebrow": "Recognition · MIMF",
         "h2Line1": "Best company",
         "h2Line2": "for innovation.",
         "body": "Auraplex SDN BHD specialises in manufacturing labelling machines, packaging machines, 3D printers and customized machines — recognised at the Malaysia International Machinery Fair as a best company for innovation.",
-        "date": "10 Dec 2024 · MITEC, Kuala Lumpur",
-        "alt": "Auraplex recognised for innovation at MIMF, MITEC Kuala Lumpur"
+        "date": "MITEC, Kuala Lumpur",
+        "alt": "The Auraplex team at its MIMF booth, MITEC Kuala Lumpur"
       },
       "milestonesEyebrow": "On the floor",
       "milestonesHeading": "Where we've shown up.",
-      "milestoneNotes": [
-        "MITEC, Kuala Lumpur — one of the largest equipment exhibitions.",
-        "MITEC, Kuala Lumpur.",
-        "Bringing Auraplex machines to the manufacturing floor.",
-        "MITEC.",
-        "Meeting agri-processing manufacturers."
-      ],
       "h1Line2": "is being photographed.",
-      "subtitle": "Auraplex field reports are long-form, photographed on-site, and published quarterly. We'd rather ship one honest story than twelve press releases.",
+      "subtitle": "Auraplex field reports are long-form and photographed on site with the customer. We'd rather publish one honest story than twelve press releases.",
       "divider": {
         "issueLabel": "Issue 01",
         "issueValue": "In production",
@@ -1137,7 +1016,7 @@
         "eyebrow": "Field report · In production",
         "h2Line1": "This report is still",
         "h2Line2": "being photographed.",
-        "body": "Auraplex field reports are produced quarterly, on-site, with real throughput numbers. The first issue is in editorial. Sign up to get it when it lands — or skip the wait and talk to the team directly.",
+        "body": "Auraplex field reports are produced on site, with real throughput numbers. The first issue is in editorial. In the meantime, talk to the team directly.",
         "back": "Back to field reports",
         "talkToUs": "Talk to an engineer"
       }
@@ -1279,13 +1158,15 @@
         }
       ]
     },
+    "readBeforeBuy": "Read before you buy",
+    "showAll": "Show all machines",
     "cta": {
       "heading": "Not sure which labelling machine fits?",
       "body": "Send us a photo of your product and label, or bring a sample to our Seri Kembangan factory. We’ll recommend a model and show it running.",
       "quote": "Get a quote",
       "whatsapp": "WhatsApp",
       "whatsappMsg": "Hi Auraplex, I’m looking for a labelling machine.",
-      "nap": "Auraplex SDN BHD · No 5, Jalan BS9/7B, Taman Bukit Serdang, Seksyen 9, 43300 Seri Kembangan, Selangor · 1700-82-6502 · 03-8940 7709"
+      "nap": "Auraplex SDN BHD · No 5, Jalan BS9/7B, Taman Bukit Serdang, Seksyen 9, 43300 Seri Kembangan, Selangor · 1700-82-6502 · +60-3-8940-7709"
     }
   },
   "legal": {

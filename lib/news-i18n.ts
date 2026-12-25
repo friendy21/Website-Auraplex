@@ -81,17 +81,16 @@ const MS: Record<string, NewsI18n> = {
       'Auraplex pakar dalam pembuatan mesin pelabel, mesin pembungkusan, pencetak 3D dan mesin tersuai, serta komited menyampaikan penyelesaian automasi berkualiti tinggi yang disesuaikan dengan keperluan anda.',
     ],
     ctaLabel: 'Lihat mesin',
-    imageAlt: 'Auraplex di Malaysia International Machinery Fair, MITEC Kuala Lumpur',
   },
   'metaltech-hybrid-exhibition-2024': {
-    title: 'Pameran Hibrid Metaltech 2024 — MITEC',
+    title: 'Berpameran di MITEC, Kuala Lumpur — Julai 2024',
     summary:
-      'Auraplex menyertai salah satu pameran peralatan terbesar di MITEC, Kuala Lumpur, dari 13 hingga 15 Julai 2024, memperkenalkan syarikat kami kepada orang ramai.',
+      'Auraplex berpameran di MITEC, Kuala Lumpur, pada Julai 2024, memperkenalkan syarikat kami kepada orang ramai.',
     body: [
       'Pameran ini memberi kami peluang yang baik untuk memasarkan dan memperkenalkan syarikat kami kepada orang ramai. Jika anda tidak sempat melawat kami di sana, sila hubungi kami.',
     ],
     ctaLabel: 'Hubungi kami',
-    imageAlt: 'Gerai Auraplex di Pameran Hibrid Metaltech 2024, MITEC',
+    imageAlt: 'Pasukan Auraplex di gerai pameran mereka, MITEC Kuala Lumpur, Julai 2024',
   },
   'malaysia-international-machinery-fair-2023': {
     summary:
@@ -172,17 +171,16 @@ const ZH: Record<string, NewsI18n> = {
       'Auraplex 专注于制造贴标机、包装机、3D 打印机及定制机器，致力于提供量身定制的高质量自动化解决方案。',
     ],
     ctaLabel: '浏览机器',
-    imageAlt: 'Auraplex 于吉隆坡 MITEC 马来西亚国际机械展',
   },
   'metaltech-hybrid-exhibition-2024': {
-    title: '2024 年 Metaltech 混合展 — MITEC',
+    title: '2024 年 7 月参展吉隆坡 MITEC',
     summary:
-      'Auraplex 于 2024 年 7 月 13 日至 15 日参加了在吉隆坡 MITEC 举办的大型设备展之一，向公众介绍我们的公司。',
+      'Auraplex 于 2024 年 7 月在吉隆坡 MITEC 参展，向公众介绍我们的公司。',
     body: [
       '此次展会让我们有机会向公众推广并介绍公司。如果您当时未能前来参观，欢迎随时联系我们。',
     ],
     ctaLabel: '联系我们',
-    imageAlt: 'Auraplex 于 2024 年 Metaltech 混合展的展位，MITEC',
+    imageAlt: 'Auraplex 团队于吉隆坡 MITEC 的展位，2024 年 7 月',
   },
   'malaysia-international-machinery-fair-2023': {
     title: '2023 年马来西亚国际机械展',

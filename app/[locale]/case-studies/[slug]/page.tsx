@@ -1,67 +1,51 @@
-import { PlainLink as Link } from '@/lib/navigation';
-import { redirect } from 'next/navigation';
-import { setRequestLocale, getTranslations } from 'next-intl/server';
-import { Reveal } from '@/components/motion/reveal';
-import { Button } from '@/components/primitives/button';
-import { buildMetadata } from '@/lib/seo';
+import { Suspense } from 'react';
+import { notFound } from 'next/navigation';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
+import NotFoundPage from '../../not-found';
 
-export async function generateStaticParams() {
-  return [{ slug: '__placeholder__' }];
+type Props = { params: Promise<{ locale: string; slug: string }> };
+
+// Cache Components needs one sample value at build time. The sample throws
+// straight away, like every other slug.
+const BUILD_SAMPLE = '__placeholder__';
+
+export function generateStaticParams() {
+  return [{ slug: BUILD_SAMPLE }];
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: string; slug: string }>;
-}) {
+export async function generateMetadata({ params }: Props) {
   const { locale } = await params;
-  return buildMetadata({
-    title: 'Field report coming soon — Auraplex',
-    description: 'This case study is still in production.',
-    path: `/${locale}/case-studies`,
-    // Any slug renders this placeholder with a 200, so every made-up URL was
-    // an indexable soft 404. Keep them out of the index until real case
-    // studies exist.
-    noindex: true,
-  });
+  const t = await getTranslations({ locale, namespace: 'notFound' });
+  return {
+    title: t('metaTitle'),
+    robots: { index: false, follow: true },
+    // No canonical or hreflang links: a 404 must not point at another page.
+    alternates: null,
+  };
 }
 
-export default async function CaseStudyPage({
-  params,
-}: {
-  params: Promise<{ locale: string; slug: string }>;
-}) {
+/**
+ * No field report is published yet, so every /case-studies/<slug> address is
+ * a 404. It used to render a "coming soon" placeholder with a 200 for any
+ * made-up slug (a soft 404, noindex with a canonical to /case-studies). When
+ * the first real report exists, give this route a list of slugs and render
+ * the report; until then it answers like app/[locale]/[...rest]/page.tsx.
+ *
+ * notFound() is thrown inside the Suspense boundary so the 404 status comes
+ * with the branded not-found page already in the HTML.
+ */
+export default async function CaseStudyPage({ params }: Props) {
   const { locale, slug } = await params;
   setRequestLocale(locale);
-  const t = await getTranslations('pages.caseStudies.detail');
-
-  if (slug === '__placeholder__') {
-    redirect(`/${locale}/case-studies`);
-  }
+  if (slug === BUILD_SAMPLE) notFound();
 
   return (
-    <section className="mx-auto max-w-3xl px-6 lg:px-12 pt-40 pb-20 md:pb-32 text-center">
-      <Reveal variant="up">
-        <div className="font-mono text-xs uppercase tracking-[0.3em] text-[color:var(--color-signal)] mb-6">
-          — {t('eyebrow')}
-        </div>
-        <h1 className="font-display text-[clamp(2.5rem,7vw,6rem)] tracking-[-0.03em] leading-[0.95]">
-          {t('h2Line1')}
-          <br />
-          {t('h2Line2')}
-        </h1>
-        <p className="mt-10 prose-editorial text-[color:var(--color-steel-soft)] text-lg max-w-xl mx-auto">
-          {t('body')}
-        </p>
-        <div className="mt-12 flex flex-wrap justify-center gap-4">
-          <Button asChild size="lg">
-            <Link href={`/${locale}/case-studies`}>{t('back')}</Link>
-          </Button>
-          <Button asChild size="lg" variant="ghost">
-            <Link href={`/${locale}/contact`}>{t('talkToUs')} →</Link>
-          </Button>
-        </div>
-      </Reveal>
-    </section>
+    <Suspense fallback={<NotFoundPage />}>
+      <Missing />
+    </Suspense>
   );
+}
+
+function Missing(): never {
+  notFound();
 }

@@ -6,8 +6,13 @@ import { localizeMachine } from '@/lib/catalog-i18n';
 import { hasMachineModel } from '@/lib/models';
 import { ClientConfigurator } from '@/components/three/client-configurator';
 
+// Only machines with a real /public/models/<slug>.glb get a configurator; the product page links to it only then.
+// Without a model the route is a 404 rather than an unlinked placeholder page. Cache Components needs at least one
+// param, so with no models at all a single slug is prerendered (as that 404).
 export async function generateStaticParams() {
-  return (await getMachines()).map((m) => ({ slug: m.slug }));
+  const machines = await getMachines();
+  const withModel = machines.filter((m) => hasMachineModel(m.slug));
+  return (withModel.length ? withModel : machines.slice(0, 1)).map((m) => ({ slug: m.slug }));
 }
 
 export async function generateMetadata({
@@ -38,7 +43,7 @@ export default async function ConfiguratorPage({
   setRequestLocale(locale);
 
   const raw = await getMachine(slug);
-  if (!raw) notFound();
+  if (!raw || !hasMachineModel(slug)) notFound();
   const p = localizeMachine(raw, locale);
 
   // Per-machine GLTF asset. `hasModel` is false until a real

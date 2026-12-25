@@ -5,7 +5,7 @@ import { LegalLanguageNotice } from '@/components/content/legal-language-notice'
 import { Button } from '@/components/primitives/button';
 import { buildMetadata, localizedMeta, ogLocale, SITE_HOST } from '@/lib/seo';
 
-const LAST_UPDATED = '23 June 2026';
+const LAST_UPDATED = '26 December 2026';
 
 export async function generateMetadata({
   params,
@@ -104,6 +104,8 @@ export default async function TermsPage({
             and any prices shown on the Site are provided for general guidance
             and may change without notice. They do not constitute a binding
             offer or a warranty. Nothing on the Site forms a contract of sale.
+            Lead times, the containers a machine can handle and the documents
+            supplied with it are confirmed in writing in your quote.
           </p>
         </Section>
 
@@ -147,8 +149,8 @@ export default async function TermsPage({
 
         <Section title="8. Third-party links">
           <p>
-            The Site may link to third-party websites or services (for example
-            social media or messaging apps). We don&apos;t control and
+            The Site may link to or embed third-party websites or services (for
+            example YouTube videos, WhatsApp or social media). We don&apos;t control and
             aren&apos;t responsible for their content or practices; using them
             is at your own risk and subject to their own terms.
           </p>

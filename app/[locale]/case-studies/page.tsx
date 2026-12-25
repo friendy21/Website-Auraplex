@@ -6,41 +6,8 @@ import { Button } from '@/components/primitives/button';
 import { ProofRail } from '@/components/sections/proof-rail';
 import { ClientLogoWall } from '@/components/sections/client-logo-wall';
 import { buildMetadata, localizedMeta, ogLocale } from '@/lib/seo';
-
-// Real milestones sourced from auraplex.com.my (news/events). Images already
-// shipped in /public/exhibitions. No fabricated customer claims.
-const MILESTONES = [
-  {
-    img: '/exhibitions/mimf-2023.png',
-    date: '13–15 Jul 2023',
-    title: 'Malaysia International Machinery Fair 2023',
-    note: 'MITEC, Kuala Lumpur — one of the largest equipment exhibitions.',
-  },
-  {
-    img: '/exhibitions/mimf-2024.jpg',
-    date: '2024',
-    title: 'Metaltech Hybrid Exhibition 2024',
-    note: 'MITEC, Kuala Lumpur.',
-  },
-  {
-    img: '/exhibitions/mimf-2022.jpg',
-    date: '2022',
-    title: 'Malaysia International Machinery Fair 2022',
-    note: 'Bringing Auraplex machines to the manufacturing floor.',
-  },
-  {
-    img: '/exhibitions/metaltech-2022.jpg',
-    date: '2022',
-    title: 'Metaltech Hybrid Exhibition 2022',
-    note: 'MITEC.',
-  },
-  {
-    img: '/exhibitions/agro-2022.jpg',
-    date: '2022',
-    title: 'Agro Job Fair — MAHA 2022',
-    note: 'Meeting agri-processing manufacturers.',
-  },
-];
+import { getNewsByDate } from '@/lib/content/news';
+import { localizeNewsPosts } from '@/lib/news-i18n';
 
 export async function generateMetadata({
   params,
@@ -54,6 +21,10 @@ export async function generateMetadata({
     description: meta.description,
     path: `/${locale}/case-studies`,
     locale: ogLocale(locale),
+    // Still a placeholder: no field report is published (decision D6). Keep it
+    // out of the index until the first real report goes live. The canonical
+    // stays on this page itself.
+    noindex: true,
   });
 }
 
@@ -66,6 +37,12 @@ export default async function CaseStudiesPage({
   setRequestLocale(locale);
   const t = await getTranslations('pages.caseStudies');
   const tAbout = await getTranslations('pages.about');
+  const tNews = await getTranslations('pages.news');
+  // Milestones are the news posts themselves (the award has its own section
+  // above), so titles, dates and photos match /news in every language.
+  const milestones = localizeNewsPosts(await getNewsByDate(), locale).filter(
+    (p) => p.category !== 'Award' && p.image,
+  );
 
   return (
     <>
@@ -97,7 +74,7 @@ export default async function CaseStudiesPage({
       {/* ── REAL RECOGNITION (leads the page — the actual win) ── */}
       <section className="mx-auto max-w-[1600px] px-6 lg:px-12 py-20 md:py-32">
         {/* No column gap below lg: eleven 2rem gaps alone are 352px, wider than a phone. */}
-        <div className="grid grid-cols-12 gap-x-0 gap-y-8 lg:gap-6 items-center">
+        <div className="grid grid-cols-12 gap-x-0 gap-y-8 lg:gap-x-8 items-center">
           <Reveal variant="up" className="col-span-12 lg:col-span-6">
             <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-[color:var(--color-signal)] mb-6">
               — {t('recognition.eyebrow')}
@@ -129,7 +106,9 @@ export default async function CaseStudiesPage({
       </section>
 
       <section className="mx-auto max-w-[1600px] px-6 lg:px-12 py-16 border-y border-[color:var(--color-neutral-700)]">
-        <div className="grid grid-cols-12 gap-6 items-end">
+        {/* Same rule as above: no column gap on phones (eleven gaps of 1.5rem
+            nearly fill a 320px screen on their own). */}
+        <div className="grid grid-cols-12 gap-x-0 gap-y-6 md:gap-x-6 items-end">
           <Reveal variant="up" className="col-span-12 md:col-span-4">
             <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-[color:var(--color-steel)] mb-3">
               {t('divider.issueLabel')}
@@ -172,30 +151,43 @@ export default async function CaseStudiesPage({
           </h2>
         </Reveal>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {MILESTONES.map((m, i) => (
-            <Reveal key={m.title} variant="up" delay={i * 80}>
-              <article className="group h-full border border-[color:var(--color-neutral-700)] bg-[color:var(--color-neutral-800)] overflow-hidden">
+          {milestones.map((m, i) => (
+            <Reveal key={m.slug} variant="up" delay={(i % 3) * 80}>
+              <Link
+                href={`/${locale}/news/${m.slug}`}
+                className="group flex h-full flex-col border border-[color:var(--color-neutral-700)] bg-[color:var(--color-neutral-800)] overflow-hidden transition-colors hover:border-[color:var(--color-signal)] focus-visible:border-[color:var(--color-signal)]"
+              >
                 <div className="relative aspect-[16/10] overflow-hidden">
                   <Image
-                    src={m.img}
-                    alt={m.title}
+                    src={m.image as string}
+                    alt={m.imageAlt ?? m.title}
                     fill
                     sizes="(max-width: 1024px) 100vw, 33vw"
                     className="object-cover transition-transform duration-700 group-hover:scale-105"
                   />
-                  <div className="absolute bottom-3 left-3 font-mono text-[11px] uppercase tracking-[0.25em] text-[color:var(--color-paper)] bg-[color:var(--color-ink)]/70 backdrop-blur-sm px-2 py-1">
-                    {m.date}
-                  </div>
+                  <time
+                    dateTime={m.date}
+                    className="absolute bottom-3 left-3 font-mono text-[11px] uppercase tracking-[0.25em] text-[color:var(--color-paper)] bg-[color:var(--color-ink)]/70 backdrop-blur-sm px-2 py-1"
+                  >
+                    {new Date(m.date).toLocaleDateString(`${locale}-MY`, {
+                      year: 'numeric',
+                      month: 'short',
+                      day: 'numeric',
+                    })}
+                  </time>
                 </div>
-                <div className="p-6">
-                  <h3 className="font-display text-xl tracking-[-0.01em] leading-snug mb-2">
+                <div className="flex flex-1 flex-col p-6">
+                  <h3 className="font-display text-xl tracking-[-0.01em] leading-snug mb-2 group-hover:text-[color:var(--color-signal)] transition-colors">
                     {m.title}
                   </h3>
                   <p className="text-sm text-[color:var(--color-steel-soft)] leading-relaxed">
-                    {(t.raw('milestoneNotes') as string[])[i] ?? m.note}
+                    {m.summary}
                   </p>
+                  <span className="mt-auto pt-4 font-mono text-xs uppercase tracking-[0.2em] text-[color:var(--color-signal)]">
+                    {tNews('readMore')} →
+                  </span>
                 </div>
-              </article>
+              </Link>
             </Reveal>
           ))}
         </div>

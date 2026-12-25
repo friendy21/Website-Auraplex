@@ -9,9 +9,8 @@ import { ABOUT_BUILD_VIDEO_URL, VIDEO_META, type VideoMeta } from '@/lib/video-m
 import { youtubeId, youtubeThumbnail } from '@/lib/youtube';
 
 // Sitemap is built from the content admin (or the built-in content) and known
-// static routes; it refreshes with the same cache tags as the pages. Case study
-// detail pages are intentionally omitted while issue 01 is in production — the
-// /case-studies index covers the section.
+// static routes; it refreshes with the same cache tags as the pages. /case-studies
+// is left out: it is noindex until real field reports exist.
 
 /**
  * Date the site's content last changed. A real, stable date — `new Date()`
@@ -72,7 +71,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/products/labelling-machines',
     '/services',
     '/machine-finder',
-    '/case-studies',
     '/news',
     '/guides',
     '/internship',

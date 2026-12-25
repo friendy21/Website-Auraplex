@@ -49,7 +49,9 @@ export default async function AboutPage({
 
   const MACHINES = await getMachines();
   const featured = await getFeaturedMachines();
-  const photographed = MACHINES.filter((m) => m.image !== null).length;
+  // Count from the catalogue itself. The old "photographed" stat counted every
+  // machine with a cover image, and the covers are renders, not photographs.
+  const labelling = MACHINES.filter((m) => m.category === 'labelling').length;
   const buildVideoId = youtubeId(BUILD_VIDEO_URL);
   // Flagship (featured) machines first, then the rest of the catalogue, each
   // appearing once. Every tile links to its own product page.
@@ -166,7 +168,7 @@ export default async function AboutPage({
       <section className="mx-auto max-w-[1600px] px-6 lg:px-12 py-24 border-y border-[color:var(--color-neutral-700)]">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
           <Stat n={String(MACHINES.length)} l={t('stat.catalog')} />
-          <Stat n={String(photographed)} l={t('stat.photographed')} />
+          <Stat n={String(labelling)} l={t('stat.labelling')} />
           <Stat n="3" l={t('stat.families')} />
           <Stat n="6" l={t('stat.disciplines')} />
         </div>
