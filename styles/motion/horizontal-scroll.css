@@ -31,7 +31,7 @@
  * panel is `md:w-screen`, so that measurement is knowable at render time from
  * the child count alone. The component publishes:
  *
- *     --hs-panels      React.Children.count(children)   (4 on /2026)
+ *     --hs-panels      React.Children.count(children)   (3 on /2026)
  *     --hs-overscroll  the `overscroll` prop            (1.4 on /2026)
  *
  *     travel        = (panels − 1) * 100vw     ← distance the track moves
@@ -82,8 +82,10 @@
  * What phones, reduced-motion users and engines without scroll-driven
  * animations get. Mirrors the old `fallback` branch:
  *   section: overflow-x-clip     track: flex flex-col h-auto w-full
- * The panels on /2026 are already authored for this (`w-full min-h-[80vh]`
- * with a bottom border below `md`), so nothing on the page needs to change.
+ * The panels on /2026 are authored for this: as tall as their content, with a
+ * bottom border. Their full-screen height lives in the @supports block below. As
+ * an `md:h-[100dvh]` utility it also applied in browsers without scroll
+ * timelines, where an iPad got a stack of mostly empty screens.
  * ═══════════════════════════════════════════════════════════════════════════ */
 
 .hs-runway {
@@ -104,6 +106,16 @@
 /* ══ SCROLL-LINKED: the pinned horizontal runway ═══════════════════════════ */
 
 @supports (animation-timeline: view()) {
+  /* Each panel fills the window it slides through. Reduced-motion visitors keep
+     the full-screen panels too, stacked instead of panned. */
+  @media (min-width: 768px) {
+    .hs-track > * {
+      height: 100dvh;
+      padding-block: 0;
+      border-bottom-width: 0;
+    }
+  }
+
   @media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
     .hs-runway {
       /* (panels − 1) × one viewport of sideways travel. */

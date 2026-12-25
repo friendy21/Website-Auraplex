@@ -1,15 +1,28 @@
 'use client';
 
-import { useSyncExternalStore, type CSSProperties } from 'react';
+import { useSyncExternalStore, type CSSProperties, type ReactNode } from 'react';
 import { PlainLink as Link } from '@/lib/navigation';
-import { ParallaxProductImage } from '@/components/sections/parallax-product-image';
 import { EmptyState } from '@/components/primitives/empty-state';
-import { machineTags, type Category, type Machine } from '@/lib/catalog';
+import type { Category } from '@/lib/catalog';
 
 type SortKey = 'featured' | 'az';
 
+/** One machine: what filtering and sorting need, plus its server-rendered card. */
+export type GridItem = {
+  id: string;
+  name: string;
+  category: Category;
+  featured: boolean;
+  hasImage: boolean;
+  card: ReactNode;
+};
+
+/** Cards past this many may be skipped by the browser until they come near the
+ *  screen — see `.pgrid-card--later` in styles/motion/products.css. */
+const CARDS_AT_LOAD = 8;
+
 interface Props {
-  machines: Machine[];
+  machines: GridItem[];
   categories: { key?: Category; label: string; count: number }[];
   sortItems: { key: SortKey; label: string }[];
   locale: string;
@@ -20,7 +33,10 @@ interface Props {
  * ProductsGrid — client-side filtered/sorted product grid.
  *
  * Filtering and sorting happen locally (no full page reload); the URL is
- * kept in sync (locale-prefixed) so shareable links still work.
+ * kept in sync (locale-prefixed) so shareable links still work. The cards
+ * themselves are Server Components, rendered by the page and passed in as
+ * `card`: this component only picks and orders them, so a filter change never
+ * re-renders a card's contents.
  *
  * MECHANISM: this was the heaviest framer surface on the site — AnimatePresence
  * around every card, `layout` on the grid and on each item, and a `layoutId`
@@ -93,10 +109,12 @@ export function ProductsGrid({
   t,
 }: Props) {
   // The URL is the single source of truth for the filter. On the server and
-  // during hydration `search` is null, so the first client render matches the
+  // during hydration `search` is empty, so the first client render matches the
   // default server HTML; the client snapshot then applies ?category=/&sort=.
-  const search = useSyncExternalStore(subscribeToUrl, readSearch, () => null);
-  const params = new URLSearchParams(search ?? '');
+  // Empty (not null) also means a plain /products visit has nothing to apply
+  // and skips that second render.
+  const search = useSyncExternalStore(subscribeToUrl, readSearch, () => '');
+  const params = new URLSearchParams(search);
   const urlCategory = params.get('category');
   const urlSort = params.get('sort');
   const category = categories.some((x) => x.key && x.key === urlCategory)
@@ -191,124 +209,17 @@ export function ProductsGrid({
       {/* ── ANIMATED GRID ── */}
       <section className="mx-auto max-w-[1600px] px-6 lg:px-12 pb-20 md:pb-32">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {sorted.map((p, i) => {
-            const tags = machineTags(p);
-            return (
-              <div
-                key={p.id}
-                /* `--i` drives the entrance stagger in products.css. Capped at
-                   13 to reproduce framer's Math.min(i * 0.03, 0.4) delay. */
-                style={{ '--i': Math.min(i, 13) } as CSSProperties}
-                className="pgrid-card group"
-              >
-                <div className="mcard-parent">
-                  <Link
-                    href={`/${locale}/products/${p.slug}`}
-                    data-cursor="caliper"
-                    className="mcard"
-                  >
-                    {/* Floating glass rim (decorative) */}
-                    <span className="mcard__glass" aria-hidden="true" />
-
-                    {/* Image layer */}
-                    <div className="mcard__media aspect-[4/3] rounded-t-[18px] overflow-hidden">
-                      <div className="absolute inset-0 z-[5] bg-gradient-to-t from-[color:var(--color-ink)]/70 via-[color:var(--color-ink)]/15 to-transparent pointer-events-none transition-transform duration-700 ease-[cubic-bezier(0.65,0,0.35,1)] group-hover:-translate-y-full" />
-
-                      {p.image ? (
-                        <ParallaxProductImage
-                          src={p.image}
-                          alt={p.name}
-                          productId={p.id}
-                          /* Lazy, even for the first row: ProductsHero now owns
-                             the route's LCP image and the grid starts well below
-                             the fold, so preloading these competed with it. */
-                        />
-                      ) : (
-                        <div className="absolute inset-0 flex items-center justify-center">
-                          <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-[color:var(--color-neutral-400)] text-center leading-relaxed">
-                            {t.photographyPending}
-                          </div>
-                        </div>
-                      )}
-
-                      {/* Top meta row */}
-                      <div className="absolute top-3 left-3 right-3 flex items-start justify-between gap-2 z-10">
-                        <div className="font-mono text-[11px] uppercase tracking-[0.25em] bg-[color:var(--color-ink)]/70 backdrop-blur-sm px-2 py-1 text-[color:var(--color-signal)] group-hover:text-[color:var(--color-ink)] group-hover:bg-[color:var(--color-signal)] transition-colors duration-500">
-                          {t[`cat_${p.category}`]}
-                        </div>
-                        {p.featured && (
-                          <div className="font-mono text-[11px] uppercase tracking-[0.25em] text-[color:var(--color-ink)] bg-[color:var(--color-signal)] px-2 py-1 animate-pulse">
-                            {t.featuredBadge}
-                          </div>
-                        )}
-                      </div>
-
-                      {/* Gallery indicator */}
-                      {p.image && p.gallery.length > 1 && (
-                        <div className="absolute bottom-3 right-3 font-mono text-[11px] uppercase tracking-[0.25em] text-[color:var(--color-steel-soft)] bg-[color:var(--color-ink)]/70 backdrop-blur-sm px-2 py-1 z-10 transition-opacity duration-300 group-hover:opacity-0">
-                          ◇ {t.shotsLabel?.replace('{n}', String(p.gallery.length))}
-                        </div>
-                      )}
-
-                      {/* Hover overlay */}
-                      <div className="absolute inset-x-0 bottom-0 translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-[cubic-bezier(0.65,0,0.35,1)] bg-gradient-to-t from-[color:var(--color-ink)] via-[color:var(--color-ink)]/90 to-transparent pt-16 pb-5 px-5 z-10">
-                        <div className="flex items-center justify-between gap-3">
-                          <span className="font-mono text-[11px] uppercase tracking-[0.25em] text-[color:var(--color-signal)]">
-                            {t.viewMachineLong}
-                          </span>
-                          <span className="font-mono text-sm text-[color:var(--color-signal)] -translate-x-1 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all duration-500 delay-150">
-                            ⟶
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Content layer */}
-                    <div className="mcard__content p-5 border-t border-[color:var(--color-neutral-700)]">
-                      <h3 className="font-display text-xl tracking-[-0.01em] leading-[1.15] mb-3 min-h-[3.5rem]">
-                        {p.name}
-                      </h3>
-
-                      {tags.length > 0 && (
-                        <div className="flex flex-wrap gap-1.5 mb-4">
-                          {tags.map((tag) => (
-                            <span
-                              key={tag}
-                              className="font-mono text-[11px] uppercase tracking-[0.15em] text-[color:var(--color-steel-soft)] border border-[color:var(--color-neutral-700)] px-2 py-1"
-                            >
-                              {tag}
-                            </span>
-                          ))}
-                        </div>
-                      )}
-
-                      <div className="flex items-end justify-between gap-2 pt-3 border-t border-[color:var(--color-neutral-700)]">
-                        <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-[color:var(--color-neutral-400)] leading-relaxed">
-                          {p.monthlyPrice != null ? (
-                            <>
-                              {t.from}
-                              <br />
-                              <span className="text-[color:var(--color-signal)] text-sm tracking-normal normal-case">
-                                RM {p.monthlyPrice.toLocaleString()}
-                                {t.perMonth}
-                              </span>
-                            </>
-                          ) : (
-                            <span className="text-[color:var(--color-paper)] text-sm tracking-normal normal-case">
-                              {t.priceOnRequest}
-                            </span>
-                          )}
-                        </div>
-                        <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-[color:var(--color-steel)] group-hover:text-[color:var(--color-signal)] group-hover:translate-x-1 transition-all duration-300">
-                          {t.viewMachine} →
-                        </div>
-                      </div>
-                    </div>
-                  </Link>
-                </div>
-              </div>
-            );
-          })}
+          {sorted.map((p, i) => (
+            <div
+              key={p.id}
+              /* `--i` drives the entrance stagger in products.css. Capped at
+                 13 to reproduce framer's Math.min(i * 0.03, 0.4) delay. */
+              style={{ '--i': Math.min(i, 13) } as CSSProperties}
+              className={`pgrid-card group${i >= CARDS_AT_LOAD ? ' pgrid-card--later' : ''}`}
+            >
+              {p.card}
+            </div>
+          ))}
         </div>
 
         {/* Empty state — shared EmptyState primitive */}
@@ -319,7 +230,7 @@ export function ProductsGrid({
             action={
               <Link
                 href={`/${locale}/products`}
-                className="font-mono text-sm uppercase tracking-wider text-[color:var(--color-signal)] hover:text-[color:var(--color-signal-bright)] transition"
+                className="inline-flex min-h-11 items-center font-mono text-sm uppercase tracking-wider text-[color:var(--color-signal)] hover:text-[color:var(--color-signal-bright)] transition"
               >
                 {t.seeAll} →
               </Link>
@@ -331,14 +242,14 @@ export function ProductsGrid({
   );
 }
 
-function sortMachines(machines: Machine[], sort: SortKey): Machine[] {
+function sortMachines(machines: GridItem[], sort: SortKey): GridItem[] {
   const arr = [...machines];
   if (sort === 'az') {
     return arr.sort((a, b) => a.name.localeCompare(b.name));
   }
   return arr.sort((a, b) => {
     if (a.featured !== b.featured) return a.featured ? -1 : 1;
-    if (!!a.image !== !!b.image) return a.image ? -1 : 1;
+    if (a.hasImage !== b.hasImage) return a.hasImage ? -1 : 1;
     return a.name.localeCompare(b.name);
   });
 }

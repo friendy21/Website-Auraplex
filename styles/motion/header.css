@@ -75,6 +75,33 @@
   padding-block: 10px;
 }
 
+/* The menu toggle floats outside the header, so it is told the bar's height:
+   32px of content plus the padding above. It stays centred on the bar in both
+   states, and the open menu's top row takes the same height. */
+.ap-hdr-menu {
+  --ap-hdr-bar-h: 68px;
+}
+.ap-hdr[data-scrolled='true'] ~ .ap-hdr-menu {
+  --ap-hdr-bar-h: 52px;
+}
+.ap-hdr-panel-top {
+  height: var(--ap-hdr-bar-h);
+}
+/* Above the open panel (z 55) so it can close it, but level with the header
+   otherwise: a dialog opened over the page (z 50, later in the document) covers
+   it. Going back down waits for the panel to slide away. */
+.ap-hdr-toggle {
+  top: calc((var(--ap-hdr-bar-h) - 48px) / 2);
+  z-index: 50;
+  transition:
+    top 300ms var(--ease-out, cubic-bezier(0.4, 0, 0.2, 1)),
+    z-index 0s linear 500ms;
+}
+.ap-hdr-toggle[data-open='true'] {
+  z-index: 70;
+  transition-delay: 0s;
+}
+
 /* ── LOGO ─────────────────────────────────────────────────────────────────
    Was `whileHover={{rotate:-8}}` on a spring (stiffness 400 / damping 15).
    --ease-spring is this site's ported spring curve, so the settle survives. */
@@ -116,7 +143,8 @@
   transition: color 300ms var(--ease-out, cubic-bezier(0.4, 0, 0.2, 1));
 }
 .ap-hdr-link:hover,
-.ap-hdr-link:focus-visible {
+.ap-hdr-link:focus-visible,
+.ap-hdr-link[aria-current] {
   color: var(--color-signal);
 }
 
@@ -173,8 +201,7 @@
    Delay lives in the OPEN rule only: closing therefore collapses everything at
    once while the panel slides away, matching the old exit, which had no
    stagger. 0.2s lead-in + 0.06s per item mirrors delayChildren/staggerChildren. */
-.ap-hdr-panel-item,
-.ap-hdr-panel-tail {
+.ap-hdr-panel-item {
   --i: 0;
   opacity: 0;
   transform: translateY(20px);
@@ -183,18 +210,13 @@
     transform 500ms var(--ap-hdr-ease-panel, cubic-bezier(0.65, 0, 0.35, 1)),
     clip-path 500ms var(--ap-hdr-ease-panel, cubic-bezier(0.65, 0, 0.35, 1));
   transition-delay: 0s;
-}
-.ap-hdr-panel-item {
   clip-path: inset(0 100% 0 0);
 }
-.ap-hdr-panel[data-open='true'] .ap-hdr-panel-item,
-.ap-hdr-panel[data-open='true'] .ap-hdr-panel-tail {
+.ap-hdr-panel[data-open='true'] .ap-hdr-panel-item {
   opacity: 1;
   transform: translateY(0);
-  transition-delay: calc(200ms + var(--i) * 60ms);
-}
-.ap-hdr-panel[data-open='true'] .ap-hdr-panel-item {
   clip-path: inset(0 0% 0 0);
+  transition-delay: calc(200ms + var(--i) * 60ms);
 }
 
 /* ── REDUCED MOTION ───────────────────────────────────────────────────────
@@ -203,12 +225,11 @@
    up to 740ms after opening, which is the exact behaviour reduced-motion users
    are asking not to have. */
 @media (prefers-reduced-motion: reduce) {
+  .ap-hdr-toggle,
   .ap-hdr-panel,
   .ap-hdr-panel[data-open='true'],
   .ap-hdr-panel-item,
-  .ap-hdr-panel-tail,
-  .ap-hdr-panel[data-open='true'] .ap-hdr-panel-item,
-  .ap-hdr-panel[data-open='true'] .ap-hdr-panel-tail {
+  .ap-hdr-panel[data-open='true'] .ap-hdr-panel-item {
     transition-delay: 0s !important;
   }
   .ap-hdr-panel-item {

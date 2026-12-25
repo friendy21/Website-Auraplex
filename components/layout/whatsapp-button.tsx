@@ -1,7 +1,48 @@
+'use client';
+
+import { useEffect, useState } from 'react';
+import { usePathname } from 'next/navigation';
 import { MessageCircle } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { whatsappLink } from '@/lib/utils';
 
+/**
+ * Name of the machine whose page is on screen, or null on every other page.
+ *
+ * Read from the page itself: the floating buttons live in the root layout,
+ * which knows the address but not the product. A machine page is one with a
+ * quote form (#quote), which rules out the product list, the labelling hub and
+ * the 404 page. Next keeps recently visited pages in the DOM, hidden, so only
+ * elements that are displayed count (offsetParent is null under display: none).
+ */
+export function useMachineName(): string | null {
+  const pathname = usePathname();
+  const [found, setFound] = useState<{ pathname: string; name: string } | null>(null);
+
+  useEffect(() => {
+    const shown = (selector: string) =>
+      [...document.querySelectorAll<HTMLElement>(selector)].find((el) => el.offsetParent);
+    const frame = requestAnimationFrame(() => {
+      const name = shown('#quote') && shown('main h1')?.textContent?.trim();
+      setFound(name ? { pathname, name } : null);
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [pathname]);
+
+  return found?.pathname === pathname ? found.name : null;
+}
+
+/** WhatsApp link for the page on screen: on a machine page the message names and links that machine. */
+export function useWhatsappHref(): string {
+  const t = useTranslations('common');
+  const pathname = usePathname();
+  const machine = useMachineName();
+  return whatsappLink(
+    machine
+      ? t('whatsappProductMsg', { name: machine, url: `${window.location.origin}${pathname}` })
+      : t('whatsappDefaultMsg'),
+  );
+}
 
 /**
  * Floating WhatsApp FAB.
@@ -10,21 +51,19 @@ import { whatsappLink } from '@/lib/utils';
  * fail); ink (#181b20) on the same green is ~8.5:1. Dark-on-green also
  * matches WhatsApp's own brand buttons.
  *
- * Server Component: the entrance, hover and press states are now CSS
- * (styles/motion/whatsapp-button.css), so nothing here needs state, effects or
- * handlers — next-intl's useTranslations is server-safe, same as <Footer/>.
- * This component lives in the root layout, so dropping 'use client' takes its
- * framer-motion, lucide and next-intl-client cost off every route on the site.
+ * Client Component only so the message can name the machine being viewed. The
+ * entrance, hover and press states stay in CSS (styles/motion/whatsapp-button.css).
  *
  * The `wa-fab*` classes also DECLARE the pill's box (see the CSS): it is
  * right-anchored and `font-mono`, and the mono face swaps in after first paint,
  * so a contents-sized box was measured shifting layout by 0.015.
  */
-export function WhatsAppButton({ message }: { message?: string }) {
+export function WhatsAppButton() {
   const t = useTranslations('common');
+  const href = useWhatsappHref();
   return (
     <a
-      href={whatsappLink(message ?? t('whatsappDefaultMsg'))}
+      href={href}
       target="_blank"
       rel="noopener noreferrer"
       className="wa-fab fixed bottom-6 right-6 z-40 flex items-center gap-3 bg-[#25D366] text-[color:var(--color-ink)] px-5 py-4 rounded-full shadow-2xl font-mono text-sm uppercase tracking-wider font-semibold"

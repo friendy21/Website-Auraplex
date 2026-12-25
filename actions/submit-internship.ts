@@ -2,10 +2,11 @@
 
 import { z } from 'zod';
 import { storeLead } from '@/lib/kv';
-import { localizeFormErrors, formMessage } from '@/lib/form-errors';
-import { sendMail, LEADS_INBOX } from '@/lib/mail';
-import ContactAck from '@/emails/contact-ack';
+import { localizeFormErrors, phoneField, readForm, sendFailure } from '@/lib/form-errors';
+import { sendAck, sendMail, LEADS_INBOX } from '@/lib/mail';
+import InternshipAck from '@/emails/internship-ack';
 import NewLeadInternal from '@/emails/new-lead-internal';
+import { MAIL_STRINGS } from '@/emails/strings';
 
 // Internship application schema — captures everything the recruiting
 // team needs to prioritise a CV review without a follow-up email.
@@ -22,14 +23,14 @@ const FIELDS = [
 const InternshipSchema = z.object({
   name: z.string().min(2).max(120),
   email: z.string().email(),
-  phone: z.string().min(7).max(30).optional(),
+  phone: phoneField.optional(),
   university: z.string().min(2).max(200),
   field: z.enum(FIELDS),
   semester: z.string().min(1).max(50),
   startDate: z.string().min(1).max(40), // freeform — "January 2027", "ASAP", etc.
   durationMonths: z.coerce.number().int().min(1).max(24).optional(),
-  cvUrl: z.string().url().optional().or(z.literal('')),
-  portfolioUrl: z.string().url().optional().or(z.literal('')),
+  cvUrl: z.string().url().optional(),
+  portfolioUrl: z.string().url().optional(),
   motivation: z.string().min(20).max(2000),
   locale: z.enum(['en', 'ms', 'zh']).default('en'),
 });
@@ -37,6 +38,8 @@ const InternshipSchema = z.object({
 export type ActionState = {
   ok: boolean;
   error?: string;
+  /** Ready-written WhatsApp message, set when the application could not be sent. */
+  whatsapp?: string;
   fieldErrors?: Record<string, string[]>;
 };
 
@@ -44,13 +47,7 @@ export async function submitInternship(
   _prev: ActionState,
   formData: FormData,
 ): Promise<ActionState> {
-  // FormData → object, dropping empties so optional URL fields don't
-  // trip the schema's url() validator.
-  const raw: Record<string, FormDataEntryValue> = {};
-  for (const [k, v] of formData.entries()) {
-    if (typeof v === 'string' && v.trim() === '') continue;
-    raw[k] = v;
-  }
+  const raw = readForm(formData);
   const parsed = InternshipSchema.safeParse(raw);
   if (!parsed.success) {
     return {
@@ -87,19 +84,12 @@ export async function submitInternship(
       }),
     });
   } catch {
-    return { ok: false, error: await formMessage(parsed.data.locale, 'sendFailed') };
+    return sendFailure(parsed.data.locale, { message: parsed.data.motivation });
   }
 
-  // Application is with the team — a failed acknowledgement must not
-  // prompt a duplicate submission.
-  try {
-    await sendMail({
-      to: [parsed.data.email],
-      subject: 'Thanks — we received your internship application',
-      react: ContactAck({ name: parsed.data.name }),
-    });
-  } catch {
-    // logged in sendMail
-  }
+  await sendAck(parsed.data.email, {
+    subject: MAIL_STRINGS[parsed.data.locale].internship.subject,
+    react: InternshipAck({ name: parsed.data.name, locale: parsed.data.locale }),
+  });
   return { ok: true };
 }

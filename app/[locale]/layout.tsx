@@ -125,6 +125,7 @@ export default async function LocaleLayout({
   const messages = await getMessages();
   const tc = await getTranslations('common');
   const business = await getBusinessDetails();
+  const hotline = business.salesHotline ?? business.phone;
 
   return (
     <html
@@ -163,9 +164,10 @@ export default async function LocaleLayout({
                   can stream before they resolve.
                   https://nextjs.org/docs/app/getting-started/cache-components */}
               <Suspense fallback={null}>
-                <Header />
+                <Header hotline={hotline} />
               </Suspense>
-              <main id="main">{children}</main>
+              {/* Site search indexes what is inside <main> only. */}
+              <main id="main" data-pagefind-body>{children}</main>
               <Suspense fallback={null}>
                 <Footer locale={locale} />
               </Suspense>
@@ -177,7 +179,7 @@ export default async function LocaleLayout({
                   <WhatsAppButton />
                 </Suspense>
                 <Suspense fallback={null}>
-                  <StickyCta />
+                  <StickyCta hotline={hotline} />
                 </Suspense>
               </aside>
               <Suspense fallback={null}>

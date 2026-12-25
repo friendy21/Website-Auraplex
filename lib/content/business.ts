@@ -57,9 +57,17 @@ export const SALES_CONTACTS = [
   { name: 'Mr. Chan', phone: '010-392 5767', wa: '60103925767' },
 ] as const;
 
-/** tel: link target — keeps a leading + and the digits. */
+/**
+ * tel: link target. Ordinary numbers go out in international form, so they also
+ * dial from a foreign SIM: 03-8940 7709 → tel:+60389407709. Malaysian 1-300,
+ * 1-700 and 1-800 numbers must keep their local form (tel:1700826502): +60 1700…
+ * starts like a 017 mobile number, so it may not connect or reach a stranger.
+ */
 export function telHref(display: string): string {
-  return `tel:${display.replace(/(?!^\+)[^\d]/g, '')}`;
+  const digits = display.replace(/\D/g, '');
+  if (/^1[378]00/.test(digits)) return `tel:${digits}`;
+  const international = display.trim().startsWith('+') || digits.startsWith('60');
+  return `tel:+${international ? digits : `60${digits.replace(/^0/, '')}`}`;
 }
 
 /** schema.org telephone: international form; local 1-700 numbers get +60. */

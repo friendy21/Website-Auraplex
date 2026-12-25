@@ -24,12 +24,31 @@ import {
 import { formatRM, whatsappLink } from '@/lib/utils';
 import { machineTags } from '@/lib/catalog';
 import { getMachine, getMachines, getMachinesByCategory } from '@/lib/content/machines';
+import { getGuides } from '@/lib/content/guides';
+import { localizeGuide, type Guide } from '@/lib/guides';
 import { localizeMachine, localizedCategoryLabel } from '@/lib/catalog-i18n';
 import { hasMachineModel } from '@/lib/models';
 
 // Machines added in the content admin after a build render on first visit.
 export async function generateStaticParams() {
   return (await getMachines()).map((m) => ({ slug: m.slug }));
+}
+
+// Buying guides that suit any labelling machine, most useful first.
+const GENERAL_GUIDES = [
+  'how-to-choose-a-labelling-machine',
+  'automatic-vs-semi-automatic-labelling-machine',
+  'what-is-a-labelling-machine',
+];
+
+/**
+ * Whether a guide explains this type of machine: its slug names the type
+ * ("what-is-a-top-labelling-machine" → every "…-top-labelling-machine…"), or
+ * the guide lists the machine.
+ */
+function coversMachine(guide: Guide, slug: string): boolean {
+  const type = guide.slug.match(/^what-is-an?-(.+)-labelling-machine$/)?.[1];
+  return (type != null && `-${slug}-`.includes(`-${type}-`)) || guide.machines.includes(slug);
 }
 
 type SeoLocale = 'en' | 'ms' | 'zh';
@@ -65,15 +84,17 @@ export default async function ProductPage({
   const { locale, slug } = await params;
   setRequestLocale(locale);
   const td = await getTranslations('products.detail');
+  const tc = await getTranslations('common');
 
   const raw = await getMachine(slug);
   if (!raw) notFound();
   const p = localizeMachine(raw, locale);
 
   // Siblings in the same family — photographed first — for the compare rail.
-  const related = (await getMachinesByCategory(p.category))
+  const siblings = (await getMachinesByCategory(p.category))
     .filter((m) => m.slug !== p.slug)
-    .sort((a, b) => Number(Boolean(b.image)) - Number(Boolean(a.image)))
+    .sort((a, b) => Number(Boolean(b.image)) - Number(Boolean(a.image)));
+  const related = siblings
     .slice(0, 4)
     .map((m) => localizeMachine(m, locale))
     .map((m) => ({ slug: m.slug, name: m.name, image: m.image }));
@@ -88,6 +109,27 @@ export default async function ProductPage({
   // "labelling machine Malaysia".
   const crumbs = crumbLabels(locale);
   const isLabelling = p.category === 'labelling';
+
+  // "Read before you buy": the guides on this machine type, then the general
+  // ones. Every guide is about labelling, so other families get none.
+  const allGuides = isLabelling ? await getGuides() : [];
+  const typeGuides = allGuides.filter(
+    (g) => !GENERAL_GUIDES.includes(g.slug) && coversMachine(g, slug),
+  );
+  const guides = [
+    ...typeGuides,
+    ...GENERAL_GUIDES.flatMap((s) => allGuides.find((g) => g.slug === s) ?? []),
+  ]
+    .slice(0, 3)
+    .map((g) => localizeGuide(g, locale));
+  // Compare with the first other machine the type guide names, so always one of
+  // the same type. A machine without a type guide gets no such link; the rail
+  // below still lists its siblings.
+  const compareRaw = typeGuides[0]?.machines
+    .map((s) => siblings.find((m) => m.slug === s))
+    .find((m) => m != null);
+  const compare = compareRaw ? localizeMachine(compareRaw, locale) : null;
+
   const trail = [
     { name: crumbs.home, url: `${SITE}/${locale}` },
     { name: crumbs.products, url: `${SITE}/${locale}/products` },
@@ -127,10 +169,10 @@ export default async function ProductPage({
         />
       )}
 
-      <section className="mx-auto max-w-[1600px] px-6 lg:px-12 pt-24 md:pt-32 lg:pt-40 pb-16 md:pb-24 grid grid-cols-12 gap-8 items-start">
+      <section className="mx-auto max-w-[1600px] px-6 lg:px-12 pt-20 md:pt-32 lg:pt-40 pb-16 md:pb-24 grid grid-cols-1 gap-y-6 md:gap-y-8 lg:grid-cols-12 lg:gap-x-8 items-start">
         {/* Image column is sticky on desktop so it stays anchored while the
             info column scrolls past it. lg:top accounts for the header. */}
-        <div className="col-span-12 lg:col-span-7 lg:sticky lg:top-24 self-start">
+        <div className="lg:col-span-7 lg:sticky lg:top-24 self-start">
           {p.image ? (
             <ProductGallery images={p.gallery} alt={p.name} productId={p.id} videos={p.videos} />
           ) : (
@@ -155,10 +197,10 @@ export default async function ProductPage({
           )}
         </div>
 
-        <div className="col-span-12 lg:col-span-5 lg:pl-4 flex flex-col">
+        <div className="lg:col-span-5 lg:pl-4 flex flex-col">
           <nav
-            aria-label="Breadcrumb"
-            className="font-mono text-[11px] uppercase tracking-[0.2em] text-[color:var(--color-steel)] mb-4"
+            aria-label={tc('breadcrumbAria')}
+            className="font-mono text-[11px] uppercase tracking-[0.15em] sm:tracking-[0.2em] text-[color:var(--color-steel)] mb-2 lg:mb-4"
           >
             <ol className="flex flex-wrap items-center gap-x-2 gap-y-1">
               {trail.slice(0, -1).map((c, i) => (
@@ -166,7 +208,7 @@ export default async function ProductPage({
                   {i > 0 && <span aria-hidden="true">/</span>}
                   <Link
                     href={c.url.slice(SITE.length)}
-                    className="inline-flex min-h-6 items-center pointer-coarse:min-h-11 hover:text-[color:var(--color-signal)] transition-colors"
+                    className="inline-flex min-h-6 items-center pointer-coarse:min-h-11 pointer-coarse:min-w-11 hover:text-[color:var(--color-signal)] transition-colors"
                   >
                     {c.name}
                   </Link>
@@ -174,7 +216,7 @@ export default async function ProductPage({
               ))}
             </ol>
           </nav>
-          <div className="font-mono text-xs uppercase tracking-[0.3em] text-[color:var(--color-signal)] mb-4">
+          <div className="font-mono text-xs uppercase tracking-[0.3em] text-[color:var(--color-signal)] mb-3 lg:mb-4">
             — {localizedCategoryLabel(p.category, locale)}
             {p.speed != null && <> · {p.speed} {td('categoryEyebrowSpeedSuffix')}</>}
           </div>
@@ -182,6 +224,30 @@ export default async function ProductPage({
           <h1 className="font-display text-[clamp(2.5rem,6vw,5rem)] tracking-[-0.02em] leading-[0.95]">
             {p.name}
           </h1>
+
+          {/* Straight after the name on phones, so the ways to get in touch are
+              on the first screen; at the end of the column on desktop, where
+              the whole column is in view next to the photo. */}
+          <div data-pagefind-ignore className="mt-6 lg:mt-8 lg:order-last flex flex-wrap gap-3">
+            <Button asChild className="px-4 sm:px-6">
+              <Link href="#quote">{td('getQuote')} →</Link>
+            </Button>
+            {hasMachineModel(slug) && (
+              <Button asChild variant="ghost">
+                <Link href={`/${locale}/products/${slug}/configurator`}>{td('openConfigurator')} →</Link>
+              </Button>
+            )}
+            <Button asChild variant="ghost" className="px-4 sm:px-6">
+              <a
+                href={whatsappLink(td('whatsappMsg', { name: p.name }))}
+                target="_blank"
+                rel="noreferrer"
+              >
+                {td('whatsapp')} →
+              </a>
+            </Button>
+            <SpecSheetGate productSlug={slug} locale={locale} />
+          </div>
 
           <p className="mt-6 prose-editorial text-[color:var(--color-steel-soft)]">
             {p.summary}
@@ -236,27 +302,6 @@ export default async function ProductPage({
               </>
             )}
           </div>
-
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Button asChild>
-              <Link href="#quote">{td('getQuote')} →</Link>
-            </Button>
-            {hasMachineModel(slug) && (
-              <Button asChild variant="ghost">
-                <Link href={`/${locale}/products/${slug}/configurator`}>{td('openConfigurator')} →</Link>
-              </Button>
-            )}
-            <Button asChild variant="ghost">
-              <a
-                href={whatsappLink(td('whatsappMsg', { name: p.name }))}
-                target="_blank"
-                rel="noreferrer"
-              >
-                {td('whatsapp')} →
-              </a>
-            </Button>
-            <SpecSheetGate productSlug={slug} locale={locale} />
-          </div>
         </div>
       </section>
 
@@ -277,6 +322,41 @@ export default async function ProductPage({
           <p className="prose-editorial text-[color:var(--color-steel-soft)] max-w-2xl">
             {td('specsFallback')}
           </p>
+        </section>
+      )}
+
+      {guides.length > 0 && (
+        <section className="mx-auto max-w-[1600px] px-6 lg:px-12 py-24 border-t border-[color:var(--color-neutral-700)]">
+          <div className="grid grid-cols-1 gap-y-6 md:grid-cols-12 md:gap-x-6">
+            <h2 className="md:col-span-4 font-display text-3xl md:text-4xl tracking-[-0.02em] leading-[1.05]">
+              {td('guides.heading')}
+            </h2>
+            <div className="md:col-span-8">
+              <ul className="border-t border-[color:var(--color-neutral-700)]">
+                {guides.map((g) => (
+                  <li key={g.slug} className="border-b border-[color:var(--color-neutral-700)]">
+                    <Link
+                      href={`/${locale}/guides/${g.slug}`}
+                      className="group flex items-baseline justify-between gap-4 py-4 hover:text-[color:var(--color-signal)] transition-colors"
+                    >
+                      <span>{g.title}</span>
+                      <span aria-hidden="true" className="font-mono text-[color:var(--color-signal)] transition-transform group-hover:translate-x-1">
+                        →
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              {compare && (
+                <Link
+                  href={`/${locale}/products/${compare.slug}`}
+                  className="mt-4 inline-flex min-h-11 items-center font-mono text-xs uppercase tracking-[0.15em] text-[color:var(--color-steel-soft)] hover:text-[color:var(--color-signal)] transition-colors"
+                >
+                  {td('guides.compareWith', { name: compare.name })} →
+                </Link>
+              )}
+            </div>
+          </div>
         </section>
       )}
 

@@ -14,10 +14,19 @@ import { getPerfTier } from '@/lib/hooks';
  *
  * Perf tiers:
  *   full    — 14 rings + 70 motes, mouse parallax
- *   lite    — 8 rings + 24 motes, no parallax
+ *   lite    — phones and low-power machines: 8 rings + 24 motes, no parallax,
+ *             1x resolution at about 30 fps. Holds still while the page
+ *             scrolls and settles on its last frame after LITE_RUN_MS.
  *   minimal — renders nothing (a static CSS gradient shows through instead)
  */
 const SIGNAL = { r: 39, g: 150, b: 223 };
+
+/** Drawing time (ms) after which the lite tier stops for good. */
+const LITE_RUN_MS = 8000;
+/** Lite tier: shortest gap (ms) between two frames, about 30 fps. */
+const LITE_FRAME_MS = 30;
+/** Lite tier: how long (ms) the page must be still before drawing resumes. */
+const SCROLL_REST_MS = 200;
 
 export function HeroTunnel() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -33,11 +42,12 @@ export function HeroTunnel() {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    const RING_COUNT = tier === 'lite' ? 8 : 14;
-    const MOTE_COUNT = tier === 'lite' ? 24 : 70;
+    const lite = tier === 'lite';
+    const RING_COUNT = lite ? 8 : 14;
+    const MOTE_COUNT = lite ? 24 : 70;
     const parallax = tier === 'full';
 
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = lite ? 1 : Math.min(window.devicePixelRatio || 1, 2);
     let w = 0;
     let h = 0;
 
@@ -61,10 +71,21 @@ export function HeroTunnel() {
     }));
 
     let t0 = performance.now();
+    // Time spent drawing, not wall-clock time, so the rings carry on from
+    // where they stood after a pause instead of jumping.
+    let clock = 0;
 
     function frame(now: number) {
+      rafRef.current = requestAnimationFrame(frame);
+      if (lite && now - t0 < LITE_FRAME_MS) return;
       const dt = Math.min(now - t0, 50);
       t0 = now;
+      draw(dt);
+      if (lite && clock >= LITE_RUN_MS) sync();
+    }
+
+    function draw(dt: number) {
+      clock += dt;
       ctx!.clearRect(0, 0, w, h);
 
       // Vanishing point drifts slightly toward the cursor.
@@ -74,7 +95,7 @@ export function HeroTunnel() {
       }
       const cx = w / 2 + mouse.current.x * 40;
       const cy = h * 0.52 + mouse.current.y * 30;
-      const time = now * 0.0001;
+      const time = clock * 0.0001;
 
       // Receding rings — concentric squares scaling out from the vanishing
       // point. Each ring's phase cycles so the corridor appears to move.
@@ -108,8 +129,6 @@ export function HeroTunnel() {
         ctx!.fillStyle = `rgba(${SIGNAL.r}, ${SIGNAL.g}, ${SIGNAL.b}, ${alpha})`;
         ctx!.fill();
       }
-
-      if (running) rafRef.current = requestAnimationFrame(frame);
     }
 
     function onMove(e: PointerEvent) {
@@ -120,12 +139,20 @@ export function HeroTunnel() {
     // Only draw while it can actually be seen: on screen, tab visible, and
     // not covered by the hero video once that is playing. A full-viewport
     // canvas at 2x DPR redrawn every frame for the whole session was the
-    // single biggest source of scroll jank.
+    // single biggest source of scroll jank. The lite tier also leaves the
+    // main thread to the scroll, and stops once its run time is used up.
     let onScreen = true;
     let videoCovering = false;
+    let scrolling = false;
+    let scrollRest: ReturnType<typeof setTimeout> | undefined;
     let running = false;
     const sync = () => {
-      const want = onScreen && !videoCovering && document.visibilityState === 'visible';
+      const want =
+        onScreen &&
+        !videoCovering &&
+        !scrolling &&
+        !(lite && clock >= LITE_RUN_MS) &&
+        document.visibilityState === 'visible';
       if (want && !running) {
         running = true;
         t0 = performance.now();
@@ -134,6 +161,23 @@ export function HeroTunnel() {
         running = false;
         cancelAnimationFrame(rafRef.current);
       }
+    };
+
+    const onScroll = () => {
+      scrolling = true;
+      sync();
+      clearTimeout(scrollRest);
+      scrollRest = setTimeout(() => {
+        scrolling = false;
+        sync();
+      }, SCROLL_REST_MS);
+    };
+
+    // Resizing a canvas wipes it, and a phone resizes when its address bar
+    // slides away, so repaint at once: the loop may already have stopped.
+    const onResize = () => {
+      resize();
+      draw(0);
     };
 
     const io = new IntersectionObserver(([e]) => {
@@ -150,17 +194,20 @@ export function HeroTunnel() {
     videoObserver.observe(hero, { subtree: true, attributes: true, attributeFilter: ['data-yt-status'] });
 
     resize();
-    window.addEventListener('resize', resize);
+    window.addEventListener('resize', onResize);
     document.addEventListener('visibilitychange', sync);
+    if (lite) window.addEventListener('scroll', onScroll, { passive: true });
     if (parallax) window.addEventListener('pointermove', onMove, { passive: true });
     sync();
 
     return () => {
       running = false;
       cancelAnimationFrame(rafRef.current);
+      clearTimeout(scrollRest);
       io.disconnect();
       videoObserver.disconnect();
-      window.removeEventListener('resize', resize);
+      window.removeEventListener('resize', onResize);
+      window.removeEventListener('scroll', onScroll);
       document.removeEventListener('visibilitychange', sync);
       window.removeEventListener('pointermove', onMove);
     };

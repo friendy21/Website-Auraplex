@@ -1,8 +1,14 @@
 'use client';
 
-import { useId, useState, type ReactNode } from 'react';
+import { useEffect, useId, useRef, useState, type InputHTMLAttributes, type ReactNode } from 'react';
+import { useTranslations } from 'next-intl';
+import { whatsappLink } from '@/lib/utils';
 
-type Props = {
+/** autoComplete, inputMode and enterKeyHint decide autofill and the phone keyboard. */
+type Props = Pick<
+  InputHTMLAttributes<HTMLInputElement>,
+  'autoComplete' | 'inputMode' | 'enterKeyHint'
+> & {
   label: string;
   name: string;
   type?: string;
@@ -42,6 +48,9 @@ export function Field({
   defaultValue = '',
   helper,
   error,
+  autoComplete,
+  inputMode,
+  enterKeyHint,
 }: Props) {
   const id = useId();
   const [value, setValue] = useState(defaultValue);
@@ -57,6 +66,10 @@ export function Field({
     name,
     required,
     value,
+    autoComplete,
+    inputMode,
+    enterKeyHint,
+    'aria-required': required,
     'aria-invalid': error ? true : undefined,
     'aria-describedby': describedBy,
     onChange: (
@@ -65,7 +78,7 @@ export function Field({
     onFocus: () => setFocused(true),
     onBlur: () => setFocused(false),
     className:
-      'w-full bg-transparent outline-none font-body text-[color:var(--color-paper)] placeholder-transparent caret-[color:var(--color-signal)] pointer-coarse:py-1.5',
+      'w-full bg-transparent outline-none font-body text-[color:var(--color-paper)] placeholder-transparent caret-[color:var(--color-signal)]',
   };
 
   return (
@@ -80,7 +93,7 @@ export function Field({
       >
         {label}
         {required && (
-          <span className="text-[color:var(--color-signal)] ml-1">*</span>
+          <span aria-hidden="true" className="text-[color:var(--color-signal)] ml-1">*</span>
         )}
       </label>
 
@@ -89,14 +102,17 @@ export function Field({
           {...sharedProps}
           rows={rows}
           placeholder=" "
-          className={`${sharedProps.className} resize-none py-1`}
+          className={`${sharedProps.className} resize-none py-1 pointer-coarse:py-1.5`}
         />
       ) : (
         <input
           {...sharedProps}
           type={type}
           placeholder=" "
-          className={`${sharedProps.className} py-1`}
+          // 44px to tap. The negative margin keeps the added height out of the
+          // layout; the padding keeps the text level with the resting label and
+          // the focus ring clear of the helper or error line below.
+          className={`${sharedProps.className} min-h-11 -my-1 pt-2 pb-2.5`}
         />
       )}
 
@@ -135,6 +151,83 @@ export function Field({
           </p>
         )
       )}
+    </div>
+  );
+}
+
+type FormState = { ok: boolean; error?: string; whatsapp?: string };
+
+/** Focus an element and centre it, clear of the fixed header and the keyboard. */
+function bringTo(el: HTMLElement) {
+  el.focus({ preventScroll: true });
+  el.scrollIntoView({ block: 'center' });
+}
+
+/**
+ * The message under a form after a failed submit. Focus goes to the first field
+ * to correct, or to this message when no field is at fault — the submit button
+ * loses it while it is disabled. When our own email failed, it offers the same
+ * request on WhatsApp.
+ */
+export function FormError({ state }: { state: FormState }) {
+  const t = useTranslations('forms');
+  const ref = useRef<HTMLDivElement>(null);
+  const handled = useRef(state);
+
+  useEffect(() => {
+    // Every submit returns a new state object. Next keeps visited pages mounted
+    // and runs their effects again on return; that must not move focus.
+    if (handled.current === state) return;
+    handled.current = state;
+    if (!state.error || !ref.current) return;
+    const invalid = ref.current.closest('form')?.querySelector<HTMLElement>('[aria-invalid="true"]');
+    bringTo(invalid ?? ref.current);
+  }, [state]);
+
+  if (!state.error) return null;
+  return (
+    <div ref={ref} tabIndex={-1} className="ap-form-error pt-2 font-mono text-sm outline-none!">
+      <p role="alert" className="text-[color:var(--color-alert)]">
+        {state.error}
+      </p>
+      {state.whatsapp && (
+        <a
+          href={whatsappLink(state.whatsapp)}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex min-h-11 items-center text-[color:var(--color-signal)] underline underline-offset-4"
+        >
+          {t('sendFailedWhatsapp.link')} →
+        </a>
+      )}
+    </div>
+  );
+}
+
+/** Replaces a form once it is sent, and takes the focus the form had. */
+export function FormSuccess({ children }: { children: ReactNode }) {
+  const t = useTranslations('forms');
+  const ref = useRef<HTMLDivElement>(null);
+  const handled = useRef(false);
+
+  useEffect(() => {
+    if (handled.current || !ref.current) return;
+    handled.current = true;
+    bringTo(ref.current);
+  }, []);
+
+  return (
+    <div
+      ref={ref}
+      role="status"
+      tabIndex={-1}
+      className="ap-form-success p-12 border border-[color:var(--color-signal)] bg-[color:var(--color-signal)]/5 outline-none!"
+    >
+      <div className="font-mono text-xs uppercase tracking-widest text-[color:var(--color-signal)] mb-3 flex items-center gap-2">
+        <span className="h-1.5 w-1.5 bg-[color:var(--color-signal)] animate-pulse" />
+        {t('received')}
+      </div>
+      <p className="font-display text-2xl">{children}</p>
     </div>
   );
 }

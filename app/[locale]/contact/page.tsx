@@ -43,6 +43,7 @@ export default async function ContactPage({
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations('pages.contact');
+  const tc = await getTranslations('common');
   const business = await getBusinessDetails();
 
   // The LocalBusiness entity (address, hours, map) is emitted site-wide by
@@ -90,7 +91,7 @@ export default async function ContactPage({
             <Contact
               label={t('labels.whatsappLabel')}
               value={t('labels.whatsappValue')}
-              href={whatsappLink('Hi Auraplex.')}
+              href={whatsappLink(tc('whatsappDefaultMsg'))}
             />
           </div>
 
@@ -114,7 +115,8 @@ export default async function ContactPage({
           </div>
         </div>
 
-        <div className="col-span-12 md:col-span-6 md:col-start-7 min-w-0">
+        {/* Target of every "Get a quote" link (/contact#form). */}
+        <div id="form" className="col-span-12 md:col-span-6 md:col-start-7 min-w-0 scroll-mt-24">
           {/* ?dept= is read client-side inside ContactRouting — see there for
               why this page must not await searchParams. */}
           <ContactRouting locale={locale} />

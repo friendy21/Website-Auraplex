@@ -1,5 +1,7 @@
-import { Body, Container, Head, Html, Preview, Section, Tailwind, Text } from '@react-email/components';
+import { Body, Container, Head, Html, Link, Preview, Section, Tailwind, Text } from '@react-email/components';
 import type { ReactNode } from 'react';
+import { BUILT_IN_BUSINESS, SALES_CONTACTS, telHref } from '@/lib/content/business';
+import { MAIL_STRINGS, type MailLocale } from './strings';
 
 // Email-safe palette literals (clients ignore CSS variables, so we inline).
 const PAL = {
@@ -7,11 +9,39 @@ const PAL = {
   surface: '#ffffff',
   border: '#e7eaee',     // neutral-100
   mute: '#8d949d',       // neutral-400
+  body: '#3e444d',       // neutral-700
+  link: '#1b6fa8',
 } as const;
 
-export function EmailShell({ preview, children }: { preview: string; children: ReactNode }) {
+/** How to reach a person — closes every email a visitor receives. */
+export function ReachUs({ locale }: { locale: MailLocale }) {
+  const t = MAIL_STRINGS[locale].reach;
+  const [whatsapp] = SALES_CONTACTS;
+  const hotline = BUILT_IN_BUSINESS.salesHotline ?? BUILT_IN_BUSINESS.phone;
   return (
-    <Html>
+    <Text style={{ fontSize: 14, color: PAL.body, lineHeight: 1.7 }}>
+      WhatsApp{' '}
+      <Link href={`https://wa.me/${whatsapp.wa}`} style={{ color: PAL.link }}>{whatsapp.phone}</Link>
+      {' · '}
+      {t.call}{' '}
+      <Link href={telHref(hotline)} style={{ color: PAL.link }}>{hotline}</Link>
+      {' · '}
+      {t.reply}
+    </Text>
+  );
+}
+
+export function EmailShell({
+  preview,
+  locale = 'en',
+  children,
+}: {
+  preview: string;
+  locale?: MailLocale;
+  children: ReactNode;
+}) {
+  return (
+    <Html lang={locale}>
       <Head />
       <Preview>{preview}</Preview>
       <Tailwind>

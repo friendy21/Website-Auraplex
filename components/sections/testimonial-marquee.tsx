@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
+import { Pause, Play } from 'lucide-react';
 
 // Real, verifiable recognition + positioning — sourced from the live site
 // (auraplex.com.my) and the committed catalogue. No fabricated customer
@@ -20,13 +21,19 @@ type Testimonial = { quote: string; author: string };
  *   - Siblings: opacity 0.35, slight blur
  *   - Listening attribution row tracks the active index by aria-relationship
  *
- * Pure CSS — no JS scroll, no rAF cost, gracefully degrades on Firefox where
- * :has() may not yet apply (then both rows just keep scrolling — still fine).
+ * Pausing without a mouse (WCAG 2.2.2): the button beside the eyebrow, a tap on
+ * the rows, or keyboard focus on a quote. Focus is matched with :focus-visible,
+ * not :focus-within: a tap also leaves focus on the quote, and the rows would
+ * then stay frozen after the visitor pressed Play.
+ *
+ * The movement itself is pure CSS — no JS scroll, no rAF cost.
  */
 export function TestimonialMarquee() {
   const t = useTranslations('home.testimonials');
+  const tCommon = useTranslations('common');
   const TESTIMONIALS = t.raw('items') as Testimonial[];
   const [activeIdx, setActiveIdx] = useState<number | null>(null);
+  const [paused, setPaused] = useState(false);
   const doubled = [...TESTIMONIALS, ...TESTIMONIALS];
 
   return (
@@ -34,12 +41,23 @@ export function TestimonialMarquee() {
       <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-[color:var(--color-signal)] mb-16 mx-auto max-w-[1600px] px-6 lg:px-12 flex items-center gap-3">
         <span className="h-px w-12 bg-[color:var(--color-signal)]" />
         {t('eyebrow')}
+        <button
+          type="button"
+          onClick={() => setPaused((p) => !p)}
+          className="-my-3.5 ml-auto shrink-0 inline-flex min-h-11 items-center gap-2 border border-[color:var(--color-neutral-700)] bg-[color:var(--color-ink)] px-4 font-mono text-[11px] uppercase tracking-[0.2em] text-[color:var(--color-paper)] transition-colors hover:border-[color:var(--color-signal)] motion-reduce:hidden"
+        >
+          {paused ? <Play className="size-3.5" aria-hidden="true" /> : <Pause className="size-3.5" aria-hidden="true" />}
+          {/* Icon only on phones: beside the eyebrow there is no room for the words. */}
+          <span className="max-sm:sr-only">{tCommon(paused ? 'playMotion' : 'pauseMotion')}</span>
+        </button>
       </div>
 
-      {/* Edge-faded marquee container. Both rows live inside so a single hover
-          can pause both via the parent's [&:has(...)] selector. */}
+      {/* Edge-faded marquee container. Both rows live inside so a single hover,
+          focused quote or tap can pause both. */}
       <div
         className="group/marquee lean relative"
+        data-paused={paused || undefined}
+        onClick={() => setPaused((p) => !p)}
         style={{
           WebkitMaskImage:
             'linear-gradient(to right, transparent 0, #000 5%, #000 95%, transparent 100%)',
@@ -48,7 +66,7 @@ export function TestimonialMarquee() {
         }}
       >
         {/* ── Row 1 — quotes in display type, 60s left ── */}
-        <div className="flex gap-20 whitespace-nowrap animate-[scroll-x_60s_linear_infinite] group-hover/marquee:[animation-play-state:paused] mb-10">
+        <div className="flex gap-20 whitespace-nowrap animate-[scroll-x_60s_linear_infinite] group-hover/marquee:[animation-play-state:paused] group-has-[:focus-visible]/marquee:[animation-play-state:paused] group-data-[paused]/marquee:[animation-play-state:paused] mb-10">
           {doubled.map((t, i) => {
             const idx = i % TESTIMONIALS.length;
             const isActive = activeIdx === idx;
@@ -100,7 +118,7 @@ export function TestimonialMarquee() {
         </div>
 
         {/* ── Row 2 — attributions, mono signal, 45s right (reversed) ── */}
-        <div className="flex gap-16 whitespace-nowrap animate-[scroll-x-reverse_45s_linear_infinite] group-hover/marquee:[animation-play-state:paused]">
+        <div className="flex gap-16 whitespace-nowrap animate-[scroll-x-reverse_45s_linear_infinite] group-hover/marquee:[animation-play-state:paused] group-has-[:focus-visible]/marquee:[animation-play-state:paused] group-data-[paused]/marquee:[animation-play-state:paused]">
           {doubled.map((t, i) => {
             const idx = i % TESTIMONIALS.length;
             const isActive = activeIdx === idx;

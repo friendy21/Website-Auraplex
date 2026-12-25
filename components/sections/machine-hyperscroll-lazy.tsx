@@ -15,13 +15,18 @@ type Machine = { image: string; slug: string; name: string };
  * mobile). No SEO cost: these featured machines also render in the SSR'd
  * MachineAccordion immediately below and in the /products catalogue.
  *
- * Phones never get the flythrough (it falls back to a static gallery), so:
- *   · below `md` the gallery is in the server HTML and the 3D chunk is never
+ * Only a screen at least 768px wide and 600px tall with a hovering pointer gets
+ * the flythrough. Phones (landscape ones are wider than 768px but under 450px
+ * tall, which cut the cards off) and tablets get the static gallery, so:
+ *   · there the gallery is in the server HTML and the 3D chunk is never
  *     requested. Before, a phone scrolling down from the hero hit an empty
  *     full-screen dark block that stayed blank until the chunk had loaded —
  *     seconds on a slow Android connection — which read as a gap in the page.
- *   · from `md` up the placeholder still reserves a screen of height so the
- *     swap-in (far below the fold) does not shift above-the-fold content.
+ *   · on the big screens the placeholder still reserves a screen of height so
+ *     the swap-in (far below the fold) does not shift above-the-fold content.
+ *
+ * The same condition is written three times below because Tailwind only finds
+ * class names that are spelled out. Keep the three in step.
  */
 const MachineHyperscrollImpl = dynamic(
   () => import('./machine-hyperscroll').then((m) => m.MachineHyperscroll),
@@ -35,19 +40,19 @@ const MachineHyperscrollImpl = dynamic(
 
 export function MachineHyperscrollLazy({ machines }: { machines: Machine[] }) {
   // False on the server and during hydration, so the first paint matches the
-  // HTML; flips to true on desktop-sized screens right after.
-  const wide = useMediaQuery('(min-width: 768px)');
+  // HTML; flips to true on desktop-like screens right after.
+  const canFly = useMediaQuery('(min-width: 768px) and (min-height: 600px) and (hover: hover)');
 
   return (
     <>
-      <div className="md:hidden">
+      <div className="[@media(min-width:768px)_and_(min-height:600px)_and_(hover:hover)]:hidden">
         <MachineGallery machines={machines} />
       </div>
-      {wide ? (
+      {canFly ? (
         <MachineHyperscrollImpl machines={machines} />
       ) : (
         <div
-          className="hidden md:block min-h-screen bg-[color:var(--color-ink)]"
+          className="hidden min-h-screen bg-[color:var(--color-ink)] [@media(min-width:768px)_and_(min-height:600px)_and_(hover:hover)]:block"
           aria-hidden="true"
         />
       )}

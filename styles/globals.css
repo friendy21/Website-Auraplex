@@ -54,10 +54,10 @@
   --color-neutral-200:    #d2d6db;
   --color-neutral-300:    #b2b8bf;
   /* a11y: was #8d949d, which measured 4.28:1 on --color-neutral-800 (#2c3138)
-     and failed WCAG AA for normal text (needs 4.5:1). Lightened by the smallest
-     step that clears the bar — 4.51:1 — so secondary text stays legible on cheap
-     panels and in bright ambient light without altering the palette's character. */
-  --color-neutral-400:    #9298a1;
+     and failed WCAG AA for normal text (needs 4.5:1). It is 4.97:1 now. The
+     step before this one (#9298a1) only just cleared the bar on the flat panel,
+     and small labels over a card photo or gradient fell to about 4.2:1. */
+  --color-neutral-400:    #9aa0a9;
   --color-neutral-500:    #6e757f;
   --color-neutral-600:    #545b65;
   --color-neutral-700:    #3e444d;
@@ -67,7 +67,9 @@
   /* ── Semantic status (rationed — never decorative) ── */
   --color-success:        #4f7d52;
   --color-warning:        #e8943c;
-  --color-danger:         #c8432f;
+  /* a11y: was #c8432f — 3.53:1 on ink, too dark for the 11px form errors it
+     colours. Now 6.76:1 on ink and 5.13:1 on neutral-800. */
+  --color-danger:         #ff7a66;
   --color-info:           #2796df;
 
   /* ── Legacy aliases (kept for component compatibility) ── */
@@ -114,6 +116,73 @@ body {
   min-height: 100dvh;
   font-size: var(--text-body);
   line-height: 1.6;
+}
+
+/* Chinese text. The three font stacks only hold Latin faces, so Han characters
+   fell through to the browser's generic serif, which is SimSun on Windows.
+   'Auraplex Han' borrows the system sans and, through unicode-range, covers Han
+   characters and full-width punctuation only: Latin words and digits keep
+   Fraunces, Inter and JetBrains Mono. Nothing is downloaded. */
+@font-face {
+  font-family: 'Auraplex Han';
+  font-weight: 100 500;
+  src:
+    local('PingFang SC'), local('PingFangSC-Regular'),
+    local('Noto Sans SC'), local('NotoSansSC-Regular'),
+    local('Noto Sans CJK SC'), local('NotoSansCJKsc-Regular'),
+    local('Microsoft YaHei'), local('MicrosoftYaHei');
+  unicode-range: U+2E80-2FDF, U+3000-303F, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FF00-FFEF;
+}
+@font-face {
+  font-family: 'Auraplex Han';
+  font-weight: 600 900;
+  src:
+    local('PingFang SC Semibold'), local('PingFangSC-Semibold'),
+    local('Noto Sans SC Bold'), local('NotoSansSC-Bold'),
+    local('Noto Sans CJK SC Bold'), local('NotoSansCJKsc-Bold'),
+    local('Microsoft YaHei Bold'), local('MicrosoftYaHei-Bold');
+  unicode-range: U+2E80-2FDF, U+3000-303F, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FF00-FFEF;
+}
+:root:lang(zh) {
+  --font-display: 'Auraplex Han', var(--font-fraunces), Georgia, serif;
+  --font-body:    'Auraplex Han', var(--font-inter), system-ui, sans-serif;
+  --font-mono:    'Auraplex Han', var(--font-jetbrains-mono), ui-monospace, monospace;
+  line-break: strict;
+}
+/* Han characters fill their whole box: the tight Latin display line-height
+   makes the lines touch, and wide tracking pulls words apart. */
+:is(h1, h2, h3, h4):lang(zh) {
+  line-height: 1.25;
+  letter-spacing: 0;
+  text-wrap: balance;
+  /* Break at punctuation, not inside a word. `balance` alone does nothing in a
+     heading with a <br>, and left a single character on the last line. */
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+/* Nav links, eyebrows, buttons, field labels. The Auraplex wordmark in the
+   header and footer logo links is Latin and keeps its tracking. */
+:is([class*='tracking-[0.'], [class*='tracking-wide'], .ap-field-label):lang(zh):not(.ap-hdr-logo *, .footer-brand *) {
+  letter-spacing: 0.02em;
+}
+
+@layer base {
+  /* Keep a focused control or a jump target clear of the fixed header (69px)
+     and of the floating buttons along the bottom edge (80px). WCAG 2.4.11.
+     Do NOT move this to scroll-padding on <html>: every view() timeline on the
+     site measures against the padded scrollport, so reveals near the end of a
+     page would never finish and the hero would start its exit too early. */
+  :is(a, button, input, select, textarea, summary, [tabindex], [id]) {
+    scroll-margin-block: 4.5rem 6rem;
+  }
+}
+
+@layer utilities {
+  /* a11y: signal-coloured text is 4.06:1 on a neutral-800 panel. Signal-bright
+     is 5.15:1 there. Text only; fills, borders and hover colours stay. */
+  :where([class~='bg-[color:var(--color-neutral-800)]']) [class~='text-[color:var(--color-signal)]'] {
+    color: var(--color-signal-bright);
+  }
 }
 
 ::selection {
@@ -515,23 +584,25 @@ html.cursor-custom body { cursor: none; }
 }
 
 /* ── .ping-signal ─────────────────────────────────────────────────────────
- * Custom-decay ping for the "Made in Malaysia" indicator dot — scales
- * 1 → 2.5 over 2s with opacity decay 0.8 → 0. Tailwind's default
- * animate-ping is faster + clips at 1.5; this reads slower and more
- * deliberate. Apply to a child span that overlays the dot.
+ * Slow ping for the "Made in Malaysia" indicator dot: a halo grows from the
+ * dot to three times its size and fades out, once every 2s. Tailwind's
+ * default animate-ping is faster and stops at 2x. Apply to a child span that
+ * sits under the dot.
+ *
+ * Transform and opacity ONLY. The footer is on every page, and the earlier
+ * box-shadow version repainted the whole page on every frame for as long as
+ * the tab was open, even with the footer far off screen.
  */
-/* Opacity-only pulse. The previous version (and Tailwind's animate-ping)
-   scaled the dot via transform — Chrome was not compositing those tiny
-   layers and its layout-shift tracker logged every pulse, producing a
-   deterministic 0.235 CLS on any page with a pinging dot. Opacity
-   animations are always composited and CLS-exempt; the halo effect is
-   recreated with a box-shadow fade instead of a scale. */
 @keyframes ping-signal {
-  0%   { opacity: 0.9; box-shadow: 0 0 0 0 color-mix(in oklab, var(--color-signal) 60%, transparent); }
-  70%  { opacity: 0.35; box-shadow: 0 0 0 6px color-mix(in oklab, var(--color-signal) 0%, transparent); }
-  100% { opacity: 0.9; box-shadow: 0 0 0 0 color-mix(in oklab, var(--color-signal) 0%, transparent); }
+  0%        { transform: scale(1); opacity: 0.6; }
+  70%, 100% { transform: scale(3); opacity: 0; }
 }
-.ping-signal {
+.ping-signal::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--color-signal);
   animation: ping-signal 2s var(--ease-out) infinite;
 }
 
@@ -740,12 +811,16 @@ html.cursor-custom body { cursor: none; }
  * Breathing vertical line with a spark that travels downward — the 2026
  * scroll-indicator pattern in brand cerulean. Apply to a thin vertical
  * element (e.g. h-6 w-px); the spark is the ::after dot.
+ *
+ * The ::after is as tall as the line and only paints the dot at its top end, so
+ * translateY(100%) is one full line. Moving a 3px dot with `top` instead laid
+ * the home page out again on every frame.
  */
 @keyframes spark-travel {
-  0%   { top: -10%; opacity: 0; }
+  0%   { transform: translateY(-10%); opacity: 0; }
   15%  { opacity: 1; }
   85%  { opacity: 1; }
-  100% { top: 100%; opacity: 0; }
+  100% { transform: translateY(100%); opacity: 0; }
 }
 .scroll-spark {
   position: relative;
@@ -754,14 +829,17 @@ html.cursor-custom body { cursor: none; }
 .scroll-spark::after {
   content: '';
   position: absolute;
-  left: 50%;
-  top: -10%;
-  width: 3px;
-  height: 3px;
-  border-radius: 9999px;
-  transform: translateX(-50%);
-  background: var(--color-signal-bright);
-  box-shadow: 0 0 6px color-mix(in oklab, var(--color-signal-bright) 80%, transparent);
+  /* 15px wide = the 3px dot plus 6px of glow on each side */
+  left: calc(50% - 7.5px);
+  top: -6px;
+  width: 15px;
+  height: 100%;
+  background: radial-gradient(
+    circle at 50% 7.5px,
+    var(--color-signal-bright) 1.5px,
+    color-mix(in oklab, var(--color-signal-bright) 45%, transparent) 2px,
+    transparent 7.5px
+  );
   animation: spark-travel 2.2s var(--ease-out) infinite;
 }
 
@@ -959,6 +1037,49 @@ html.cursor-custom body { cursor: none; }
   align-items: center;
   white-space: nowrap;
   animation: ax-ticker 28s linear infinite;
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+ * Endless loops run only while they are on screen. The marquees, the flow map
+ * on /2026, the hero scroll cue and the footer dot otherwise keep the page
+ * busy for as long as the tab is open.
+ *
+ * The outer element rides its own view() timeline. Before it arrives and after
+ * it has gone, the two end keyframes hold --loop-rest: 1 and the loops inside
+ * pause. For a marquee that element is the <section>, because the boxes in
+ * between clip their overflow and view() would bind to them.
+ * (content-visibility: auto is not enough: Chrome keeps ticking the animations
+ * it skips.) The flag comes only from the animation, never from a plain rule:
+ * a browser that lacks scroll timelines or style queries, or does not let a
+ * style query see an animated value, keeps the loops running, not frozen.
+ * ────────────────────────────────────────────────────────────────────────── */
+@keyframes loop-rest {
+  0%, 100% { --loop-rest: 1; }
+  0.01%, 99.99% { --loop-rest: 0; }
+}
+@supports (animation-timeline: view()) {
+  section:has(.ax-ticker-track, [class*='animate-[scroll-x']),
+  footer:has(.ping-signal),
+  .hero-stage,
+  .pmq,
+  .cov-map {
+    animation: loop-rest linear both;
+    animation-timeline: view();
+  }
+  @container style(--loop-rest: 1) {
+    .ax-ticker-track,
+    [class*='animate-[scroll-x'],
+    .ping-signal::after,
+    .scroll-spark::after,
+    .pmq__track,
+    .cov-pulse {
+      animation-play-state: paused;
+    }
+    /* First the marching dashes, then the scroll-driven entrance. */
+    .cov-flow {
+      animation-play-state: paused, running;
+    }
+  }
 }
 
 /* ──────────────────────────────────────────────────────────────────────────

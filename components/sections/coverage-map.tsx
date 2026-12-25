@@ -1,23 +1,24 @@
 import type { CSSProperties } from 'react';
 import { useTranslations } from 'next-intl';
 
-type Node = { label: string; x: number; y: number; tier: 1 | 2 | 3 };
+// `id` is the message key of the label: page2026.coverage.nodes.<id>.
+type Node = { id: string; x: number; y: number; tier: 1 | 2 | 3 };
 
 // Stylised (not GIS-accurate) layout of the regions Auraplex serves, with
 // Selangor HQ as the origin. Coordinates are in a 0–100 × 0–66 box.
 const HQ = { x: 34, y: 40 };
 
 const NODES: Node[] = [
-  { label: 'Penang', x: 26, y: 24, tier: 1 },
-  { label: 'Johor', x: 40, y: 52, tier: 1 },
-  { label: 'Sabah · Sarawak', x: 66, y: 34, tier: 1 },
-  { label: 'Singapore', x: 44, y: 58, tier: 2 },
-  { label: 'Thailand', x: 22, y: 12, tier: 2 },
-  { label: 'Indonesia', x: 56, y: 62, tier: 2 },
-  { label: 'India', x: 7, y: 30, tier: 3 },
-  { label: 'Kazakhstan', x: 13, y: 10, tier: 3 },
-  { label: 'Australia', x: 84, y: 60, tier: 3 },
-  { label: 'New Zealand', x: 95, y: 64, tier: 3 },
+  { id: 'penang', x: 26, y: 24, tier: 1 },
+  { id: 'johor', x: 40, y: 52, tier: 1 },
+  { id: 'sabahSarawak', x: 66, y: 34, tier: 1 },
+  { id: 'singapore', x: 44, y: 58, tier: 2 },
+  { id: 'thailand', x: 22, y: 12, tier: 2 },
+  { id: 'indonesia', x: 56, y: 62, tier: 2 },
+  { id: 'india', x: 7, y: 30, tier: 3 },
+  { id: 'kazakhstan', x: 13, y: 10, tier: 3 },
+  { id: 'australia', x: 84, y: 60, tier: 3 },
+  { id: 'newZealand', x: 95, y: 64, tier: 3 },
 ];
 
 const TIER_OPACITY = { 1: 0.85, 2: 0.55, 3: 0.32 } as const;
@@ -47,7 +48,8 @@ export function CoverageMap() {
   return (
     <svg
       viewBox="0 0 100 66"
-      className="cov-map block w-full max-w-full"
+      // overflow-visible: labels near the right edge ("New Zealand") run past the box.
+      className="cov-map block w-full max-w-full overflow-visible"
       style={{ aspectRatio: '100 / 66', height: 'auto' }}
       role="img"
       aria-label={t('coverageAria')}
@@ -55,7 +57,7 @@ export function CoverageMap() {
       {/* Flow lines — marching dashes + a staggered scroll-driven fade in */}
       {NODES.map((n, i) => (
         <path
-          key={`p-${n.label}`}
+          key={`p-${n.id}`}
           d={flowPath(n)}
           fill="none"
           stroke="var(--color-signal)"
@@ -72,7 +74,7 @@ export function CoverageMap() {
 
       {/* Region nodes */}
       {NODES.map((n, i) => (
-        <g key={`n-${n.label}`} className="cov-node" style={{ '--i': i } as CSSProperties}>
+        <g key={`n-${n.id}`} className="cov-node" style={{ '--i': i } as CSSProperties}>
           {/* Pulse halo. Scales instead of animating `r`; --ox/--oy give it a
               transform-origin at the node centre in viewBox units. */}
           <circle
@@ -92,7 +94,7 @@ export function CoverageMap() {
             className="fill-[color:var(--color-ink)]"
             style={{ font: '600 2.2px var(--font-mono, monospace)', letterSpacing: '0.05em' }}
           >
-            {n.label}
+            {t(`coverage.nodes.${n.id}`)}
           </text>
         </g>
       ))}
@@ -107,7 +109,7 @@ export function CoverageMap() {
         className="fill-[color:var(--color-ink)]"
         style={{ font: '700 2.4px var(--font-mono, monospace)', letterSpacing: '0.12em', textTransform: 'uppercase' }}
       >
-        Selangor HQ
+        {t('coverage.hq')}
       </text>
     </svg>
   );

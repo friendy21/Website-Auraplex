@@ -26,7 +26,7 @@ export default function NewLeadInternal({
       </Text>
       <Hr style={{ borderColor: PAL.border, margin: '20px 0' }} />
       <Section>
-        {Object.entries(data).map(([k, v]) => (
+        {Object.entries(data).filter(([, v]) => v !== undefined).map(([k, v]) => (
           <Text key={k} style={{ fontSize: 14, margin: '6px 0', color: PAL.ink }}>
             <strong style={{ display: 'inline-block', minWidth: 100, fontFamily: 'Berkeley Mono, monospace', fontSize: 11, textTransform: 'uppercase', color: PAL.mute }}>
               {k}

@@ -205,22 +205,20 @@
    *   h1Y        [0, 1]    → [0, -80]
    *   copyOpacity[0, 0.45] → [1, 0]
    * Folded into one keyframe set on the full range. The transform values at
-   * the intermediate stops are exact linear samples, so the headline flight is
-   * unchanged: at 45%, y = -80 × 0.45 = -36px and scale = 1 - 0.18 × 0.45
-   * = 0.919. Transform order matches the string framer emitted (translate
-   * before scale) so the composed matrix is identical.
+   * the intermediate stops are exact linear samples of that flight: at 40%,
+   * y = -80 × 0.4 = -32px and scale = 1 - 0.18 × 0.4 = 0.928.
    *
-   * RULE ZERO / LCP: the one deliberate deviation from framer in this file is
-   * the 5% opacity lead-in. framer began the copy fade at progress 0; here the
-   * 0% and 5% stops both hold opacity 1, so the subtitle is guaranteed fully
-   * opaque through the first ~5vh of scroll while Chrome is still choosing an
-   * LCP candidate. 5% of the hero is ~40px — below the threshold of noticing —
-   * and the fade still completes at 45%, so the composition is unchanged.
+   * The fade was moved. At [0, 0.45] the headline and both buttons were gone
+   * while they were still in the middle of the window, and the upper half of
+   * the screen stayed empty until the flythrough arrived. They now stay solid
+   * until 40% and fade over the stretch where they leave at the top anyway.
+   * (RULE ZERO / LCP: the hold also keeps the subtitle opaque while Chrome is
+   * still choosing an LCP candidate.)
    */
   @keyframes hero-dive-copy {
     0%   { opacity: 1; transform: translateY(0) scale(1); }
-    5%   { opacity: 1; transform: translateY(-4px) scale(0.991); }
-    45%  { opacity: 0; transform: translateY(-36px) scale(0.919); }
+    40%  { opacity: 1; transform: translateY(-32px) scale(0.928); }
+    85%  { opacity: 0; transform: translateY(-68px) scale(0.847); }
     100% { opacity: 0; transform: translateY(-80px) scale(0.82); }
   }
   .hero-copy {
@@ -230,8 +228,9 @@
   }
 
   /* ── HUD + scroll cue exit ──────────────────────────────────────────────
-   * Both were style={{ opacity: copyOpacity }} — the same [0, 0.45] → [1, 0]
-   * ramp as the content column. Same 5% lead-in for consistency of the beat.
+   * Both were style={{ opacity: copyOpacity }}. They sit at the edges of the
+   * window and only make sense on the resting hero, so they keep the early exit
+   * ([0, 0.45] → [1, 0], with a 5% lead-in) that the content column gave up.
    */
   @keyframes hero-dive-copy-out {
     0%   { opacity: 1; }
@@ -257,6 +256,30 @@
     animation: hero-dive-signal-line linear both;
     animation-timeline: --hero-dive;
     animation-range: exit 0% exit 50%;
+  }
+
+  /* ── Phones and tablets: let the hero scroll away ───────────────────────
+   * The dive above hands over to the pinned 3D flythrough on desktop. On a
+   * phone the next section is normal flow and only starts at the hero's bottom
+   * edge, so copy that is gone at 45% left ~400px of empty ink on screen.
+   * Here copy, backdrop and scroll cue stay solid until just past half way and
+   * are only faded over the stretch where the next section is already
+   * arriving. No scale, and no ink flood on top of the fade.
+   */
+  @keyframes hero-dive-touch {
+    0%, 55% { opacity: 1; }
+    100%    { opacity: 0; }
+  }
+  @media (max-width: 767px), (pointer: coarse) {
+    .hero-copy,
+    .hero-tunnel-dive,
+    .hero-scroll-cue {
+      animation-name: hero-dive-touch;
+      animation-range: exit 0% exit 100%;
+    }
+    .hero-ink-flood {
+      animation: none;
+    }
   }
 }
 
@@ -289,6 +312,79 @@
      a rendering fault rather than a design. Park it drawn. */
   .hero-signal-line {
     transform: scaleX(1);
+  }
+}
+
+/* ══ SHORT SCREENS ═════════════════════════════════════════════════════════
+ * Layout, not motion. The floating AI + WhatsApp buttons cover the bottom 80px
+ * of a phone screen, so the two hero buttons have to end above that line.
+ *
+ * Every clamp() here tops out at the size the hero already had, which it
+ * reaches at roughly 750-900px of height, so tall phones look the same as
+ * before. The unit is svh (screen height with the browser bars showing): it
+ * does not change while scrolling, so nothing resizes under the thumb.
+ * ═══════════════════════════════════════════════════════════════════════════ */
+@media (max-width: 767px) and (orientation: portrait) {
+  .hero-copy {
+    padding-top: clamp(5rem, 13svh, 6rem);
+    padding-bottom: clamp(6rem, 15svh, 8rem);
+  }
+  .hero-eyebrow {
+    margin-bottom: clamp(0.625rem, 7.7svh - 2.3rem, 2rem);
+  }
+  .hero-title {
+    font-size: clamp(2.5rem, 6.9svh, 3.25rem);
+  }
+  /* Two classes, to outrank .prose-editorial's line-height in globals.css. */
+  .hero-copy .hero-sub {
+    margin-top: clamp(0.75rem, 7svh - 1.95rem, 2rem);
+    font-size: clamp(1rem, 2.5svh, 1.125rem);
+    line-height: clamp(1.5em, 3.75svh, 1.7em);
+  }
+  .hero-ctas {
+    flex-direction: column;
+    gap: clamp(0.625rem, 1.9svh, 1rem);
+    max-width: 28rem;
+    margin-top: clamp(0.875rem, 8svh - 2.25rem, 2.25rem);
+  }
+  .hero-ctas a {
+    width: 100%;
+    height: clamp(3rem, 7.5svh, 3.5rem);
+  }
+}
+
+/* A phone on its side. The floating buttons stand in the right-hand 240px, so
+   the text column stops before them instead of running underneath. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .hero-copy {
+    padding-block: 5rem;
+    padding-inline-end: 16rem;
+  }
+  .hero-eyebrow {
+    margin-bottom: 0.625rem;
+  }
+  .hero-title {
+    max-width: none;
+    font-size: 2.25rem;
+    line-height: 0.95;
+  }
+  .hero-copy .hero-sub {
+    margin-top: 0.75rem;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  .hero-ctas {
+    gap: 0.75rem;
+    margin-top: 1rem;
+  }
+  .hero-ctas a {
+    height: 2.75rem;
+    padding-inline: 1.25rem;
+    font-size: 0.875rem;
+  }
+  /* No room for it under the buttons. */
+  .hero-scroll-cue {
+    display: none;
   }
 }
 

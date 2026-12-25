@@ -16,7 +16,9 @@
     "company": "Syarikat",
     "contact": "Hubungi",
     "quote": "Dapatkan sebut harga",
-    "whatsapp": "WhatsApp kami"
+    "whatsapp": "WhatsApp kami",
+    "guides": "Panduan",
+    "main": "Menu utama"
   },
   "home": {
     "heroEyebrow": "Auraplex · MY · 2026",
@@ -64,7 +66,7 @@
       "eyebrow": "Apa yang kami buat",
       "headingLine1": "Tiga keluarga,",
       "headingLine2": "satu lantai kejuruteraan.",
-      "viewLabel": "Lihat {n} mesin"
+      "viewLabel": "{n, plural, =0 {Lihat rangkaian} other {Lihat # mesin}}"
     },
     "familySummaries": {
       "labelling": "Pengaplikasi pelekat sendiri untuk setiap bekas — atas, sisi, balut keliling, cetak-dan-tampal, dan sistem tersuai.",
@@ -291,21 +293,20 @@
       "noPhotoEyebrow": "Di lantai kilang · foto belum tersedia",
       "noPhotoBody": "Mesin {family} ini dibina dan diservis dari lantai kilang kami di Seri Kembangan. Bercakap dengan jurutera di bawah untuk foto, lukisan dan spesifikasi tersuai.",
       "summaryHeading": "Spesifikasi",
-      "specsFallback": "Spesifikasi penuh untuk mesin ini — lengkung kelajuan, kesesuaian bekas, dimensi, keperluan kuasa dan udara — tersedia atas permintaan. Muat turun helaian spesifikasi di atas atau berbual dengan jurutera untuk pecahan yang disesuaikan.",
+      "specsFallback": "Spesifikasi penuh untuk mesin ini — lengkung kelajuan, kesesuaian bekas, dimensi, keperluan kuasa dan udara — tersedia atas permintaan. Minta spesifikasi di atas atau berbincang dengan jurutera untuk pecahan yang disesuaikan.",
       "fromLabel": "Dari",
       "quoteOnRequest": "Sebut harga atas permintaan",
       "getQuote": "Dapatkan sebut harga",
       "openConfigurator": "Konfigurator 3D",
       "whatsapp": "WhatsApp",
       "whatsappMsg": "Berminat dengan {name}",
-      "galleryLabel": "Galeri · {count} gambar",
       "featuresEyebrow": "Ciri-ciri",
       "talkToEngineerEyebrow": "Berbual dengan jurutera",
       "getDetailedQuote": "Dapatkan sebut harga terperinci.",
-      "specSheetTrigger": "Muat turun helaian spesifikasi",
-      "specSheetTitle": "Dapatkan helaian spesifikasi",
-      "specSheetBody": "Kami akan e-mel PDF penuh — dimensi, lengkung kelajuan, carta bekas, keperluan pemasangan.",
-      "specSheetSent": "Dihantar. Semak peti masuk anda.",
+      "specSheetTrigger": "Minta spesifikasi",
+      "specSheetTitle": "Minta spesifikasi mesin ini",
+      "specSheetBody": "Tinggalkan maklumat anda dan jurutera kami akan menghubungi anda dengan spesifikasi mesin ini: dimensi, kelajuan, kesesuaian bekas dan keperluan pemasangan.",
+      "specSheetSent": "Permintaan diterima. Jurutera kami akan menghubungi anda dengan spesifikasi mesin ini.",
       "pricingLabel": "Harga",
       "pricingValue": "Sebut harga ikut barisan",
       "pricingNote": "Diberi harga mengikut bekas dan hasil pengeluaran anda — biasanya dalam 1 hari bekerja.",
@@ -348,12 +349,17 @@
         "showVideoN": "Tunjuk video demo {n}",
         "playVideo": "Main video demo",
         "playVideoN": "Main video demo {n}",
-        "viewSuffix": "pandangan {n}"
+        "viewSuffix": "pandangan {n}",
+        "countLabel": "Galeri · {images, plural, other {# gambar}}{videos, plural, =0 {} other { · # video}}"
       },
       "video": {
         "eyebrow": "Di barisan",
         "heading": "Lihat ia beroperasi.",
         "iframeTitle": "{name} — video YouTube"
+      },
+      "guides": {
+        "heading": "Baca sebelum membeli",
+        "compareWith": "Bandingkan dengan {name}"
       }
     },
     "applications": {
@@ -421,11 +427,17 @@
       "summary": "Sila semak medan yang ditandakan.",
       "name": "Sila masukkan nama anda (sekurang-kurangnya 2 aksara).",
       "email": "Sila masukkan alamat e-mel yang sah.",
-      "phone": "Sila masukkan nombor telefon yang sah.",
-      "message": "Sila masukkan mesej (sekurang-kurangnya 10 aksara).",
-      "cv": "Sila berikan pautan yang sah.",
+      "phone": "Sila masukkan nombor telefon yang sah, contohnya 012-345 6789.",
+      "message": "Sila tulis mesej antara 10 hingga 2,000 aksara.",
+      "cv": "Sila masukkan pautan penuh yang bermula dengan https://",
       "generic": "Sila semak medan ini.",
-      "sendFailed": "Tidak dapat menghantar sekarang. Sila cuba lagi atau WhatsApp kami."
+      "sendFailed": "Tidak dapat menghantar sekarang. Sila cuba lagi atau WhatsApp kami.",
+      "company": "Sila masukkan nama syarikat anda (sekurang-kurangnya 2 aksara).",
+      "university": "Sila masukkan nama universiti anda (sekurang-kurangnya 2 aksara).",
+      "semester": "Sila masukkan semester semasa anda.",
+      "startDate": "Sila nyatakan tarikh paling awal anda boleh bermula.",
+      "motivation": "Sila tulis antara 20 hingga 2,000 aksara tentang sebab anda mahu menyertai Auraplex.",
+      "durationMonths": "Sila masukkan bilangan bulan dalam nombor bulat, dari 1 hingga 24."
     },
     "name": "Nama",
     "company": "Syarikat",
@@ -444,7 +456,7 @@
     "machineFinderRecommendationIntro": "Berdasarkan keperluan anda, ini adalah cadangan saya:",
     "machineFinderRecommendation": "Mesin disyorkan",
     "machineFinderViewMachine": "Lihat mesin",
-    "specSheetCta": "Hantar PDF kepada saya",
+    "specSheetCta": "Hantar permintaan",
     "send": "Hantar",
     "intent": {
       "label": "Apa yang kami boleh bantu?",
@@ -493,10 +505,15 @@
     "machineFinderRateLimited": "Anda menghantar terlalu banyak soalan dalam masa singkat. Sila tunggu seminit dan cuba lagi, atau WhatsApp pasukan kami.",
     "machineFinderRetry": "Cuba lagi",
     "machineFinderNotSure": "Saya tidak pasti — cadangkan mesin yang paling hampir",
-    "machineFinderNotSureMessage": "Saya tidak pasti tentang selebihnya. Berdasarkan apa yang saya beritahu setakat ini, sila cadangkan mesin yang paling hampir."
+    "machineFinderNotSureMessage": "Saya tidak pasti tentang selebihnya. Berdasarkan apa yang saya beritahu setakat ini, sila cadangkan mesin yang paling hampir.",
+    "sendFailedWhatsapp": {
+      "link": "Hantar melalui WhatsApp",
+      "intro": "Hai Auraplex, borang di laman web anda tidak dapat menghantar permintaan saya, jadi saya hantar di sini.",
+      "quote": "Saya ingin mendapatkan sebut harga untuk {machine}.",
+      "specs": "Sila hantar spesifikasi {machine} kepada saya."
+    }
   },
   "footer": {
-    "rights": "© 2026 Auraplex SDN BHD. Hak cipta terpelihara.",
     "made": "Buatan Malaysia.",
     "address": "Auraplex SDN BHD · No 5, Jalan BS9/7B, Taman Bukit Serdang, Seksyen 9, 43300 Seri Kembangan, Selangor, Malaysia",
     "follow": "Ikuti kami",
@@ -506,7 +523,8 @@
     "seoTitle": "Pengeluar mesin pelabel di Malaysia",
     "seoBody": "Auraplex Sdn Bhd mereka dan membina mesin pelabel automatik dan separa automatik, aplikator label pelekat, mesin pelabel botol, balut keliling, atas, sisi, depan & belakang serta cetak & lekat, termasuk mesin pengedap dan pembungkusan — di Seri Kembangan, Selangor. Pemasangan, alat ganti dan servis di seluruh Malaysia.",
     "seoAreas": "Berkhidmat di Selangor, Kuala Lumpur, Putrajaya, Negeri Sembilan, Melaka, Johor, Pulau Pinang, Perak, Kedah, Pahang, Terengganu, Kelantan, Sabah, Sarawak dan Labuan.",
-    "popular": "Mesin popular"
+    "popular": "Mesin popular",
+    "copyright": "© {year} Auraplex SDN BHD. Hak cipta terpelihara."
   },
   "common": {
     "stickyCta": "Dapatkan sebut harga",
@@ -519,7 +537,7 @@
     "language": "Bahasa",
     "dragToSpin": "seret untuk pusing",
     "dragToRotate": "Seret untuk putar",
-    "machinesCount": "{n} mesin",
+    "machinesCount": "{n, plural, other {# mesin}}",
     "whatsapp": "WhatsApp",
     "whatsappAria": "WhatsApp kami",
     "whatsappDefaultMsg": "Hi Auraplex, saya ingin mengetahui lebih lanjut tentang mesin anda.",
@@ -555,7 +573,16 @@
     "searchPlaceholder": "Cari mesin, kajian kes…",
     "searchNoMatches": "Tiada padanan",
     "loading": "Memuatkan",
-    "quickContact": "Hubungan pantas"
+    "quickContact": "Hubungan pantas",
+    "homeAria": "Laman utama Auraplex",
+    "callAria": "Hubungi {phone}",
+    "sound": "Bunyi",
+    "searchHint": "Hasil dipaparkan di bawah semasa anda menaip.",
+    "searchResults": "{count, plural, other {# hasil}}",
+    "whatsappProductMsg": "Hi Auraplex, saya berminat dengan {name}. {url}",
+    "breadcrumbAria": "Laluan navigasi",
+    "pauseMotion": "Jeda gerakan",
+    "playMotion": "Mainkan gerakan"
   },
   "page2026": {
     "eyebrow": "Ulasan Tahun · 2026",
@@ -563,7 +590,7 @@
     "coverageAria": "Liputan mesin Auraplex mengalir dari Selangor merentasi Malaysia, ASEAN dan Asia-Pasifik",
     "range": {
       "eyebrow": "Rangkaian, 2026",
-      "h2Line1": "Dua puluh lapan mesin,",
+      "h2Line1": "{count} mesin,",
       "h2Line2": "tiga keluarga.",
       "centerLabel": "mesin",
       "labelling": "Pelabelan",
@@ -609,7 +636,7 @@
     ],
     "work": {
       "eyebrow": "§ 01 / Kerja",
-      "h2Line1": "Lima mesin yang",
+      "h2Line1": "{count, plural, =1 {Satu} =2 {Dua} =3 {Tiga} =4 {Empat} =5 {Lima} other {#}} mesin yang",
       "h2Line2": "mentakrifkan tahun ini.",
       "coverLabel": "Mesin utama",
       "open": "Buka"
@@ -681,7 +708,7 @@
     },
     "timeline": {
       "eyebrow": "§ 05 / Mesin demi mesin",
-      "h2Line1": "Empat mesin.",
+      "h2Line1": "{count, plural, =1 {Satu} =2 {Dua} =3 {Tiga} =4 {Empat} =5 {Lima} other {#}} mesin.",
       "h2Line2": "Dibina di sini, mengikut pesanan."
     },
     "founder": {
@@ -710,6 +737,21 @@
       "h2Line2": "lantai kilang.",
       "body": "Lawatan diadakan mingguan. Kopi adalah dari kami. Bawa bekas sampel — kami akan jalankannya pada aplikator terdekat semasa anda menonton.",
       "cta": "Tempah lawatan kilang"
+    },
+    "coverage": {
+      "hq": "HQ Selangor",
+      "nodes": {
+        "penang": "Pulau Pinang",
+        "johor": "Johor",
+        "sabahSarawak": "Sabah · Sarawak",
+        "singapore": "Singapura",
+        "thailand": "Thailand",
+        "indonesia": "Indonesia",
+        "india": "India",
+        "kazakhstan": "Kazakhstan",
+        "australia": "Australia",
+        "newZealand": "New Zealand"
+      }
     }
   },
   "pages": {
@@ -1143,7 +1185,10 @@
   "notFound": {
     "heading": "Tersasar dari barisan.",
     "body": "Halaman itu tiada di sini. Mungkin ia tidak pernah wujud, atau telah ditamatkan. Mari bawa anda kembali ke mesin yang berfungsi.",
-    "cta": "Kembali ke laman utama"
+    "cta": "Kembali ke laman utama",
+    "productsCta": "Lihat mesin",
+    "whatsappCta": "WhatsApp kami",
+    "metaTitle": "Halaman tidak ditemui | Auraplex"
   },
   "faqChat": {
     "title": "Sokongan Auraplex",

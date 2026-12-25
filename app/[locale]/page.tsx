@@ -34,6 +34,7 @@ export default async function Home({
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations('home');
+  const tc = await getTranslations('common');
 
   const counts = await getCategoryCounts();
   const allMachines = await getMachines();
@@ -51,7 +52,8 @@ export default async function Home({
     (key) => ({
       key,
       label: localizedCategoryLabel(key, locale),
-      count: counts[key],
+      countLabel: counts[key] > 0 ? tc('machinesCount', { n: counts[key] }) : null,
+      viewLabel: t('whatWeMake.viewLabel', { n: counts[key] }),
       summary: t(`familySummaries.${key}`),
       image: repImage(key),
     }),
@@ -83,15 +85,17 @@ export default async function Home({
       {/* Beats 4–5 — proof then invitation. The cerulean rope threads this
           block; Closer stays outside so the line never reaches the finale. */}
       <ScrollDrawLine>
-        <LiveDataTicker
-          machines={counts.all}
-          families={3}
-          since={2021}
-          recognition="MIMF '24"
-        />
+        {/* Never "0 machines": without a catalogue the strip has no count. */}
+        {counts.all > 0 && (
+          <LiveDataTicker
+            machines={counts.all}
+            families={3}
+            since={2021}
+            recognition="MIMF '24"
+          />
+        )}
         <WhatWeMake
           families={families}
-          viewLabel={t('whatWeMake.viewLabel')}
           eyebrow={t('whatWeMake.eyebrow')}
           headingLine1={t('whatWeMake.headingLine1')}
           headingLine2={t('whatWeMake.headingLine2')}

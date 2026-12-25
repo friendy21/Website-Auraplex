@@ -5,14 +5,16 @@ import { categoryHref } from '@/lib/category-href';
 export type Family = {
   key: string;
   label: string;
-  count: number;
+  /** "28 machines"; null when the family has none to count. */
+  countLabel: string | null;
+  /** "View 28 machines", already pluralised. */
+  viewLabel: string;
   summary: string;
   image: string | null;
 };
 
 type Props = {
   families: Family[];
-  viewLabel: string;
   eyebrow: string;
   headingLine1: string;
   headingLine2: string;
@@ -40,7 +42,7 @@ const accentOf = (k: string) => ACCENT[k] ?? ACCENT.labelling;
  * automation) as in-system dark cards that link into the filtered catalogue.
  * Server component, zero JS; the lift + accent glow are pure CSS hover.
  */
-export function WhatWeMake({ families, viewLabel, eyebrow, headingLine1, headingLine2 }: Props) {
+export function WhatWeMake({ families, eyebrow, headingLine1, headingLine2 }: Props) {
   return (
     <section className="border-y border-[color:var(--color-neutral-700)] bg-[color:var(--color-ink)] py-24 lg:py-32">
       <div className="mx-auto max-w-[1600px] px-6 lg:px-12">
@@ -83,7 +85,7 @@ export function WhatWeMake({ families, viewLabel, eyebrow, headingLine1, heading
                     >
                       0{i + 1} · Family
                     </span>
-                    <span>{f.count} machines</span>
+                    {f.countLabel && <span>{f.countLabel}</span>}
                   </div>
 
                   {/* Title */}
@@ -123,7 +125,7 @@ export function WhatWeMake({ families, viewLabel, eyebrow, headingLine1, heading
 
                   {/* Actions */}
                   <div className="mt-auto pt-6 flex items-center justify-between font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[color:var(--color-steel-soft)]">
-                    <span>{viewLabel.replace('{n}', String(f.count))}</span>
+                    <span>{f.viewLabel}</span>
                     <span
                       className="grid h-9 w-9 place-items-center rounded-full text-[color:var(--color-ink)] transition-transform duration-300 group-hover:translate-x-1"
                       style={{ background: accent }}

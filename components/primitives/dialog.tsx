@@ -39,7 +39,7 @@ export const DialogContent = forwardRef<HTMLDivElement, DialogPrimitive.DialogCo
           {children}
           <DialogPrimitive.Close
             aria-label={t('close')}
-            className="absolute right-4 top-4 text-[color:var(--color-steel-soft)] hover:text-[color:var(--color-paper)]"
+            className="absolute right-1 top-1 p-3 text-[color:var(--color-steel-soft)] hover:text-[color:var(--color-paper)]"
           >
             <X className="h-5 w-5" aria-hidden="true" />
           </DialogPrimitive.Close>

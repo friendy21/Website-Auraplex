@@ -2,13 +2,18 @@
 
 import { useActionState, useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { Dialog, DialogContent, DialogTrigger, DialogTitle } from '@/components/primitives/dialog';
+import { Dialog, DialogContent, DialogDescription, DialogTrigger, DialogTitle } from '@/components/primitives/dialog';
 import { Button } from '@/components/primitives/button';
+import { Field, FormError, FormSuccess } from '@/components/primitives/field';
 import { requestSpecSheet, type ActionState } from '@/actions/request-spec-sheet';
-import { Download } from 'lucide-react';
+import { FileText } from 'lucide-react';
 
 const initial: ActionState = { ok: false };
 
+/**
+ * Asks for a machine's specifications. There are no spec-sheet files yet, so the
+ * wording promises a follow-up from an engineer, not a download.
+ */
 export function SpecSheetGate({ productSlug, locale }: { productSlug: string; locale: string }) {
   const [open, setOpen] = useState(false);
   const [state, action, pending] = useActionState(requestSpecSheet, initial);
@@ -19,57 +24,64 @@ export function SpecSheetGate({ productSlug, locale }: { productSlug: string; lo
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
         <Button variant="ghost">
-          <Download className="h-4 w-4" /> {tp('specSheetTrigger')}
+          <FileText className="h-4 w-4" aria-hidden="true" /> {tp('specSheetTrigger')}
         </Button>
       </DialogTrigger>
-      <DialogContent>
-        <DialogTitle className="font-display text-3xl">{tp('specSheetTitle')}</DialogTitle>
-        <p className="text-sm text-[color:var(--color-steel-soft)] mt-2 mb-6 prose-editorial">
+      {/* Scrolls inside itself: with the errors showing, the form is taller than a small phone. */}
+      <DialogContent className="max-h-dvh overflow-y-auto" data-lenis-prevent>
+        <DialogTitle className="font-display text-3xl pr-6">{tp('specSheetTitle')}</DialogTitle>
+        <DialogDescription className="text-sm text-[color:var(--color-steel-soft)] mt-2 mb-6 prose-editorial">
           {tp('specSheetBody')}
-        </p>
+        </DialogDescription>
         {state.ok ? (
-          <div className="font-mono text-sm text-[color:var(--color-signal)]">→ {tp('specSheetSent')}</div>
+          <FormSuccess>{tp('specSheetSent')}</FormSuccess>
         ) : (
-          <form action={action} className="space-y-5">
+          <form action={action} className="space-y-2">
             <input type="hidden" name="productSlug" value={productSlug} />
             <input type="hidden" name="locale" value={locale} />
-            <Input label={t('name')} name="name" required />
-            <Input label={t('company')} name="company" required />
-            <Input label={t('email')} name="email" type="email" required />
-            <Input label={t('phone')} name="phone" required />
-            {state.error && <p className="text-[color:var(--color-alert)] font-mono text-xs">{state.error}</p>}
-            <Button type="submit" disabled={pending} className="w-full">
+            <Field
+              label={t('name')}
+              name="name"
+              autoComplete="name"
+              enterKeyHint="next"
+              required
+              error={state.fieldErrors?.name?.[0]}
+            />
+            <Field
+              label={t('company')}
+              name="company"
+              autoComplete="organization"
+              enterKeyHint="next"
+              required
+              error={state.fieldErrors?.company?.[0]}
+            />
+            <Field
+              label={t('email')}
+              name="email"
+              type="email"
+              autoComplete="email"
+              inputMode="email"
+              enterKeyHint="next"
+              required
+              error={state.fieldErrors?.email?.[0]}
+            />
+            <Field
+              label={t('phone')}
+              name="phone"
+              type="tel"
+              autoComplete="tel"
+              inputMode="tel"
+              enterKeyHint="send"
+              required
+              error={state.fieldErrors?.phone?.[0]}
+            />
+            <FormError state={state} />
+            <Button type="submit" disabled={pending} className="mt-4 w-full">
               {pending ? t('sending') : t('specSheetCta')} →
             </Button>
           </form>
         )}
       </DialogContent>
     </Dialog>
-  );
-}
-
-function Input({
-  label,
-  name,
-  type = 'text',
-  required,
-}: {
-  label: string;
-  name: string;
-  type?: string;
-  required?: boolean;
-}) {
-  return (
-    <label className="block">
-      <span className="font-mono text-[11px] uppercase tracking-widest text-[color:var(--color-steel)] block mb-1">
-        {label}{required && ' *'}
-      </span>
-      <input
-        type={type}
-        name={name}
-        required={required}
-        className="w-full bg-transparent border-b border-[color:var(--color-steel)]/40 focus:border-[color:var(--color-signal)] outline-none py-2 font-body"
-      />
-    </label>
   );
 }

@@ -14,6 +14,9 @@ const config: NextConfig = {
   cacheComponents: true,
   images: {
     formats: ['image/avif', 'image/webp'],
+    // Resized photos were re-made every 4 hours (the default). Keep them a
+    // week, the same as the source photos in headers() below.
+    minimumCacheTTL: 604800,
     // Photos uploaded in the content admin are served from this site at
     // /media/<file> (app/media/[...path]/route.ts), so they need no entry here.
     remotePatterns: [

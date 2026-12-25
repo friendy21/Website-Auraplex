@@ -1,5 +1,6 @@
 import { Heading, Section, Text, Hr } from '@react-email/components';
-import { EmailShell } from './_layout';
+import { EmailShell, ReachUs } from './_layout';
+import { MAIL_STRINGS, type MailLocale } from './strings';
 
 const PAL = {
   ink: '#181b20',
@@ -13,25 +14,28 @@ export default function QuoteAck({
   name = 'there',
   productName,
   monthlyPrice,
+  locale = 'en',
 }: {
   name?: string;
   productName?: string;
   monthlyPrice?: number;
+  locale?: MailLocale;
 }) {
+  const t = MAIL_STRINGS[locale].quote;
   return (
-    <EmailShell preview="Auraplex received your quote request — engineer reply within one business day.">
+    <EmailShell preview={t.preview} locale={locale}>
       <Heading style={{ fontFamily: 'Georgia, serif', fontSize: 32, lineHeight: 1.1, letterSpacing: '-0.02em', color: PAL.ink, marginTop: 32, marginBottom: 16 }}>
-        Thanks, {name}. We have it.
+        {t.heading(name)}
       </Heading>
       <Text style={{ color: PAL.body, lineHeight: 1.7, fontSize: 16 }}>
-        An Auraplex engineer will reply within one business day with a detailed proposal, payment terms, and installation timeline.
+        {t.body}
       </Text>
       {productName && (
         <>
           <Hr style={{ borderColor: PAL.border, margin: '24px 0' }} />
           <Section>
             <Text style={{ fontFamily: 'Berkeley Mono, monospace', fontSize: 11, letterSpacing: 2, textTransform: 'uppercase', color: PAL.mute, margin: 0 }}>
-              Requested machine
+              {t.machine}
             </Text>
             <Text style={{ fontSize: 18, color: PAL.ink, margin: '4px 0 0' }}>{productName}</Text>
             {monthlyPrice && (
@@ -43,10 +47,7 @@ export default function QuoteAck({
         </>
       )}
       <Hr style={{ borderColor: PAL.border, margin: '24px 0' }} />
-      <Text style={{ fontSize: 14, color: PAL.body }}>
-        For urgent questions, reach our sales hotline at 1700-82-6502 or
-        reply to this email.
-      </Text>
+      <ReachUs locale={locale} />
     </EmailShell>
   );
 }

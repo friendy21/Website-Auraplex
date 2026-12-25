@@ -16,7 +16,9 @@
     "company": "Company",
     "contact": "Contact",
     "quote": "Get a quote",
-    "whatsapp": "WhatsApp us"
+    "whatsapp": "WhatsApp us",
+    "guides": "Guides",
+    "main": "Main menu"
   },
   "home": {
     "heroEyebrow": "Auraplex · MY · 2026",
@@ -64,7 +66,7 @@
       "eyebrow": "What we make",
       "headingLine1": "Three families,",
       "headingLine2": "one engineering floor.",
-      "viewLabel": "View {n} machines"
+      "viewLabel": "{n, plural, =0 {View the range} one {View # machine} other {View # machines}}"
     },
     "familySummaries": {
       "labelling": "Self-adhesive applicators for every container — top, side, wrap-around, print-and-apply, and custom rigs.",
@@ -291,21 +293,20 @@
       "noPhotoEyebrow": "On the floor · photography pending",
       "noPhotoBody": "This {family} machine is built and serviced from our Seri Kembangan floor. Talk to an engineer below for photos, drawings and a tailored spec.",
       "summaryHeading": "Specifications",
-      "specsFallback": "Full specifications for this machine — throughput curves, container compatibility, dimensions, power and air requirements — are available on request. Download the spec sheet above or talk to an engineer for a tailored breakdown.",
+      "specsFallback": "Full specifications for this machine — throughput curves, container compatibility, dimensions, power and air requirements — are available on request. Request the specifications above or talk to an engineer for a tailored breakdown.",
       "fromLabel": "From",
       "quoteOnRequest": "Quote on request",
       "getQuote": "Get a quote",
       "openConfigurator": "3D configurator",
       "whatsapp": "WhatsApp",
       "whatsappMsg": "Interested in the {name}",
-      "galleryLabel": "Gallery · {count} shots",
       "featuresEyebrow": "Features",
       "talkToEngineerEyebrow": "Talk to an engineer",
       "getDetailedQuote": "Get a detailed quote.",
-      "specSheetTrigger": "Download spec sheet",
-      "specSheetTitle": "Get the spec sheet",
-      "specSheetBody": "We'll email the full PDF — dimensions, throughput curves, container chart, installation requirements.",
-      "specSheetSent": "Sent. Check your inbox.",
+      "specSheetTrigger": "Request specifications",
+      "specSheetTitle": "Request the specifications",
+      "specSheetBody": "Leave your details and an engineer will follow up with the specifications for this machine: dimensions, throughput, container compatibility and installation requirements.",
+      "specSheetSent": "Request received. An engineer will follow up with the specifications.",
       "pricingLabel": "Pricing",
       "pricingValue": "Quoted per line",
       "pricingNote": "Priced for your containers and throughput — typically within 1 business day.",
@@ -348,12 +349,17 @@
         "showVideoN": "Show demo video {n}",
         "playVideo": "Play demo video",
         "playVideoN": "Play demo video {n}",
-        "viewSuffix": "view {n}"
+        "viewSuffix": "view {n}",
+        "countLabel": "Gallery · {images, plural, one {# image} other {# images}}{videos, plural, =0 {} one { · # video} other { · # videos}}"
       },
       "video": {
         "eyebrow": "On the line",
         "heading": "See it running.",
         "iframeTitle": "{name} — YouTube video"
+      },
+      "guides": {
+        "heading": "Read before you buy",
+        "compareWith": "Compare with {name}"
       }
     },
     "applications": {
@@ -421,11 +427,17 @@
       "summary": "Please check the highlighted fields.",
       "name": "Please enter your name (at least 2 characters).",
       "email": "Please enter a valid email address.",
-      "phone": "Please enter a valid phone number.",
-      "message": "Please enter a message (at least 10 characters).",
-      "cv": "Please provide a valid link.",
+      "phone": "Please enter a valid phone number, for example 012-345 6789.",
+      "message": "Please write a message of 10 to 2,000 characters.",
+      "cv": "Please enter a full link that starts with https://",
       "generic": "Please check this field.",
-      "sendFailed": "Could not send right now. Please try again or WhatsApp us."
+      "sendFailed": "Could not send right now. Please try again or WhatsApp us.",
+      "company": "Please enter your company name (at least 2 characters).",
+      "university": "Please enter your university (at least 2 characters).",
+      "semester": "Please enter your current semester.",
+      "startDate": "Please tell us the earliest date you can start.",
+      "motivation": "Please write 20 to 2,000 characters about why you want to join Auraplex.",
+      "durationMonths": "Please enter a whole number of months, from 1 to 24."
     },
     "name": "Name",
     "company": "Company",
@@ -444,7 +456,7 @@
     "machineFinderRecommendationIntro": "Based on your requirements, here is my recommendation:",
     "machineFinderRecommendation": "Recommended machine",
     "machineFinderViewMachine": "View machine",
-    "specSheetCta": "Send me the PDF",
+    "specSheetCta": "Send request",
     "send": "Send",
     "intent": {
       "label": "What can we help with?",
@@ -493,10 +505,15 @@
     "machineFinderRateLimited": "You've sent a lot of questions in a short time. Please wait a minute and try again, or WhatsApp our team.",
     "machineFinderRetry": "Try again",
     "machineFinderNotSure": "I'm not sure — suggest the closest machine",
-    "machineFinderNotSureMessage": "I'm not sure about the rest. Based on what I've told you so far, please suggest the closest machine."
+    "machineFinderNotSureMessage": "I'm not sure about the rest. Based on what I've told you so far, please suggest the closest machine.",
+    "sendFailedWhatsapp": {
+      "link": "Send it on WhatsApp instead",
+      "intro": "Hi Auraplex, the form on your website could not send my request, so I am sending it here.",
+      "quote": "I would like a quote for the {machine}.",
+      "specs": "Please send me the specifications for the {machine}."
+    }
   },
   "footer": {
-    "rights": "© 2026 Auraplex SDN BHD. All rights reserved.",
     "made": "Made in Malaysia.",
     "address": "Auraplex SDN BHD · No 5, Jalan BS9/7B, Taman Bukit Serdang, Seksyen 9, 43300 Seri Kembangan, Selangor, Malaysia",
     "follow": "Follow us",
@@ -506,7 +523,8 @@
     "seoTitle": "Labelling machine manufacturer in Malaysia",
     "seoBody": "Auraplex Sdn Bhd designs and builds automatic and semi-automatic labelling machines, sticker label applicators, bottle labellers, wrap-around, top, side, front & back and print & apply labelling machines, plus band sealing and packaging machines — in Seri Kembangan, Selangor. Installation, spare parts and servicing across Malaysia.",
     "seoAreas": "Serving Selangor, Kuala Lumpur, Putrajaya, Negeri Sembilan, Melaka, Johor, Penang, Perak, Kedah, Pahang, Terengganu, Kelantan, Sabah, Sarawak and Labuan.",
-    "popular": "Popular machines"
+    "popular": "Popular machines",
+    "copyright": "© {year} Auraplex SDN BHD. All rights reserved."
   },
   "common": {
     "stickyCta": "Get a quote",
@@ -519,7 +537,7 @@
     "language": "Language",
     "dragToSpin": "drag to spin",
     "dragToRotate": "Drag to rotate",
-    "machinesCount": "{n} machines",
+    "machinesCount": "{n, plural, one {# machine} other {# machines}}",
     "whatsapp": "WhatsApp",
     "whatsappAria": "WhatsApp us",
     "whatsappDefaultMsg": "Hi Auraplex, I'd like to learn more about your machines.",
@@ -555,7 +573,16 @@
     "searchPlaceholder": "Search machines, case studies…",
     "searchNoMatches": "No matches",
     "loading": "Loading",
-    "quickContact": "Quick contact"
+    "quickContact": "Quick contact",
+    "homeAria": "Auraplex home page",
+    "callAria": "Call {phone}",
+    "sound": "Sound",
+    "searchHint": "Results appear below as you type.",
+    "searchResults": "{count, plural, one {# result} other {# results}}",
+    "whatsappProductMsg": "Hi Auraplex, I'm interested in the {name}. {url}",
+    "breadcrumbAria": "Breadcrumb",
+    "pauseMotion": "Pause motion",
+    "playMotion": "Play motion"
   },
   "page2026": {
     "eyebrow": "Year in Review · 2026",
@@ -563,7 +590,7 @@
     "coverageAria": "Auraplex machine coverage flows from Selangor across Malaysia, ASEAN and Asia-Pacific",
     "range": {
       "eyebrow": "The range, 2026",
-      "h2Line1": "Twenty-eight machines,",
+      "h2Line1": "{count} machines,",
       "h2Line2": "three families.",
       "centerLabel": "machines",
       "labelling": "Labelling",
@@ -609,7 +636,7 @@
     ],
     "work": {
       "eyebrow": "§ 01 / The work",
-      "h2Line1": "Five machines that",
+      "h2Line1": "{count, plural, =1 {One machine} =2 {Two machines} =3 {Three machines} =4 {Four machines} =5 {Five machines} other {# machines}} that",
       "h2Line2": "defined the year.",
       "coverLabel": "Cover machine",
       "open": "Open"
@@ -681,7 +708,7 @@
     },
     "timeline": {
       "eyebrow": "§ 05 / Machine by machine",
-      "h2Line1": "Four machines.",
+      "h2Line1": "{count, plural, =1 {One machine.} =2 {Two machines.} =3 {Three machines.} =4 {Four machines.} =5 {Five machines.} other {# machines.}}",
       "h2Line2": "Built here, to order."
     },
     "founder": {
@@ -710,6 +737,21 @@
       "h2Line2": "the floor.",
       "body": "Tours run weekly. Coffee's on us. Bring a sample container — we'll run it on the closest applicator while you watch.",
       "cta": "Book a factory tour"
+    },
+    "coverage": {
+      "hq": "Selangor HQ",
+      "nodes": {
+        "penang": "Penang",
+        "johor": "Johor",
+        "sabahSarawak": "Sabah · Sarawak",
+        "singapore": "Singapore",
+        "thailand": "Thailand",
+        "indonesia": "Indonesia",
+        "india": "India",
+        "kazakhstan": "Kazakhstan",
+        "australia": "Australia",
+        "newZealand": "New Zealand"
+      }
     }
   },
   "pages": {
@@ -1143,7 +1185,10 @@
   "notFound": {
     "heading": "Off the line.",
     "body": "That page isn't here. Either it never was, or it's been retired. Let's get you back to a working machine.",
-    "cta": "Return home"
+    "cta": "Return home",
+    "productsCta": "Browse machines",
+    "whatsappCta": "WhatsApp us",
+    "metaTitle": "Page not found | Auraplex"
   },
   "faqChat": {
     "title": "Auraplex Support",

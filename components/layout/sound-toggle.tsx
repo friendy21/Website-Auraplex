@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { useTranslations } from 'next-intl';
 import { useIsClient } from '@/lib/hooks';
 
 /**
@@ -15,6 +16,7 @@ import { useIsClient } from '@/lib/hooks';
  * the click handler (a user gesture). Fully keyboard accessible.
  */
 export function SoundToggle() {
+  const t = useTranslations('common');
   const ready = useIsClient();
   const [on, setOn] = useState(false);
   const ctxRef = useRef<AudioContext | null>(null);
@@ -104,10 +106,10 @@ export function SoundToggle() {
     <button
       type="button"
       onClick={toggle}
+      // The label stays the same; aria-pressed (and the moving bars) carry the state.
       aria-pressed={on}
-      aria-label={on ? 'Mute ambient sound' : 'Enable ambient sound'}
-      className="group flex min-h-6 min-w-6 items-center justify-center gap-2 text-[color:var(--color-steel)] hover:text-[color:var(--color-signal)] transition-colors"
-      title={on ? 'Sound on' : 'Sound off'}
+      aria-label={t('sound')}
+      className="group flex min-h-6 min-w-6 items-center justify-center gap-2 text-[color:var(--color-steel)] hover:text-[color:var(--color-signal)] aria-pressed:text-[color:var(--color-signal)] transition-colors"
     >
       {/* Equaliser bars — animate only when on */}
       <span className="flex items-end gap-[2px] h-3.5" aria-hidden="true">
@@ -125,7 +127,7 @@ export function SoundToggle() {
         ))}
       </span>
       <span className="hidden 2xl:inline font-mono text-[10px] uppercase tracking-[0.2em]">
-        {on ? 'Sound' : 'Silent'}
+        {t('sound')}
       </span>
     </button>
   );

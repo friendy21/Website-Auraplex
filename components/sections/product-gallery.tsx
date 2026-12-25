@@ -68,11 +68,15 @@ type Props = {
  * only applied when there are NO videos; products with videos forgo the
  * morph.
  *
- * Preserved exactly: the `role="listbox"` / `role="option"` strip with its
- * `aria-selected` and per-thumbnail `aria-label`s, the ArrowLeft/ArrowRight
- * handler and its wrap-around, the shot counter, the X-Ray chip, and the
- * `priority` on the first slide (the video poster, or the cover photo when
- * there is no video).
+ * THUMBNAILS: plain toggle buttons (`aria-pressed`) in a labelled group. They
+ * used to claim `role="listbox"`, but the arrow keys only moved the selection
+ * and left focus behind, so the pattern was announced and not delivered. On
+ * phones they sit in one row that scrolls sideways: ten slides used to wrap to
+ * three rows and push the quote buttons off the first screen.
+ *
+ * Preserved exactly: the per-thumbnail `aria-label`s, the shot counter, the
+ * X-Ray chip, and the `priority` on the first slide (the video poster, or the
+ * cover photo when there is no video).
  *
  * Reduced motion needs no JS branch any more: the smooth scroll comes from the
  * CSS `scroll-behavior` on the track, and the global block in globals.css
@@ -94,6 +98,7 @@ export function ProductGallery({ images, alt, productId, videos = [] }: Props) {
   const [playingSlideIndex, setPlayingSlideIndex] = useState<number | null>(null);
 
   const trackRef = useRef<HTMLDivElement>(null);
+  const thumbsRef = useRef<HTMLDivElement>(null);
   /** The one video iframe that exists while a video plays. */
   const playerRef = useRef<HTMLIFrameElement>(null);
   // Leaving the browser tab (or app) pauses the playing video.
@@ -133,7 +138,7 @@ export function ProductGallery({ images, alt, productId, videos = [] }: Props) {
 
   /**
    * Move to a new slide index. Callers: `onScroll` (user swipe) and `goTo`
-   * (programmatic, e.g. thumbnail click or arrow key). Any slide change —
+   * (thumbnail click). Any slide change —
    * video OR image — also resets playback, so a swipe away from a playing
    * video swaps its iframe back to a thumbnail; the audio and the network
    * cost stop with it. This runs inside a user event handler, not a
@@ -144,6 +149,13 @@ export function ProductGallery({ images, alt, productId, videos = [] }: Props) {
     activeRef.current = next;
     setActive(next);
     setPlayingSlideIndex(null);
+    // Keep the active thumbnail in view in the phone's one-row strip (a no-op
+    // from md up, where the strip is a grid that doesn't scroll).
+    const strip = thumbsRef.current;
+    const thumb = strip?.children[next] as HTMLElement | undefined;
+    if (strip && thumb) {
+      strip.scrollTo({ left: thumb.offsetLeft - (strip.clientWidth - thumb.offsetWidth) / 2 });
+    }
   }, []);
 
   /**
@@ -174,12 +186,11 @@ export function ProductGallery({ images, alt, productId, videos = [] }: Props) {
    *  reduced-motion users get an instant jump via the global override. */
   const goTo = useCallback(
     (index: number) => {
-      const next = ((index % count) + count) % count;
-      applyActive(next);
+      applyActive(index);
       const el = trackRef.current;
-      if (el) el.scrollTo({ left: next * el.clientWidth });
+      if (el) el.scrollTo({ left: index * el.clientWidth });
     },
-    [count, applyActive],
+    [applyActive],
   );
 
   const playLabel = useCallback(
@@ -321,21 +332,13 @@ export function ProductGallery({ images, alt, productId, videos = [] }: Props) {
       {hasThumbs && (
         <div className="mt-3 space-y-3">
           <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-[color:var(--color-steel)]">
-            {t('galleryLabel', { count })}
+            {t('gallery.countLabel', { images: images.length, videos: videoCount })}
           </div>
           <div
-            role="listbox"
+            ref={thumbsRef}
+            role="group"
             aria-label={t('gallery.aria', { name: alt })}
-            className="grid grid-cols-4 md:grid-cols-6 gap-3"
-            onKeyDown={(e) => {
-              if (e.key === 'ArrowRight') {
-                e.preventDefault();
-                goTo(active + 1);
-              } else if (e.key === 'ArrowLeft') {
-                e.preventDefault();
-                goTo(active - 1);
-              }
-            }}
+            className="pgal-thumbs relative flex gap-3 md:grid md:grid-cols-6"
           >
             {slides.map((slide, i) => {
               const isActive = i === active;
@@ -348,14 +351,13 @@ export function ProductGallery({ images, alt, productId, videos = [] }: Props) {
                 <button
                   key={key}
                   type="button"
-                  role="option"
-                  aria-selected={isActive}
+                  aria-pressed={isActive}
                   aria-label={label}
                   onClick={() => goTo(i)}
                   /* `--i` drives the entrance stagger in products.css. Capped
                      at 10 to reproduce framer's Math.min(i * 0.05, 0.5). */
                   style={{ '--i': Math.min(i, 10) } as CSSProperties}
-                  className="pgal-thumb relative aspect-square border border-[color:var(--color-neutral-700)] bg-[color:var(--color-neutral-800)] cursor-pointer overflow-hidden transition-colors duration-300 hover:border-[color:var(--color-signal)]/60 focus-visible:outline-2 focus-visible:outline-[color:var(--color-signal)] focus-visible:outline-offset-2"
+                  className="pgal-thumb relative aspect-square w-1/5 shrink-0 md:w-auto border border-[color:var(--color-neutral-700)] bg-[color:var(--color-neutral-800)] cursor-pointer overflow-hidden transition-colors duration-300 hover:border-[color:var(--color-signal)]/60 focus-visible:outline-2 focus-visible:outline-[color:var(--color-signal)] focus-visible:outline-offset-2"
                 >
                   {slide.kind === 'video' ? (
                     <>

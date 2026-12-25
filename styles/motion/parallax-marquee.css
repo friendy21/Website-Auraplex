@@ -156,6 +156,11 @@
   animation: pmq-marquee 38s linear infinite;
 }
 
+/* The visitor stopped it: the pause button, or a tap on the band. */
+.pmq[data-paused] .pmq__track {
+  animation-play-state: paused;
+}
+
 @keyframes pmq-marquee {
   to { transform: translateX(-50%); }
 }

@@ -11,7 +11,7 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "email": "email dev --dir ./emails",
-    "pagefind": "pagefind --site .next/server/app --output-path public/pagefind",
+    "pagefind": "node scripts/build-search.mjs",
     "postbuild": "npm run pagefind",
     "seed:cms": "tsx scripts/seed-cms.ts",
     "posters": "tsx scripts/fetch-video-posters.ts",

@@ -13,6 +13,9 @@ type Props = { machines: Machine[] };
 const ITEM_COUNT = 18;
 const Z_GAP = 760;
 const RANGE = ITEM_COUNT * Z_GAP;
+// The flight ends just in front of the last card, which then scrolls away with
+// the section. Flying on past it left a whole screen of empty ink.
+const CAMERA_END = (ITEM_COUNT - 1) * Z_GAP - 120;
 const STAR_COUNT = 64;
 const WORDS = ['LABELLING', 'PACKAGING', 'AUTOMATION', 'PRECISION', 'SELANGOR', 'BUILT HERE'];
 
@@ -111,7 +114,7 @@ export function MachineHyperscroll({ machines }: Props) {
       const p = progress();
       const vel = p - lastP;
       lastP = p;
-      const cameraZ = p * (RANGE + 1400);
+      const cameraZ = p * CAMERA_END;
 
       wl.style.transform = `rotateX(${(mouse.current.y * 4).toFixed(2)}deg) rotateY(${(mouse.current.x * 4).toFixed(2)}deg)`;
       vp.style.perspective = `${1000 - Math.min(Math.abs(vel) * 9000, 520)}px`;
@@ -242,23 +245,26 @@ export function MachineHyperscroll({ machines }: Props) {
                     {words[idx % words.length] ?? it.word}
                   </div>
                 ) : machine ? (
+                  // 320 x 420, or smaller in the same shape on a short screen.
+                  // The photo gives way first, so the name always fits.
                   <Link
                     href={`/products/${machine.slug}`}
                     data-cursor="caliper"
-                    className="group relative block h-[420px] w-[320px] border border-[color:var(--color-signal)]/30 bg-[color:var(--color-neutral-800)]/40 backdrop-blur-md p-7 hover:border-[color:var(--color-signal)] transition-colors"
+                    className="group relative flex h-[min(420px,70svh)] w-[min(320px,53.4svh)] flex-col border border-[color:var(--color-signal)]/30 bg-[color:var(--color-neutral-800)]/40 backdrop-blur-md px-7 pt-7 pb-14 hover:border-[color:var(--color-signal)] transition-colors"
                   >
                     <span className="absolute -top-px -left-px h-3 w-3 border-t border-l border-[color:var(--color-paper)]" />
                     <span className="absolute -bottom-px -right-px h-3 w-3 border-b border-r border-[color:var(--color-paper)]" />
-                    <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.2em] text-[color:var(--color-signal)] border-b border-[color:var(--color-neutral-700)] pb-3">
+                    <div className="flex shrink-0 items-center justify-between font-mono text-[11px] uppercase tracking-[0.2em] text-[color:var(--color-signal)] border-b border-[color:var(--color-neutral-700)] pb-3">
                       <span>ID-{String(idx).padStart(2, '0')}</span>
                       <span className="h-2.5 w-2.5 bg-[color:var(--color-signal)]" />
                     </div>
-                    <div className="relative h-[210px] my-4">
+                    <div className="relative my-4 min-h-0 max-h-[210px] flex-1">
                       <Image src={machine.image} alt={machine.name} fill sizes="320px" className="object-contain" />
                     </div>
-                    <h3 className="font-display text-2xl leading-tight tracking-[-0.01em] line-clamp-2">
+                    {/* Not a heading: these cards come before the page's first h2. */}
+                    <p className="shrink-0 font-display text-2xl leading-tight tracking-[-0.01em] line-clamp-2">
                       {machine.name}
-                    </h3>
+                    </p>
                     <div className="absolute bottom-6 left-7 right-7 flex justify-between font-mono text-[11px] uppercase tracking-[0.2em] text-[color:var(--color-steel)]">
                       <span>Auraplex</span>
                       <span className="text-[color:var(--color-signal)] group-hover:translate-x-1 transition-transform">{t('view')} →</span>

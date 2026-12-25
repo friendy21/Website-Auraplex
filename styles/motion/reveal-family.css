@@ -77,6 +77,36 @@
   animation-range: entry calc(var(--i) * 6%) entry calc(50% + (var(--i) * 6%));
 }
 
+/* ── .reveal-batch: one reveal per block on phones ─────────────────────────
+ * Put on the parent of a group of <Reveal>s. Below `md` the parent fades in as
+ * one piece and its children stand still, so a grid of 28 cards costs a phone
+ * one opacity animation instead of 28 fades with a moving transform. From `md`
+ * up nothing changes. Used on /2026.
+ *
+ * Gated, so an engine without scroll timelines and a visitor with reduced
+ * motion keep the plain <Reveal> behaviour: everything visible.
+ * ────────────────────────────────────────────────────────────────────────── */
+@supports (animation-timeline: view()) {
+  @media (max-width: 47.99rem) and (prefers-reduced-motion: no-preference) {
+    .reveal-batch {
+      animation-name: reveal-batch;
+      animation-fill-mode: both;
+      animation-timing-function: linear;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+    .reveal-batch > .reveal-up,
+    .reveal-batch > .reveal-scale {
+      animation: none;
+    }
+  }
+}
+
+@keyframes reveal-batch {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
 /* ──────────────────────────────────────────────────────────────────────────
  * 2. <KineticReveal> — word-by-word clip wipe + variable-font weight sweep
  *

@@ -153,6 +153,15 @@
   }
 }
 
+/* No rope on phones. Its fixed layer is a 300vh drawing moved and redrawn over
+   the whole page on every scroll frame, which costs a phone far more than a
+   faint background line is worth. */
+@media (max-width: 47.99rem) {
+  .scroll-rope__layer {
+    display: none;
+  }
+}
+
 /* Reduced motion needs its own rule beyond the global handling. The global
    block detaches every timeline (`animation-timeline: auto !important`), which
    for a reveal correctly lands on the visible end state — but this element's

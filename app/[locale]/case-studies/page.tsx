@@ -75,7 +75,8 @@ export default async function CaseStudiesPage({
             <span className="h-px w-12 bg-[color:var(--color-signal)]" />
             {t('eyebrow')}
           </div>
-          <h1 className="font-display text-[clamp(3rem,9vw,8rem)] tracking-[-0.03em] leading-[0.92] max-w-5xl">
+          {/* 12.5vw: below 384px, 3rem is wider than the screen for "photographed." */}
+          <h1 className="font-display text-[clamp(min(3rem,12.5vw),9vw,8rem)] tracking-[-0.03em] leading-[0.92] max-w-5xl">
             {t('h1Line1')}
             <br />
             <span className="text-[color:var(--color-signal)]">
@@ -95,7 +96,8 @@ export default async function CaseStudiesPage({
 
       {/* ── REAL RECOGNITION (leads the page — the actual win) ── */}
       <section className="mx-auto max-w-[1600px] px-6 lg:px-12 py-20 md:py-32">
-        <div className="grid grid-cols-12 gap-8 lg:gap-6 items-center">
+        {/* No column gap below lg: eleven 2rem gaps alone are 352px, wider than a phone. */}
+        <div className="grid grid-cols-12 gap-x-0 gap-y-8 lg:gap-6 items-center">
           <Reveal variant="up" className="col-span-12 lg:col-span-6">
             <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-[color:var(--color-signal)] mb-6">
               — {t('recognition.eyebrow')}

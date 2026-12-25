@@ -36,16 +36,16 @@ export async function generateMetadata({
   });
 }
 
-// Four real, notable machines from the catalogue for the horizontal showcase —
-// a spread across the families (labelling, 3D printing, vision-labelling,
-// packaging). Real names + real descriptions; no invented "release" codenames
-// or quarterly ship dates (Auraplex builds to order, it doesn't do named
-// quarterly software-style releases).
+// Real, notable machines from the catalogue for the horizontal showcase —
+// a spread across the range (labelling, 3D printing, vision-labelling). Real
+// names + real descriptions; no invented "release" codenames or quarterly ship
+// dates (Auraplex builds to order, it doesn't do named quarterly
+// software-style releases). A slug missing from the catalogue is skipped, so
+// the heading takes its number from the list that is left.
 const SHOWCASE_SLUGS = [
   'two-side-labelling-machine-with-corner-press',
   'ar600-3d-printer',
   'custom-top-labelling-machine-with-checking-system',
-  'continuous-band-sealing-machine-v2',
 ];
 
 export default async function YearInReviewPage({
@@ -171,7 +171,7 @@ export default async function YearInReviewPage({
 
       {/* ────── FEATURED MACHINES ────── */}
       <section className="mx-auto max-w-[1600px] px-6 lg:px-12 py-20 md:py-32 lg:py-48">
-        <div className="grid grid-cols-12 gap-6 mb-16">
+        <div className="reveal-batch grid grid-cols-12 gap-6 mb-16">
           <Reveal variant="up" className="col-span-12 md:col-span-3">
             <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-[color:var(--color-signal-deep)] mb-4">
               {t('work.eyebrow')}
@@ -179,7 +179,7 @@ export default async function YearInReviewPage({
           </Reveal>
           <Reveal variant="up" delay={100} className="col-span-12 md:col-span-9">
             <h2 className="font-display text-[clamp(2.5rem,7vw,7rem)] tracking-[-0.03em] leading-[0.95]">
-              {t('work.h2Line1')}
+              {t('work.h2Line1', { count: (hero ? 1 : 0) + supporting.length })}
               <br />
               {t('work.h2Line2')}
             </h2>
@@ -218,7 +218,7 @@ export default async function YearInReviewPage({
           </ImageReveal>
         )}
 
-        <div className="mt-6 grid grid-cols-12 gap-6">
+        <div className="reveal-batch mt-6 grid grid-cols-12 gap-6">
           {supporting.map((m, i) => {
             const span =
               i === 0
@@ -262,8 +262,8 @@ export default async function YearInReviewPage({
       </section>
 
       {/* ────── BIG-NUMBER STATS ────── */}
-      <section className="mx-auto max-w-[1600px] px-6 lg:px-12 py-20 md:py-32 lg:py-48">
-        <div className="grid grid-cols-12 gap-6 mb-20">
+      <section className="lazy-section [--lazy-size:1300px] md:[--lazy-size:850px] mx-auto max-w-[1600px] px-6 lg:px-12 py-20 md:py-32 lg:py-48">
+        <div className="reveal-batch grid grid-cols-12 gap-6 mb-20">
           <Reveal variant="up" className="col-span-12 md:col-span-3">
             <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-[color:var(--color-signal-deep)] mb-4">
               {t('stats.eyebrow')}
@@ -312,13 +312,13 @@ export default async function YearInReviewPage({
       {/* ────── THE RANGE + COVERAGE (real catalogue data) ────── */}
       <section className="border-t border-[color:var(--color-neutral-200)] mx-auto max-w-[1600px] px-6 lg:px-12 py-20 md:py-32 lg:py-48">
         <div className="grid grid-cols-12 gap-x-0 gap-y-12 lg:gap-6 items-center">
-          <div className="col-span-12 lg:col-span-5 min-w-0">
+          <div className="reveal-batch col-span-12 lg:col-span-5 min-w-0">
             <Reveal variant="up">
               <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-[color:var(--color-signal-deep)] mb-6">
                 — {t('range.eyebrow')}
               </div>
               <h2 className="font-display text-[clamp(2rem,5vw,4rem)] tracking-[-0.03em] leading-[0.95] mb-12">
-                {t('range.h2Line1')}
+                {t('range.h2Line1', { count: counts.all })}
                 <br />
                 {t('range.h2Line2')}
               </h2>
@@ -347,8 +347,8 @@ export default async function YearInReviewPage({
       </section>
 
       {/* ────── ENGINEERING DISCIPLINES ────── */}
-      <section className="border-t border-[color:var(--color-neutral-200)] mx-auto max-w-[1600px] px-6 lg:px-12 py-20 md:py-32 lg:py-48">
-        <div className="grid grid-cols-12 gap-6 mb-20">
+      <section className="lazy-section [--lazy-size:1780px] md:[--lazy-size:1050px] border-t border-[color:var(--color-neutral-200)] mx-auto max-w-[1600px] px-6 lg:px-12 py-20 md:py-32 lg:py-48">
+        <div className="reveal-batch grid grid-cols-12 gap-6 mb-20">
           <Reveal variant="up" className="col-span-12 md:col-span-3">
             <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-[color:var(--color-signal-deep)] mb-4">
               {t('team.eyebrow')}
@@ -368,7 +368,7 @@ export default async function YearInReviewPage({
           </Reveal>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-[color:var(--color-neutral-200)] border border-[color:var(--color-neutral-200)]">
+        <div className="reveal-batch grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-[color:var(--color-neutral-200)] border border-[color:var(--color-neutral-200)]">
           {disciplines.map((d, i) => (
             <Reveal
               key={i}
@@ -393,7 +393,7 @@ export default async function YearInReviewPage({
       {/* ────── QUARTERLY TIMELINE — horizontal scroll ────── */}
       <section className="bg-[color:var(--color-ink)] text-[color:var(--color-paper)] py-24 lg:py-32">
         <div className="mx-auto max-w-[1600px] px-6 lg:px-12 mb-16">
-          <div className="grid grid-cols-12 gap-6">
+          <div className="reveal-batch grid grid-cols-12 gap-6">
             <Reveal variant="up" className="col-span-12 md:col-span-3">
               <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-[color:var(--color-signal-bright)] mb-4">
                 {t('timeline.eyebrow')}
@@ -401,7 +401,7 @@ export default async function YearInReviewPage({
             </Reveal>
             <Reveal variant="up" delay={100} className="col-span-12 md:col-span-9">
               <h2 className="font-display text-[clamp(2.5rem,7vw,7rem)] tracking-[-0.03em] leading-[0.95]">
-                {t('timeline.h2Line1')}
+                {t('timeline.h2Line1', { count: showcase.length })}
                 <br />
                 <span className="text-[color:var(--color-neutral-500)]">
                   {t('timeline.h2Line2')}
@@ -416,7 +416,7 @@ export default async function YearInReviewPage({
         {showcase.map((m, i) => (
           <div
             key={m.slug}
-            className="relative w-full md:w-screen md:h-[100dvh] flex-shrink-0 flex flex-col justify-center px-6 py-16 md:py-0 lg:px-24 border-b border-[color:var(--color-neutral-800)] md:border-b-0"
+            className="relative w-full md:w-screen flex-shrink-0 flex flex-col justify-center px-6 py-16 md:py-24 lg:px-24 border-b border-[color:var(--color-neutral-800)]"
           >
             {/* Background watermark index number */}
             <div
@@ -445,9 +445,9 @@ export default async function YearInReviewPage({
               {/* Signal dots + divider */}
               <div className="mt-10 md:mt-16 flex items-center gap-6">
                 <div className="flex items-center gap-3">
-                  {[0, 1, 2].map((j) => (
+                  {showcase.map((dot, j) => (
                     <span
-                      key={j}
+                      key={dot.slug}
                       className={`inline-block h-2 w-2 ${
                         j <= i ? 'bg-[color:var(--color-signal)]' : 'bg-[color:var(--color-neutral-700)]'
                       }`}
@@ -465,7 +465,7 @@ export default async function YearInReviewPage({
       </HorizontalScrollSection>
 
       {/* ────── FOUNDER'S NOTE ────── */}
-      <section className="mx-auto max-w-[1100px] px-6 lg:px-12 py-20 md:py-32 lg:py-48">
+      <section className="reveal-batch lazy-section [--lazy-size:1300px] md:[--lazy-size:900px] mx-auto max-w-[1100px] px-6 lg:px-12 py-20 md:py-32 lg:py-48">
         <Reveal variant="up">
           <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-[color:var(--color-signal-deep)] mb-12">
             {t('founder.eyebrow')}
@@ -520,7 +520,7 @@ export default async function YearInReviewPage({
       </section>
 
       {/* ────── FULL CATALOGUE GRID ────── */}
-      <section className="border-t border-[color:var(--color-neutral-200)] bg-[color:var(--color-neutral-100)] py-20 md:py-32 lg:py-48">
+      <section className="lazy-section [--lazy-size:3500px] md:[--lazy-size:3050px] lg:[--lazy-size:2140px] border-t border-[color:var(--color-neutral-200)] bg-[color:var(--color-neutral-100)] py-20 md:py-32 lg:py-48">
         <div className="mx-auto max-w-[1600px] px-6 lg:px-12">
           <Reveal variant="up">
             <div className="flex items-end justify-between mb-16 flex-wrap gap-6">
@@ -543,7 +543,7 @@ export default async function YearInReviewPage({
             </div>
           </Reveal>
 
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3">
+          <div className="reveal-batch grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3">
             {catalogue.map((m, i) => (
               <Reveal
                 key={m.id}
@@ -590,7 +590,7 @@ export default async function YearInReviewPage({
       </section>
 
       {/* ────── CLOSER ────── */}
-      <section className="mx-auto max-w-[1600px] px-6 lg:px-12 py-20 md:py-32 lg:py-48">
+      <section className="reveal-batch mx-auto max-w-[1600px] px-6 lg:px-12 py-20 md:py-32 lg:py-48">
         <Reveal variant="up">
           <div className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.3em] text-[color:var(--color-signal-deep)] mb-12">
             <span className="inline-block w-8 border-t border-[color:var(--color-signal)]" />

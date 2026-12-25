@@ -35,3 +35,19 @@ export async function sendMail(message: {
     throw new Error(error.message);
   }
 }
+
+/**
+ * Tell the visitor we have their request. Call it only once the team has the
+ * lead. It never throws: an error here would make the visitor send the same
+ * lead again. Replies go to the sales inbox, not to the sending address.
+ */
+export async function sendAck(
+  to: string,
+  message: { subject: string; react: ReactElement },
+): Promise<void> {
+  try {
+    await sendMail({ to: [to], replyTo: LEADS_INBOX, ...message });
+  } catch {
+    // logged in sendMail
+  }
+}

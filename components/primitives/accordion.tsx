@@ -86,8 +86,12 @@ export const AccordionTrigger = forwardRef<
 AccordionTrigger.displayName = 'AccordionTrigger';
 
 /**
- * Content uses Radix's CSS variable `--radix-accordion-content-height` for
- * height transitions, layered with a clip-path mask reveal.
+ * Content is always mounted (`forceMount`): Radix leaves closed panels out of
+ * the DOM, so the text was missing from the server HTML and search engines
+ * never saw it. A closed panel is therefore collapsed here, with a 0fr → 1fr
+ * grid row, and `visibility: hidden` keeps it away from the keyboard and
+ * screen readers. The transition sits on the inner wrapper, keyed off the
+ * item's state, because Radix resets `transition-duration` on its own node.
  */
 export const AccordionContent = forwardRef<
   HTMLDivElement,
@@ -95,14 +99,16 @@ export const AccordionContent = forwardRef<
 >(({ className, children, ...props }, ref) => (
   <AccordionPrimitive.Content
     ref={ref}
-    className={cn(
-      'overflow-hidden data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down',
-      className,
-    )}
+    forceMount
+    className={cn('data-[state=closed]:invisible', className)}
     {...props}
   >
-    <div className="pb-6 pl-6 pr-8 text-[color:var(--color-steel-soft)] prose-editorial">
-      {children}
+    <div className="invisible grid grid-rows-[0fr] opacity-0 transition-[grid-template-rows,opacity,visibility] duration-300 ease-out group-data-[state=open]/acc:visible group-data-[state=open]/acc:grid-rows-[1fr] group-data-[state=open]/acc:opacity-100">
+      <div className="min-h-0 overflow-hidden">
+        <div className="pb-6 pl-6 pr-8 text-[color:var(--color-steel-soft)] prose-editorial">
+          {children}
+        </div>
+      </div>
     </div>
   </AccordionPrimitive.Content>
 ));

@@ -6,25 +6,19 @@ import { Button } from '@/components/primitives/button';
 import { whatsappLink } from '@/lib/utils';
 
 /**
- * CloserSection — full-viewport cinematic finale for the home page.
+ * CloserSection — the finale of the home page: one headline, three ways to get
+ * in touch.
  *
- * Scene (scroll-scrubbed across the 2400px runway below the sticky viewport):
- *   0–25%  Massive "AURAPLEX" watermark scales from 1.15→1 + fades to 4%.
- *   25–50% Eyebrow draws in. Headline words clip-wipe with a weight sweep.
- *   50–75% Buttons spring-scale in with magnetic hover states.
- *   75–100% Entire cluster drifts upward, HUD powers down, handing off to
- *           the footer.
+ * While the section scrolls in, the "AURAPLEX" watermark settles, the eyebrow
+ * draws, the headline wipes in word by word and the buttons land. They then
+ * stay visible until the visitor scrolls past them. With a mouse or trackpad
+ * the scene fills the window and holds for a short sticky runway while the
+ * corner HUD counts down; everywhere else (phones, tablets, reduced motion,
+ * browsers without scroll timelines) the section is as tall as its content.
  *
- * No pin: the section is a static 100dvh + 2400px runway with a CSS `sticky`
- * viewport inside it, so no pin-spacer is injected at runtime and the section's
- * height is known to the layout engine on the first frame (the CLS rationale
- * this section has always carried).
- *
- * Motion lives in styles/motion/closer.css, wired centrally from globals.css.
- * It replaces a GSAP timeline + ScrollTrigger scrub with a single named view
- * timeline (`--closer-run`), which is why this component no longer needs
- * 'use client': the choreography is live from the first paint of the server
- * HTML instead of waiting on hydration.
+ * Motion lives in styles/motion/closer.css, wired centrally from globals.css:
+ * a single named view timeline (`--closer-run`) and no JavaScript, so the
+ * choreography is live from the first paint of the server HTML.
  */
 export function CloserSection() {
   const t = useTranslations('home.ctaFooter');
@@ -33,12 +27,12 @@ export function CloserSection() {
   const words = t('title').split(/\s+/).filter(Boolean);
 
   return (
-    <section className="closer-stage relative bg-[color:var(--color-ink)] md:h-[calc(100dvh+2400px)] md:motion-reduce:h-[100dvh]!">
-      {/* Below md there is no scroll runway and no pin, so the block is as tall
-          as its content (plus air) instead of a centred 100dvh: on a phone that
-          left a screen-high dark band above and below the headline, and
-          100dvh also resizes live as Android's address bar collapses. */}
-      <div className="relative md:sticky md:top-0 md:h-[100dvh] overflow-hidden flex items-center py-24 md:py-0">
+    <section className="closer-stage relative bg-[color:var(--color-ink)]">
+      {/* As tall as its content plus air. closer.css makes it a full screen only
+          where the pinned scene runs: a centred 100dvh leaves a dark band above
+          and below the headline on a phone or tablet, and it resizes live as
+          Android's address bar collapses. */}
+      <div className="closer-viewport relative flex items-center overflow-hidden py-24 md:py-36">
       {/* Watermark */}
       <div
         className="c-watermark absolute inset-0 flex items-center justify-center pointer-events-none select-none"
@@ -50,7 +44,7 @@ export function CloserSection() {
       </div>
 
       {/* Content cluster */}
-      <div className="c-cluster relative z-10 mx-auto max-w-[1600px] w-full px-6 lg:px-12">
+      <div className="relative z-10 mx-auto max-w-[1600px] w-full px-6 lg:px-12">
         {/* Eyebrow */}
         <div className="flex items-center gap-4 mb-10">
           <div className="c-eyebrow-line h-px w-16 bg-[color:var(--color-signal)] origin-left" />
@@ -62,7 +56,7 @@ export function CloserSection() {
         {/* Headline. `--i` drives the per-word stagger through animation-range
             offsets (a time-based animation-delay is ignored on a progress
             timeline). Clamped so a long translation cannot push a word's range
-            past the end of the run. */}
+            past the end of the entry. */}
         <h2 className="font-display text-[clamp(3rem,9vw,8rem)] tracking-[-0.03em] leading-[0.92] max-w-5xl">
           {words.map((w, i) => (
             <span

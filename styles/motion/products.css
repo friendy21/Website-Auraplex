@@ -237,6 +237,51 @@
   }
 }
 
+/* ── Skipping what is off screen ──────────────────────────────────────────
+ * On a phone the catalogue is ~18,000px tall and every card used to be styled
+ * and laid out at load. `content-visibility: auto` lets the browser leave out
+ * the contents of a card, or of a whole section, until it comes near the
+ * screen. The HTML is untouched: links, find-in-page and screen readers still
+ * see everything. The `contain-intrinsic-block-size` values are the measured
+ * heights, so the scrollbar stays put; `auto` then remembers the real one.
+ *
+ * Cards: touch / narrow screens only. The property also clips the box to its
+ * padding edge, and with a mouse the hover tilt and glow reach well past it.
+ * Even at rest the depth layers stick out a few pixels, hence the clip margin,
+ * and hence no skipping in a browser that lacks it.
+ * ────────────────────────────────────────────────────────────────────────── */
+@supports (content-visibility: auto) and (overflow-clip-margin: 1px) {
+  @media (hover: none), (max-width: 767px) {
+    .pgrid-card--later {
+      content-visibility: auto;
+      /* 4:3 photo across the screen, plus the text. */
+      contain-intrinsic-block-size: auto calc(75vw + 150px);
+      overflow-clip-margin: 20px;
+    }
+  }
+  @media (hover: none) and (min-width: 640px) {
+    .pgrid-card--later {
+      contain-intrinsic-block-size: auto 440px;
+    }
+  }
+}
+
+/* The two sections after the grid: the showcase accordion (stacked rows up to
+   860px, a clamp(460px, 64vh, 640px) stage above) and the marquee band. Both
+   clip nothing on hover, so every device can skip them. */
+.products-later {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 1170px;
+}
+@media (min-width: 861px) {
+  .products-later {
+    contain-intrinsic-block-size: auto calc(clamp(460px, 64vh, 640px) + 385px);
+  }
+}
+.products-later--band {
+  contain-intrinsic-block-size: auto max(60vh, 420px);
+}
+
 
 /* ══════════════════════════════════════════════════════════════════════════
  * 3. PRODUCT GALLERY — scroll-snap carousel + thumbnail strip
@@ -301,6 +346,26 @@
   scroll-snap-stop: always;
 }
 
+/* ── Thumbnail strip ──────────────────────────────────────────────────────
+ * One sideways-scrolling row on phones, a grid from md up. The padding (undone
+ * by the margin) leaves room for the focus outline, which the scroll box would
+ * otherwise clip.
+ * ────────────────────────────────────────────────────────────────────────── */
+@media (max-width: 767px) {
+  .pgal-thumbs {
+    margin-inline: -4px;
+    margin-bottom: -4px;
+    padding: 4px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+  }
+  .pgal-thumbs::-webkit-scrollbar {
+    display: none;
+  }
+}
+
 /* ── Thumbnail entrance ───────────────────────────────────────────────────
  * Was: useInView(stripRef, { once: true, margin: '0px 0px -10% 0px' }) gating
  * an opacity/y entrance with a delay of Math.min(i * 0.05, 0.5).
@@ -347,7 +412,7 @@
  * Was: <motion.div layoutId={`gallery-active-${productId}`}> gliding between
  * thumbnails on a spring — the same genuine FLIP as the category pill, and
  * dropped for the same reason. The ring is now present in every thumbnail and
- * keyed off `aria-selected`, springing open from 86% instead of sliding across
+ * keyed off `aria-pressed`, springing open from 86% instead of sliding across
  * the strip. Transform + opacity; the 2px rule is only ever off by 0.28px
  * mid-transition, which is not resolvable on screen.
  * ────────────────────────────────────────────────────────────────────────── */
@@ -358,7 +423,7 @@
     opacity var(--dur-sweep, 280ms) linear,
     transform var(--dur-input, 420ms) var(--ease-spring, cubic-bezier(0.22, 1, 0.36, 1));
 }
-.pgal-thumb[aria-selected='true'] .pgal-thumb__ring {
+.pgal-thumb[aria-pressed='true'] .pgal-thumb__ring {
   opacity: 1;
   transform: scale(1);
 }

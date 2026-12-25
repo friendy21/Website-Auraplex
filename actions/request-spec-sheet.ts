@@ -2,41 +2,56 @@
 
 import { z } from 'zod';
 import { storeLead } from '@/lib/kv';
-import { getMachine } from '@/lib/catalog';
-import { SITE } from '@/lib/seo';
-import { formMessage } from '@/lib/form-errors';
-import { sendMail, LEADS_INBOX } from '@/lib/mail';
+import { localizeMachine } from '@/lib/catalog-i18n';
+import { getMachine } from '@/lib/content/machines';
+import { localizeFormErrors, phoneField, readForm, sendFailure } from '@/lib/form-errors';
+import { sendAck, sendMail, LEADS_INBOX } from '@/lib/mail';
 import SpecSheet from '@/emails/spec-sheet';
 import NewLeadInternal from '@/emails/new-lead-internal';
+import { MAIL_STRINGS } from '@/emails/strings';
 
 const SpecSheetSchema = z.object({
   name: z.string().min(2).max(120),
   company: z.string().min(2).max(200),
   email: z.string().email(),
-  phone: z.string().min(7).max(30),
+  phone: phoneField,
   productSlug: z.string(),
   locale: z.enum(['en', 'ms', 'zh']).default('en'),
 });
 
-export type ActionState = { ok: boolean; error?: string };
+export type ActionState = {
+  ok: boolean;
+  error?: string;
+  /** Ready-written WhatsApp message, set when the request could not be sent. */
+  whatsapp?: string;
+  fieldErrors?: Record<string, string[]>;
+};
 
 export async function requestSpecSheet(_prev: ActionState, formData: FormData): Promise<ActionState> {
-  const parsed = SpecSheetSchema.safeParse(Object.fromEntries(formData));
-  if (!parsed.success)
-    return { ok: false, error: await formMessage(formData.get('locale'), 'summary') };
+  const raw = readForm(formData);
+  const parsed = SpecSheetSchema.safeParse(raw);
+  if (!parsed.success) {
+    return {
+      ok: false,
+      ...(await localizeFormErrors(
+        raw.locale,
+        parsed.error.flatten().fieldErrors,
+      )),
+    };
+  }
 
-  // Resolve from the committed catalog (the runtime source of truth) rather
-  // than Sanity, which throws when unconfigured and previously made this flow
-  // fail for every machine.
-  const product = getMachine(parsed.data.productSlug);
-  if (!product)
-    return { ok: false, error: await formMessage(parsed.data.locale, 'generic') };
+  // The same source as the product page, so a machine added in the content
+  // admin can be asked about too. It falls back to the built-in catalogue.
+  const { locale, productSlug } = parsed.data;
+  const product = await getMachine(productSlug);
+  if (!product) return sendFailure(locale);
+  const productName = localizeMachine(product, locale).name;
 
-  // Persist the lead, but don't let a KV outage block the acknowledgement
-  // email — store and send are independent concerns.
+  // Persist the lead, but don't let a KV outage block the emails — store and
+  // send are independent concerns.
   let leadId = 'unstored';
   try {
-    const lead = await storeLead({ kind: 'spec-sheet', locale: parsed.data.locale, data: parsed.data });
+    const lead = await storeLead({ kind: 'spec-sheet', locale, data: parsed.data });
     leadId = lead.id;
   } catch {
     // KV unconfigured / unreachable — non-fatal; continue to email.
@@ -50,20 +65,13 @@ export async function requestSpecSheet(_prev: ActionState, formData: FormData): 
       subject: `[Spec sheet] ${parsed.data.company} — ${product.name}`,
       react: NewLeadInternal({ kind: 'spec-sheet', data: parsed.data, leadId }),
     });
-    await sendMail({
-      to: [parsed.data.email],
-      subject: `${product.name} — spec sheet`,
-      react: SpecSheet({
-        name: parsed.data.name,
-        productName: product.name,
-        // Real spec-sheet PDFs aren't published yet — link to the live
-        // product page (gallery + details) rather than a dead placeholder.
-        pdfUrl: `${SITE}/${parsed.data.locale}/products/${product.slug}`,
-      }),
-    });
-    return { ok: true };
   } catch {
-    return { ok: false, error: await formMessage(parsed.data.locale, 'sendFailed') };
+    return sendFailure(locale, { ask: 'specs', machine: productName });
   }
 
+  await sendAck(parsed.data.email, {
+    subject: MAIL_STRINGS[locale].specs.subject(productName),
+    react: SpecSheet({ name: parsed.data.name, productName, locale }),
+  });
+  return { ok: true };
 }

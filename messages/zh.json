@@ -16,7 +16,9 @@
     "company": "公司",
     "contact": "联系",
     "quote": "获取报价",
-    "whatsapp": "WhatsApp"
+    "whatsapp": "WhatsApp",
+    "guides": "指南",
+    "main": "主菜单"
   },
   "home": {
     "heroEyebrow": "Auraplex · 马来西亚 · 2026",
@@ -64,7 +66,7 @@
       "eyebrow": "我们的产品",
       "headingLine1": "三大系列,",
       "headingLine2": "一个工程车间。",
-      "viewLabel": "查看 {n} 台机器"
+      "viewLabel": "{n, plural, =0 {查看系列} other {查看 # 台机器}}"
     },
     "familySummaries": {
       "labelling": "适用于各种容器的自粘贴标机 — 顶部、侧面、环绕、打印贴标及定制方案。",
@@ -291,21 +293,20 @@
       "noPhotoEyebrow": "车间实拍 · 照片待补",
       "noPhotoBody": "这台 {family} 机器在我们史里肯邦安的车间制造与维护。请在下方联系工程师,索取照片、图纸与定制规格。",
       "summaryHeading": "规格",
-      "specsFallback": "本机完整规格——产量曲线、容器兼容性、尺寸、电力与气源要求——按需提供。下载上方的规格说明书,或与工程师沟通获取定制化分析。",
+      "specsFallback": "本机完整规格——产量曲线、容器兼容性、尺寸、电力与气源要求——按需提供。请在上方索取规格资料，或与工程师沟通获取定制化分析。",
       "fromLabel": "起价",
       "quoteOnRequest": "价格按需提供",
       "getQuote": "获取报价",
       "openConfigurator": "3D 配置器",
       "whatsapp": "WhatsApp",
       "whatsappMsg": "对 {name} 感兴趣",
-      "galleryLabel": "图库 · {count} 张",
       "featuresEyebrow": "特点",
       "talkToEngineerEyebrow": "联系工程师",
       "getDetailedQuote": "获取详细报价。",
-      "specSheetTrigger": "下载规格说明书",
-      "specSheetTitle": "获取规格说明书",
-      "specSheetBody": "我们会将完整 PDF 发送到您的邮箱——尺寸、产量曲线、容器对照表、安装要求。",
-      "specSheetSent": "已发送。请查收邮箱。",
+      "specSheetTrigger": "索取规格资料",
+      "specSheetTitle": "索取本机规格资料",
+      "specSheetBody": "请留下您的联系方式，工程师会与您跟进并提供本机的规格资料：尺寸、产能、容器兼容性和安装要求。",
+      "specSheetSent": "已收到您的请求。工程师会与您跟进并提供规格资料。",
       "pricingLabel": "价格",
       "pricingValue": "按生产线报价",
       "pricingNote": "根据您的容器与产量报价 — 通常在 1 个工作日内。",
@@ -348,12 +349,17 @@
         "showVideoN": "显示演示视频 {n}",
         "playVideo": "播放演示视频",
         "playVideoN": "播放演示视频 {n}",
-        "viewSuffix": "视图 {n}"
+        "viewSuffix": "视图 {n}",
+        "countLabel": "图库 · {images, plural, other {# 张图片}}{videos, plural, =0 {} other { · # 个视频}}"
       },
       "video": {
         "eyebrow": "产线实拍",
         "heading": "看看它运行。",
         "iframeTitle": "{name} — YouTube 视频"
+      },
+      "guides": {
+        "heading": "购买前必读",
+        "compareWith": "与 {name} 对比"
       }
     },
     "applications": {
@@ -421,11 +427,17 @@
       "summary": "请检查标记的字段。",
       "name": "请输入您的姓名(至少 2 个字符)。",
       "email": "请输入有效的电子邮件地址。",
-      "phone": "请输入有效的电话号码。",
-      "message": "请输入留言(至少 10 个字符)。",
-      "cv": "请提供有效的链接。",
+      "phone": "请输入有效的电话号码，例如 012-345 6789。",
+      "message": "请输入 10 至 2,000 个字符的留言。",
+      "cv": "请输入以 https:// 开头的完整链接。",
       "generic": "请检查此字段。",
-      "sendFailed": "暂时无法发送。请重试或通过 WhatsApp 联系我们。"
+      "sendFailed": "暂时无法发送。请重试或通过 WhatsApp 联系我们。",
+      "company": "请输入公司名称（至少 2 个字符）。",
+      "university": "请输入您的大学名称（至少 2 个字符）。",
+      "semester": "请输入您目前的学期。",
+      "startDate": "请告诉我们您最早可以开始的日期。",
+      "motivation": "请用 20 至 2,000 个字符说明您为什么想加入 Auraplex。",
+      "durationMonths": "请输入 1 至 24 之间的整数月数。"
     },
     "name": "姓名",
     "company": "公司",
@@ -444,7 +456,7 @@
     "machineFinderRecommendationIntro": "根据您的需求，以下是我的推荐：",
     "machineFinderRecommendation": "推荐机器",
     "machineFinderViewMachine": "查看机器",
-    "specSheetCta": "把 PDF 发给我",
+    "specSheetCta": "提交请求",
     "send": "发送",
     "intent": {
       "label": "我们能为您做什么?",
@@ -493,10 +505,15 @@
     "machineFinderRateLimited": "您在短时间内发送了过多问题。请稍等一分钟后重试，或通过 WhatsApp 联系我们的团队。",
     "machineFinderRetry": "重试",
     "machineFinderNotSure": "我不太确定 —— 请推荐最接近的机器",
-    "machineFinderNotSureMessage": "其余的我不太确定。根据我目前告诉你的信息，请推荐最接近的机器。"
+    "machineFinderNotSureMessage": "其余的我不太确定。根据我目前告诉你的信息，请推荐最接近的机器。",
+    "sendFailedWhatsapp": {
+      "link": "改用 WhatsApp 发送",
+      "intro": "您好 Auraplex，贵公司网站的表单未能发送我的请求，因此我在这里发送。",
+      "quote": "我想获取{machine}的报价。",
+      "specs": "请将{machine}的规格资料发给我。"
+    }
   },
   "footer": {
-    "rights": "© 2026 Auraplex SDN BHD. 版权所有。",
     "made": "马来西亚制造。",
     "address": "Auraplex SDN BHD · No 5, Jalan BS9/7B, Taman Bukit Serdang, Seksyen 9, 43300 Seri Kembangan, Selangor, Malaysia",
     "follow": "关注我们",
@@ -506,7 +523,8 @@
     "seoTitle": "马来西亚贴标机制造商",
     "seoBody": "Auraplex Sdn Bhd 在雪兰莪史里肯邦安设计并制造全自动与半自动贴标机、不干胶贴标机、瓶子贴标机、缠绕、平面、侧面、正反面及打印贴标机,以及封口机与包装机。全马提供安装、零件与维修服务。",
     "seoAreas": "服务范围:雪兰莪、吉隆坡、布城、森美兰、马六甲、柔佛、槟城、霹雳、吉打、彭亨、登嘉楼、吉兰丹、沙巴、砂拉越及纳闽。",
-    "popular": "热门机型"
+    "popular": "热门机型",
+    "copyright": "© {year} Auraplex SDN BHD. 版权所有。"
   },
   "common": {
     "stickyCta": "获取报价",
@@ -519,7 +537,7 @@
     "language": "语言",
     "dragToSpin": "拖动旋转",
     "dragToRotate": "拖动旋转",
-    "machinesCount": "{n} 台机器",
+    "machinesCount": "{n, plural, other {# 台机器}}",
     "whatsapp": "WhatsApp",
     "whatsappAria": "WhatsApp 联系",
     "whatsappDefaultMsg": "您好 Auraplex,我想了解更多关于您们机器的信息。",
@@ -555,7 +573,16 @@
     "searchPlaceholder": "搜索机器、案例研究…",
     "searchNoMatches": "没有匹配结果",
     "loading": "加载中",
-    "quickContact": "快速联系"
+    "quickContact": "快速联系",
+    "homeAria": "Auraplex 首页",
+    "callAria": "致电 {phone}",
+    "sound": "声音",
+    "searchHint": "输入时，结果会显示在下方。",
+    "searchResults": "{count, plural, other {# 个结果}}",
+    "whatsappProductMsg": "您好 Auraplex，我对 {name} 感兴趣。{url}",
+    "breadcrumbAria": "面包屑导航",
+    "pauseMotion": "暂停动画",
+    "playMotion": "播放动画"
   },
   "page2026": {
     "eyebrow": "年度回顾 · 2026",
@@ -563,7 +590,7 @@
     "coverageAria": "Auraplex 机器覆盖自雪兰莪延伸至马来西亚、东盟与亚太地区",
     "range": {
       "eyebrow": "阵容,2026",
-      "h2Line1": "二十八台机器,",
+      "h2Line1": "{count} 台机器，",
       "h2Line2": "三大系列。",
       "centerLabel": "机器",
       "labelling": "贴标",
@@ -609,8 +636,8 @@
     ],
     "work": {
       "eyebrow": "§ 01 / 工作",
-      "h2Line1": "定义这一年的",
-      "h2Line2": "五台机器。",
+      "h2Line1": "{count, plural, =1 {一} =2 {两} =3 {三} =4 {四} =5 {五} other {#}}台机器，",
+      "h2Line2": "定义了这一年。",
       "coverLabel": "主机",
       "open": "打开"
     },
@@ -681,7 +708,7 @@
     },
     "timeline": {
       "eyebrow": "§ 05 / 逐台机器",
-      "h2Line1": "四台机器。",
+      "h2Line1": "{count, plural, =1 {一} =2 {两} =3 {三} =4 {四} =5 {五} other {#}}台机器。",
       "h2Line2": "本地打造，按单生产。"
     },
     "founder": {
@@ -710,6 +737,21 @@
       "h2Line2": "再见。",
       "body": "每周都有参观。咖啡我们请。带上样品容器——我们会在最近的应用机器上为您试运行。",
       "cta": "预约工厂参观"
+    },
+    "coverage": {
+      "hq": "雪兰莪总部",
+      "nodes": {
+        "penang": "槟城",
+        "johor": "柔佛",
+        "sabahSarawak": "沙巴 · 砂拉越",
+        "singapore": "新加坡",
+        "thailand": "泰国",
+        "indonesia": "印尼",
+        "india": "印度",
+        "kazakhstan": "哈萨克斯坦",
+        "australia": "澳大利亚",
+        "newZealand": "新西兰"
+      }
     }
   },
   "pages": {
@@ -1143,7 +1185,10 @@
   "notFound": {
     "heading": "偏离生产线。",
     "body": "该页面不存在。它或许从未存在，或已下线。让我们带您回到正常运作的机器。",
-    "cta": "返回首页"
+    "cta": "返回首页",
+    "productsCta": "浏览机器",
+    "whatsappCta": "WhatsApp 联系我们",
+    "metaTitle": "页面未找到 | Auraplex"
   },
   "faqChat": {
     "title": "Auraplex 客户支持",

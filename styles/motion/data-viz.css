@@ -169,6 +169,18 @@
   100% { transform: scale(1); opacity: 0.4; }
 }
 
+/* Phones: the lines and nodes simply stand in their final state, and the map
+ * fades in with the <Reveal> around it. Neither the dash march nor a fade on
+ * twenty SVG shapes can run on the compositor, so each one repainted the map on
+ * every frame. The node pulse stays; globals.css pauses it off screen.
+ */
+@media (max-width: 47.99rem) {
+  .cov-flow,
+  .cov-node {
+    animation: none;
+  }
+}
+
 /* Reduced motion for the coverage map.
  *
  * The global block in globals.css handles the two scroll-driven fades
@@ -242,6 +254,13 @@
 @keyframes radial-draw {
   from { stroke-dasharray: 0 var(--c); }
   to   { stroke-dasharray: var(--arc) var(--rest); }
+}
+/* Phones: no sweep. Animating a dash array repaints the donut on every scroll
+   frame, and the base above is already the fully drawn donut. */
+@media (max-width: 47.99rem) {
+  .radial-seg {
+    animation: none;
+  }
 }
 /* No reduced-motion rule: the global block detaches the timeline, `fill: both`
    resolves to the `to` keyframe, and the donut lands fully drawn — which is
@@ -349,4 +368,21 @@
   .hud-pct {
     animation: none;
   }
+}
+
+
+/* ══════════════════════════════════════════════════════════════════════════
+ * Long sections of /2026 — skip layout and paint while far off screen
+ *
+ * `--lazy-size` is the height the section's content is assumed to have, without
+ * the section's own padding, until it has been rendered once; after that `auto`
+ * remembers the real one. Set it per breakpoint in the markup, close to the
+ * true height, or the scrollbar jumps.
+ *
+ * Never put this on the horizontal runway: its sticky window and named
+ * timeline must stay laid out.
+ * ══════════════════════════════════════════════════════════════════════════ */
+.lazy-section {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto var(--lazy-size, 1400px);
 }

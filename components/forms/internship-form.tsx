@@ -7,7 +7,7 @@ import {
   type ActionState,
 } from '@/actions/submit-internship';
 import { Button } from '@/components/primitives/button';
-import { Field } from '@/components/primitives/field';
+import { Field, FormError, FormSuccess } from '@/components/primitives/field';
 
 const initial: ActionState = { ok: false };
 
@@ -49,15 +49,7 @@ export function InternshipForm({ locale }: { locale: string }) {
   const [field, setField] = useState<FieldKey>('mechanical');
 
   if (state.ok) {
-    return (
-      <div className="ap-form-success p-12 border border-[color:var(--color-signal)] bg-[color:var(--color-signal)]/5">
-        <div className="font-mono text-xs uppercase tracking-widest text-[color:var(--color-signal)] mb-3 flex items-center gap-2">
-          <span className="h-1.5 w-1.5 bg-[color:var(--color-signal)] animate-pulse" />
-          {tCommon('received')}
-        </div>
-        <p className="font-display text-2xl">{t('thanks')}</p>
-      </div>
-    );
+    return <FormSuccess>{t('thanks')}</FormSuccess>;
   }
 
   return (
@@ -93,17 +85,48 @@ export function InternshipForm({ locale }: { locale: string }) {
       </fieldset>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6">
-        <Field label={tCommon('name')} name="name" required error={state.fieldErrors?.name?.[0]} />
-        <Field label={tCommon('email')} name="email" type="email" required error={state.fieldErrors?.email?.[0]} />
+        <Field
+          label={tCommon('name')}
+          name="name"
+          autoComplete="name"
+          enterKeyHint="next"
+          required
+          error={state.fieldErrors?.name?.[0]}
+        />
+        <Field
+          label={tCommon('email')}
+          name="email"
+          type="email"
+          autoComplete="email"
+          inputMode="email"
+          enterKeyHint="next"
+          required
+          error={state.fieldErrors?.email?.[0]}
+        />
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6">
-        <Field label={tCommon('phone')} name="phone" error={state.fieldErrors?.phone?.[0]} />
-        <Field label={t('university')} name="university" required error={state.fieldErrors?.university?.[0]} />
+        <Field
+          label={tCommon('phone')}
+          name="phone"
+          type="tel"
+          autoComplete="tel"
+          inputMode="tel"
+          enterKeyHint="next"
+          error={state.fieldErrors?.phone?.[0]}
+        />
+        <Field
+          label={t('university')}
+          name="university"
+          enterKeyHint="next"
+          required
+          error={state.fieldErrors?.university?.[0]}
+        />
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6">
         <Field
           label={t('semester')}
           name="semester"
+          enterKeyHint="next"
           helper={t('semesterHelper')}
           required
           error={state.fieldErrors?.semester?.[0]}
@@ -111,6 +134,7 @@ export function InternshipForm({ locale }: { locale: string }) {
         <Field
           label={t('startDate')}
           name="startDate"
+          enterKeyHint="next"
           helper={t('startDateHelper')}
           required
           error={state.fieldErrors?.startDate?.[0]}
@@ -121,14 +145,27 @@ export function InternshipForm({ locale }: { locale: string }) {
           label={t('durationMonths')}
           name="durationMonths"
           type="number"
+          inputMode="numeric"
+          enterKeyHint="next"
           error={state.fieldErrors?.durationMonths?.[0]}
         />
-        <Field label={t('cvUrl')} name="cvUrl" type="url" helper={t('cvUrlHelper')} error={state.fieldErrors?.cvUrl?.[0]} />
+        <Field
+          label={t('cvUrl')}
+          name="cvUrl"
+          type="url"
+          inputMode="url"
+          enterKeyHint="next"
+          helper={t('cvUrlHelper')}
+          error={state.fieldErrors?.cvUrl?.[0]}
+        />
       </div>
       <Field
         label={t('portfolioUrl')}
         name="portfolioUrl"
         type="url"
+        autoComplete="url"
+        inputMode="url"
+        enterKeyHint="next"
         helper={t('portfolioUrlHelper')}
         error={state.fieldErrors?.portfolioUrl?.[0]}
       />
@@ -142,11 +179,7 @@ export function InternshipForm({ locale }: { locale: string }) {
         error={state.fieldErrors?.motivation?.[0]}
       />
 
-      {state.error && (
-        <p className="ap-form-error text-[color:var(--color-alert)] font-mono text-sm pt-2">
-          {state.error}
-        </p>
-      )}
+      <FormError state={state} />
 
       <div className="pt-6">
         <Button type="submit" disabled={pending} size="lg">

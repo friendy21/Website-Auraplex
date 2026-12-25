@@ -44,8 +44,8 @@ const hexA = (hex: string, a: number) => {
  *   • Click a panel and it expands: the machine resolves to full size and the
  *     family pill, name, summary, honest meta and "View machine" CTA fade in
  *     on a stagger.
- *   • Prev/next + arrow keys move between machines (arrow nav gated to when
- *     the section is on screen); an accent LED in the status bar syncs to the
+ *   • Prev/next + arrow keys move between machines (arrow nav only while focus
+ *     is inside the section); an accent LED in the status bar syncs to the
  *     active family. Active panel gets a soft mouse-parallax (pointer devices,
  *     motion allowed).
  *
@@ -58,7 +58,6 @@ export function MachineAccordion({ items }: Props) {
   const t = useTranslations('home.showcaseAccordion');
   const tc = useTranslations('common');
   const [active, setActive] = useState(0);
-  const [inView, setInView] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
   const isNarrow = useMediaQuery('(max-width: 860px)');
   const reduced = useReducedMotion();
@@ -68,21 +67,12 @@ export function MachineAccordion({ items }: Props) {
 
   useEffect(() => {
     const sec = sectionRef.current;
-    if (!sec) return;
-    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), {
-      threshold: 0.3,
-    });
-    io.observe(sec);
-    return () => io.disconnect();
-  }, []);
-
-  useEffect(() => {
-    const sec = sectionRef.current;
-    if (!sec || !inView || isNarrow) return;
+    if (!sec || isNarrow) return;
     // Scope arrow-key stepping to the section element (fires only when focus
-    // is INSIDE the accordion). The previous window-level listener stole
-    // ArrowLeft/Right from every keyboard/screen-reader user on the page
-    // whenever the section was merely 30% in view.
+    // is INSIDE the accordion), never to the window: that stole ArrowLeft/Right
+    // from every keyboard/screen-reader user on the page. The scoping is also
+    // why no "is it on screen" observer is needed; the one that used to be here
+    // re-rendered every panel each time the section scrolled in or out.
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'ArrowLeft') {
         e.preventDefault();
@@ -96,7 +86,7 @@ export function MachineAccordion({ items }: Props) {
     sec.addEventListener('keydown', onKey);
     return () => sec.removeEventListener('keydown', onKey);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [inView, isNarrow, items.length]);
+  }, [isNarrow, items.length]);
 
   if (!items.length) return null;
 
