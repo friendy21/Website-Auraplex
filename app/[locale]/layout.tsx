@@ -167,7 +167,7 @@ export default async function LocaleLayout({
                 <Header hotline={hotline} />
               </Suspense>
               {/* Site search indexes what is inside <main> only. */}
-              <main id="main" data-pagefind-body>{children}</main>
+              <main id="main" tabIndex={-1} className="outline-none" data-pagefind-body>{children}</main>
               <Suspense fallback={null}>
                 <Footer locale={locale} />
               </Suspense>

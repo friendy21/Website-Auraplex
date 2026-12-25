@@ -15,10 +15,13 @@ const PALETTE = {
   neutral300: '#b2b8bf',
 } as const;
 
+/** Longer text would not fit the card anyway. */
+const clip = (text: string, max: number) => (text.length > max ? `${text.slice(0, max - 1).trimEnd()}…` : text);
+
 export async function GET(req: Request) {
   const { searchParams } = new URL(req.url);
-  const title = searchParams.get('title') ?? 'Auraplex';
-  const subtitle = searchParams.get('subtitle') ?? 'Engineered in Malaysia.';
+  const title = clip(searchParams.get('title') ?? 'Auraplex', 90);
+  const subtitle = clip(searchParams.get('subtitle') ?? 'Engineered in Malaysia.', 170);
 
   return new ImageResponse(
     (
@@ -50,6 +53,11 @@ export async function GET(req: Request) {
         </div>
       </div>
     ),
-    { width: 1200, height: 630 },
+    {
+      width: 1200,
+      height: 630,
+      // The address carries the text, so the same address is always the same image.
+      headers: { 'cache-control': 'public, max-age=86400, s-maxage=2592000, immutable' },
+    },
   );
 }

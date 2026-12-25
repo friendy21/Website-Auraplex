@@ -12,7 +12,6 @@ import {
   buildMetadata,
   crumbLabels,
   ogLocale,
-  seoKeywords,
   SITE,
 } from '@/lib/seo';
 import type { Machine } from '@/lib/catalog';
@@ -52,7 +51,8 @@ export async function generateMetadata({
     description: g.metaDescription,
     path: `/${locale}/guides/${slug}`,
     locale: ogLocale(locale),
-    keywords: seoKeywords(locale, [g.title]),
+    image: g.image,
+    article: { publishedTime: g.date, modifiedTime: g.updatedAt },
   });
 }
 
@@ -134,6 +134,7 @@ export default async function GuidePage({
               title: g.title,
               description: g.metaDescription,
               datePublished: g.date,
+              dateModified: g.updatedAt,
               image: g.image,
               slug,
               locale,

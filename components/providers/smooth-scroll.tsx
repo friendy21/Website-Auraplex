@@ -3,11 +3,11 @@
 import { useEffect } from 'react';
 
 /**
- * Lenis smooth scrolling, driven by GSAP's ticker.
+ * Lenis smooth scrolling, desktop only.
  *
  * Load strategy — none of this is on the critical path:
- *   · Both libraries are dynamic imports, fetched only after the page has
- *     loaded and the main thread goes idle, so they never touch FCP/LCP/TBT.
+ *   · The library is a dynamic import, fetched only after the page has
+ *     loaded and the main thread goes idle, so it never touches FCP/LCP/TBT.
  *   · Skipped entirely for reduced-motion users and touch-only devices
  *     (phones keep native momentum scrolling, which Lenis can't beat).
  *
@@ -15,10 +15,6 @@ import { useEffect } from 'react';
  * real window scroll position every frame, so `animation-timeline: scroll()`
  * / `view()` simply follow a smoothed position instead of stepped wheel
  * notches — the reveals glide rather than jump.
- *
- * GSAP's ticker owns the single rAF loop (Lenis has `autoRaf: false`) and
- * ScrollTrigger is kept in sync, so any GSAP scroll animation added later
- * reads the same smoothed position.
  *
  * Hover pause: while Lenis is moving faster than 1px/frame, <html> carries
  * `data-scrolling-fast`. Lenis moves the page every frame, and Chrome re-hit-
@@ -41,16 +37,11 @@ export function SmoothScroll() {
     let cleanup = () => {};
 
     const start = async () => {
-      const [{ default: Lenis }, { gsap }, { ScrollTrigger }] = await Promise.all([
-        import('lenis'),
-        import('gsap'),
-        import('gsap/ScrollTrigger'),
-      ]);
+      const { default: Lenis } = await import('lenis');
       if (cancelled) return;
 
-      gsap.registerPlugin(ScrollTrigger);
       const lenis = new Lenis({
-        autoRaf: false,
+        autoRaf: true,
         lerp: 0.1,
         wheelMultiplier: 1,
         // In-page links (#quote on product pages) glide instead of jumping;
@@ -67,14 +58,7 @@ export function SmoothScroll() {
         fast = next;
         root.toggleAttribute('data-scrolling-fast', next);
       };
-      lenis.on('scroll', () => {
-        ScrollTrigger.update();
-        setFast(Math.abs(lenis.velocity) > 1);
-      });
-
-      const tick = (time: number) => lenis.raf(time * 1000);
-      gsap.ticker.add(tick);
-      gsap.ticker.lagSmoothing(0);
+      lenis.on('scroll', () => setFast(Math.abs(lenis.velocity) > 1));
 
       const body = document.body;
       const syncLock = () => {
@@ -90,7 +74,6 @@ export function SmoothScroll() {
 
       cleanup = () => {
         lockObserver.disconnect();
-        gsap.ticker.remove(tick);
         lenis.destroy();
         setFast(false);
       };

@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import { setRequestLocale, getTranslations } from 'next-intl/server';
 import { Reveal } from '@/components/motion/reveal';
 import { Button } from '@/components/primitives/button';
-import { buildMetadata, articleSchema, articleTitle, ogLocale } from '@/lib/seo';
+import { articleSchema, articleTitle, breadcrumbSchema, buildMetadata, crumbLabels, ogLocale, SITE } from '@/lib/seo';
 import { getNewsByDate, getNewsPost } from '@/lib/content/news';
 import { RichText } from '@/components/content/rich-text';
 import { localizeNewsPost, localizedNewsCategory } from '@/lib/news-i18n';
@@ -25,6 +25,7 @@ export async function generateMetadata({
       title: 'News — Auraplex',
       description: 'Article not found.',
       path: `/${locale}/news`,
+      noindex: true,
     });
   }
   const post = localizeNewsPost(raw, locale);
@@ -33,6 +34,8 @@ export async function generateMetadata({
     description: post.summary,
     path: `/${locale}/news/${slug}`,
     locale: ogLocale(locale),
+    image: post.image,
+    article: { publishedTime: post.date, modifiedTime: post.updatedAt },
   });
 }
 
@@ -54,8 +57,22 @@ export default async function NewsArticlePage({
     day: 'numeric',
   });
 
+  const crumbs = crumbLabels(locale);
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(
+            breadcrumbSchema([
+              { name: crumbs.home, url: `${SITE}/${locale}` },
+              { name: crumbs.news, url: `${SITE}/${locale}/news` },
+              { name: post.title, url: `${SITE}/${locale}/news/${slug}` },
+            ]),
+          ),
+        }}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -64,6 +81,7 @@ export default async function NewsArticlePage({
               title: post.title,
               description: post.summary,
               datePublished: post.date,
+              dateModified: post.updatedAt,
               image: post.image ?? null,
               slug,
               locale,

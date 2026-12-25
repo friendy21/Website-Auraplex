@@ -18,7 +18,7 @@ import { youtubeId, youtubeThumbnail } from '@/lib/youtube';
  * and Google learned to ignore it. Bump this when the static pages change;
  * machines, news and guides edited in the admin use their own updatedAt.
  */
-const CONTENT_UPDATED = new Date('2026-12-22');
+const CONTENT_UPDATED = new Date('2026-12-25');
 
 // hreflang keys must match the region-qualified codes used in page metadata
 // (lib/seo.ts) — bare 'en'/'ms'/'zh' vs 'en-MY' mismatches make Google treat

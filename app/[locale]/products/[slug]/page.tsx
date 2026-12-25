@@ -11,7 +11,6 @@ import { MachineQuickSpec } from '@/components/sections/machine-quick-spec';
 import { RelatedMachines } from '@/components/sections/related-machines';
 import {
   buildMetadata,
-  machineKeywords,
   ogLocale,
   productSchema,
   productTitle,
@@ -72,7 +71,6 @@ export async function generateMetadata({
     path: `/${locale}/products/${slug}`,
     image: p.image ?? undefined,
     locale: ogLocale(locale),
-    keywords: machineKeywords(raw.name, locale),
   });
 }
 

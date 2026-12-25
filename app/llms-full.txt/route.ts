@@ -19,6 +19,11 @@ export async function GET(req: NextRequest) {
     ...docs.flatMap((d) => [`## ${d.title}`, d.url, '', d.text, '']),
   ].join('\n');
   return new Response(body, {
-    headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'public, max-age=600' },
+    headers: {
+      'content-type': 'text/plain; charset=utf-8',
+      'cache-control': 'public, max-age=600',
+      // A copy of the pages: for assistants, not for the search results.
+      'x-robots-tag': 'noindex',
+    },
   });
 }

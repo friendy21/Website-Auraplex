@@ -144,6 +144,29 @@ jobs:
       - name: Roll out
         run: nomad job run -var "image=$IMAGE" ./website.nomad.hcl
 
+      # The health check only proves the process answers. This proves visitors
+      # get the real site: a content problem once left the live site with an
+      # empty catalogue while every check was green. Asks the app directly on
+      # this host, so a DNS or tunnel hiccup can't fail it.
+      - name: Smoke test
+        run: |
+          site=http://127.0.0.1:3000
+          check() {
+            urls=$(curl -fsS --max-time 20 "$site/sitemap.xml" | grep -o '<loc>' | wc -l)
+            machines=$(curl -fsS --max-time 20 "$site/en/products" | grep -oE '/en/products/[a-z0-9-]+' | sort -u | wc -l)
+            echo "sitemap: $urls pages, /en/products: $machines machine links"
+            [ "$urls" -ge 170 ] && [ "$machines" -ge 20 ] || return 1
+            for path in /en /ms /zh /en/contact /en/guides /en/news /en/products/labelling-machines /favicon.ico; do
+              curl -fsS --max-time 20 -o /dev/null "$site$path" || { echo "$path failed"; return 1; }
+            done
+          }
+          for attempt in 1 2 3 4 5 6; do
+            if check; then echo "The live site is complete."; exit 0; fi
+            sleep 10
+          done
+          echo "::error::The new version is running, but pages or machines are missing."
+          exit 1
+
       # Keep the five newest pulled images; `|| true` because the running
       # image can't be removed.
       - name: Prune old images

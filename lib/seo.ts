@@ -60,14 +60,14 @@ const PAGE_META: Record<string, Record<MetaLocale, MetaText>> = {
     zh: { title: '马来西亚贴标机维修、安装与保养 | Auraplex', description: '贴标机与包装机的安装、保养、维修、零件、操作培训与定制自动化 — Auraplex 工程师服务全马。' },
   },
   machineFinder: {
-    en: { title: 'Machine Finder — Auraplex', description: 'AI-powered machine recommendation. Describe your line and we will match the right Auraplex machine.' },
-    ms: { title: 'Pencari Mesin — Auraplex', description: 'Cadangan mesin berkuasa AI. Terangkan barisan pengeluaran anda dan kami akan padankan mesin Auraplex yang sesuai.' },
-    zh: { title: '机器查找器 — Auraplex', description: 'AI 智能机器推荐。描述您的生产线,我们为您匹配合适的 Auraplex 机器。' },
+    en: { title: 'Labelling Machine Finder: Pick the Right Model | Auraplex', description: 'Not sure which labelling machine you need? Describe your product, label and output in your own words and get matching Auraplex machines in a minute.' },
+    ms: { title: 'Pencari Mesin Pelabel: Pilih Model Sesuai | Auraplex', description: 'Tidak pasti mesin pelabel mana yang sesuai? Terangkan produk, label dan jumlah pengeluaran anda, dan dapatkan cadangan mesin Auraplex yang sepadan.' },
+    zh: { title: '贴标机选型助手：找到合适的机型 | Auraplex', description: '不确定需要哪种贴标机？用自己的话描述产品、标签与产量,即可获得合适的 Auraplex 机型建议。' },
   },
   news: {
-    en: { title: 'News & Events — Auraplex', description: 'Auraplex news, industry awards, exhibition updates and announcements from the Seri Kembangan floor.' },
-    ms: { title: 'Berita & Acara — Auraplex', description: 'Berita Auraplex, anugerah industri, kemas kini pameran dan pengumuman dari lantai kilang Seri Kembangan.' },
-    zh: { title: '新闻与活动 — Auraplex', description: 'Auraplex 新闻、行业奖项、展会动态与来自史里肯邦安车间的公告。' },
+    en: { title: 'News, Exhibitions & Machine Builds | Auraplex Malaysia', description: 'Auraplex news, industry awards, exhibition updates and announcements from the Seri Kembangan floor.' },
+    ms: { title: 'Berita, Pameran & Pembinaan Mesin | Auraplex Malaysia', description: 'Berita Auraplex, anugerah industri, kemas kini pameran dan pengumuman dari lantai kilang Seri Kembangan.' },
+    zh: { title: '新闻、展会与机器制造动态 | Auraplex 马来西亚', description: 'Auraplex 新闻、行业奖项、展会动态与来自史里肯邦安车间的公告。' },
   },
   guides: {
     en: { title: 'Labelling Machine Guides: Types & How They Work | Auraplex', description: 'What a labelling machine is, how it works, and how to choose between top, wrap-around, two-side, bottom, automatic and semi-automatic machines.' },
@@ -80,9 +80,9 @@ const PAGE_META: Record<string, Record<MetaLocale, MetaText>> = {
     zh: { title: '荣誉与里程碑 — Auraplex', description: 'Auraplex SDN BHD — 在 MIMF 2024 荣获最佳创新企业,并亮相马来西亚国际机械展及 Metaltech(吉隆坡 MITEC)。' },
   },
   internship: {
-    en: { title: 'Internship — Auraplex', description: 'Paid internships at Auraplex Seri Kembangan — mechanical, electrical, controls, software, industrial design, and service. 3–6 months on the factory floor.' },
-    ms: { title: 'Latihan Amali — Auraplex', description: 'Latihan amali bergaji di Auraplex Seri Kembangan — mekanikal, elektrik, kawalan, perisian, reka bentuk industri dan servis. 3–6 bulan di lantai kilang.' },
-    zh: { title: '实习 — Auraplex', description: 'Auraplex 史里肯邦安带薪实习 — 机械、电气、控制、软件、工业设计与服务。工厂车间实战 3–6 个月。' },
+    en: { title: 'Engineering Internship in Selangor, Malaysia | Auraplex', description: 'Paid internships at Auraplex Seri Kembangan — mechanical, electrical, controls, software, industrial design, and service. 3–6 months on the factory floor.' },
+    ms: { title: 'Latihan Industri Kejuruteraan di Selangor | Auraplex', description: 'Latihan amali bergaji di Auraplex Seri Kembangan — mekanikal, elektrik, kawalan, perisian, reka bentuk industri dan servis. 3–6 bulan di lantai kilang.' },
+    zh: { title: '雪兰莪工程实习机会 | Auraplex 马来西亚', description: 'Auraplex 史里肯邦安带薪实习 — 机械、电气、控制、软件、工业设计与服务。工厂车间实战 3–6 个月。' },
   },
   yearReview: {
     en: { title: '2026 on the floor — Auraplex', description: 'A year in machines — the Auraplex 2026 year in review. The full catalogue of labelling, packaging and automation machines, engineered in Selangor.' },
@@ -90,27 +90,16 @@ const PAGE_META: Record<string, Record<MetaLocale, MetaText>> = {
     zh: { title: '2026 车间纪实 — Auraplex', description: '机器里的一年 — Auraplex 2026 年度回顾。贴标机、包装机与自动化设备的完整目录,雪兰莪制造。' },
   },
   privacy: {
-    en: { title: 'Privacy Policy — Auraplex', description: 'How Auraplex SDN BHD collects, uses and protects your personal data under Malaysia’s Personal Data Protection Act 2010 (PDPA).' },
-    ms: { title: 'Dasar Privasi — Auraplex', description: 'Bagaimana Auraplex SDN BHD mengumpul, menggunakan dan melindungi data peribadi anda di bawah Akta Perlindungan Data Peribadi 2010 (PDPA) Malaysia.' },
-    zh: { title: '隐私政策 — Auraplex', description: 'Auraplex SDN BHD 如何依据马来西亚《2010 年个人资料保护法》(PDPA)收集、使用和保护您的个人资料。' },
+    en: { title: 'Privacy Policy (PDPA) | Auraplex Sdn Bhd Malaysia', description: 'How Auraplex SDN BHD collects, uses and protects your personal data under Malaysia’s Personal Data Protection Act 2010 (PDPA).' },
+    ms: { title: 'Dasar Privasi (PDPA) | Auraplex Sdn Bhd Malaysia', description: 'Bagaimana Auraplex SDN BHD mengumpul, menggunakan dan melindungi data peribadi anda di bawah Akta Perlindungan Data Peribadi 2010 (PDPA) Malaysia.' },
+    zh: { title: '隐私政策 (PDPA) | Auraplex Sdn Bhd 马来西亚', description: 'Auraplex SDN BHD 如何依据马来西亚《2010 年个人资料保护法》(PDPA)收集、使用和保护您的个人资料。' },
   },
   terms: {
-    en: { title: 'Terms of Use — Auraplex', description: `The terms governing your use of ${SITE_HOST} and the information it provides about Auraplex SDN BHD machines and services.` },
-    ms: { title: 'Terma Penggunaan — Auraplex', description: `Terma yang mengawal penggunaan ${SITE_HOST} dan maklumat yang disediakannya tentang mesin dan perkhidmatan Auraplex SDN BHD.` },
-    zh: { title: '使用条款 — Auraplex', description: `规范您使用 ${SITE_HOST} 及其提供的 Auraplex SDN BHD 机器与服务信息的条款。` },
+    en: { title: 'Website Terms of Use | Auraplex Sdn Bhd Malaysia', description: `The terms governing your use of ${SITE_HOST} and the information it provides about Auraplex SDN BHD machines and services.` },
+    ms: { title: 'Terma Penggunaan Laman Web | Auraplex Sdn Bhd', description: `Terma yang mengawal penggunaan ${SITE_HOST} dan maklumat yang disediakannya tentang mesin dan perkhidmatan Auraplex SDN BHD.` },
+    zh: { title: '网站使用条款 | Auraplex Sdn Bhd 马来西亚', description: `规范您使用 ${SITE_HOST} 及其提供的 Auraplex SDN BHD 机器与服务信息的条款。` },
   },
 };
-
-// ── Search keywords ──────────────────────────────────────────────────────
-// What Malaysian buyers actually type: machine type × "Malaysia"/state/city,
-// in all three site languages. Emitted as <meta name="keywords"> on every
-// page (Bing/Baidu still read it) and reused for visible copy and JSON-LD.
-const PLACES = [
-  'Malaysia', 'Selangor', 'Kuala Lumpur', 'KL', 'Seri Kembangan', 'Puchong',
-  'Shah Alam', 'Klang', 'Petaling Jaya', 'Subang Jaya', 'Putrajaya', 'Cyberjaya',
-  'Penang', 'Johor Bahru', 'Ipoh', 'Melaka', 'Seremban', 'Kuantan',
-  'Kuching', 'Kota Kinabalu', 'Sabah', 'Sarawak',
-] as const;
 
 /** Cities/states listed in the visible "areas we serve" copy and areaServed. */
 export const SERVICE_AREAS = [
@@ -119,68 +108,12 @@ export const SERVICE_AREAS = [
   'Sabah', 'Sarawak', 'Labuan',
 ] as const;
 
-const KEYWORDS: Record<MetaLocale, string[]> = {
-  en: [
-    'labelling machine Malaysia', 'labeling machine Malaysia', 'labelling machine manufacturer Malaysia',
-    'labelling machine supplier Malaysia', 'label machine Malaysia', 'labeller Malaysia',
-    'auto labeller Malaysia', 'automatic labelling machine', 'semi automatic labelling machine',
-    'sticker labelling machine', 'self-adhesive labelling machine', 'label applicator',
-    'bottle labelling machine', 'round bottle labelling machine', 'top labelling machine',
-    'side labelling machine', 'two side labelling machine', 'three side labelling machine',
-    'wrap around labelling machine', 'front and back labelling machine', 'bottom labelling machine',
-    'flat labelling machine', 'print and apply labelling machine', 'egg tray labelling machine',
-    'custom labelling machine', 'labelling machine price Malaysia', 'labelling machine rental Malaysia',
-    'food labelling machine', 'beverage labelling machine', 'pharmaceutical labelling machine',
-    'cosmetic labelling machine', 'packaging machine Malaysia', 'packaging machinery supplier Malaysia',
-    'band sealing machine Malaysia', 'continuous band sealer', 'industrial 3D printer Malaysia',
-    'factory automation Malaysia', 'labelling machine repair Malaysia',
-    ...PLACES.filter((p) => p !== 'Malaysia').map((p) => `labelling machine ${p}`),
-    'Auraplex', 'Auraplex Sdn Bhd', 'Auto Labeller Malaysia',
-  ],
-  ms: [
-    'mesin pelabel Malaysia', 'mesin label Malaysia', 'mesin pelabel automatik',
-    'mesin pelabel separa automatik', 'mesin label pelekat', 'mesin pelekat label',
-    'mesin pelabel botol', 'mesin pelabel botol bulat', 'mesin pelabel atas', 'mesin pelabel sisi',
-    'mesin pelabel balut keliling', 'pengeluar mesin pelabel Malaysia', 'pembekal mesin pelabel',
-    'harga mesin pelabel', 'sewa mesin pelabel', 'mesin pembungkusan Malaysia',
-    'mesin pengedap', 'mesin pengedap jalur', 'pencetak 3D industri', 'automasi kilang',
-    'mesin pelabel Selangor', 'mesin pelabel Kuala Lumpur', 'mesin pelabel Johor', 'mesin pelabel Pulau Pinang',
-    'Auraplex', 'Auraplex Sdn Bhd',
-  ],
-  zh: [
-    '马来西亚贴标机', '贴标机', '贴标机厂家', '贴标机制造商', '自动贴标机', '半自动贴标机',
-    '不干胶贴标机', '圆瓶贴标机', '平面贴标机', '侧面贴标机', '双面贴标机', '缠绕贴标机',
-    '打印贴标机', '贴标机价格', '贴标机租赁', '马来西亚包装机', '包装机械', '封口机', '连续封口机',
-    '工业 3D 打印机', '工厂自动化', '雪兰莪贴标机', '吉隆坡贴标机', '槟城贴标机', '柔佛贴标机',
-    'labelling machine Malaysia', 'Auraplex',
-  ],
-};
-
-/** Base keyword set for a locale, plus page-specific extras first. */
-export function seoKeywords(locale: string, extra: string[] = []): string[] {
-  const loc: MetaLocale = locale === 'ms' || locale === 'zh' ? locale : 'en';
-  return [...new Set([...extra, ...KEYWORDS[loc]])];
-}
-
-/** Product-page keywords: the machine name crossed with "Malaysia" + key places. */
-export function machineKeywords(name: string, locale: string): string[] {
-  const n = name.toLowerCase();
-  return seoKeywords(locale, [
-    name,
-    `${n} Malaysia`,
-    `${n} price Malaysia`,
-    `${n} supplier`,
-    `${n} Selangor`,
-    `${n} Kuala Lumpur`,
-  ]);
-}
-
 /** Breadcrumb labels per locale — JSON-LD and the visible trail must read in
  *  the page's language, not English on every locale. */
-const CRUMBS: Record<MetaLocale, { home: string; products: string; labelling: string }> = {
-  en: { home: 'Home', products: 'Products', labelling: 'Labelling Machines' },
-  ms: { home: 'Laman Utama', products: 'Produk', labelling: 'Mesin Pelabel' },
-  zh: { home: '首页', products: '产品', labelling: '贴标机' },
+const CRUMBS: Record<MetaLocale, { home: string; products: string; labelling: string; news: string }> = {
+  en: { home: 'Home', products: 'Products', labelling: 'Labelling Machines', news: 'News' },
+  ms: { home: 'Laman Utama', products: 'Produk', labelling: 'Mesin Pelabel', news: 'Berita' },
+  zh: { home: '首页', products: '产品', labelling: '贴标机', news: '新闻' },
 };
 
 export function crumbLabels(locale: string) {
@@ -239,13 +172,30 @@ const MADE_IN: Record<MetaLocale, { full: string; short: string }> = {
   },
 };
 
-/** Trim to `max` at the last full sentence if one fits, else at a word, with an ellipsis. */
-function fitDescription(text: string, max: number): string {
+/** `text` up to its last clause break (comma, dash, colon or semicolon) within `max`, as a sentence. */
+function cutAtClause(text: string, max: number, stop: string): string | undefined {
+  const cut = text.slice(0, max);
+  const last = (...breaks: string[]) => Math.max(...breaks.map((b) => cut.lastIndexOf(b)));
+  const strong = last(' — ', '; ', ': ', '；', '：');
+  const comma = last(', ', '，');
+  // "… in the same pass — for food.": a stub after a dash or colon goes too.
+  const at = comma - strong < 25 && strong >= max * 0.45 ? strong : Math.max(strong, comma);
+  return at >= max * 0.45 ? `${cut.slice(0, at).trimEnd()}${stop}` : undefined;
+}
+
+/**
+ * Shorten to `max` without breaking off mid-phrase: the last full sentence if
+ * one fits, else a clause followed by `tail`, else a clause alone, and only
+ * then at a word with an ellipsis.
+ */
+function fitDescription(text: string, max: number, tail: string, stop: string): string {
   if (text.length <= max) return text;
   const cut = text.slice(0, max);
   const sentence = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('。'), cut.lastIndexOf('! '), cut.lastIndexOf('? '));
   if (sentence >= max * 0.55) return cut.slice(0, sentence + 1);
-  return `${cutAtWord(text, max - 1)}…`;
+  const withTail = cutAtClause(text, max - tail.length - 1, stop);
+  if (withTail) return `${withTail}${stop === '。' ? '' : ' '}${tail}`;
+  return cutAtClause(text, max, stop) ?? `${cutAtWord(text, max - 1)}…`;
 }
 
 /**
@@ -267,7 +217,7 @@ export function productDescription(name: string, summary: string, locale: string
     const candidate = `${lead}${join}${tail}`;
     if (candidate.length <= max) return candidate;
   }
-  return fitDescription(lead, max);
+  return fitDescription(lead, max, MADE_IN[loc].short, loc === 'zh' ? '。' : '.');
 }
 
 /** OG locale tag (en_MY / ms_MY / zh_MY) for a given app locale. */
@@ -290,8 +240,8 @@ export function buildMetadata(opts: {
   locale?: string;
   /** Set for thin/unfinished pages that should not be indexed (still crawled). */
   noindex?: boolean;
-  /** Page-specific keywords; defaults to the locale's base set. */
-  keywords?: string[];
+  /** News and guides: dates for the share card (og:type article). */
+  article?: { publishedTime: string; modifiedTime?: string };
 }): Metadata {
   const path = opts.path ?? '';
   const url = `${SITE}${path}`;
@@ -299,11 +249,20 @@ export function buildMetadata(opts: {
   // locale segment so the hreflang alternates point at the correct sibling
   // URLs (…/ms/about, …/zh/about) instead of double-prefixing (…/en/en/about).
   const bare = path.replace(/^\/(en|ms|zh)(?=\/|$)/, '');
+  // Without a photo the share image is a text card drawn by /api/og, which is
+  // always 1200x630. A photo has its own size, so none is claimed for it.
+  const shareImage = opts.image
+    ? { url: opts.image, alt: opts.title }
+    : {
+        url: `/api/og?title=${encodeURIComponent(opts.title)}&subtitle=${encodeURIComponent(opts.description)}`,
+        width: 1200,
+        height: 630,
+        alt: opts.title,
+      };
   return {
     metadataBase: new URL(SITE),
     title: opts.title,
     description: opts.description,
-    keywords: opts.keywords ?? seoKeywords(path.match(/^\/(ms|zh)(?=\/|$)/)?.[1] ?? 'en'),
     applicationName: 'Auraplex',
     authors: [{ name: 'Auraplex Sdn Bhd', url: SITE }],
     creator: 'Auraplex Sdn Bhd',
@@ -324,33 +283,19 @@ export function buildMetadata(opts: {
       },
     },
     openGraph: {
-      type: 'website',
+      ...(opts.article ? { type: 'article' as const, ...opts.article } : { type: 'website' as const }),
       url,
       title: opts.title,
       description: opts.description,
       siteName: 'Auraplex',
       locale: opts.locale ?? 'en_MY',
-      // Default OG image is dynamic — generated per request by /api/og with
-      // the page title encoded as a query param. No static /og/default.png
-      // dependency.
-      images: [
-        {
-          url:
-            opts.image ??
-            `/api/og?title=${encodeURIComponent(opts.title)}&subtitle=${encodeURIComponent(opts.description)}`,
-          width: 1200,
-          height: 630,
-        },
-      ],
+      images: [shareImage],
     },
     twitter: {
       card: 'summary_large_image',
       title: opts.title,
       description: opts.description,
-      images: [
-        opts.image ??
-          `/api/og?title=${encodeURIComponent(opts.title)}&subtitle=${encodeURIComponent(opts.description)}`,
-      ],
+      images: [{ url: shareImage.url, alt: shareImage.alt }],
     },
     robots: opts.noindex
       ? { index: false, follow: true, googleBot: { index: false, follow: true } }
@@ -529,6 +474,8 @@ export function articleSchema(a: {
   title: string;
   description: string;
   datePublished: string;
+  /** Last edit in the content admin; the publication date when never edited. */
+  dateModified?: string;
   image: string | null;
   slug: string;
   locale: string;
@@ -544,7 +491,7 @@ export function articleSchema(a: {
     description: a.description,
     inLanguage: a.locale === 'ms' ? 'ms-MY' : a.locale === 'zh' ? 'zh-MY' : 'en-MY',
     datePublished: a.datePublished,
-    dateModified: a.datePublished,
+    dateModified: a.dateModified ?? a.datePublished,
     image: a.image
       ? `${SITE}${a.image}`
       : `${SITE}/api/og?title=${encodeURIComponent(a.title)}`,
@@ -553,8 +500,14 @@ export function articleSchema(a: {
       '@type': 'Organization',
       name: 'Auraplex SDN BHD',
       '@id': `${SITE}/#organization`,
+      url: SITE,
     },
-    publisher: { '@id': `${SITE}/#organization` },
+    publisher: {
+      '@type': 'Organization',
+      '@id': `${SITE}/#organization`,
+      name: 'Auraplex SDN BHD',
+      logo: { '@type': 'ImageObject', url: `${SITE}/brand/auraplex-logo.png` },
+    },
   };
 }
 
