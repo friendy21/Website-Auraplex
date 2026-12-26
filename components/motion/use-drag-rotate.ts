@@ -15,6 +15,8 @@ type Opts = {
   maxVertical?: number;
   /** Starting vertical tilt (deg). */
   initialX?: number;
+  /** Stop the idle spin (the visitor pressed Pause). Dragging still works. */
+  paused?: boolean;
 };
 
 /**
@@ -41,9 +43,15 @@ export function useDragRotate(
     baseTransform = '',
     maxVertical = 50,
     initialX = -12,
+    paused = false,
   } = opts;
 
   const moved = useRef(0);
+  // Read inside the rAF loop, so toggling Pause doesn't rebuild the effect.
+  const pausedRef = useRef(paused);
+  useEffect(() => {
+    pausedRef.current = paused;
+  }, [paused]);
 
   useEffect(() => {
     const stage = stageRef.current;
@@ -61,6 +69,10 @@ export function useDragRotate(
     let lastY = 0;
     let lastMoveT = 0;
     let instV = 0;
+    // Keyboard focus inside the ring: no idle spin (WCAG 2.2.2), and the
+    // focused card is turned to the front, where its face and focus ring show
+    // (cards facing away are backface-hidden).
+    let focused = false;
 
     let raf = 0;
     let running = false;
@@ -75,7 +87,10 @@ export function useDragRotate(
       const dt = lastT ? Math.min(t - lastT, 48) : 16;
       lastT = t;
       if (!dragging) {
-        vy += (idle - vy) * 0.02;
+        const halt = focused || pausedRef.current;
+        // Ease back to the idle spin slowly, but come to rest within a few
+        // frames when paused or focused, so Pause visibly stops it.
+        vy += ((halt ? 0 : idle) - vy) * (halt ? 0.2 : 0.02);
         ry += vy * dt;
       }
       apply();
@@ -146,6 +161,24 @@ export function useDragRotate(
       vy = Math.max(-0.6, Math.min(0.6, instV));
     };
 
+    const onFocusIn = (e: FocusEvent) => {
+      focused = true;
+      const cards = Array.from(target.children);
+      const i = cards.findIndex((c) => c.contains(e.target as Node));
+      if (i < 0 || !cards.length) return;
+      // Card i sits at i·(360/n)° around the ring; it faces the viewer when the
+      // ring is turned by −i·(360/n)°. Take the nearest equivalent turn.
+      const front = (-i * 360) / cards.length;
+      ry = front + 360 * Math.round((ry - front) / 360);
+      vy = 0;
+      apply();
+    };
+    const onFocusOut = (e: FocusEvent) => {
+      focused = stage.contains(e.relatedTarget as Node | null);
+    };
+
+    stage.addEventListener('focusin', onFocusIn);
+    stage.addEventListener('focusout', onFocusOut);
     stage.addEventListener('pointerdown', onDown);
     stage.addEventListener('pointermove', onMove);
     stage.addEventListener('pointerup', onUp);
@@ -156,6 +189,8 @@ export function useDragRotate(
       stop();
       io.disconnect();
       document.removeEventListener('visibilitychange', onVis);
+      stage.removeEventListener('focusin', onFocusIn);
+      stage.removeEventListener('focusout', onFocusOut);
       stage.removeEventListener('pointerdown', onDown);
       stage.removeEventListener('pointermove', onMove);
       stage.removeEventListener('pointerup', onUp);

@@ -105,6 +105,11 @@ export function ProductGallery({ images, alt, productId, videos = [] }: Props) {
   usePauseWhenHidden(playerRef, playingSlideIndex !== null);
 
   const rafRef = useRef(0);
+  // Set by a thumbnail tap while the track smooth-scrolls to that slide:
+  // the slides passed on the way must not each become active (the strip
+  // would flicker 2, 3, 4… and swing back and forth). Expires on its own in
+  // case a swipe interrupts the scroll before it arrives.
+  const scrollTargetRef = useRef<{ index: number; until: number } | null>(null);
   /** Mirror of `active` for use inside the rAF callback below, where we don't
    *  want to depend on a stale closure of `active` to decide whether the slide
    *  actually changed. Kept in sync by `applyActive`. */
@@ -171,6 +176,11 @@ export function ProductGallery({ images, alt, productId, videos = [] }: Props) {
       if (!el || el.clientWidth === 0) return;
       const i = Math.round(el.scrollLeft / el.clientWidth);
       const next = Math.min(Math.max(i, 0), count - 1);
+      const target = scrollTargetRef.current;
+      if (target) {
+        if (next !== target.index && performance.now() < target.until) return;
+        scrollTargetRef.current = null;
+      }
       applyActive(next);
     });
   }, [count, applyActive]);
@@ -188,7 +198,10 @@ export function ProductGallery({ images, alt, productId, videos = [] }: Props) {
     (index: number) => {
       applyActive(index);
       const el = trackRef.current;
-      if (el) el.scrollTo({ left: index * el.clientWidth });
+      if (el) {
+        scrollTargetRef.current = { index, until: performance.now() + 1000 };
+        el.scrollTo({ left: index * el.clientWidth });
+      }
     },
     [applyActive],
   );

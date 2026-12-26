@@ -12,10 +12,20 @@ import { cmsUrl } from '@/lib/content/cms';
  */
 const SAFE_NAME = /^[^/\\]+$/;
 
+function safeDecode(segment: string): string {
+  try {
+    return decodeURIComponent(segment);
+  } catch {
+    return segment;
+  }
+}
+
 export async function GET(_req: NextRequest, ctx: { params: Promise<{ path: string[] }> }) {
   const base = cmsUrl();
   const { path } = await ctx.params;
-  const name = path.length === 1 ? decodeURIComponent(path[0]) : '';
+  // Next has already decoded the segment once; decoding again throws on a
+  // name that contains "%" (100% natural.jpg). Keep the decoded form then.
+  const name = path.length === 1 ? safeDecode(path[0]) : '';
   if (!base || !SAFE_NAME.test(name) || name === '.' || name === '..') {
     return new Response('Not found', { status: 404 });
   }

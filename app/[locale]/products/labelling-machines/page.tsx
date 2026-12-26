@@ -124,6 +124,7 @@ export default async function LabellingMachinesPage({
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations('labellingLanding');
+  const tc = await getTranslations('common');
 
   const machines = localizeMachines(await getMachinesByCategory('labelling'), locale);
   const groups = groupMachines(machines);
@@ -176,7 +177,7 @@ export default async function LabellingMachinesPage({
       {/* ────── Header + keyword intro ────── */}
       <section className="mx-auto max-w-[1600px] px-6 lg:px-12 pt-32 md:pt-40 pb-16">
         <nav
-          aria-label="Breadcrumb"
+          aria-label={tc('breadcrumbAria')}
           className="font-mono text-[11px] uppercase tracking-[0.2em] text-[color:var(--color-steel)] mb-6"
         >
           <ol className="flex flex-wrap items-center gap-2">

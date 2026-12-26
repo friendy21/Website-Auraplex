@@ -20,12 +20,32 @@ _Last updated 26 December 2026. Replaces the June 2026 remediation plan (Sanity,
 - **23:** Privacy and terms. The processors, cookies and analytics are described as they really are.
 - **25:** `lang="zh-Hans"` on Chinese pages. The skip-link target already had focus.
 - **28:** Unit and AI checks run in CI, and the browser tests were added. The browserslist is already Next's default.
-- **29:** Nine dead components removed. The configurator returns 404 until a 3D model exists.
+- **29:** Nine dead components removed. The configurator returns 404 until a 3D model exists. The one-off round-1 image test was replaced by `tests/catalog-images.test.ts` (cover leads the gallery; every file exists once).
+
+**Follow-up sweep (26 December 2026), three fresh reviews (SEO, runtime, phone/a11y) plus a live link crawl:**
+- **SEO:**
+  - Machine pages no longer emit a Product entity without a price (Google rejects Product without offers/review/rating).
+  - The 1-700 hotline stays in local form in JSON-LD.
+  - Breadcrumbs and the catalogue ItemList are localised, `og:locale:alternate` is added, and unknown slugs use the not-found metadata.
+  - Privacy and terms canonicalise to `/en` and only the English pages are in the sitemap (188 URLs).
+  - The language switcher is real links.
+- **Runtime:**
+  - Text is cut by code point before encoding for WhatsApp (an emoji at the cut crashed the page).
+  - The Machine Finder clears an old card after a "no match" answer, and Resend calls time out after 10 s.
+  - Chat knowledge no longer pins a CMS fallback for an hour.
+  - The news CTA link is normalised, a "%" in a media name no longer returns 500, and the marquee lean works after client navigation.
+- **Phone/a11y:**
+  - The Chinese closing headline wraps, /services steps unstick on short screens, and the /products filter bar lets go after the grid.
+  - Phones no longer preload the desktop hero image, and the background video is out of the Tab order.
+  - Pause buttons were added to the 3D carousel, the /products ticker and the /2026 marquee. The carousel turns a focused card to the front, and machine names show on touch.
+  - The filter count is announced, gallery thumbnails don't flicker, and spec labels are row headers.
+- **Left as is:**
+  - Address/phone strings in the footer, About and the labelling hub come from the message files, not the admin's Business details. They match today, but would drift if the admin values change.
+  - English fallback text in CMS news isn't marked `lang="en"`. The built-in content is fully translated.
 
 **Still open:**
 - **27:** Deepen the 8 guides to 1,200+ words, with a table, a checklist, an FAQ and a named author. This needs the owner's input, and price ranges for a price guide.
 - **25 (part):** JetBrains Mono versus a system monospace font. This waits on decision D19.
-- `tests/product-image-round1.test.ts` is a one-off from an old image change: it expects 30 machines and a commit that isn't in this repo. Delete it, or rewrite it for the current catalogue.
 
 ## Owner questions (needed to finish the content work)
 1. SSM company registration number, and the named data-protection contact for the privacy page.

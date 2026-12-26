@@ -1,6 +1,7 @@
 'use client';
 
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
+import { Pause, Play } from 'lucide-react';
 import { Link } from '@/lib/navigation';
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
@@ -21,16 +22,30 @@ export function AutoCarousel3D({ items }: Props) {
   const stage = useRef<HTMLDivElement>(null);
   const ring = useRef<HTMLDivElement>(null);
   const n = items.length;
+  const [paused, setPaused] = useState(false);
 
   const moved = useDragRotate(stage, ring, {
     allowVertical: false,
     dragRatio: 0.25,
     idleSpeed: 360 / 44000,
+    paused,
   });
 
   if (!n) return null;
 
   return (
+    <div className="relative">
+    {/* Stops the idle spin (WCAG 2.2.2). Hidden for reduced motion, where the
+        ring never spins on its own. */}
+    <button
+      type="button"
+      onClick={() => setPaused((p) => !p)}
+      aria-pressed={paused}
+      className="absolute right-6 top-0 z-10 inline-flex min-h-11 items-center gap-2 border border-[color:var(--color-neutral-700)] bg-[color:var(--color-ink)] px-4 font-mono text-[11px] uppercase tracking-[0.2em] text-[color:var(--color-paper)] transition-colors hover:border-[color:var(--color-signal)] motion-reduce:hidden"
+    >
+      {paused ? <Play className="size-3.5" aria-hidden="true" /> : <Pause className="size-3.5" aria-hidden="true" />}
+      <span className="max-sm:sr-only">{t(paused ? 'playMotion' : 'pauseMotion')}</span>
+    </button>
     <div
       ref={stage}
       className="acx-scene h-[40vh] min-h-[330px] md:h-[58vh] md:min-h-[400px] w-full select-none"
@@ -70,12 +85,13 @@ export function AutoCarousel3D({ items }: Props) {
               draggable={false}
               className="object-cover [filter:brightness(0.85)] transition-[filter] duration-300 group-hover:brightness-100"
             />
-            <span className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-[color:var(--color-ink)]/85 to-transparent px-3 pt-8 pb-3 font-mono text-[9px] uppercase tracking-[0.2em] text-[color:var(--color-paper)] opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+            <span className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-[color:var(--color-ink)]/85 to-transparent px-3 pt-8 pb-3 font-mono text-[9px] uppercase tracking-[0.2em] text-[color:var(--color-paper)] opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 pointer-coarse:opacity-100 transition-opacity duration-300">
               {m.name}
             </span>
           </Link>
         ))}
       </div>
+    </div>
     </div>
   );
 }

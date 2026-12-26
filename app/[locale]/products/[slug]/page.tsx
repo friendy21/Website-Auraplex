@@ -1,4 +1,5 @@
 import { PlainLink as Link } from '@/lib/navigation';
+import { notFoundMetadata } from '@/lib/not-found-metadata';
 import { notFound } from 'next/navigation';
 import { setRequestLocale, getTranslations } from 'next-intl/server';
 import { Button } from '@/components/primitives/button';
@@ -61,7 +62,7 @@ export async function generateMetadata({
 }) {
   const { locale, slug } = await params;
   const raw = await getMachine(slug);
-  if (!raw) return {};
+  if (!raw) return notFoundMetadata(locale);
   const p = localizeMachine(raw, locale);
   // Optional overrides typed in the admin's "Google (SEO)" tab.
   const seoTitle = raw.seo?.title?.[seoLocale(locale)];
@@ -84,6 +85,7 @@ export default async function ProductPage({
   setRequestLocale(locale);
   const td = await getTranslations('products.detail');
   const tc = await getTranslations('common');
+  const tp = await getTranslations('products');
 
   const raw = await getMachine(slug);
   if (!raw) notFound();
@@ -146,25 +148,24 @@ export default async function ProductPage({
     { name: p.name, url: `${SITE}/${locale}/products/${slug}` },
   ];
   const videoLd = videoObjectSchemas(p.videos, p.videoMeta);
+  const productLd = productSchema({
+    name: p.name,
+    description: p.summary,
+    image: p.image,
+    monthlyPrice: p.monthlyPrice,
+    slug,
+    locale,
+    category: localizedCategoryLabel(p.category, locale),
+  });
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(
-            productSchema({
-              name: p.name,
-              description: p.summary,
-              image: p.image,
-              monthlyPrice: p.monthlyPrice,
-              slug,
-              locale,
-              category: localizedCategoryLabel(p.category, locale),
-            }),
-          ),
-        }}
-      />
+      {productLd && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(productLd) }}
+        />
+      )}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema(trail)) }}
@@ -292,7 +293,7 @@ export default async function ProductPage({
                 </div>
                 <div className="font-display text-5xl text-[color:var(--color-signal)] split-flap">
                   {formatRM(p.monthlyPrice)}
-                  <span className="text-base text-[color:var(--color-steel)]">/mo</span>
+                  <span className="text-base text-[color:var(--color-steel)]">{tp('perMonth')}</span>
                 </div>
               </>
             ) : (

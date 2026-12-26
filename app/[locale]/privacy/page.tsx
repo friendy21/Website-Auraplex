@@ -19,6 +19,8 @@ export async function generateMetadata({
     description: meta.description,
     path: `/${locale}/privacy`,
     locale: ogLocale(locale),
+    // The body is English on every locale (only a notice is translated).
+    englishOnly: true,
   });
 }
 

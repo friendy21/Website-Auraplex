@@ -3,7 +3,7 @@ import { setRequestLocale, getTranslations } from 'next-intl/server';
 import { Reveal } from '@/components/motion/reveal';
 import { InternshipForm } from '@/components/forms/internship-form';
 import { InternshipBackdrop } from '@/components/sections/internship-backdrop';
-import { buildMetadata, breadcrumbSchema, SITE, localizedMeta, ogLocale } from '@/lib/seo';
+import { buildMetadata, breadcrumbSchema, crumbLabels, SITE, localizedMeta, ogLocale } from '@/lib/seo';
 
 export async function generateMetadata({
   params,
@@ -43,6 +43,7 @@ export default async function InternshipPage({
   const t = await getTranslations('pages.internship');
   const tCareers = await getTranslations('pages.careers');
   const tCommon = await getTranslations('common');
+  const tNav = await getTranslations('nav');
 
   const disciplines = tCommon.raw('disciplines') as {
     role: string;
@@ -56,8 +57,8 @@ export default async function InternshipPage({
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(
             breadcrumbSchema([
-              { name: 'Home', url: `${SITE}/${locale}` },
-              { name: 'Internship', url: `${SITE}/${locale}/internship` },
+              { name: crumbLabels(locale).home, url: `${SITE}/${locale}` },
+              { name: tNav('internship'), url: `${SITE}/${locale}/internship` },
             ]),
           ),
         }}

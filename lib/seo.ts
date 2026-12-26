@@ -242,6 +242,12 @@ export function buildMetadata(opts: {
   noindex?: boolean;
   /** News and guides: dates for the share card (og:type article). */
   article?: { publishedTime: string; modifiedTime?: string };
+  /**
+   * The body exists only in English (privacy, terms): every locale's canonical
+   * is the English page and no hreflang siblings are announced, so the ms/zh
+   * copies don't count as Malay or Chinese duplicates.
+   */
+  englishOnly?: boolean;
 }): Metadata {
   const path = opts.path ?? '';
   const url = `${SITE}${path}`;
@@ -273,15 +279,17 @@ export function buildMetadata(opts: {
       'geo.region': 'MY-10',
       'geo.placename': 'Seri Kembangan, Selangor, Malaysia',
     },
-    alternates: {
-      canonical: url,
-      languages: {
-        'en-MY': `${SITE}/en${bare}`,
-        'ms-MY': `${SITE}/ms${bare}`,
-        'zh-MY': `${SITE}/zh${bare}`,
-        'x-default': `${SITE}/en${bare}`,
-      },
-    },
+    alternates: opts.englishOnly
+      ? { canonical: `${SITE}/en${bare}` }
+      : {
+          canonical: url,
+          languages: {
+            'en-MY': `${SITE}/en${bare}`,
+            'ms-MY': `${SITE}/ms${bare}`,
+            'zh-MY': `${SITE}/zh${bare}`,
+            'x-default': `${SITE}/en${bare}`,
+          },
+        },
     openGraph: {
       ...(opts.article ? { type: 'article' as const, ...opts.article } : { type: 'website' as const }),
       url,
@@ -289,6 +297,7 @@ export function buildMetadata(opts: {
       description: opts.description,
       siteName: 'Auraplex',
       locale: opts.locale ?? 'en_MY',
+      alternateLocale: ['en_MY', 'ms_MY', 'zh_MY'].filter((l) => l !== (opts.locale ?? 'en_MY')),
       images: [shareImage],
     },
     twitter: {
@@ -447,10 +456,12 @@ export function productSchema(p: {
     brand: { '@type': 'Brand', name: 'Auraplex' },
   };
 
-  // Only emit an Offer when a real published price exists. Auraplex sells on
-  // "quote on request", so most machines have no price — emitting price: 0 +
-  // InStock produced invalid, misleading Product markup.
-  if (p.monthlyPrice != null && p.monthlyPrice > 0) {
+  // Google treats a Product without offers, review or aggregateRating as an
+  // invalid item, and Auraplex sells on "quote on request". So the Product
+  // entity is only emitted when a real published price exists; the page keeps
+  // its BreadcrumbList and VideoObject markup either way.
+  if (p.monthlyPrice == null || p.monthlyPrice <= 0) return null;
+  {
     schema.offers = {
       '@type': 'Offer',
       url,

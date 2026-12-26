@@ -24,5 +24,13 @@ export function formatNumber(n: number): string {
 // through whatsappLink(); the contact page also lists each salesperson.
 export const WHATSAPP_NUMBER = '60126675762';
 export function whatsappLink(message: string): string {
-  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+  // A lone surrogate (half an emoji) makes encodeURIComponent throw, and this
+  // runs during render: drop any before encoding.
+  const safe = message.replace(/[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/g, '');
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(safe)}`;
+}
+
+/** The first `max` characters, counted by code point so an emoji is never cut in half. */
+export function cutText(text: string, max: number): string {
+  return [...text].slice(0, max).join('');
 }

@@ -15,7 +15,7 @@
  * documents is lib/knowledge-build.ts, which has no framework dependencies so
  * scripts and tests can run the very same code.
  */
-import { cacheLife, cacheTag } from 'next/cache';
+import { cacheTag } from 'next/cache';
 import { localizeMachine, localizedCategoryLabel } from '@/lib/catalog-i18n';
 import { localizeNewsPost, localizedNewsCategory } from '@/lib/news-i18n';
 import { localizeGuide } from '@/lib/guides';
@@ -51,7 +51,11 @@ const MESSAGES = {
 export async function getKnowledge(locale: KnowledgeLocale): Promise<KnowledgeDoc[]> {
   'use cache';
   cacheTag('cms', 'machines', 'guides', 'news', 'settings');
-  cacheLife('hours');
+  // No explicit cacheLife on purpose: an explicit outer lifetime overrides the
+  // inner ones, so when a loader falls back to built-in content (CMS down) and
+  // asks for 'minutes', chat and search would keep that fallback for an hour.
+  // Without it this uses the default profile (15 min), shortened by any
+  // shorter inner lifetime. CMS edits still revalidate it through the tags.
 
   const [machines, guides, news, business, messages] = await Promise.all([
     getMachines(),

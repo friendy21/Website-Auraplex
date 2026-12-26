@@ -1032,6 +1032,11 @@ html.cursor-custom body { cursor: none; }
     transform: translateX(-50%);
   }
 }
+/* MotionPause (components/motion/motion-pause.tsx): the visitor pressed Pause. */
+[data-motion-paused] * {
+  animation-play-state: paused !important;
+}
+
 .ax-ticker-track {
   display: inline-flex;
   align-items: center;

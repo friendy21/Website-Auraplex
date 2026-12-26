@@ -70,9 +70,15 @@ export function telHref(display: string): string {
   return `tel:+${international ? digits : `60${digits.replace(/^0/, '')}`}`;
 }
 
-/** schema.org telephone: international form; local 1-700 numbers get +60. */
+/**
+ * schema.org telephone: international form for ordinary numbers. 1-300, 1-700
+ * and 1-800 numbers keep their local form, as in telHref: +60-1700… reads as a
+ * 017 mobile number.
+ */
 export function intlPhone(display: string): string {
-  return display.startsWith('+') ? display : `+60-${display}`;
+  if (display.startsWith('+')) return display;
+  if (/^1[378]00/.test(display.replace(/\D/g, ''))) return display;
+  return `+60-${display.replace(/^0/, '')}`;
 }
 
 export function oneLineAddress(b: BusinessDetails): string {

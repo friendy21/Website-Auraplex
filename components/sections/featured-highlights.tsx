@@ -1,3 +1,5 @@
+import { MotionPause } from '@/components/motion/motion-pause';
+
 type Props = {
   /** Words shown in the infinite running ticker. */
   tickerWords: string[];
@@ -17,6 +19,7 @@ export function FeaturedHighlights({ tickerWords }: Props) {
 
   return (
     <section className="border-y border-[color:var(--color-neutral-700)] bg-[color:var(--color-ink)]">
+      <MotionPause>
       <div className="overflow-hidden whitespace-nowrap">
         <div className="ax-ticker-track py-3">
           {words.map((w, i) => (
@@ -30,6 +33,7 @@ export function FeaturedHighlights({ tickerWords }: Props) {
           ))}
         </div>
       </div>
+      </MotionPause>
     </section>
   );
 }

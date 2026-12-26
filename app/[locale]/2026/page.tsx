@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { MotionPause } from '@/components/motion/motion-pause';
 import { Link } from '@/lib/navigation';
 import { setRequestLocale, getTranslations } from 'next-intl/server';
 import { Reveal } from '@/components/motion/reveal';
@@ -144,6 +145,7 @@ export default async function YearInReviewPage({
             {t('industriesLabel')}
           </span>
         </div>
+        <MotionPause>
         <div
           className="relative group"
           style={{
@@ -167,6 +169,7 @@ export default async function YearInReviewPage({
             ))}
           </div>
         </div>
+        </MotionPause>
       </section>
 
       {/* ────── FEATURED MACHINES ────── */}
@@ -197,8 +200,6 @@ export default async function YearInReviewPage({
                   src={hero.image}
                   alt={hero.name}
                   fill
-                  priority
-                  fetchPriority="high"
                   sizes="100vw"
                   className="object-contain p-20 transition-transform duration-700 group-hover:scale-[1.03]"
                 />

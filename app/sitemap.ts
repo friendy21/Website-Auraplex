@@ -98,12 +98,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   for (const locale of locales) {
     for (const route of staticRoutes) {
+      // Privacy and terms are English on every locale; the ms/zh copies
+      // canonicalise to /en, so only the English page is listed.
+      const englishOnly = route === '/privacy' || route === '/terms';
+      if (englishOnly && locale !== 'en') continue;
       urls.push({
         url: `${SITE}/${locale}${route}`,
         lastModified: CONTENT_UPDATED,
         changeFrequency: 'monthly',
         priority: PRIORITY[route] ?? 0.6,
-        alternates: alternates(route),
+        ...(englishOnly ? {} : { alternates: alternates(route) }),
         ...(route === '/about' ? { videos: videoEntries([ABOUT_BUILD_VIDEO_URL]) } : {}),
       });
     }

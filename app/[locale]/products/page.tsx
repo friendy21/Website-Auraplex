@@ -8,7 +8,7 @@ import { FeaturedHighlights } from '@/components/sections/featured-highlights';
 import { ApplicationBrowse } from '@/components/sections/application-browse';
 import { MachineAccordion } from '@/components/sections/machine-accordion';
 import { PageHud } from '@/components/layout/page-hud';
-import { buildMetadata, breadcrumbSchema, SITE, localizedMeta, ogLocale } from '@/lib/seo';
+import { buildMetadata, breadcrumbSchema, crumbLabels, SITE, localizedMeta, ogLocale } from '@/lib/seo';
 import { machineTags, type Category, type Machine } from '@/lib/catalog';
 import { getCategoryCounts, getFeaturedMachines, getMachines } from '@/lib/content/machines';
 import { localizeMachine, localizeMachines, localizedCategoryLabel, localizedMachineTag } from '@/lib/catalog-i18n';
@@ -67,7 +67,7 @@ export default async function ProductsPage({
   const itemListSchema = {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
-    name: 'Auraplex machine catalogue',
+    name: locale === 'ms' ? 'Katalog mesin Auraplex' : locale === 'zh' ? 'Auraplex 机器目录' : 'Auraplex machine catalogue',
     numberOfItems: localizedAll.length,
     itemListElement: localizedAll.map((m, i) => ({
       '@type': 'ListItem',
@@ -122,9 +122,9 @@ export default async function ProductsPage({
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(
             breadcrumbSchema([
-              { name: 'Home', url: `${SITE}/${locale}` },
+              { name: crumbLabels(locale).home, url: `${SITE}/${locale}` },
               {
-                name: 'Products',
+                name: crumbLabels(locale).products,
                 url: `${SITE}/${locale}/products`,
               },
             ]),

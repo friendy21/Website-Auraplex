@@ -9,7 +9,7 @@ import type { RichInline, RichText as RichTextDoc } from '@/lib/content/rich-tex
  * styles. Links to our own pages are written without a language in the admin
  * (/products/…) and get the current one here.
  */
-function href(raw: string, locale: string): string {
+export function href(raw: string, locale: string): string {
   if (raw.startsWith('/') && !/^\/(en|ms|zh)(\/|$)/.test(raw)) return `/${locale}${raw}`;
   return raw;
 }

@@ -1,7 +1,7 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { whatsappLink } from '@/lib/utils';
+import { cutText, whatsappLink } from '@/lib/utils';
 
 /** The WhatsApp logo (Simple Icons, CC0) — lucide has no brand icons. */
 export function WhatsAppGlyph({ className }: { className?: string }) {
@@ -33,7 +33,7 @@ export function WhatsAppCta({
   const message = machine
     ? t('whatsappMessageMachine', { machine })
     : question
-      ? t('whatsappMessage', { question: question.trim().slice(0, 240) })
+      ? t('whatsappMessage', { question: cutText(question.trim(), 240) })
       : t('whatsappMessageGeneric');
   return (
     <a

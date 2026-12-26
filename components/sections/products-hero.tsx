@@ -70,7 +70,10 @@ export function ProductsHero({ eyebrow, title, subtitle, imageSrc, imageAlt }: P
             src={imageSrc}
             alt={imageAlt}
             fill
-            sizes="600px"
+            // Only shown from lg up (the wrapper is hidden below), but the
+            // preload runs everywhere: "1px" below lg makes phones fetch the
+            // smallest variant instead of the 1920w file.
+            sizes="(min-width: 1024px) 600px, 1px"
             priority
             fetchPriority="high"
             className="object-contain p-10 [filter:drop-shadow(0_28px_50px_color-mix(in_oklab,var(--color-signal)_22%,transparent))]"

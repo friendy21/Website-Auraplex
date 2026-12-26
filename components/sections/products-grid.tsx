@@ -131,7 +131,9 @@ export function ProductsGrid({
   const sorted = sortMachines(filtered, sort);
 
   return (
-    <>
+    // One wrapper around the controls, counter and grid, so the sticky bar
+    // lets go at the end of the grid instead of covering the rest of <main>.
+    <div>
       {/* ── CONTROLS BAR ── */}
       <section className="md:sticky md:top-14 z-30 bg-[color:var(--color-ink)]/90 backdrop-blur-xl border-b border-[color:var(--color-neutral-700)]">
         <div className="mx-auto max-w-[1600px] px-6 lg:px-12 py-4 flex items-center justify-between gap-6 flex-wrap">
@@ -194,7 +196,8 @@ export function ProductsGrid({
 
       {/* ── RESULT COUNTER ── */}
       <section className="mx-auto max-w-[1600px] px-6 lg:px-12 pt-8 pb-4 flex items-end justify-between flex-wrap gap-3">
-        <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-[color:var(--color-steel)]">
+        {/* Announced when the filter changes the count. */}
+        <div role="status" className="font-mono text-[11px] uppercase tracking-[0.3em] text-[color:var(--color-steel)]">
           {t.showing?.replace('{n}', String(sorted.length))}
           {category && t.ofTotal?.replace('{total}', String(machines.length))}
           {category && (
@@ -238,7 +241,7 @@ export function ProductsGrid({
           />
         )}
       </section>
-    </>
+    </div>
   );
 }
 

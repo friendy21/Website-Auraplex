@@ -12,7 +12,7 @@ import { Button } from '@/components/primitives/button';
 import { WhatsAppGlyph } from '@/components/forms/whatsapp-cta';
 import { ChatText } from '@/components/forms/chat-text';
 import { finderStrings, type FinderStrings } from '@/components/forms/machine-finder-chat-strings';
-import { whatsappLink } from '@/lib/utils';
+import { cutText, whatsappLink } from '@/lib/utils';
 
 type Msg = {
   role: 'user' | 'assistant';
@@ -202,6 +202,10 @@ export function MachineFinderChat({ machines }: { machines: FinderMachine[] }) {
         ? (machines.find((m) => m.slug === result.recommendation?.recommendedSlug) ?? null)
         : null;
       setMessages([...history, { role: 'assistant', content: replyText, lang: result.lang, machine: machine?.name }]);
+
+      // The latest answer says nothing in the catalogue fits: an earlier
+      // recommendation card under it would contradict that.
+      if (result.noMatch && !machine) setRecommendation(null);
 
       if (machine && result.recommendation) {
         setRecommendation({
@@ -403,12 +407,14 @@ export function MachineFinderChat({ machines }: { machines: FinderMachine[] }) {
 
 /** What the visitor has asked for so far, as one line (for the WhatsApp message). */
 function requirements(messages: Msg[]): string {
-  return messages
-    .filter((m) => m.role === 'user')
-    .map((m) => m.content.trim())
-    .filter(Boolean)
-    .join('; ')
-    .slice(0, 300);
+  return cutText(
+    messages
+      .filter((m) => m.role === 'user')
+      .map((m) => m.content.trim())
+      .filter(Boolean)
+      .join('; '),
+    300,
+  );
 }
 
 /** "Talk to our team on WhatsApp", with the visitor's requirements (and the machine shown) in the message. */

@@ -10,7 +10,7 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "test": "tsx --test tests/landing-pages.test.ts tests/lead-actions.test.ts",
+    "test": "tsx --test tests/landing-pages.test.ts tests/lead-actions.test.ts tests/catalog-images.test.ts",
     "test:e2e": "node --test \"tests/e2e/*.test.mjs\"",
     "email": "email dev --dir ./emails",
     "pagefind": "node scripts/build-search.mjs",

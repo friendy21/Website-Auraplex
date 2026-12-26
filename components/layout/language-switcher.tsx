@@ -1,8 +1,8 @@
 'use client';
 
-import { useEffect, useRef, type RefObject } from 'react';
+import { useEffect, useRef, type MouseEvent, type RefObject } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
-import { usePathname, useRouter } from '@/lib/navigation';
+import { getPathname, usePathname, useRouter } from '@/lib/navigation';
 import { locales, type Locale } from '@/lib/i18n';
 import { cn } from '@/lib/utils';
 
@@ -37,7 +37,7 @@ export function LanguageSwitcher({
   // and persists the choice (NEXT_LOCALE cookie) so it survives page changes.
   const pathname = usePathname();
   const router = useRouter();
-  const activeRef = useRef<HTMLButtonElement>(null);
+  const activeRef = useRef<HTMLAnchorElement>(null);
 
   useEffect(() => {
     if (switchedTo !== locale) return;
@@ -48,7 +48,10 @@ export function LanguageSwitcher({
     if (target && document.activeElement === target) rememberSwitch(null);
   }, [locale, focusRef]);
 
-  function switchTo(next: Locale) {
+  function switchTo(e: MouseEvent<HTMLAnchorElement>, next: Locale) {
+    // Let a new-tab / new-window click follow the link.
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
     if (next === locale) return;
     rememberSwitch(next);
     onSwitch?.();
@@ -64,16 +67,20 @@ export function LanguageSwitcher({
       role="group"
       aria-label={t('language')}
     >
+      {/* Real links (the same page in each language), so crawlers can follow
+          them as well as the hreflang tags; a plain click still switches in
+          place, keeping the query, hash and focus. */}
       {locales.map((l) => (
-        <button
+        <a
           key={l}
           ref={l === locale ? activeRef : undefined}
-          type="button"
-          onClick={() => switchTo(l)}
+          href={getPathname({ href: pathname, locale: l })}
+          hrefLang={l}
+          onClick={(e) => switchTo(e, l)}
           lang={l}
           aria-current={l === locale ? 'true' : undefined}
           className={cn(
-            'min-h-11 min-w-11 xl:pointer-fine:min-w-9 uppercase tracking-wider transition-colors',
+            'inline-flex min-h-11 min-w-11 items-center justify-center xl:pointer-fine:min-w-9 uppercase tracking-wider transition-colors',
             l === locale ? 'text-[color:var(--color-signal)]' : 'text-[color:var(--color-steel)] hover:text-[color:var(--color-paper)]',
           )}
         >
@@ -81,7 +88,7 @@ export function LanguageSwitcher({
               name hid the visible "EN"/"BM" from voice-control users. */}
           {LABEL[l]}
           <span className="sr-only"> {FULL_NAME[l]}</span>
-        </button>
+        </a>
       ))}
     </div>
   );

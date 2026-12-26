@@ -9,7 +9,7 @@ import { getMachinesWithCover } from '@/lib/content/machines';
 import { localizeMachines } from '@/lib/catalog-i18n';
 import { Button } from '@/components/primitives/button';
 import { Magnetic } from '@/components/motion/magnetic';
-import { buildMetadata, breadcrumbSchema, SITE, localizedMeta, ogLocale } from '@/lib/seo';
+import { buildMetadata, breadcrumbSchema, crumbLabels, SITE, localizedMeta, ogLocale } from '@/lib/seo';
 import { whatsappLink } from '@/lib/utils';
 
 export async function generateMetadata({
@@ -57,6 +57,7 @@ export default async function ServicesPage({
   const t = await getTranslations('pages.services');
   const SERVICES = t.raw('items') as ServiceItem[];
   const PROCESS = t.raw('process.steps') as ProcessStep[];
+  const tNav = await getTranslations('nav');
 
   return (
     <>
@@ -66,8 +67,8 @@ export default async function ServicesPage({
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(
             breadcrumbSchema([
-              { name: 'Home', url: `${SITE}/${locale}` },
-              { name: 'Services', url: `${SITE}/${locale}/services` },
+              { name: crumbLabels(locale).home, url: `${SITE}/${locale}` },
+              { name: tNav('services'), url: `${SITE}/${locale}/services` },
             ]),
           ),
         }}

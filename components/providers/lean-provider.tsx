@@ -28,8 +28,10 @@ export function LeanProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (typeof window === 'undefined') return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    // Nothing to drive if no surface opted in.
-    if (!document.querySelector('.lean')) return;
+    // No "is there a .lean surface?" early exit: this provider lives in the
+    // persistent layout, so a visitor who lands elsewhere and then opens the
+    // home page client-side would never get the effect. setSkew re-queries
+    // .lean each frame, which costs nothing on pages without one.
 
     // Write the variable on the .lean surfaces themselves, not on <html>:
     // a custom property changed on the root invalidates style for every

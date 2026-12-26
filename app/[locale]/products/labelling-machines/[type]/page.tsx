@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { notFoundMetadata } from '@/lib/not-found-metadata';
 import { Fragment, type ReactNode } from 'react';
 import { notFound } from 'next/navigation';
 import { setRequestLocale } from 'next-intl/server';
@@ -47,7 +48,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Params }) {
   const { locale, type } = await params;
   const page = getLandingPage(type, locale);
-  if (!page) return {};
+  if (!page) return notFoundMetadata(locale);
   return buildMetadata({
     title: page.metaTitle,
     description: page.metaDescription,

@@ -161,7 +161,7 @@ Verified on 2026-10-21:
 - `npm run typecheck`: passed.
 - `node node_modules/eslint/bin/eslint.js .` (the project's lint command): passed with no warnings.
 - `npm run build`: passed; 275 static pages generated. The prebuild correctly reused the committed generated catalogue because its external manifests are absent. Pagefind completed, indexing 235 pages; it reported skipped route-template HTML and unsupported Chinese/Malay stemming.
-- `npx tsx --test tests/product-image-round1.test.ts`: 4/4 passed. Covers every product's before/after state, preservation of all non-image fields, all 35 human-reviewed removals, exact duplicate bytes, cover suitability, image paths and gallery ordering.
+- `npx tsx --test tests/product-image-round1.test.ts`: 4/4 passed at the time. That test was later replaced by `tests/catalog-images.test.ts`, which keeps the invariants that still apply. Covers every product's before/after state, preservation of all non-image fields, all 35 human-reviewed removals, exact duplicate bytes, cover suitability, image paths and gallery ordering.
 - Local production preview: 30 product pages checked (all 10 changed products in en/ms/zh). Every response had the exact expected gallery payload and cover metadata. All 44 distinct retained image URLs returned an image successfully.
 - All 80 distinct original/resulting image files for affected products decoded successfully.
 - `git diff --check`: passed. Generated catalogue, image assets, import script, classification data, deployment workflow and Admin Upload files have no diff from upstream main.

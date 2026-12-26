@@ -23,8 +23,13 @@ import { whatsappLink } from '@/lib/utils';
 export function CloserSection() {
   const t = useTranslations('home.ctaFooter');
 
-  // Split translated title into tokens for the clip-wipe stagger.
-  const words = t('title').split(/\s+/).filter(Boolean);
+  // Split translated title into tokens for the clip-wipe stagger. Chinese has
+  // no spaces, so its title would be one unbreakable token that overflows a
+  // phone (and is clipped by the overflow-hidden stage): split it per
+  // character instead, with no spaces between.
+  const title = t('title');
+  const cjk = /[\u3000-\u9fff\uff00-\uffef]/.test(title);
+  const words = cjk ? [...title.replace(/\s+/g, '')] : title.split(/\s+/).filter(Boolean);
 
   return (
     <section className="closer-stage relative bg-[color:var(--color-ink)]">
@@ -64,7 +69,8 @@ export function CloserSection() {
               className="c-word inline-block whitespace-pre"
               style={{ '--i': Math.min(i, 6) } as CSSProperties}
             >
-              {w}{' '}
+              {w}
+              {cjk ? '' : ' '}
             </span>
           ))}
         </h2>

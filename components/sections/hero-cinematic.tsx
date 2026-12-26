@@ -72,10 +72,10 @@ export function HeroCinematic() {
             (ssr:false) so YouTube's ~100KB IFrame API never touches the LCP
             path, and self-hiding: if the embed is blocked (bot wall, region
             lock, embed disabled) it fades to 0 and the tunnel carries the hero.
-            HERO_VIDEO_ID lives here so it is trivial to swap — keep the `title`
-            describing whatever that ID actually is, it is the accessible name
-            for the background video. */}
-        <YoutubeHeroBgLazy id={HERO_VIDEO_ID} title="Auraplex company introduction" />
+            HERO_VIDEO_ID lives here so it is trivial to swap — keep
+            home.heroVideoTitle (all three message files) describing whatever
+            that ID actually is, it is the accessible name for the video. */}
+        <YoutubeHeroBgLazy id={HERO_VIDEO_ID} title={t('heroVideoTitle')} />
         {/* Records the visitor's first interaction from the first HTML byte —
             the video component only mounts after hydration, which on a slow
             connection is long after people start moving the mouse. */}

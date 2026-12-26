@@ -331,7 +331,7 @@ export async function lookupRelated(
   const timer = setTimeout(() => ctrl.abort(), timeoutMs);
   try {
     const res = await fetchImpl(
-      `/api/site-search?q=${encodeURIComponent(question.slice(0, 300))}&locale=${encodeURIComponent(locale)}`,
+      `/api/site-search?q=${encodeURIComponent([...question].slice(0, 300).join(''))}&locale=${encodeURIComponent(locale)}`,
       { signal: ctrl.signal },
     );
     if (!res.ok) return [];

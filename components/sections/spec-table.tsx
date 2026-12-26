@@ -41,13 +41,16 @@ export function SpecTable({ specs }: Props) {
               className={i % 2 ? 'bg-[color:var(--color-neutral-800)]' : ''}
               style={{ '--i': i } as CSSProperties}
             >
-              {/* Draw-in left border */}
-              <td className="relative py-3 px-4 w-1">
-                <div className="spec-rule absolute left-0 top-2 bottom-2 w-px bg-[color:var(--color-signal)] origin-top" />
-              </td>
-              <td className="py-3 px-4 text-[color:var(--color-steel)] uppercase text-[11px] tracking-widest w-1/3">
+              {/* Row header, so a screen reader reads "label, value" (an
+                  empty first cell made it announce "blank" on every row).
+                  The draw-in left border lives inside it. */}
+              <th
+                scope="row"
+                className="relative py-3 pl-8 pr-4 text-left font-normal text-[color:var(--color-steel)] uppercase text-[11px] tracking-widest w-1/3"
+              >
+                <span aria-hidden="true" className="spec-rule absolute left-0 top-2 bottom-2 w-px bg-[color:var(--color-signal)] origin-top" />
                 <span className="spec-cell">{s.label}</span>
-              </td>
+              </th>
               <td className="py-3 px-4">
                 <span className="spec-cell spec-cell-late">
                   {s.value}

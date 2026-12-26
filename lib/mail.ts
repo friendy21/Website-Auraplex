@@ -29,7 +29,13 @@ export async function sendMail(message: {
   replyTo?: string;
 }): Promise<void> {
   client ??= new Resend(process.env.RESEND_API_KEY);
-  const { error } = await client.emails.send({ from: MAIL_FROM, ...message });
+  // The SDK's fetch has no timeout of its own (Node waits up to 5 minutes), so
+  // a stalled Resend would leave the visitor on "Sending…". 10 s, then the
+  // form's "send failed" path, which offers WhatsApp instead.
+  const { error } = await client.emails.send(
+    { from: MAIL_FROM, ...message },
+    { signal: AbortSignal.timeout(10_000) },
+  );
   if (error) {
     console.error(`[mail] send failed (${error.name}): ${error.message}`);
     throw new Error(error.message);

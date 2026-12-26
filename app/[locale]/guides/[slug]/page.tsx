@@ -1,7 +1,8 @@
 import Image from 'next/image';
+import { notFoundMetadata } from '@/lib/not-found-metadata';
 import type { ReactNode } from 'react';
 import { notFound } from 'next/navigation';
-import { setRequestLocale } from 'next-intl/server';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { PlainLink as Link } from '@/lib/navigation';
 import { Reveal } from '@/components/motion/reveal';
 import { Button } from '@/components/primitives/button';
@@ -37,14 +38,7 @@ export async function generateMetadata({
 }) {
   const { locale, slug } = await params;
   const raw = await getGuide(slug);
-  if (!raw) {
-    return buildMetadata({
-      title: 'Guides — Auraplex',
-      description: 'Guide not found.',
-      path: `/${locale}/guides`,
-      noindex: true,
-    });
-  }
+  if (!raw) return notFoundMetadata(locale);
   const g = localizeGuide(raw, locale);
   return buildMetadata({
     title: g.metaTitle,
@@ -111,6 +105,7 @@ export default async function GuidePage({
   const g = localizeGuide(raw, locale);
   const ui = GUIDE_UI[guideLocale(locale)];
   const crumbs = crumbLabels(locale);
+  const tc = await getTranslations('common');
 
   const machines = (await Promise.all(g.machines.map((s) => getMachine(s))))
     .filter((m): m is Machine => Boolean(m))
@@ -158,7 +153,7 @@ export default async function GuidePage({
 
       <article className="mx-auto max-w-3xl px-6 lg:px-12 pt-32 md:pt-40 pb-16">
         <nav
-          aria-label="Breadcrumb"
+          aria-label={tc('breadcrumbAria')}
           className="font-mono text-[11px] uppercase tracking-[0.2em] text-[color:var(--color-steel)] mb-6"
         >
           <ol className="flex flex-wrap items-center gap-2">

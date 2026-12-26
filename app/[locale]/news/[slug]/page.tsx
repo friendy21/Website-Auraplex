@@ -1,4 +1,6 @@
 import Image from 'next/image';
+import { href as localHref } from '@/components/content/rich-text';
+import { notFoundMetadata } from '@/lib/not-found-metadata';
 import { PlainLink as Link } from '@/lib/navigation';
 import { notFound } from 'next/navigation';
 import { setRequestLocale, getTranslations } from 'next-intl/server';
@@ -20,14 +22,7 @@ export async function generateMetadata({
 }) {
   const { locale, slug } = await params;
   const raw = await getNewsPost(slug);
-  if (!raw) {
-    return buildMetadata({
-      title: 'News — Auraplex',
-      description: 'Article not found.',
-      path: `/${locale}/news`,
-      noindex: true,
-    });
-  }
+  if (!raw) return notFoundMetadata(locale);
   const post = localizeNewsPost(raw, locale);
   return buildMetadata({
     title: articleTitle(post.title),
@@ -167,7 +162,7 @@ export default async function NewsArticlePage({
           <Reveal variant="up" delay={400}>
             <div className="mt-16 pt-12 border-t border-[color:var(--color-neutral-700)]">
               <Button asChild size="lg">
-                <Link href={`/${locale}${post.ctaHref}`}>
+                <Link href={localHref(post.ctaHref, locale)}>
                   {post.ctaLabel} →
                 </Link>
               </Button>

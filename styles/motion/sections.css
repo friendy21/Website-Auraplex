@@ -103,6 +103,22 @@
    block. Depth is scale + veil ONLY: the 3D rotateX tilt this section used to
    have reordered sibling paint inside the 3D context and let a covered card's
    title bleed through the card covering it. */
+/* SHORT SCREENS (landscape phones, small phones): each card sticks a little
+   lower than the last, so on a short viewport a card's lower part sits below
+   the fold and the next card slides over it before it is ever seen. Below
+   700px of height the steps are a plain list: no sticking, no recede. The
+   !important beats the inline `top` on each <li>. */
+@media (max-height: 699px) {
+  .steps-deck > li {
+    position: relative !important;
+    top: auto !important;
+  }
+  .steps-card,
+  .steps-dim {
+    animation: none !important;
+  }
+}
+
 @keyframes steps-recede {
   from { transform: scale(1); }
   to   { transform: scale(var(--step-scale, 1)); }

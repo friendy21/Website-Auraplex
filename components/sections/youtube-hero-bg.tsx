@@ -345,6 +345,9 @@ export function YoutubeHeroBg({
       ref={mountRef}
       className="absolute inset-0 overflow-hidden pointer-events-none transition-opacity duration-700"
       aria-hidden="true"
+      // Decorative and hidden from screen readers: keep the injected iframe
+      // out of the Tab order too.
+      inert
       data-yt-status={status}
       style={{ opacity: status === 'playing' ? 1 : 0 }}
       title={title}
