@@ -55,6 +55,13 @@ export type NewsPost = {
   >;
   /** ISO time of the last edit in the admin (sitemap lastmod). */
   updatedAt?: string;
+  /**
+   * Set by localizeNewsPost on a ms/zh page: which shown fields are the
+   * English text because the translation was left empty. Those render with
+   * lang="en", so a screen reader doesn't read English in a Malay or Chinese
+   * voice.
+   */
+  englishFallback?: { title?: boolean; summary?: boolean; body?: boolean };
 };
 
 export const NEWS: NewsPost[] = [

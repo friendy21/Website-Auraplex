@@ -477,7 +477,6 @@
   },
   "footer": {
     "made": "马来西亚制造。",
-    "address": "Auraplex SDN BHD · No 5, Jalan BS9/7B, Taman Bukit Serdang, Seksyen 9, 43300 Seri Kembangan, Selangor, Malaysia",
     "follow": "关注我们",
     "allMachines": "所有机型",
     "privacy": "隐私",
@@ -717,7 +716,6 @@
         "eyebrow": "欢迎来访",
         "h2": "预约参观工厂。",
         "body": "要了解 Auraplex 的机器，最快的方式就是看着它被制造出来。由我们的首席工程师带您走一趟车间。带上样品容器，我们会用最接近的机型当场为您试贴。",
-        "address": "Auraplex SDN BHD · No 5, Jalan BS9/7B, Taman Bukit Serdang, Seksyen 9, 43300 Seri Kembangan, Selangor, Malaysia",
         "book": "预约参观",
         "whatsapp": "WhatsApp",
         "whatsappMsg": "您好，我想预约工厂参观。"
@@ -1067,8 +1065,8 @@
   "faqChat": {
     "title": "Auraplex 客户支持",
     "subtitle": "咨询我们的产品",
-    "welcome": "你好！我是 Auraplex AI 助手。欢迎询问我们的贴标机、包装机、3D 打印机或服务 —— 我会根据本网站的内容为您解答。如需报价或有紧急事项，我们的团队在 WhatsApp 上随时联系。",
-    "placeholder": "输入您的问题...",
+    "welcome": "您好！我是 Auraplex AI 助手。欢迎询问我们的贴标机、包装机、3D 打印机或服务 —— 我会根据本网站的内容为您解答。如需报价或有紧急事项，可随时通过 WhatsApp 联系我们的团队。",
+    "placeholder": "输入您的问题…",
     "send": "发送",
     "openAria": "打开 Auraplex AI 助手",
     "closeAria": "关闭 AI 助手",
@@ -1165,8 +1163,7 @@
       "body": "把产品与标签的照片发给我们，或携带样品到我们史里肯邦安的工厂。我们为您推荐机型，并现场演示。",
       "quote": "获取报价",
       "whatsapp": "WhatsApp",
-      "whatsappMsg": "您好 Auraplex，我想了解贴标机。",
-      "nap": "Auraplex SDN BHD · No 5, Jalan BS9/7B, Taman Bukit Serdang, Seksyen 9, 43300 Seri Kembangan, Selangor · 1700-82-6502 · +60-3-8940-7709"
+      "whatsappMsg": "您好 Auraplex，我想了解贴标机。"
     }
   },
   "legal": {

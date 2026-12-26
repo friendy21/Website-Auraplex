@@ -1128,7 +1128,7 @@ const MS: LandingLocaleText = {
       faq: [
         {
           q: 'Apakah beza mesin pelabel atas dengan mesin pelabel rata?',
-          a: 'Hampir tiada. Kedua-duanya menampal label pada permukaan rata yang menghadap ke atas, dan pembekal menggunakan dua nama ini untuk mesin label yang sama jenis. Dalam rangkaian kami, Mesin Pelabel Atas ditujukan untuk kotak dan karton, manakala Mesin Pelabel Rata meliputi lebih banyak jenis produk, termasuk penutup, pek dan dulang.',
+          a: 'Hampir tiada. Kedua-duanya menampal label pada permukaan rata yang menghadap ke atas, dan pembekal menggunakan dua nama ini untuk mesin pelabel yang sama jenis. Dalam rangkaian kami, Mesin Pelabel Atas ditujukan untuk kotak dan karton, manakala Mesin Pelabel Rata meliputi lebih banyak jenis produk, termasuk penutup, pek dan dulang.',
         },
         {
           q: 'Bolehkah pek dilabel tanpa berkedut?',
@@ -1244,7 +1244,7 @@ const MS: LandingLocaleText = {
         },
         {
           q: 'Bolehkah mesin dua sisi melabel botol bulat juga?',
-          a: 'Boleh, jika mesin label itu disediakan untuk botol bulat, tetapi mesin balut keliling biasanya lebih sesuai. Jika anda ada botol bulat dan bekas bersisi rata, lihat Mesin Pelabel Balut Keliling & Sisi 2 dalam 1 kami.',
+          a: 'Boleh, jika mesin pelabel itu disediakan untuk botol bulat, tetapi mesin balut keliling biasanya lebih sesuai. Jika anda ada botol bulat dan bekas bersisi rata, lihat Mesin Pelabel Balut Keliling & Sisi 2 dalam 1 kami.',
         },
         {
           q: 'Botol saya tidak simetri. Masih boleh dilabel?',
@@ -1276,7 +1276,7 @@ const MS: LandingLocaleText = {
           body: [
             {
               type: 'p',
-              text: 'Jika label anda tidak pernah berubah, beli label siap cetak dan gunakan mesin label biasa. Mencetak terus di barisan pengeluaran berbaloi apabila:',
+              text: 'Jika label anda tidak pernah berubah, beli label siap cetak dan gunakan mesin pelabel biasa. Mencetak terus di barisan pengeluaran berbaloi apabila:',
             },
             {
               type: 'ul',
@@ -1378,7 +1378,7 @@ const MS: LandingLocaleText = {
       h1: 'Mesin pelabel seal keselamatan dan hologram',
       intro: [
         'Seal keselamatan menunjukkan sama ada sesebuah kotak pernah dibuka. Label itu merentangi tepi penutup kotak, jadi kotak tidak boleh dibuka tanpa mengoyakkan atau menanggalkannya. Label hologram pula ada tugas lain: ia membantu pembeli membezakan produk asli daripada tiruan.',
-        'Auraplex membina mesin label untuk kedua-duanya di Seri Kembangan, Selangor. Dua daripadanya ada peranti tekan sudut yang melipat label melepasi tepi kotak dan menekannya sampai rapat.',
+        'Auraplex membina mesin pelabel untuk kedua-duanya di Seri Kembangan, Selangor. Dua daripadanya ada peranti tekan sudut yang melipat label melepasi tepi kotak dan menekannya sampai rapat.',
       ],
       machinesHeading: 'Mesin seal sudut dan hologram kami',
       sections: [
@@ -1495,7 +1495,7 @@ const MS: LandingLocaleText = {
       card: 'Bentuk pelik, permukaan tidak rata dan mesin yang dibuat ikut barisan anda.',
       h1: 'Mesin pelabel tersuai, direka dan dibina di Selangor',
       intro: [
-        'Ada produk yang tidak dapat dilabel dengan mesin label standard: permukaannya tidak rata, atau botolnya tidak mahu berdiri tegak. Untuk produk begini, kami mereka bentuk mesin mengikut produk itu.',
+        'Ada produk yang tidak dapat dilabel dengan mesin pelabel standard: permukaannya tidak rata, atau botolnya tidak mahu berdiri tegak. Untuk produk begini, kami mereka bentuk mesin mengikut produk itu.',
         'Reka bentuk mekanikal, pengaturcaraan, pendawaian dan pemasangan dibuat oleh pasukan kami sendiri di Seri Kembangan. Anda berurusan terus dengan orang yang membina mesin anda.',
       ],
       machinesHeading: 'Mesin tersuai dan boleh suai dalam katalog kami',

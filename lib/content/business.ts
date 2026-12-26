@@ -86,6 +86,16 @@ export function oneLineAddress(b: BusinessDetails): string {
   return `${a.street}, ${a.postalCode} ${a.city}, ${a.state}`;
 }
 
+/** "Auraplex SDN BHD · No 5, Jalan …, Selangor, Malaysia": footer and About. */
+export function companyAddressLine(b: BusinessDetails): string {
+  return `Auraplex SDN BHD · ${oneLineAddress(b)}, Malaysia`;
+}
+
+/** Name, address and phones on one line (the labelling hub's NAP block). */
+export function napLine(b: BusinessDetails): string {
+  return [`Auraplex SDN BHD · ${oneLineAddress(b)}`, b.salesHotline, b.phone].filter(Boolean).join(' · ');
+}
+
 const DAY_INDEX: Record<Weekday, number> = {
   Monday: 0, Tuesday: 1, Wednesday: 2, Thursday: 3, Friday: 4, Saturday: 5, Sunday: 6,
 };

@@ -272,7 +272,7 @@ const ZH: Record<string, MachineI18n> = {
     name: 'AR600 3D 打印机',
     summary: 'AR600 是本地制造并提供支持的 3D 打印机，配备 HEPA 过滤、自动调平、断电续打、彩色触摸屏及耗材用尽报警。',
     specs: [
-      { label: '床身调平', value: '自动（BLTouch）' },
+      { label: '平台调平', value: '自动（BLTouch）' },
       { label: '过滤', value: 'HEPA' },
       { label: '断电续打', value: '支持（LLRP）' },
       { label: '显示屏', value: '彩色触摸屏 + USB' },
@@ -283,7 +283,7 @@ const ZH: Record<string, MachineI18n> = {
     name: 'AR320 3D 打印机',
     summary: 'AR320 是本地制造并提供支持的 3D 打印机，配备 HEPA 过滤、自动调平、断电续打、彩色触摸屏及耗材用尽报警。',
     specs: [
-      { label: '床身调平', value: '自动（BLTouch）' },
+      { label: '平台调平', value: '自动（BLTouch）' },
       { label: '过滤', value: 'HEPA' },
       { label: '断电续打', value: '支持（LLRP）' },
       { label: '显示屏', value: '彩色触摸屏 + USB' },
@@ -308,7 +308,7 @@ const OVERLAYS: Record<string, Record<string, MachineI18n>> = { ms: MS, zh: ZH }
 // without threading a translations function through every call site.
 const CATEGORY_LABEL_I18N: Record<string, Record<Category, string>> = {
   en: { labelling: 'Labelling', packaging: 'Packaging', automation: 'Automation' },
-  ms: { labelling: 'Pelabel', packaging: 'Pembungkusan', automation: 'Automasi' },
+  ms: { labelling: 'Pelabelan', packaging: 'Pembungkusan', automation: 'Automasi' },
   zh: { labelling: '贴标', packaging: '包装', automation: '自动化' },
 };
 

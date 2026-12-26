@@ -467,7 +467,7 @@ const CONTAINER_WORD: Record<Lang, Record<Container, string>> = {
 const POSITION_WORD: Record<Lang, Record<Position, string>> = {
   en: { top: 'top labels', bottom: 'bottom labels', side: 'side labels', wrap: 'wrap-around labels', 'front-back': 'front and back labels', 'two-side': 'labels on both sides', 'three-side': 'three-side labels', corner: 'corner labels', neck: 'neck labels' },
   ms: { top: 'label atas', bottom: 'label bawah', side: 'label sisi', wrap: 'label balut keliling', 'front-back': 'label depan dan belakang', 'two-side': 'label pada kedua-dua sisi', 'three-side': 'label tiga sisi', corner: 'label sudut', neck: 'label leher' },
-  zh: { top: '顶部贴标', bottom: '底部贴标', side: '侧面贴标', wrap: '环绕贴标', 'front-back': '前后贴标', 'two-side': '双面贴标', 'three-side': '三面贴标', corner: '边角贴标', neck: '瓶颈贴标' },
+  zh: { top: '顶部贴标', bottom: '底部贴标', side: '侧面贴标', wrap: '环绕贴标', 'front-back': '正反面贴标', 'two-side': '双面贴标', 'three-side': '三面贴标', corner: '边角贴标', neck: '瓶颈贴标' },
 };
 const FEATURE_WORD: Record<Lang, Record<Feature, string>> = {
   en: { print: 'printing batch numbers or dates', checking: 'inspection of each label', feeder: 'an automatic feeder', jig: 'a holding jig', 'corner-press': 'corner pressing' },
@@ -477,7 +477,7 @@ const FEATURE_WORD: Record<Lang, Record<Feature, string>> = {
 const FAMILY_WORD: Record<Lang, Record<'seal' | 'print3d', string>> = {
   en: { seal: 'sealing packaging on a continuous band', print3d: 'in-house printing of prototypes and fixtures' },
   ms: { seal: 'mengedap pembungkusan pada jalur berterusan', print3d: 'pencetakan prototaip dan jig secara dalaman' },
-  zh: { seal: '在连续输送带上封口', print3d: '内部打印原型与夹具' },
+  zh: { seal: '在连续输送带上封口', print3d: '自行 3D 打印原型与夹具' },
 };
 const AUTOMATION_WORD: Record<Lang, Record<'semi' | 'auto', string>> = {
   en: { semi: 'a semi-automatic machine', auto: 'a fully automatic machine' },

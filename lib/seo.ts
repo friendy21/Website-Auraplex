@@ -86,13 +86,13 @@ const PAGE_META: Record<string, Record<MetaLocale, MetaText>> = {
   },
   yearReview: {
     en: { title: '2026 on the floor — Auraplex', description: 'A year in machines — the Auraplex 2026 year in review. The full catalogue of labelling, packaging and automation machines, engineered in Selangor.' },
-    ms: { title: '2026 di lantai kilang — Auraplex', description: 'Setahun dalam mesin — tinjauan tahun 2026 Auraplex. Katalog penuh mesin pelabel, pembungkusan dan automasi, direka di Selangor.' },
+    ms: { title: '2026 di lantai kilang — Auraplex', description: 'Setahun bersama mesin — ulasan tahun 2026 Auraplex. Katalog penuh mesin pelabel, pembungkusan dan automasi, direka di Selangor.' },
     zh: { title: '2026 车间纪实 — Auraplex', description: '机器里的一年 — Auraplex 2026 年度回顾。贴标机、包装机与自动化设备的完整目录，雪兰莪制造。' },
   },
   privacy: {
     en: { title: 'Privacy Policy (PDPA) | Auraplex Sdn Bhd Malaysia', description: 'How Auraplex SDN BHD collects, uses and protects your personal data under Malaysia’s Personal Data Protection Act 2010 (PDPA).' },
     ms: { title: 'Dasar Privasi (PDPA) | Auraplex Sdn Bhd Malaysia', description: 'Bagaimana Auraplex SDN BHD mengumpul, menggunakan dan melindungi data peribadi anda di bawah Akta Perlindungan Data Peribadi 2010 (PDPA) Malaysia.' },
-    zh: { title: '隐私政策 (PDPA) | Auraplex Sdn Bhd 马来西亚', description: 'Auraplex SDN BHD 如何依据马来西亚《2010 年个人资料保护法》(PDPA)收集、使用和保护您的个人资料。' },
+    zh: { title: '隐私政策（PDPA）| Auraplex Sdn Bhd 马来西亚', description: 'Auraplex SDN BHD 如何依据马来西亚《2010 年个人资料保护法》（PDPA）收集、使用和保护您的个人资料。' },
   },
   terms: {
     en: { title: 'Website Terms of Use | Auraplex Sdn Bhd Malaysia', description: `The terms governing your use of ${SITE_HOST} and the information it provides about Auraplex SDN BHD machines and services.` },

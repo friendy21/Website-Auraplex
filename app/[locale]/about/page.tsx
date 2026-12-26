@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { companyAddressLine, getBusinessDetails } from '@/lib/content/settings';
 import { Link } from '@/lib/navigation';
 import { setRequestLocale, getTranslations } from 'next-intl/server';
 import { Reveal } from '@/components/motion/reveal';
@@ -42,6 +43,7 @@ export default async function AboutPage({
   setRequestLocale(locale);
   const t = await getTranslations('pages.about');
   const tCommon = await getTranslations('common');
+  const business = await getBusinessDetails();
   const DISCIPLINES = tCommon.raw('disciplines') as {
     role: string;
     focus: string;
@@ -240,7 +242,7 @@ export default async function AboutPage({
           >
             <p>{t('tour.body')}</p>
             <p className="mt-6 font-mono text-sm uppercase tracking-widest text-[color:var(--color-paper)]">
-              {t('tour.address')}
+              {companyAddressLine(business)}
             </p>
 
             <div className="mt-10 flex flex-wrap gap-3">

@@ -210,7 +210,7 @@
     "marqueeText": "KETEPATAN · DIREKA · DI SELANGOR",
     "categories": {
       "all": "Semua",
-      "labelling": "Pelabel",
+      "labelling": "Pelabelan",
       "packaging": "Pembungkusan",
       "automation": "Automasi"
     },
@@ -331,7 +331,7 @@
           "category": "labelling"
         },
         {
-          "title": "Kedap pek & beg",
+          "title": "Pengedapan pek & beg",
           "body": "Pengedapan jalur berterusan yang dibina untuk barisan pengeluaran.",
           "category": "packaging"
         },
@@ -477,7 +477,6 @@
   },
   "footer": {
     "made": "Buatan Malaysia.",
-    "address": "Auraplex SDN BHD · No 5, Jalan BS9/7B, Taman Bukit Serdang, Seksyen 9, 43300 Seri Kembangan, Selangor, Malaysia",
     "follow": "Ikuti kami",
     "allMachines": "Semua mesin",
     "privacy": "Privasi",
@@ -717,7 +716,6 @@
         "eyebrow": "Lawati kami",
         "h2": "Jadualkan lawatan kilang.",
         "body": "Cara terpantas untuk memahami mesin Auraplex adalah dengan melihatnya dibina. Lawati kilang bersama ketua jurutera kami. Bawa bekas sampel — kami akan mengujinya pada aplikator yang paling hampir sesuai sambil anda melihat sendiri.",
-        "address": "Auraplex SDN BHD · No 5, Jalan BS9/7B, Taman Bukit Serdang, Seksyen 9, 43300 Seri Kembangan, Selangor, Malaysia",
         "book": "Tempah lawatan",
         "whatsapp": "WhatsApp",
         "whatsappMsg": "Hai — saya ingin menempah lawatan kilang."
@@ -1165,8 +1163,7 @@
       "body": "Hantar foto produk dan label anda, atau bawa sampel ke kilang kami di Seri Kembangan. Kami akan cadangkan model dan tunjukkan ia beroperasi.",
       "quote": "Dapatkan sebut harga",
       "whatsapp": "WhatsApp",
-      "whatsappMsg": "Hai Auraplex, saya sedang mencari mesin pelabel.",
-      "nap": "Auraplex SDN BHD · No 5, Jalan BS9/7B, Taman Bukit Serdang, Seksyen 9, 43300 Seri Kembangan, Selangor · 1700-82-6502 · +60-3-8940-7709"
+      "whatsappMsg": "Hai Auraplex, saya sedang mencari mesin pelabel."
     }
   },
   "legal": {

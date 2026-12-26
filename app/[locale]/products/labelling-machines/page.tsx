@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { getBusinessDetails, napLine } from '@/lib/content/settings';
 import { PlainLink as Link } from '@/lib/navigation';
 import { setRequestLocale, getTranslations } from 'next-intl/server';
 import { Button } from '@/components/primitives/button';
@@ -124,6 +125,7 @@ export default async function LabellingMachinesPage({
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations('labellingLanding');
+  const business = await getBusinessDetails();
   const tc = await getTranslations('common');
 
   const machines = localizeMachines(await getMachinesByCategory('labelling'), locale);
@@ -391,7 +393,7 @@ export default async function LabellingMachinesPage({
           </Button>
         </div>
         <address className="mt-10 not-italic font-mono text-xs uppercase tracking-widest text-[color:var(--color-steel)]">
-          {t('cta.nap')}
+          {napLine(business)}
         </address>
       </section>
     </>

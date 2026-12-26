@@ -145,7 +145,7 @@ const ZH: Record<string, NewsI18n> = {
   },
   'poultry-asia-2026': {
     title: '2026 年 Poultry Asia 亚洲家禽展 — 世界贸易中心',
-    summary: 'Auraplex Sdn Bhd 于 2026 年 9 月 22 日至 24 日参展了在世界贸易中心（WTC）举办的 Poultry Asia 2026。',
+    summary: 'Auraplex Sdn Bhd 于 2026 年 9 月 22 日至 24 日参加了在世界贸易中心（WTC）举办的 Poultry Asia 2026 展会。',
     body: [
       '通过此次展会，我们有机会结识来自各行各业的朋友，帮助我们紧跟当前的行业趋势。同时，展会也提升了我们的公众曝光度，让我们得以展示专业能力，并为来访者带来良好的体验。',
       '我们始终把了解客户需求、为客户提供合适的解决方案放在首位。感谢您的支持！',
@@ -213,7 +213,7 @@ const ZH: Record<string, NewsI18n> = {
   'agro-job-fair-maha-2022': {
     title: '2022 年 MAHA 展农业招聘会',
     summary:
-      'Auraplex 参加了与 MAHA 2022（2022 年 8 月 4 日至 14 日，雪兰莪 Serdang）同期举办的农业招聘会。',
+      'Auraplex 参加了与 MAHA 2022（2022 年 8 月 4 日至 14 日，雪兰莪沙登）同期举办的农业招聘会。',
     body: [
       'Auraplex Sdn Bhd 参加了与 2022 年马来西亚农业、园艺与农业旅游展（MAHA）同期举办的农业招聘会。这对我们来说是一次很好的机会，也帮助年轻人改变了对职业的看法。',
     ],
@@ -233,9 +233,13 @@ export function localizeNewsPost(post: NewsPost, locale: string): NewsPost {
   // Posts from the content admin carry their own translations (English
   // fallback for empty fields, as the admin promises editors).
   if (post.i18n) {
-    const t = locale === 'ms' || locale === 'zh' ? post.i18n[locale] : undefined;
+    const translated = locale === 'ms' || locale === 'zh';
+    const t = translated ? post.i18n[locale] : undefined;
     return {
       ...post,
+      ...(translated
+        ? { englishFallback: { title: !t?.title, summary: !t?.summary, body: !t?.rich } }
+        : {}),
       title: t?.title || post.title,
       summary: t?.summary || post.summary,
       imageAlt: t?.imageAlt || post.imageAlt,

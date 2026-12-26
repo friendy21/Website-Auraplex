@@ -1,4 +1,5 @@
 import { PlainLink as Link } from '@/lib/navigation';
+import { getBusinessDetails, oneLineAddress } from '@/lib/content/settings';
 import { setRequestLocale } from 'next-intl/server';
 import { Reveal } from '@/components/motion/reveal';
 import { LegalLanguageNotice } from '@/components/content/legal-language-notice';
@@ -31,6 +32,7 @@ export default async function PrivacyPage({
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
+  const business = await getBusinessDetails();
 
   return (
     <article
@@ -77,11 +79,10 @@ export default async function PrivacyPage({
             This site, <strong>{SITE_HOST}</strong>, is operated by{' '}
             <strong>Auraplex SDN BHD</strong> (&ldquo;Auraplex&rdquo;,
             &ldquo;we&rdquo;, &ldquo;us&rdquo;), a company registered in
-            Malaysia, at No. 5, Jalan BS9/7B, Taman Bukit Serdang, Seksyen 9,
-            43300 Seri Kembangan, Selangor. For data-protection matters we are
+            Malaysia, at {oneLineAddress(business)}. For data-protection matters we are
             the data controller responsible for your personal data, and you can
             reach us at{' '}
-            <MailLink to="sales.auraplex@gmail.com" />.
+            <MailLink to={business.email} />.
           </p>
         </Section>
 
@@ -260,7 +261,7 @@ export default async function PrivacyPage({
           </ul>
           <p className="mt-3">
             To exercise any of these, email{' '}
-            <MailLink to="sales.auraplex@gmail.com" />. We aim to respond within 21
+            <MailLink to={business.email} />. We aim to respond within 21
             days.
           </p>
         </Section>
@@ -284,8 +285,8 @@ export default async function PrivacyPage({
         <Section title="12. Contact us">
           <p>
             Questions about this policy or your data? Email{' '}
-            <MailLink to="sales.auraplex@gmail.com" /> or call our hotline at{' '}
-            <strong>1700-82-6502</strong>. You may also write to us at the
+            <MailLink to={business.email} /> or call our hotline at{' '}
+            <strong>{business.salesHotline || business.phone}</strong>. You may also write to us at the
             address in section 1.
           </p>
         </Section>

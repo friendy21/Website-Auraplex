@@ -39,9 +39,21 @@ _Last updated 26 December 2026. Replaces the June 2026 remediation plan (Sanity,
   - Phones no longer preload the desktop hero image, and the background video is out of the Tab order.
   - Pause buttons were added to the 3D carousel, the /products ticker and the /2026 marquee. The carousel turns a focused card to the front, and machine names show on touch.
   - The filter count is announced, gallery thumbnails don't flicker, and spec labels are row headers.
-- **Left as is:**
-  - Address/phone strings in the footer, About and the labelling hub come from the message files, not the admin's Business details. They match today, but would drift if the admin values change.
-  - English fallback text in CMS news isn't marked `lang="en"`. The built-in content is fully translated.
+
+**Third sweep (26 December 2026):**
+- **Contact details:** the address and phones in the footer, About, the labelling hub, privacy and terms now come from the admin's Business details.
+- **News:** English fallback text in CMS news is marked `lang="en"`.
+- **Malay and Chinese copy:** a native-language review fixed 17 issues, including:
+  - "自动化标准" should be "自动化程度"
+  - the Machine Finder is called 机型推荐 everywhere
+  - 正反面 is the term for front-and-back labelling
+  - full-width brackets in Chinese text
+  - "mesin pelabel" is the Malay term in body text
+  - "Pengedapan pek & beg"
+  - "Pelabelan" as the category name
+  - 平台调平 for printer bed levelling
+- **Left for the owner:** the Malay security-seal page uses "seal" rather than the formal "meterai". It may be the search phrase people use, so it was not changed.
+- **Lighthouse (phone, live):** accessibility, best practices and SEO are 100 on all 7 pages tested. Performance is 85–98 (LCP 1.2–1.9 s, CLS 0). /zh spends about 200–300 ms more on layout than /en. Testing showed that none of the Chinese CSS rules (balance, line-break, letter-spacing) is the cause; it is the cost of Chinese text layout itself.
 
 **Still open:**
 - **27:** Deepen the 8 guides to 1,200+ words, with a table, a checklist, an FAQ and a named author. This needs the owner's input, and price ranges for a price guide.

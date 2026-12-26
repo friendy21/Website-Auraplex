@@ -141,10 +141,16 @@ export default async function NewsPage({
                         : 'col-span-12 md:col-span-9'
                     }
                   >
-                    <h2 className="font-display text-2xl md:text-3xl lg:text-4xl tracking-[-0.02em] leading-[1.1] mb-3 group-hover:text-[color:var(--color-signal)] transition-colors">
+                    <h2
+                      lang={post.englishFallback?.title ? 'en' : undefined}
+                      className="font-display text-2xl md:text-3xl lg:text-4xl tracking-[-0.02em] leading-[1.1] mb-3 group-hover:text-[color:var(--color-signal)] transition-colors"
+                    >
                       {post.title}
                     </h2>
-                    <p className="prose-editorial text-[color:var(--color-steel-soft)] max-w-2xl mb-4">
+                    <p
+                      lang={post.englishFallback?.summary ? 'en' : undefined}
+                      className="prose-editorial text-[color:var(--color-steel-soft)] max-w-2xl mb-4"
+                    >
                       {post.summary}
                     </p>
                     <span className="font-mono text-xs uppercase tracking-[0.2em] text-[color:var(--color-signal)] inline-flex items-center gap-2">

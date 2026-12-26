@@ -477,7 +477,6 @@
   },
   "footer": {
     "made": "Made in Malaysia.",
-    "address": "Auraplex SDN BHD · No 5, Jalan BS9/7B, Taman Bukit Serdang, Seksyen 9, 43300 Seri Kembangan, Selangor, Malaysia",
     "follow": "Follow us",
     "allMachines": "All machines",
     "privacy": "Privacy",
@@ -717,7 +716,6 @@
         "eyebrow": "Visit us",
         "h2": "Schedule a factory tour.",
         "body": "The fastest way to understand an Auraplex machine is to watch one being built. Walk the floor with our chief engineer. Bring a sample container — we'll run it on the closest applicator while you watch.",
-        "address": "Auraplex SDN BHD · No 5, Jalan BS9/7B, Taman Bukit Serdang, Seksyen 9, 43300 Seri Kembangan, Selangor, Malaysia",
         "book": "Book a tour",
         "whatsapp": "WhatsApp",
         "whatsappMsg": "Hi — I'd like to book a factory tour."
@@ -1165,8 +1163,7 @@
       "body": "Send us a photo of your product and label, or bring a sample to our Seri Kembangan factory. We’ll recommend a model and show it running.",
       "quote": "Get a quote",
       "whatsapp": "WhatsApp",
-      "whatsappMsg": "Hi Auraplex, I’m looking for a labelling machine.",
-      "nap": "Auraplex SDN BHD · No 5, Jalan BS9/7B, Taman Bukit Serdang, Seksyen 9, 43300 Seri Kembangan, Selangor · 1700-82-6502 · +60-3-8940-7709"
+      "whatsappMsg": "Hi Auraplex, I’m looking for a labelling machine."
     }
   },
   "legal": {

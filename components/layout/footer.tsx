@@ -2,7 +2,7 @@ import Image from 'next/image';
 import { Link } from '@/lib/navigation';
 import { getTranslations } from 'next-intl/server';
 import { getMachines } from '@/lib/content/machines';
-import { getBusinessDetails, telHref } from '@/lib/content/settings';
+import { companyAddressLine, getBusinessDetails, telHref } from '@/lib/content/settings';
 import { localizeMachine } from '@/lib/catalog-i18n';
 import { cacheLife } from 'next/cache';
 import type { CSSProperties, ReactNode } from 'react';
@@ -87,7 +87,7 @@ export async function Footer({ locale }: { locale: string }) {
             {t('meta.tagline')}
           </p>
           <div className="mt-8 font-mono text-xs uppercase tracking-wider text-[color:var(--color-steel)] space-y-1">
-            <div>{t('footer.address')}</div>
+            <div>{companyAddressLine(business)}</div>
             <div>
               <a href={`mailto:${business.email}`} className={contactLink}>
                 {business.email}

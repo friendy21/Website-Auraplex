@@ -145,7 +145,7 @@ export const GUIDES: Guide[] = [
             type: 'ol',
             items: [
               'Produk dimuatkan ke atas mesin.',
-              'Penderia produk mengesan kedudukannya.',
+              'Sensor produk mengesan kedudukannya.',
               'Label dikeluarkan daripada gulungan label dan ditampal dengan tepat pada permukaan yang ditetapkan.',
               'Produk yang telah dilabel bergerak ke peringkat seterusnya dalam barisan pengeluaran atau pembungkusan.',
             ],
@@ -319,7 +319,7 @@ export const GUIDES: Guide[] = [
           { type: 'h2', text: '获取选型建议' },
           {
             type: 'p',
-            text: 'Auraplex 在马来西亚提供**贴标机咨询与定制方案**。请向我们提供产品样品、标签样品、产品尺寸及生产要求，我们的团队便可为您的应用推荐合适的贴标机方案。您也可以在[机器查找器](/machine-finder)中描述您的生产线。',
+            text: 'Auraplex 在马来西亚提供**贴标机咨询与定制方案**。请向我们提供产品样品、标签样品、产品尺寸及生产要求，我们的团队便可为您的应用推荐合适的贴标机方案。您也可以在[机型推荐](/machine-finder)中描述您的生产线。',
           },
         ],
       },
@@ -409,7 +409,7 @@ export const GUIDES: Guide[] = [
         body: [
           {
             type: 'p',
-            text: '在全自动与半自动贴标机之间做选择，很大程度上取决于您的**产量、产品类型、所需贴标速度、可用人力及自动化标准**。没有一种选择适合所有应用。',
+            text: '在全自动与半自动贴标机之间做选择，很大程度上取决于您的**产量、产品类型、所需贴标速度、可用人力及自动化程度**。没有一种选择适合所有应用。',
           },
           { type: 'h2', text: '全自动贴标机' },
           {
@@ -621,7 +621,7 @@ export const GUIDES: Guide[] = [
           { type: 'h2', text: 'Integrasi barisan pengeluaran' },
           {
             type: 'p',
-            text: 'Mesin pelabel atas juga boleh diintegrasikan dengan **sistem konveyor, pencetak kod atau tarikh luput dan peralatan barisan pengeluaran yang lain** untuk proses pembungkusan yang lebih cekap. Contohnya, [Mesin Pelabel Atas, Pencetak Pindah Terma & Penyuap Auto](/products/top-labelling-machine-with-thermal-transfer-printer-auto-feeder) kami mencetak nombor kelompok dan tarikh pada setiap label sebelum label ditampal.',
+            text: 'Mesin pelabel atas juga boleh diintegrasikan dengan **sistem konveyor, pencetak kod atau tarikh luput dan peralatan barisan pengeluaran yang lain** untuk proses pembungkusan yang lebih cekap. Contohnya, [Mesin Pelabel Atas dengan Pencetak Pindah Terma & Penyuap Auto](/products/top-labelling-machine-with-thermal-transfer-printer-auto-feeder) kami mencetak nombor kelompok dan tarikh pada setiap label sebelum label ditampal.',
           },
           {
             type: 'p',
@@ -849,7 +849,7 @@ export const GUIDES: Guide[] = [
           { type: 'h2', text: 'Cara ia berfungsi' },
           {
             type: 'p',
-            text: 'Mesin pelabel bawah mengeluarkan label daripada gulungan label dan menampalnya dengan tepat pada bahagian bawah produk. Penderia dan mekanisme penentududukan boleh digunakan untuk memastikan kedudukan label yang konsisten dan tepat.',
+            text: 'Mesin pelabel bawah mengeluarkan label daripada gulungan label dan menampalnya dengan tepat pada bahagian bawah produk. Sensor dan mekanisme penentududukan boleh digunakan untuk memastikan kedudukan label yang konsisten dan tepat.',
           },
           { type: 'h2', text: 'Penyesuaian' },
           {
@@ -1072,7 +1072,7 @@ export const GUIDE_UI: Record<
     indexSubtitle: '选购贴标机前常见问题的直接解答：各类贴标机的用途、工作原理，以及哪一种适合您的产品。',
     readGuide: '阅读指南',
     related: '本文提及的机器',
-    viewMachine: '查看机器',
+    viewMachine: '查看机型',
     allMachines: '查看全部贴标机',
     talk: '联系我们',
     more: '更多贴标指南',

@@ -118,19 +118,28 @@ export default async function NewsArticlePage({
         </Reveal>
 
         <Reveal variant="up" delay={100}>
-          <h1 className="font-display text-[clamp(2.25rem,6vw,5rem)] tracking-[-0.03em] leading-[1] mb-12">
+          <h1
+            lang={post.englishFallback?.title ? 'en' : undefined}
+            className="font-display text-[clamp(2.25rem,6vw,5rem)] tracking-[-0.03em] leading-[1] mb-12"
+          >
             {post.title}
           </h1>
         </Reveal>
 
         <Reveal variant="up" delay={200}>
-          <p className="prose-editorial text-xl text-[color:var(--color-paper)] mb-16 leading-relaxed">
+          <p
+            lang={post.englishFallback?.summary ? 'en' : undefined}
+            className="prose-editorial text-xl text-[color:var(--color-paper)] mb-16 leading-relaxed"
+          >
             {post.summary}
           </p>
         </Reveal>
 
         <Reveal variant="up" delay={300}>
-          <div className="space-y-8 prose-editorial text-[color:var(--color-steel-soft)]">
+          <div
+            lang={post.englishFallback?.body ? 'en' : undefined}
+            className="space-y-8 prose-editorial text-[color:var(--color-steel-soft)]"
+          >
             {post.rich ? (
               <RichText doc={post.rich} locale={locale} />
             ) : (

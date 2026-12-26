@@ -56,8 +56,8 @@ const STRINGS: Record<FinderLocale, FinderStrings> = {
     timeout: '— 这次花的时间比预期更长。请重试，或通过 WhatsApp 联系我们，我们会直接协助您。',
     whatsappMessage: (summary, machine) =>
       machine
-        ? `您好 Auraplex，我使用了机器查找器，系统推荐了 ${machine}。我的需求：${summary}`
-        : `您好 Auraplex，我使用了机器查找器。我的需求：${summary}`,
+        ? `您好 Auraplex，我使用了机型推荐功能，系统推荐了 ${machine}。我的需求：${summary}`
+        : `您好 Auraplex，我使用了机型推荐功能。我的需求：${summary}`,
     confirmNote: '这是根据您的描述给出的初步建议，最终是否合适由我们的团队确认。',
   },
 };

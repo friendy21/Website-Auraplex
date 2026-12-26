@@ -1,4 +1,5 @@
 import { PlainLink as Link } from '@/lib/navigation';
+import { getBusinessDetails } from '@/lib/content/settings';
 import { setRequestLocale } from 'next-intl/server';
 import { Reveal } from '@/components/motion/reveal';
 import { LegalLanguageNotice } from '@/components/content/legal-language-notice';
@@ -31,6 +32,7 @@ export default async function TermsPage({
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
+  const business = await getBusinessDetails();
 
   return (
     <article
@@ -203,12 +205,12 @@ export default async function TermsPage({
           <p>
             Questions about these Terms? Email{' '}
             <a
-              href="mailto:sales.auraplex@gmail.com"
+              href={`mailto:${business.email}`}
               className="text-[color:var(--color-signal)] underline underline-offset-4 decoration-1 hover:text-[color:var(--color-signal-bright)]"
             >
-              sales.auraplex@gmail.com
+              {business.email}
             </a>{' '}
-            or call <strong>1700-82-6502</strong>.
+            or call <strong>{business.salesHotline || business.phone}</strong>.
           </p>
         </Section>
       </Reveal>
