@@ -1,15 +1,32 @@
 /**
  * Copies the website's built-in content into the content admin
  * (friendy21/auraplex-cms): machines, news, guides, business details and
- * every photo they use. Safe to re-run — documents are matched by page
- * address (slug) and updated, photos by file name, so nothing is duplicated.
+ * every photo they use. Documents are matched by page address (slug) and
+ * photos by file name, so nothing is ever duplicated.
+ *
+ * By default it only ADDS what the admin doesn't have yet: a machine, post or
+ * guide that already exists there is left exactly as the editors left it, and
+ * so are the business details once they are filled in. That makes it safe to
+ * run again after the team has started editing in the admin.
  *
  *   CMS_URL=https://admin.auraplex.info CMS_API_KEY=<key> npm run seed:cms
  *   ... npm run seed:cms -- --dry-run      # only report what would be sent
+ *   ... npm run seed:cms -- --overwrite    # also replace existing documents
+ *                                          # with this code's copy (undoes
+ *                                          # edits made in the admin)
+ *   ... npm run seed:cms -- --no-go-live   # fill the admin but leave the
+ *                                          # website on its built-in content
  *
  * The API key comes from the admin: your account page → "Enable API key".
  *
- * After this, the admin is the source of truth; edits made here in
+ * Go-live: the website keeps showing its built-in machines, news and guides
+ * until "Show admin content on the website" is ticked in the admin's Business
+ * details. As its very last step, and only when everything before it worked,
+ * this script ticks it, so the site switches to the admin's content in one go
+ * rather than one document at a time while the seed runs. A failed run stops
+ * before that step and the site stays as it was.
+ *
+ * After that, the admin is the source of truth; edits made here in
  * lib/catalog.ts, lib/news.ts or lib/guides.ts only change the fallback.
  */
 import { randomBytes } from 'node:crypto';
@@ -22,10 +39,13 @@ import { NEWS, type NewsPost } from '../lib/news';
 import { localizeNewsPost } from '../lib/news-i18n';
 import { GUIDES, type GuideBlock, type GuideLocale } from '../lib/guides';
 import { BUILT_IN_BUSINESS } from '../lib/content/business';
+import { labellingTypeOf } from '../lib/labelling-groups';
 import { VIDEO_META } from '../lib/video-meta';
 import { youtubeId } from '../lib/youtube';
 
 const DRY = process.argv.includes('--dry-run');
+const OVERWRITE = process.argv.includes('--overwrite');
+const GO_LIVE = !process.argv.includes('--no-go-live');
 const BASE = process.env.CMS_URL?.replace(/\/$/, '');
 const KEY = process.env.CMS_API_KEY;
 const PUBLIC_DIR = join(process.cwd(), 'public');
@@ -37,10 +57,13 @@ if (!BASE || (!KEY && !DRY)) {
 
 type Loc = 'en' | 'ms' | 'zh';
 type Id = number | string;
+/** A photo's alt text: English, plus Malay/Chinese where they differ. */
+type Alt = { en: string } & Partial<Record<'ms' | 'zh', string>>;
 
 // ── HTTP ────────────────────────────────────────────────────────────────────
 
-async function api<T>(method: string, path: string, body?: unknown, locale: Loc = 'en'): Promise<T> {
+/** locale 'all': localized fields are sent and returned as { en, ms, zh } objects. */
+async function api<T>(method: string, path: string, body?: unknown, locale: Loc | 'all' = 'en'): Promise<T> {
   const sep = path.includes('?') ? '&' : '?';
   const res = await fetch(`${BASE}/api/${path}${sep}locale=${locale}&depth=0`, {
     method,
@@ -75,6 +98,10 @@ async function upsert(
     return slug;
   }
   const existing = await findBySlug(collection, slug);
+  if (existing !== null && !OVERWRITE) {
+    console.log(`  kept ${collection}/${slug} (already in the admin)`);
+    return existing;
+  }
   const doc = existing
     ? await api<{ doc: { id: Id } }>('PATCH', `${collection}/${existing}`, body)
     : await api<{ doc: { id: Id } }>('POST', collection, body);
@@ -100,9 +127,11 @@ const MIME: Record<string, string> = {
   '.avif': 'image/avif',
 };
 const mediaIds = new Map<string, Id>();
+/** Photos the admin has a record for but doesn't serve. */
+const missingFiles: string[] = [];
 
 /** Upload /public<path> once; returns the media id (reused across documents). */
-async function media(path: string | null | undefined, alt: string): Promise<Id | null> {
+async function media(path: string | null | undefined, alt: Alt): Promise<Id | null> {
   if (!path) return null;
   if (mediaIds.has(path)) return mediaIds.get(path)!;
   const file = join(PUBLIC_DIR, path);
@@ -115,22 +144,56 @@ async function media(path: string | null | undefined, alt: string): Promise<Id |
     mediaIds.set(path, filename);
     return filename;
   }
+  const bytes = readFileSync(file);
+  const form = () => {
+    const f = new FormData();
+    const type = MIME[extname(filename).toLowerCase()] ?? 'application/octet-stream';
+    f.append('file', new Blob([bytes], { type }), filename);
+    // The alt text is translated per language in the admin, like the documents.
+    // All languages go in this one create (locale=all) instead of a PATCH per
+    // language: every photo update makes the admin refresh the whole website
+    // cache, which would happen hundreds of times during a seed.
+    const altAll: Partial<Record<Loc, string>> = { en: alt.en };
+    for (const loc of ['ms', 'zh'] as const) {
+      const text = alt[loc];
+      if (text && text !== alt.en) altAll[loc] = text;
+    }
+    f.append('_payload', JSON.stringify({ alt: altAll }));
+    return f;
+  };
   const q = new URLSearchParams({ 'where[filename][equals]': filename, limit: '1' });
   const found = await api<{ docs: { id: Id }[] }>('GET', `media?${q}`);
-  let id = found.docs[0]?.id;
-  if (!id) {
-    const form = new FormData();
-    const type = MIME[extname(filename).toLowerCase()] ?? 'application/octet-stream';
-    form.append('file', new Blob([readFileSync(file)], { type }), filename);
-    form.append('_payload', JSON.stringify({ alt }));
-    id = (await api<{ doc: { id: Id } }>('POST', 'media', form)).doc.id;
+  const existing = found.docs[0];
+  let id = existing?.id;
+  if (!existing || id === undefined) {
+    id = (await api<{ doc: { id: Id } }>('POST', 'media', form(), 'all')).doc.id;
     console.log(`  uploaded ${filename}`);
+  } else if (!(await fileServed(filename))) {
+    // The record is there but the admin doesn't serve its file (a lost or
+    // half-restored photo volume). Reported, not "fixed": re-uploading next to
+    // leftover files makes the admin rename the upload by bumping a trailing
+    // number (mimf-2022.jpg becomes mimf-2023.jpg), crossing the photos.
+    missingFiles.push(filename);
   }
   mediaIds.set(path, id);
   return id;
 }
 
-async function mediaList(paths: string[] | undefined, alt: (i: number) => string): Promise<Id[]> {
+/** Does the admin actually serve this photo? Its database record alone doesn't prove the file is on disk. */
+async function fileServed(filename: string): Promise<boolean> {
+  try {
+    // GET, not HEAD: the admin's file route answers HEAD with 404 even for a file it has.
+    const res = await fetch(`${BASE}/api/media/file/${encodeURIComponent(filename)}`, {
+      signal: AbortSignal.timeout(30000),
+    });
+    await res.body?.cancel();
+    return res.ok;
+  } catch {
+    return false;
+  }
+}
+
+async function mediaList(paths: string[] | undefined, alt: (i: number) => Alt): Promise<Id[]> {
   const ids: Id[] = [];
   for (const [i, p] of (paths ?? []).entries()) {
     const id = await media(p, alt(i));
@@ -211,14 +274,21 @@ async function seedMachines(): Promise<Map<string, Id>> {
   console.log(`Machines (${MACHINES.length})`);
   const ids = new Map<string, Id>();
   for (const [i, m] of MACHINES.entries()) {
-    const gallery = await mediaList(m.gallery, (n) => (n === 0 ? m.name : `${m.name} (${n + 1})`));
+    const local: Record<'ms' | 'zh', Machine> = { ms: localizeMachine(m, 'ms'), zh: localizeMachine(m, 'zh') };
+    const nth = (name: string, n: number) => (n === 0 ? name : `${name} (${n + 1})`);
+    const gallery = await mediaList(m.gallery, (n) => ({
+      en: nth(m.name, n),
+      ms: nth(local.ms.name, n),
+      zh: nth(local.zh.name, n),
+    }));
     const translations: Partial<Record<'ms' | 'zh', Record<string, unknown>>> = {};
     for (const loc of ['ms', 'zh'] as const) {
-      const l: Machine = localizeMachine(m, loc);
+      const l = local[loc];
       // Required fields must be present in every language the admin saves.
       const t: Record<string, unknown> = { name: l.name, summary: l.summary };
       if (l.specs.length && !same(l.specs, m.specs)) t.specs = l.specs;
       if (m.seo?.title?.[loc]) t.metaTitle = m.seo.title[loc];
+      if (m.seo?.description?.[loc]) t.metaDescription = m.seo.description[loc];
       translations[loc] = t;
     }
     const id = await upsert(
@@ -227,6 +297,8 @@ async function seedMachines(): Promise<Map<string, Id>> {
       {
         name: m.name,
         category: m.category,
+        // The hub's group, so the admin shows it and a copied machine keeps it.
+        labellingType: m.category === 'labelling' ? labellingTypeOf(m) : null,
         featured: m.featured,
         sortOrder: (i + 1) * 10,
         summary: m.summary,
@@ -236,6 +308,7 @@ async function seedMachines(): Promise<Map<string, Id>> {
         speed: m.speed,
         monthlyPrice: m.monthlyPrice,
         metaTitle: m.seo?.title?.en ?? null,
+        metaDescription: m.seo?.description?.en ?? null,
         videos: m.videos.map((url) => {
           const v = VIDEO_META[youtubeId(url) ?? ''];
           return v
@@ -253,12 +326,21 @@ async function seedMachines(): Promise<Map<string, Id>> {
 async function seedNews() {
   console.log(`News (${NEWS.length})`);
   for (const p of NEWS) {
-    const alt = p.imageAlt ?? p.title;
+    const local: Record<'ms' | 'zh', NewsPost> = { ms: localizeNewsPost(p, 'ms'), zh: localizeNewsPost(p, 'zh') };
+    const alt: Alt = {
+      en: p.imageAlt ?? p.title,
+      ms: local.ms.imageAlt ?? local.ms.title,
+      zh: local.zh.imageAlt ?? local.zh.title,
+    };
     const cover = await media(p.image, alt);
-    const gallery = await mediaList(p.gallery, (n) => `${alt} (${n + 2})`);
+    const gallery = await mediaList(p.gallery, (n) => ({
+      en: `${alt.en} (${n + 2})`,
+      ms: `${alt.ms} (${n + 2})`,
+      zh: `${alt.zh} (${n + 2})`,
+    }));
     const translations: Partial<Record<'ms' | 'zh', Record<string, unknown>>> = {};
     for (const loc of ['ms', 'zh'] as const) {
-      const l: NewsPost = localizeNewsPost(p, loc);
+      const l = local[loc];
       // Required fields must be present in every language the admin saves.
       const t: Record<string, unknown> = {
         title: l.title,
@@ -292,9 +374,13 @@ async function seedNews() {
 async function seedGuides(machineIds: Map<string, Id>) {
   console.log(`Guides (${GUIDES.length})`);
   for (const [i, g] of GUIDES.entries()) {
-    const en = g.text.en;
-    const cover = await media(g.image, en.imageAlt);
-    const gallery = await mediaList(g.gallery, (n) => `${en.imageAlt} (${n + 2})`);
+    const alt: Alt = { en: g.text.en.imageAlt, ms: g.text.ms.imageAlt, zh: g.text.zh.imageAlt };
+    const cover = await media(g.image, alt);
+    const gallery = await mediaList(g.gallery, (n) => ({
+      en: `${alt.en} (${n + 2})`,
+      ms: `${alt.ms} (${n + 2})`,
+      zh: `${alt.zh} (${n + 2})`,
+    }));
     const text = (loc: GuideLocale) => {
       const t = g.text[loc];
       return {
@@ -335,8 +421,99 @@ async function seedSettings() {
     social: b.social,
   };
   if (DRY) return console.log('  [dry] globals/site-settings');
+  const current = await api<{ phone?: string | null }>('GET', 'globals/site-settings');
+  if (current.phone && !OVERWRITE) return console.log('  kept business details (already filled in)');
   await api('POST', 'globals/site-settings', body);
   console.log('  updated business details');
+}
+
+/**
+ * Documents in the admin that the website code no longer has. Never deleted
+ * here (an editor may have added them on purpose); listed so a removed
+ * machine or post isn't left live by accident.
+ */
+async function reportExtras() {
+  if (DRY) return;
+  const wanted: Record<string, Set<string>> = {
+    machines: new Set(MACHINES.map((m) => m.slug)),
+    news: new Set(NEWS.map((p) => p.slug)),
+    guides: new Set(GUIDES.map((g) => g.slug)),
+  };
+  for (const [collection, slugs] of Object.entries(wanted)) {
+    const res = await api<{ docs: { slug: string; _status?: string }[] }>('GET', `${collection}?limit=500&draft=true`);
+    const extra = res.docs.filter((d) => !slugs.has(d.slug));
+    for (const d of extra) console.warn(`  ! ${collection}/${d.slug} is in the admin (${d._status ?? 'unknown'}) but not in the website code`);
+  }
+}
+
+/**
+ * Built-in machines, posts and guides with no published copy in the admin.
+ * Without --overwrite the seed keeps whatever it finds by slug, including a
+ * draft an editor started and never published; once live, the website shows
+ * only published documents, so that page would vanish (404, gone from lists,
+ * sitemap and search).
+ */
+async function unpublishedBuiltIns(): Promise<string[]> {
+  const wanted: Record<string, string[]> = {
+    machines: MACHINES.map((m) => m.slug),
+    news: NEWS.map((p) => p.slug),
+    guides: GUIDES.map((g) => g.slug),
+  };
+  const missing: string[] = [];
+  for (const [collection, slugs] of Object.entries(wanted)) {
+    // No draft=true: this reads the live rows, as the website does.
+    const q = new URLSearchParams({ 'where[_status][equals]': 'published', limit: '500' });
+    const res = await api<{ docs: { slug: string }[] }>('GET', `${collection}?${q}`);
+    const live = new Set(res.docs.map((d) => d.slug));
+    for (const s of slugs) if (!live.has(s)) missing.push(`${collection}/${s}`);
+  }
+  return missing;
+}
+
+/**
+ * The very last step: tick "Show admin content on the website", so the site
+ * moves from its built-in content to the admin's in one go. Only reached when
+ * every step above worked (a failed request ends the run first).
+ */
+async function goLive(): Promise<string> {
+  console.log('Go-live switch');
+  if (!GO_LIVE) {
+    console.log('  left as it is (--no-go-live). Tick "Show admin content on the website" in Business details when ready.');
+    return 'go-live skipped';
+  }
+  if (DRY) {
+    console.log('  [dry] would tick "Show admin content on the website" unless it already is');
+    return 'go-live not checked (dry run)';
+  }
+  const current = await api<{ contentLive?: boolean | null }>('GET', 'globals/site-settings');
+  if (current.contentLive === true) {
+    console.log('  already on: the website shows the admin content');
+    return 'admin content already live';
+  }
+  if (missingFiles.length) {
+    console.warn('  ! left off: some photos have no file in the admin (see above). Fix that and run this again.');
+    return 'go-live held back';
+  }
+  const unpublished = await unpublishedBuiltIns();
+  if (unpublished.length) {
+    console.warn(
+      `  ! left off: ${unpublished.length} page(s) have no published copy in the admin (an editor's unpublished draft was kept): ${unpublished.join(', ')}.\n` +
+        '    They would disappear from the website. Publish them in the admin (or run with --overwrite), then run this again.',
+    );
+    return 'go-live held back';
+  }
+  const res = await api<{ result?: { contentLive?: boolean | null } }>('POST', 'globals/site-settings', {
+    contentLive: true,
+  });
+  // An admin without the field silently drops it; say so rather than claim success.
+  if (res.result?.contentLive !== true) {
+    throw new Error(
+      'The admin did not save "Show admin content on the website" (contentLive). Deploy the admin version ' +
+        'that has this field, then run this again.',
+    );
+  }
+  console.log('  turned on: the website now shows the admin content');
+  return 'admin content now live';
 }
 
 async function main() {
@@ -345,9 +522,17 @@ async function main() {
   await seedNews();
   await seedGuides(machineIds);
   await seedSettings();
+  await reportExtras();
+  if (missingFiles.length) {
+    console.warn(
+      `  ! ${missingFiles.length} photo(s) have a record in the admin but no file on its disk: ${missingFiles.join(', ')}.\n` +
+        '    Restore the media volume from a backup (see the admin README), then run this again.',
+    );
+  }
+  const live = await goLive();
   console.log(
     `Done in ${Math.round((Date.now() - started) / 1000)}s — ${mediaIds.size} photos, ` +
-      `${MACHINES.length} machines, ${NEWS.length} news posts, ${GUIDES.length} guides.`,
+      `${MACHINES.length} machines, ${NEWS.length} news posts, ${GUIDES.length} guides, ${live}.`,
   );
 }
 

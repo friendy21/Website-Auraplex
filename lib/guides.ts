@@ -9,8 +9,11 @@
  * and a related-machines block.
  *
  * Guides are edited in the content admin (friendy21/auraplex-cms) and read
- * through lib/content/guides.ts; this file is the built-in fallback and the
- * source `npm run seed:cms` copied into the admin.
+ * through lib/content/guides.ts; this file is the built-in fallback (builds,
+ * local dev, an unreachable admin, or an admin not live yet) and the source
+ * `npm run seed:cms` copied into the admin. Once "Show admin content on the
+ * website" is ticked in the admin, a change made here never reaches the live
+ * site: edit guides in the admin.
  *
  * Editorial rules:
  *  - The text is Auraplex's own, tidied for grammar. Do not add specs, numbers
@@ -62,6 +65,10 @@ export type Guide = {
   text: Record<GuideLocale, GuideText>;
   /** ISO time of the last edit in the admin (sitemap lastmod). */
   updatedAt?: string;
+  /** Each photo's own alt text from the admin, keyed by the photo path as used
+   *  in `image`/`gallery`. Renderers prefer photoAlt[path][locale], then
+   *  photoAlt[path].en, then their generated text. */
+  photoAlt?: Record<string, Partial<Record<'en' | 'ms' | 'zh', string>>>;
 };
 
 const HUB = '/products/labelling-machines';

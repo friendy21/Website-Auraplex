@@ -104,6 +104,9 @@ export default async function GuidePage({
   if (!raw) notFound();
   const g = localizeGuide(raw, locale);
   const ui = GUIDE_UI[guideLocale(locale)];
+  // A photo's description from the admin's Photos library, in this language
+  // (English when the translation is empty).
+  const photoAlt = (src: string) => g.photoAlt?.[src]?.[guideLocale(locale)] || g.photoAlt?.[src]?.en;
   const crumbs = crumbLabels(locale);
   const tc = await getTranslations('common');
 
@@ -199,7 +202,7 @@ export default async function GuidePage({
         <div className="relative aspect-[16/10] overflow-hidden border border-[color:var(--color-neutral-700)] bg-white mb-14">
           <Image
             src={g.image}
-            alt={g.imageAlt}
+            alt={g.imageAlt || photoAlt(g.image) || g.title}
             fill
             priority
             fetchPriority="high"
@@ -225,7 +228,7 @@ export default async function GuidePage({
               >
                 <Image
                   src={src}
-                  alt={`${g.imageAlt} (${i + 2})`}
+                  alt={photoAlt(src) || `${g.imageAlt} (${i + 2})`}
                   fill
                   sizes="(max-width: 640px) 100vw, 384px"
                   className="object-contain p-3"

@@ -1,6 +1,7 @@
 /**
- * News posts, from the content admin when configured, else the built-in list
- * (lib/news.ts). Cached like lib/content/machines.ts, tagged 'cms' + 'news'.
+ * News posts, from the content admin once it is live (see isContentLive), else
+ * the built-in list (lib/news.ts). Cached like lib/content/machines.ts, tagged
+ * 'cms' + 'settings' + 'news'.
  */
 import { cacheLife, cacheTag } from 'next/cache';
 import { NEWS as BUILT_IN, type NewsPost } from '@/lib/news';
@@ -11,11 +12,13 @@ import {
   mediaAlt,
   mediaPath,
   own,
+  photoAlts,
   pick,
   type CmsMedia,
   type Localized,
 } from './cms';
 import { normalizeRichText, richTextToParagraphs } from './rich-text';
+import { isContentLive } from './settings';
 
 type CmsNews = {
   slug: string;
@@ -56,6 +59,7 @@ function fromCms(d: CmsNews): NewsPost {
     rich,
     i18n: { ms: translation('ms'), zh: translation('zh') },
     updatedAt: d.updatedAt,
+    photoAlt: photoAlts([d.cover, ...(d.gallery ?? [])]),
   };
 }
 
@@ -65,13 +69,19 @@ let lastGood: NewsPost[] | null = null;
 
 async function loadNews(): Promise<NewsPost[]> {
   'use cache';
-  cacheTag('cms', 'news');
+  cacheTag('cms', 'settings', 'news');
   const byDate = (list: NewsPost[]) => [...list].sort((a, b) => b.date.localeCompare(a.date));
   if (!cmsUrl()) {
     cacheLife('hours');
     return byDate(BUILT_IN);
   }
   try {
+    const live = await isContentLive();
+    if (live === null) throw new Error('the go-live switch could not be read');
+    if (!live) {
+      cacheLife('hours');
+      return byDate(BUILT_IN);
+    }
     const docs = await cmsList<CmsNews>('news', {
       locale: 'all',
       depth: '1',

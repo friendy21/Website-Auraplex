@@ -61,10 +61,15 @@ job "website" {
       #   nomad var put nomad/jobs/website RESEND_API_KEY=re_... REVALIDATE_SECRET=...
       # Without the variable the site still runs; the forms report "send failed".
       # REVALIDATE_SECRET must match the one in nomad/jobs/auraplex-cms.
+      # Changing the variable does NOT restart the site by itself (noop): a
+      # restart of only this task would skip refresh-content below and leave
+      # the prerendered built-in pages up. Apply a change with
+      #   nomad alloc restart -all-tasks <alloc-id>
+      # which re-runs refresh-content too.
       template {
         destination = "secrets/app.env"
         env         = true
-        change_mode = "restart"
+        change_mode = "noop"
         data        = <<-EOT
           {{- if nomadVarExists "nomad/jobs/website" -}}
           {{- with nomadVar "nomad/jobs/website" -}}
@@ -87,6 +92,9 @@ job "website" {
     # tell it to drop everything tagged "cms" so the next visit reads the
     # content admin. Never fails the rollout: if the admin isn't set up yet,
     # the site simply keeps its built-in content.
+    # Runs once per allocation: Nomad does not re-run it when "next" alone
+    # restarts (e.g. after a crash), only on a new allocation or
+    # `nomad alloc restart -all-tasks`.
     task "refresh-content" {
       driver = "docker"
 

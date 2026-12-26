@@ -5,11 +5,25 @@ _Last updated 26 December 2026. Replaces the June 2026 remediation plan (Sanity,
 ## Where things stand
 - **Site:** www.auraplex.info, Next.js 16 (Cache Components), next-intl in English, Malay and Chinese. Deployed by `.github/workflows/deploy.yml` to the Nomad host, with a post-deploy smoke test.
 - **Catalogue:** 28 machines in `lib/catalog.ts`, with Malay and Chinese names in `lib/catalog-i18n.ts`.
-- **Content admin:** the Payload CMS (`auraplex-cms` repo) is optional. With `CMS_URL` unset or the admin down, the site serves its built-in content (`lib/content/*`). Sanity is gone.
+- **Content admin:** the Payload CMS (`auraplex-cms` repo) is optional. With `CMS_URL` unset or the admin down, the site serves its built-in content (`lib/content/*`). Sanity is gone. See "Content admin (CMS)" below.
 - **AI chat and Machine Finder:** answer from the site's own text first (`lib/ai-answer.ts`, `lib/machine-recommend.ts`). The self-hosted model behind `chat-api` (Ollama) may only reword a "closest match" answer, and its reply must pass the output guards. See `docs/ai-master-plan.md` and `docs/ai-assistant-guidelines.md`.
 - **Checks:**
   - CI runs `typecheck`, `lint`, `npm test`, `npm run check:ai` and `npm run eval:ai -- --fixture`.
   - Browser checks run against a local server: `E2E_BASE=http://127.0.0.1:3000 npm run test:e2e`. They cover sideways scroll at 320/360/375 px and the contact form with a blank phone.
+
+## Content admin (CMS)
+- **Current state:** the admin at admin.auraplex.info is empty until `npm run seed:cms` copies the 28 machines, 9 news posts, 8 guides, business details and photos in. Business details (phones, address, hours, social links) already come from the admin whenever it answers.
+- **Go-live switch:** Business details → "Show admin content on the website" (`contentLive`). Until it is ticked, machines, news and guides come from the built-in content. The seed ticks it as its very last step, only if everything else succeeded (`--no-go-live` skips that). Unticking it switches the site back to the built-in content within seconds. Once ticked, an empty published list is shown as empty; only an unreachable admin falls back (last good copy, then built-in).
+- **Also in the admin now:** a labelling type per machine (groups new machines on the labelling hub and type pages), per-photo alt text in all three languages, and versioned photo URLs, so a replaced photo is never served from cache.
+- **Still code-only:** labeller type landing page copy, page text (buttons, headings, home headline), testimonials, client logos and the WhatsApp number.
+- **Not done (follow-ups):**
+  - Site search (Pagefind) is built from the built-in content at build time, so admin-only content is not searchable.
+  - No real draft preview. "View on site" shows the published page; a never-published page is a 404.
+  - The website's last good copy of admin content lives in memory. A website deploy or restart while the admin is down shows the built-in content, so hold website deploys during an admin outage.
+  - `refresh-content` runs once per allocation. A crash restart of the `next` task alone does not re-run it; a variable change needs `nomad alloc restart -all-tasks`. A start-up wrapper in the image would cover crashes.
+  - Changing a published slug has no redirect from the old URL (only Admins can change it now).
+  - `npm run posters` reads only the built-in catalogue, so videos added in the admin get no local poster.
+  - Backups sit on the same disk as the data; nothing copies them off the server yet.
 
 ## Audit packages (December 2026 audit)
 **Done and live in earlier rounds:** the main work of 01–12, 14–18, 20–22, 24 and 26, including the labeller type pages, the share cards and the icons. One known leftover: /2026 still hard-codes its stat numbers (5 exhibitions, 14 states, 0 outsourced controls), which wait on owner question 7.

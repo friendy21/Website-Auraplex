@@ -13,6 +13,7 @@ import { getGuides } from '@/lib/content/guides';
 import { localizeMachine } from '@/lib/catalog-i18n';
 import { localizeGuide } from '@/lib/guides';
 import {
+  addedLandingMachines,
   getLandingPage,
   getLandingPages,
   LANDING_CARD_IMAGE,
@@ -80,10 +81,18 @@ function inline(text: string, locale: string): ReactNode[] {
   });
 }
 
+const basename = (path: string) => path.slice(path.lastIndexOf('/') + 1);
+
 /** The card photo: the catalogue cover, unless that shows the same picture as another machine. */
 function cardImage(m: Machine): string | null {
   const photo = LANDING_CARD_IMAGE[m.slug];
-  return photo && m.gallery.includes(photo) ? photo : m.image;
+  if (!photo) return m.image;
+  // Compared by file name: photos from the content admin are served from
+  // /media/… under the name they were uploaded with. A name equal to the
+  // cover's means the override would show the same picture anyway.
+  const file = basename(photo);
+  const hit = m.gallery.find((g) => basename(g) === file);
+  return hit && (!m.image || basename(m.image) !== file) ? hit : m.image;
 }
 
 function Block({
@@ -147,9 +156,24 @@ export default async function LabellingTypePage({ params }: { params: Params }) 
   const url = `${SITE}/${locale}${landingPath(page.slug)}`;
 
   const catalogue = new Map((await getMachines()).map((m) => [m.slug, localizeMachine(m, locale)]));
-  const machines = page.machines
-    .map((slug) => catalogue.get(slug))
-    .filter((m): m is Machine => Boolean(m));
+  // Labelling machines added in the content admin with this page's type follow
+  // the ones the page was written for; their summary is the text in the
+  // "which machine" list.
+  const added = addedLandingMachines(page, [...catalogue.values()]);
+  const machines = [
+    ...page.machines.map((slug) => catalogue.get(slug)).filter((m): m is Machine => Boolean(m)),
+    ...added,
+  ];
+  const sections = added.length
+    ? page.sections.map((section) => ({
+        ...section,
+        body: section.body.map((block) =>
+          block.type === 'machines'
+            ? { ...block, items: [...block.items, ...added.map((m) => ({ slug: m.slug, text: m.summary }))] }
+            : block,
+        ),
+      }))
+    : page.sections;
   const cards = machines.map((m) => ({ ...m, image: cardImage(m) }));
   const allGuides = await getGuides();
   const guides = page.guides
@@ -290,7 +314,7 @@ export default async function LabellingTypePage({ params }: { params: Params }) 
       )}
 
       {/* ────── What it labels, how it works, how to choose, what to send ────── */}
-      {page.sections.map((section) => (
+      {sections.map((section) => (
         <section key={section.h2} className={SECTION}>
           <div className="grid grid-cols-12 gap-6">
             <h2 className={`${H2} col-span-12 md:col-span-4`}>{section.h2}</h2>

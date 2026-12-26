@@ -11,11 +11,22 @@
  *   - the featured-slug allowlist
  *   - placeholder fields (speed/price/specs) ready to be filled when real
  *     data arrives — pages render an honest "On request" fallback meanwhile.
+ *
+ * Fallback only once the admin is live. Production reads machines from the
+ * content admin (lib/content/machines.ts) as soon as "Show admin content on the
+ * website" is ticked there (the seed ticks it); from then on a text edit made
+ * here never reaches the live site. Edit machines in the admin. This file is
+ * what builds, local dev and an unreachable admin show, and the source
+ * `npm run seed:cms` copies into the admin.
  */
 
 import { MACHINES_RAW, type RawMachine } from './catalog.generated';
 
 export type Category = 'labelling' | 'packaging' | 'automation';
+
+/** Labelling machine type: the groups on /products/labelling-machines and the
+ *  type landing pages. Same values as the admin's "Labelling type" field. */
+export type LabellingType = 'top' | 'wrap' | 'side' | 'printApply' | 'special';
 
 export type Machine = RawMachine & {
   featured: boolean;
@@ -49,6 +60,13 @@ export type Machine = RawMachine & {
   videoMeta?: Record<string, { title: string; description: string; uploadDate: string; duration: string }>;
   /** ISO time of the last edit in the admin (sitemap lastmod). */
   updatedAt?: string;
+  /** Labelling type set in the admin. Only used for machines that are not in
+   *  the built-in slug groups (lib/labelling-groups.ts); see labellingTypeOf. */
+  labellingType?: LabellingType;
+  /** Each photo's own alt text from the admin, keyed by the photo path as used
+   *  in `image`/`gallery`. Renderers prefer photoAlt[path][locale], then
+   *  photoAlt[path].en, then their generated text. */
+  photoAlt?: Record<string, Partial<Record<'en' | 'ms' | 'zh', string>>>;
 };
 
 export type MachineSpec = { label: string; value: string; unit?: string };

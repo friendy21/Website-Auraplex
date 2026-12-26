@@ -45,6 +45,10 @@ export default async function NewsArticlePage({
   const raw = await getNewsPost(slug);
   if (!raw) notFound();
   const post = localizeNewsPost(raw, locale);
+  // A photo's description from the admin's Photos library, in this language
+  // (English when the translation is empty).
+  const altLocale = locale === 'ms' || locale === 'zh' ? locale : 'en';
+  const photoAlt = (src: string) => post.photoAlt?.[src]?.[altLocale] || post.photoAlt?.[src]?.en;
 
   const formattedDate = new Date(post.date).toLocaleDateString(`${locale}-MY`, {
     year: 'numeric',
@@ -92,7 +96,8 @@ export default async function NewsArticlePage({
               <div className="relative aspect-[21/9] overflow-hidden border border-[color:var(--color-neutral-700)] bg-[color:var(--color-neutral-800)]">
                 <Image
                   src={post.image}
-                  alt={post.imageAlt ?? post.title}
+                  // The post's own "Main photo description" wins over the photo's.
+                  alt={post.imageAlt || photoAlt(post.image) || post.title}
                   fill
                   priority
                   fetchPriority="high"
@@ -157,7 +162,7 @@ export default async function NewsArticlePage({
               >
                 <Image
                   src={src}
-                  alt={`${post.imageAlt ?? post.title} (${i + 2})`}
+                  alt={photoAlt(src) || `${post.imageAlt ?? post.title} (${i + 2})`}
                   fill
                   sizes="(max-width: 640px) 50vw, 256px"
                   className="object-cover"

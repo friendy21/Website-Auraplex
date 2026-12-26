@@ -11,6 +11,11 @@ type Result = {
   meta?: { title?: string };
 };
 
+/** One row in the list. Pagefind excerpts are HTML (with <mark>); live ones are plain text. */
+type Hit = { url: string; title: string; excerpt: string; html: boolean };
+
+type LiveHit = { url: string; title: string; excerpt: string };
+
 type Pagefind = {
   search: (q: string) => Promise<{ results: { data: () => Promise<Result> }[] }>;
   destroy: () => Promise<void>;
@@ -36,6 +41,43 @@ function pageUrl(url: string): string {
 }
 
 /**
+ * Machine, news and guide pages, which come from the live list (/api/search):
+ * Pagefind only has the built-in copies from build time. The labelling hub
+ * and its type pages are static, so Pagefind keeps those.
+ */
+function isLivePage(url: string, locale: string): boolean {
+  const rest = url.slice(locale.length + 2).replace(/\/$/, '');
+  return url.startsWith(`/${locale}/`) && /^(?:products|news|guides)\/[^/]+$/.test(rest) && rest !== 'products/labelling-machines';
+}
+
+/** Ranked Pagefind pages (unfiltered), or null when Pagefind isn't there (dev). */
+async function searchPagefind(term: string, locale: string, count: number): Promise<Hit[] | null> {
+  try {
+    const { results: found } = await (await openIndex(locale)).search(term);
+    const pages = await Promise.all(found.slice(0, count).map((r) => r.data()));
+    return pages.map((p) => {
+      const url = pageUrl(p.url);
+      return { url, title: p.meta?.title ?? url, excerpt: p.excerpt, html: true };
+    });
+  } catch {
+    return null;
+  }
+}
+
+/** Machines, news and guides from the live content, or null if the call failed. */
+async function searchLive(term: string, locale: string, signal: AbortSignal): Promise<Hit[] | null> {
+  try {
+    const res = await fetch(`/api/search?q=${encodeURIComponent(term)}&locale=${encodeURIComponent(locale)}`, { signal });
+    if (!res.ok) return null;
+    const { results } = (await res.json()) as { results?: LiveHit[] };
+    if (!Array.isArray(results)) return null;
+    return results.map((r) => ({ url: r.url, title: r.title, excerpt: r.excerpt, html: false }));
+  } catch {
+    return null;
+  }
+}
+
+/**
  * Site search. The trigger and the Ctrl/Cmd+K shortcut live in the header,
  * which only downloads this file (and Radix Dialog) once search is asked for.
  */
@@ -53,7 +95,7 @@ export function SearchDialog({
   const locale = useLocale();
   const [query, setQuery] = useState('');
   // null = nothing searched yet, so "No matches" never shows before an answer.
-  const [results, setResults] = useState<Result[] | null>(null);
+  const [results, setResults] = useState<Hit[] | null>(null);
 
   // Fetch the index while the visitor is still typing.
   useEffect(() => {
@@ -64,23 +106,28 @@ export function SearchDialog({
     const term = query.trim();
     if (!term) return;
     let stale = false;
+    const abort = new AbortController();
     const timer = setTimeout(async () => {
-      try {
-        const { results: found } = await (await openIndex(locale)).search(term);
-        const pages = await Promise.all(found.slice(0, 8).map((r) => r.data()));
-        if (stale) return;
-        setResults(
-          pages
-            .map((p) => ({ ...p, url: pageUrl(p.url) }))
-            // The index also holds Next's own error page, which has no address.
-            .filter((p) => p.url === `/${locale}` || p.url.startsWith(`/${locale}/`)),
-        );
-      } catch {
-        /* Pagefind not built yet (dev) — silently ignore. */
+      // Both at once. Pagefind gets more candidates than it shows, since its
+      // machine/news/guide pages are dropped in favour of the live list.
+      const [live, pages] = await Promise.all([
+        searchLive(term, locale, abort.signal),
+        searchPagefind(term, locale, 16),
+      ]);
+      if (stale) return;
+      // The index also holds Next's own error page, which has no address.
+      const inLocale = (p: Hit) => p.url === `/${locale}` || p.url.startsWith(`/${locale}/`);
+      if (live) {
+        setResults([...live, ...(pages ?? []).filter((p) => inLocale(p) && !isLivePage(p.url, locale))].slice(0, 12));
+      } else if (pages) {
+        // Live search unavailable: Pagefind alone, as before.
+        setResults(pages.slice(0, 8).filter(inLocale));
       }
+      /* Neither answered (Pagefind not built yet in dev, and no API) — silently ignore. */
     }, 150);
     return () => {
       stale = true;
+      abort.abort();
       clearTimeout(timer);
     };
   }, [query, locale]);
@@ -128,8 +175,12 @@ export function SearchDialog({
               href={r.url}
               className="block px-4 py-3 hover:bg-[color:var(--color-ink-soft)] border-b border-[color:var(--color-steel)]/10"
             >
-              <div className="font-display text-lg">{r.meta?.title ?? r.url}</div>
-              <div className="text-sm text-[color:var(--color-steel-soft)] mt-1" dangerouslySetInnerHTML={{ __html: r.excerpt }} />
+              <div className="font-display text-lg">{r.title}</div>
+              {r.html ? (
+                <div className="text-sm text-[color:var(--color-steel-soft)] mt-1" dangerouslySetInnerHTML={{ __html: r.excerpt }} />
+              ) : (
+                <div className="text-sm text-[color:var(--color-steel-soft)] mt-1">{r.excerpt}</div>
+              )}
             </a>
           ))}
         </div>

@@ -9,8 +9,13 @@
  * Videos without a local copy (e.g. just added in the content admin) fall back
  * to the YouTube URL, so nothing breaks if this script hasn't been re-run.
  *
+ * With CMS_URL set it also reads the machine videos published in the content
+ * admin (anonymous read, like the website), so videos added there get a poster
+ * too. Without it, only the built-in catalogue is covered.
+ *
  *   npm run posters          # fetch any missing posters (existing files are kept)
  *   npm run posters -- --all # re-download everything
+ *   CMS_URL=https://admin.auraplex.info npm run posters   # include the admin's videos
  */
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -21,11 +26,31 @@ import { youtubeId } from '../lib/youtube';
 
 const ALL = process.argv.includes('--all');
 const DIR = join(process.cwd(), 'public', 'yt');
+const CMS = process.env.CMS_URL?.trim().replace(/\/$/, '');
+
+/**
+ * Video URLs of the machines published in the admin. A failed read stops the
+ * run: carrying on with the built-in list alone would drop the admin's videos
+ * from lib/video-posters.ts.
+ */
+async function adminVideoUrls(): Promise<string[]> {
+  if (!CMS) return [];
+  const res = await fetch(`${CMS}/api/machines?limit=500&depth=0`, {
+    headers: { accept: 'application/json' },
+    signal: AbortSignal.timeout(20000),
+  });
+  if (!res.ok) throw new Error(`Could not read the machines from ${CMS} (HTTP ${res.status}).`);
+  const { docs } = (await res.json()) as { docs?: { videos?: { url?: string | null }[] | null }[] };
+  const urls = (docs ?? []).flatMap((d) => (d.videos ?? []).map((v) => v.url ?? '')).filter(Boolean);
+  console.log(`${urls.length} video URL(s) from the admin's ${docs?.length ?? 0} machines.`);
+  return urls;
+}
 
 async function main() {
   mkdirSync(DIR, { recursive: true });
   const ids = new Set<string>();
-  for (const url of [...MACHINES.flatMap((m) => m.videos), ABOUT_BUILD_VIDEO_URL]) {
+  const fromAdmin = await adminVideoUrls();
+  for (const url of [...MACHINES.flatMap((m) => m.videos), ...fromAdmin, ABOUT_BUILD_VIDEO_URL]) {
     const id = youtubeId(url);
     if (id) ids.add(id);
   }

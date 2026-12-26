@@ -19,6 +19,7 @@ import { getGuides } from '@/lib/content/guides';
 import { localizeMachines } from '@/lib/catalog-i18n';
 import { GUIDE_UI, guideLocale, localizeGuide } from '@/lib/guides';
 import { getLandingPages, landingPath, landingUi } from '@/lib/landing-pages';
+import { LABELLING_GROUPS, labellingTypeOf } from '@/lib/labelling-groups';
 import { whatsappLink } from '@/lib/utils';
 
 /**
@@ -29,59 +30,6 @@ import { whatsappLink } from '@/lib/utils';
  * rendered: H1, intro copy, every labelling machine grouped by type, FAQ and
  * NAP. A static segment, so it takes precedence over products/[slug].
  */
-
-type GroupKey = 'top' | 'wrap' | 'side' | 'printApply' | 'special';
-
-// Explicit slug → group map. Any labelling machine added to the catalog later
-// and not listed here falls into 'special', so nothing silently disappears.
-const GROUPS: { key: GroupKey; slugs: string[] }[] = [
-  {
-    key: 'top',
-    slugs: [
-      'top-labelling-machine',
-      'standard-top-labelling-machine',
-      'customized-top-labelling-machine',
-      'custom-top-labelling-machine-with-checking-system',
-      'top-labelling-machine-with-corner-press-device',
-      'top-labelling-machine-with-thermal-transfer-printer-auto-feeder',
-      'top-labelling-machine-with-thermal-transfer-printer-auto-feeder-v2',
-      'flat-labelling-machine',
-    ],
-  },
-  {
-    key: 'wrap',
-    slugs: [
-      'semi-auto-round-bottle-labelling-machine',
-      'semi-auto-wrap-around-labelling-machine',
-      'vertical-wrap-around-labelling-machine',
-      'one-side-wrap-around-side-labelling-machine',
-      'two-in-one-wrap-around-side-labelling-machine',
-      'body-neck-labelling-machine',
-    ],
-  },
-  {
-    key: 'side',
-    slugs: [
-      'two-side-labelling-machine',
-      'two-side-labelling-machine-with-corner-press',
-      'three-side-labelling-machine',
-      'front-back-labelling-machine',
-    ],
-  },
-  {
-    key: 'printApply',
-    slugs: ['print-apply-top-labelling-machine', 'print-apply-labeller'],
-  },
-  {
-    key: 'special',
-    slugs: [
-      'bottom-labelling-machine',
-      'customized-bottom-labelling-machine',
-      'egg-tray-labelling-machine',
-      'flexy-applicator',
-    ],
-  },
-];
 
 const PATH = '/products/labelling-machines';
 
@@ -100,19 +48,23 @@ export async function generateMetadata({
   });
 }
 
+// Built-in machines go where LABELLING_GROUPS puts them. A machine added in
+// the content admin goes under the machine type picked for it there, after the
+// built-in ones; without a type it lands in 'special', so nothing disappears.
 function groupMachines(machines: Machine[]) {
   const bySlug = new Map(machines.map((m) => [m.slug, m]));
   const placed = new Set<string>();
-  const groups = GROUPS.map((g) => {
+  const groups = LABELLING_GROUPS.map((g) => {
     const items = g.slugs
       .map((s) => bySlug.get(s))
       .filter((m): m is Machine => Boolean(m));
     items.forEach((m) => placed.add(m.slug));
     return { key: g.key, items };
   });
-  const leftovers = machines.filter((m) => !placed.has(m.slug));
-  if (leftovers.length > 0) {
-    groups.find((g) => g.key === 'special')!.items.push(...leftovers);
+  for (const m of machines) {
+    if (placed.has(m.slug)) continue;
+    const key = labellingTypeOf(m);
+    groups.find((g) => g.key === key)?.items.push(m);
   }
   return groups.filter((g) => g.items.length > 0);
 }

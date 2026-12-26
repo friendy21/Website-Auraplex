@@ -14,6 +14,8 @@
  * number of questions as EN. Change a fact in one language, change it in all.
  */
 import type { GuideLocale } from './guides';
+import type { Machine } from './catalog';
+import { builtInLabellingType, LANDING_LABELLING_TYPE, labellingTypeOf } from './labelling-groups';
 
 export type LandingLocale = GuideLocale;
 
@@ -172,6 +174,28 @@ export const LANDING_CARD_IMAGE: Record<string, string> = {
 };
 
 export type LandingSlug = (typeof LANDING_PAGES)[number]['slug'];
+
+/**
+ * Labelling machines added in the content admin that belong on this page: their
+ * machine type matches it (no type counts as 'special', as on the hub) and the
+ * page doesn't already list them. Built-in machines stay on the pages chosen
+ * for them above, whatever type the admin holds for them.
+ */
+export function addedLandingMachines<M extends Pick<Machine, 'slug' | 'category' | 'labellingType'>>(
+  page: { slug: LandingSlug; machines: readonly string[] },
+  machines: readonly M[],
+): M[] {
+  // security-seal cuts across types, so it lists only its own machines.
+  const type = LANDING_LABELLING_TYPE[page.slug];
+  if (!type) return [];
+  return machines.filter(
+    (m) =>
+      m.category === 'labelling' &&
+      !builtInLabellingType(m.slug) &&
+      !page.machines.includes(m.slug) &&
+      labellingTypeOf(m) === type,
+  );
+}
 
 export type LandingLocaleText = { ui: LandingUi; pages: Record<LandingSlug, LandingPageText> };
 

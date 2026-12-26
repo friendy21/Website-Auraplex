@@ -1,6 +1,7 @@
 /**
- * Labelling guides, from the content admin when configured, else the built-in
- * set (lib/guides.ts). Cached like lib/content/machines.ts, tagged 'cms' + 'guides'.
+ * Labelling guides, from the content admin once it is live (see isContentLive),
+ * else the built-in set (lib/guides.ts). Cached like lib/content/machines.ts,
+ * tagged 'cms' + 'settings' + 'guides'.
  */
 import { cacheLife, cacheTag } from 'next/cache';
 import { GUIDES as BUILT_IN, type Guide, type GuideLocale, type GuideText } from '@/lib/guides';
@@ -10,12 +11,16 @@ import {
   cmsUrl,
   logFallback,
   mediaAlt,
+  mediaOwnAlt,
   mediaPath,
+  own,
+  photoAlts,
   pick,
   type CmsMedia,
   type Localized,
 } from './cms';
 import { normalizeRichText } from './rich-text';
+import { isContentLive } from './settings';
 
 type CmsGuide = {
   slug: string;
@@ -44,7 +49,10 @@ function fromCms(d: CmsGuide): Guide {
       metaTitle: pick(d.metaTitle, loc) ?? title,
       metaDescription: pick(d.metaDescription, loc) ?? '',
       summary: pick(d.summary, loc) ?? '',
-      imageAlt: pick(d.imageAlt, loc) ?? mediaAlt(d.cover, loc) ?? title,
+      // The guide's own override in this language, then the photo's own alt
+      // in this language, before either falls back to English.
+      imageAlt:
+        own(d.imageAlt, loc) ?? mediaOwnAlt(d.cover, loc) ?? pick(d.imageAlt, loc) ?? mediaAlt(d.cover, loc) ?? title,
       body: [],
       rich: normalizeRichText(d.body?.[loc], loc) ?? normalizeRichText(d.body?.en, loc),
     };
@@ -60,6 +68,7 @@ function fromCms(d: CmsGuide): Guide {
       .filter((s): s is string => Boolean(s)),
     text,
     updatedAt: d.updatedAt,
+    photoAlt: photoAlts([d.cover, ...(d.gallery ?? [])]),
   };
 }
 
@@ -69,12 +78,18 @@ let lastGood: Guide[] | null = null;
 
 async function loadGuides(): Promise<Guide[]> {
   'use cache';
-  cacheTag('cms', 'guides');
+  cacheTag('cms', 'settings', 'guides');
   if (!cmsUrl()) {
     cacheLife('hours');
     return BUILT_IN;
   }
   try {
+    const live = await isContentLive();
+    if (live === null) throw new Error('the go-live switch could not be read');
+    if (!live) {
+      cacheLife('hours');
+      return BUILT_IN;
+    }
     const docs = await cmsList<CmsGuide>('guides', {
       locale: 'all',
       depth: '1',

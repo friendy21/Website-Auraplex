@@ -3,15 +3,26 @@
  * catalogue (lib/catalog.ts). Same names and return types as the built-in
  * helpers, but async — import from here in pages, not from lib/catalog.
  *
+ * Go-live: the admin's machines replace the built-in catalogue only once
+ * "Show admin content on the website" is ticked (isContentLive). From then on
+ * the admin's published list is the catalogue, even if it is empty.
+ *
  * Caching: one cached entry holds the whole catalogue (≈30 small records),
- * tagged 'cms' + 'machines'. Publishing in the admin calls /api/revalidate
- * with those tags; cacheLife('hours') is the safety net if that call is lost.
- * If the admin can't be reached, the last content it returned (or, right after
- * a restart, the built-in catalogue) is served and the admin is retried within
- * minutes.
+ * tagged 'cms' + 'settings' + 'machines'. Publishing in the admin calls
+ * /api/revalidate with those tags; cacheLife('hours') is the safety net if
+ * that call is lost. If the admin can't be reached, the last content it
+ * returned (or, right after a restart, the built-in catalogue) is served and
+ * the admin is retried within minutes.
  */
 import { cacheLife, cacheTag } from 'next/cache';
-import { MACHINES as BUILT_IN, type Category, type Machine, type MachineSpec } from '@/lib/catalog';
+import {
+  MACHINES as BUILT_IN,
+  type Category,
+  type LabellingType,
+  type Machine,
+  type MachineSpec,
+} from '@/lib/catalog';
+import { LABELLING_TYPES } from '@/lib/labelling-groups';
 import { youtubeId } from '@/lib/youtube';
 import {
   cmsList,
@@ -19,10 +30,12 @@ import {
   logFallback,
   mediaPath,
   own,
+  photoAlts,
   pick,
   type CmsMedia,
   type Localized,
 } from './cms';
+import { isContentLive } from './settings';
 
 type CmsVideo = {
   url: string;
@@ -39,6 +52,7 @@ type CmsMachine = {
   slug: string;
   name: Localized<string>;
   category: Category;
+  labellingType?: LabellingType | null;
   featured?: boolean | null;
   sortOrder?: number | null;
   summary: Localized<string>;
@@ -104,6 +118,10 @@ function fromCms(d: CmsMachine): Machine {
       },
     },
     updatedAt: d.updatedAt,
+    ...(d.category === 'labelling' && d.labellingType && LABELLING_TYPES.includes(d.labellingType)
+      ? { labellingType: d.labellingType }
+      : {}),
+    photoAlt: photoAlts([d.cover, ...(d.gallery ?? [])]),
   };
 }
 
@@ -113,12 +131,18 @@ let lastGood: Machine[] | null = null;
 
 async function loadMachines(): Promise<Machine[]> {
   'use cache';
-  cacheTag('cms', 'machines');
+  cacheTag('cms', 'settings', 'machines');
   if (!cmsUrl()) {
     cacheLife('hours');
     return BUILT_IN;
   }
   try {
+    const live = await isContentLive();
+    if (live === null) throw new Error('the go-live switch could not be read');
+    if (!live) {
+      cacheLife('hours');
+      return BUILT_IN;
+    }
     const docs = await cmsList<CmsMachine>('machines', {
       locale: 'all',
       depth: '1',

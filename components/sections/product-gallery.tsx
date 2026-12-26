@@ -23,6 +23,9 @@ type Props = {
   /** Gallery images — index 0 is the cover. */
   images: string[];
   alt: string;
+  /** Description of each photo from the content admin, by image path, already
+   *  in the page language. Photos without one get `alt` (+ view number). */
+  photoAlts?: Record<string, string>;
   productId: string;
   /** YouTube URLs, in order. Each becomes a video slide BEFORE the images. */
   videos?: string[];
@@ -82,7 +85,7 @@ type Props = {
  * CSS `scroll-behavior` on the track, and the global block in globals.css
  * already forces `scroll-behavior: auto !important`.
  */
-export function ProductGallery({ images, alt, productId, videos = [] }: Props) {
+export function ProductGallery({ images, alt, photoAlts, productId, videos = [] }: Props) {
   const t = useTranslations('products.detail');
   const [active, setActive] = useState(0);
 
@@ -307,7 +310,10 @@ export function ProductGallery({ images, alt, productId, videos = [] }: Props) {
                 <div key={slide.src} className="pgal-slide relative h-full w-full shrink-0">
                   <Image
                     src={slide.src}
-                    alt={isCoverImage ? alt : `${alt} — ${t('gallery.viewSuffix', { n: imageIndex + 1 })}`}
+                    alt={
+                      photoAlts?.[slide.src] ||
+                      (isCoverImage ? alt : `${alt} — ${t('gallery.viewSuffix', { n: imageIndex + 1 })}`)
+                    }
                     fill
                     sizes="(max-width: 1024px) 100vw, 60vw"
                     priority={isFirstSlide}

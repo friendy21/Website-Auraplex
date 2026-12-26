@@ -34,8 +34,9 @@ export function youtubeThumbnail(id: string): string {
  * Poster image for a video's click-to-play slide. Served from this site
  * (/yt/<id>.webp, see scripts/fetch-video-posters.ts) when we have a copy:
  * same origin, cacheable for a year, and no dependency on i.ytimg.com at
- * request time. Videos added since the last `npm run posters` fall back to
- * YouTube's own thumbnail.
+ * request time. Videos without a local copy fall back to YouTube's own
+ * thumbnail: run `npm run posters` with CMS_URL set (it then also reads the
+ * videos added in the admin) and deploy to give them one.
  */
 export function youtubePoster(id: string): string {
   return VIDEO_POSTERS.has(id) ? `/yt/${id}.webp` : youtubeThumbnail(id);

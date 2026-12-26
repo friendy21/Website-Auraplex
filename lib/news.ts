@@ -3,8 +3,10 @@
  *
  * Posts are edited in the content admin (friendy21/auraplex-cms); the site
  * reads them through lib/content/news.ts. This list is the fallback used when
- * the admin isn't configured (builds, local dev) or can't be reached, and the
- * source `npm run seed:cms` copied into the admin.
+ * the admin isn't configured (builds, local dev), can't be reached, or isn't
+ * live yet ("Show admin content on the website" unticked), and the source
+ * `npm run seed:cms` copied into the admin. Once the admin is live, a change
+ * made here never reaches the live site: edit posts in the admin.
  *
  * Editorial guidelines:
  *  - Facts (dates, venues, what happened) come from the company's own announcements on
@@ -55,6 +57,10 @@ export type NewsPost = {
   >;
   /** ISO time of the last edit in the admin (sitemap lastmod). */
   updatedAt?: string;
+  /** Each photo's own alt text from the admin, keyed by the photo path as used
+   *  in `image`/`gallery`. Renderers prefer photoAlt[path][locale], then
+   *  photoAlt[path].en, then their generated text. */
+  photoAlt?: Record<string, Partial<Record<'en' | 'ms' | 'zh', string>>>;
   /**
    * Set by localizeNewsPost on a ms/zh page: which shown fields are the
    * English text because the translation was left empty. Those render with

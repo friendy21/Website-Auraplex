@@ -58,14 +58,26 @@ export const SALES_CONTACTS = [
 ] as const;
 
 /**
+ * Digits of a Malaysian 1-300, 1-700 or 1-800 number in local form, also when
+ * it was typed with the country code (+60-1700-82-6502), else null. The +60
+ * form is only stripped from a 10-digit 1x00 number, so a mobile such as
+ * +60 13-001 2345 is not mistaken for one.
+ */
+function specialNumber(display: string): string | null {
+  const digits = display.replace(/\D/g, '').replace(/^60(?=1[378]00\d{6}$)/, '');
+  return /^1[378]00/.test(digits) ? digits : null;
+}
+
+/**
  * tel: link target. Ordinary numbers go out in international form, so they also
  * dial from a foreign SIM: 03-8940 7709 → tel:+60389407709. Malaysian 1-300,
  * 1-700 and 1-800 numbers must keep their local form (tel:1700826502): +60 1700…
  * starts like a 017 mobile number, so it may not connect or reach a stranger.
  */
 export function telHref(display: string): string {
+  const special = specialNumber(display);
+  if (special) return `tel:${special}`;
   const digits = display.replace(/\D/g, '');
-  if (/^1[378]00/.test(digits)) return `tel:${digits}`;
   const international = display.trim().startsWith('+') || digits.startsWith('60');
   return `tel:+${international ? digits : `60${digits.replace(/^0/, '')}`}`;
 }
@@ -73,11 +85,11 @@ export function telHref(display: string): string {
 /**
  * schema.org telephone: international form for ordinary numbers. 1-300, 1-700
  * and 1-800 numbers keep their local form, as in telHref: +60-1700… reads as a
- * 017 mobile number.
+ * 017 mobile number, so a +60 typed in front of one is dropped.
  */
 export function intlPhone(display: string): string {
+  if (specialNumber(display)) return display.trim().replace(/^\+?[\s(]*60[\s)-]*(?=1)/, '');
   if (display.startsWith('+')) return display;
-  if (/^1[378]00/.test(display.replace(/\D/g, ''))) return display;
   return `+60-${display.replace(/^0/, '')}`;
 }
 

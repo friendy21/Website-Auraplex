@@ -75,3 +75,36 @@ export async function getBusinessDetails(): Promise<BusinessDetails> {
     return lastGood ?? BUILT_IN_BUSINESS;
   }
 }
+
+// Last answer for the go-live switch, kept like lastGood above.
+let lastLive: boolean | null = null;
+
+/**
+ * The go-live switch: "Show admin content on the website" (contentLive) on the
+ * admin's Business details page. Until it is ticked, machines, news and guides
+ * come from the built-in content even when the admin has documents, so the
+ * seed (or one early publish) can't swap the catalogue for a partial one. The
+ * seed ticks it as its last step. Tagged 'settings' so ticking it refreshes
+ * the loaders at once.
+ *
+ * null = unknown (the admin can't be read and hasn't answered since start-up);
+ * callers treat that like any other failed read.
+ */
+export async function isContentLive(): Promise<boolean | null> {
+  'use cache';
+  cacheTag('cms', 'settings');
+  if (!cmsUrl()) {
+    cacheLife('hours');
+    return false;
+  }
+  try {
+    const s = await cmsGet<{ contentLive?: boolean | null }>('globals/site-settings', { depth: '0' });
+    cacheLife('hours');
+    lastLive = s.contentLive === true;
+    return lastLive;
+  } catch (err) {
+    logFallback('go-live switch', err);
+    cacheLife('minutes');
+    return lastLive;
+  }
+}
